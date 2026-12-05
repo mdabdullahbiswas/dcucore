@@ -735,7 +735,10 @@
     ["🎓 সরকারি তিতুমীর কলেজ", "🎓 Govt Titumir College", [
       ["৯টি বাস: BRTC, সম্পর্ক, অগ্নিবীণা, সোনার তরী, সাদা সুন্দরী, চলন্তিকা, সৌহার্দ্য, বীরশ্রেষ্ঠ মতিউর রহমান, অনিন্দ্য; সব বাস ক্যাম্পাস থেকে বিকেল ৩:১০-এ ফেরে", "9 buses: BRTC, Somporko, Agnibina, Sonar Tori, Sada Sundori, Cholontika, Souhardya, Birshreshtha Motiur Rahman, Anindya; all return from campus at 3:10 PM"],
       ["সাদা সুন্দরী: জাতীয় বিশ্ববিদ্যালয় বোর্ড বাজার সকাল ৬:৫৫–উত্তরা–ক্যাম্পাস", "Sada Sundori: National University Board Bazar 6:55 AM–Uttara–Campus"],
-      ["সম্পর্ক: সাইনবোর্ড সকাল ৬:৪৫–মাতুয়াইল–মুগদা–গুলশান ১–ক্যাম্পাস; সৌহার্দ্য: আব্দুল্লাহপুর সকাল ৭টা–ক্যাম্পাস", "Somporko: Signboard 6:45 AM–Matuail–Mugda–Gulshan 1–Campus; Souhardya: Abdullahpur 7:00 AM–Campus"],
+      ["সম্পর্ক: সাইনবোর্ড সকাল ৬:৪৫–মাতুয়াইল–মুগদা–গুলশান ১–ক্যাম্পাস", "Somporko: Signboard 6:45 AM–Matuail–Mugda–Gulshan 1–Campus"],
+      ["সৌহার্দ্য: আব্দুল্লাহপুর (পলওয়েল) সকাল ৭টা–হাউজ বিল্ডিং–আজমপুর–রাজলক্ষ্মী–জসীমউদ্দিন–এয়ারপোর্ট–খিলক্ষেত–কুড়িল–যমুনা ফিউচার পার্ক–নতুন বাজার–উত্তর বাড্ডা–লিংক রোড–ক্যাম্পাস (ফেসবুক গ্রুপ পোস্ট, আগস্ট ২০২৬)", "Souhardya: Abdullahpur (Polwel) 7:00 AM–House Building–Azampur–Rajlakshmi–Jasimuddin–Airport–Khilkhet–Kuril–Jamuna Future Park–Natun Bazar–Uttar Badda–Link Road–Campus (Facebook group post, Aug 2026)"],
+      ["সাদা সুন্দরী লাইভ লোকেশন/নোটিশ: sadasundoricommunity.netlify.app (ডিসে ২০২৬)", "Sada Sundori live location/notices: sadasundoricommunity.netlify.app (Dec 2026)"],
+      ["পরীক্ষার দিনে (নোটিশ অনুযায়ী): সকাল ১১টায় তিতুমীর থেকে বাংলা কলেজ, বিজয় সরণি–মিরপুর ১০ হয়ে, মাঝপথে থামে না; বিকেলে গাজীপুর রুট বন্ধ থাকে", "On exam days (per notice): 11:00 AM Titumir to Bangla College via Bijoy Sarani–Mirpur 10, no mid-way stops; afternoon Gazipur trip off"],
       ["চলন্তিকা: গুলিস্তান জিরো পয়েন্ট সকাল ৭:৩০–কাকরাইল–মালিবাগ–রামপুরা–গুলশান ১–ক্যাম্পাস; BRTC: নবীনগর সকাল ৭টা–সাভার–গাবতলী–শ্যামলী–ক্যাম্পাস", "Cholontika: Gulistan Zero Point 7:30 AM–Kakrail–Malibagh–Rampura–Gulshan 1–Campus; BRTC: Nabinagar 7:00 AM–Savar–Gabtoli–Shyamoli–Campus"],
       ["আইডি কার্ড সঙ্গে রাখুন; স্টপেজের সময় চালক/হেলপারের কাছে নিশ্চিত করুন", "Carry college ID; confirm stoppage times with driver/helper"]]]
   ];
