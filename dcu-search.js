@@ -83,14 +83,9 @@
     ["/tools", "সব টুলস", "All Tools", "tools toolkit utilities টুল সরঞ্জাম", ["সব টুল এক জায়গায়", "Every tool in one place"], "grid"],
     ["/cover", "কভার পেজ", "Cover Pages", "cover page front page assignment lab report কভার পেজ প্রচ্ছদ", ["১০ ধরনের কভার পেজ বানান", "Make a cover page in 10 types"], "cover"],
     ["/blood", "ডোনার ডিরেক্টরি", "Donor Directory", "blood donor donation রক্ত রক্তদান রক্তদাতা ব্লাড ডোনার group", ["রক্তদাতা খুঁজুন বা নিজে নাম লিখুন", "Find blood donors or register as one"], "blood"],
-    ["/events", "ক্যাম্পাস ইভেন্ট", "Campus Events", "event events program seminar workshop ইভেন্ট অনুষ্ঠান কর্মশালা সেমিনার", ["ক্যাম্পাসের আসন্ন ইভেন্ট", "Upcoming events on campus"], "event"],
     ["/library", "লাইব্রেরি", "Library", "library book books note notes pdf question bank লাইব্রেরি বই নোট প্রশ্নব্যাংক পড়ার", ["বই, নোট ও প্রশ্ন একসাথে", "Books, notes and past questions"], "book"],
     ["/library-submit", "লাইব্রেরিতে ফাইল জমা দিন", "Submit a file to the Library", "upload submit contribute share book note pdf জমা আপলোড দিন বই নোট", ["নিজের বই বা নোট শেয়ার করুন", "Share your own book or notes"], "upload"],
     ["/library-rules", "লাইব্রেরির নিয়মাবলি", "Library Rules", "rules policy removal copyright remove takedown নিয়ম অপসারণ কপিরাইট", ["নিয়ম ও অপসারণ অনুরোধ", "Rules and removal requests"], "rules"],
-    ["/jobs", "জব ও টিউশন", "Jobs & Tuition", "job jobs tuition tutor part time career চাকরি টিউশন টিউশনি কাজ", ["জব ও টিউশনের বিজ্ঞপ্তি", "Job and tuition listings"], "job"],
-    ["/jobs-post", "নতুন জব/টিউশন পোস্ট", "Post a Job or Tuition", "post new job tuition vacancy hire নতুন পোস্ট বিজ্ঞপ্তি দিন", ["জব বা টিউশনের বিজ্ঞপ্তি দিন", "Publish a job or tuition listing"], "plus"],
-    ["/jobs-my", "আমার পোস্ট", "My Posts", "my posts listings manage edit আমার পোস্ট", ["আপনার দেওয়া পোস্টগুলো", "The posts you published"], "user"],
-    ["/jobs-rules", "জব ও টিউশনের নিয়মাবলি", "Jobs & Tuition Rules", "rules policy disclaimer নিয়ম দায়মুক্তি", ["নিয়মাবলি ও দায়মুক্তি", "Rules and disclaimer"], "rules"],
     ["/faq", "প্রশ্নোত্তর", "FAQ", "faq help questions answers প্রশ্ন উত্তর সাহায্য জিজ্ঞাসা", ["সাধারণ প্রশ্নের উত্তর", "Answers to common questions"], "faq"],
     ["/feedback", "মতামত দিন", "Give Feedback", "feedback suggestion bug report contact মতামত পরামর্শ সমস্যা অভিযোগ", ["পরামর্শ বা সমস্যা জানান", "Send a suggestion or report a problem"], "chat"],
     ["/support", "সাহায্য করুন", "Support Us", "support donate donation help contribute bkash nagad সাহায্য দান অনুদান বিকাশ নগদ", ["সাইটটি চালু রাখতে পাশে দাঁড়ান", "Help keep the site running"], "heart"],
@@ -308,7 +303,7 @@
     return null;
   }
 
-  var POPULAR = ["t:/tools#routine", "t:/tools#cgpa", "t:/cv", "p:/cover", "p:/library", "p:/jobs"];
+  var POPULAR = ["t:/tools#routine", "t:/tools#cgpa", "t:/cv", "p:/cover", "p:/library", "p:/blood"];
 
   /* ---------- UI ---------- */
   var CSS = [

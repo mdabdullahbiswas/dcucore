@@ -41,9 +41,8 @@
   var GROUPS = [
     { id: "campus", bn: "ক্যাম্পাস", en: "Campus", items: [
       { href: "/blood", bn: "ডোনার ডিরেক্টরি", en: "Donor Directory" },
-      { href: "/events", bn: "ক্যাম্পাস ইভেন্ট", en: "Campus Events" },
       { href: "/library", bn: "লাইব্রেরি", en: "Library" },
-      { href: "/jobs", bn: "জব ও টিউশন", en: "Jobs & Tuition" }
+      { href: "https://dcu-student-network.vercel.app/", bn: "DCU Student Network", en: "DCU Student Network", ext: true }
     ] },
     { id: "more", bn: "আরও", en: "More", right: true, items: [
       { href: "/faq", bn: "প্রশ্নোত্তর", en: "FAQ" },
@@ -146,7 +145,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     var items = g.items.map(function (t, i) {
       var on = isCurrent(t.href);
       return (
-        '<a href="' + t.href + '" role="menuitem" style="--i:' + i + '"' + (on ? ' class="on" aria-current="page"' : "") + "><b>" +
+        '<a href="' + t.href + '"' + (t.ext ? ' target="_blank" rel="noopener"' : "") + ' role="menuitem" style="--i:' + i + '"' + (on ? ' class="on" aria-current="page"' : "") + "><b>" +
         '<span class="cvx-bn">' + esc(t.bn) + '</span><span class="cvx-en">' + esc(t.en) + "</span></b></a>"
       );
     }).join("");
@@ -220,9 +219,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     var siteLinks = [
       ["/", "হোম", "Home"],
       ["/blood", "ডোনার ডিরেক্টরি", "Donor Directory"],
-      ["/events", "ক্যাম্পাস ইভেন্ট", "Campus Events"],
       ["/library", "লাইব্রেরি", "Library"],
-      ["/jobs", "জব ও টিউশন", "Jobs & Tuition"],
+      ["https://dcu-student-network.vercel.app/", "DCU Student Network", "DCU Student Network", true],
       ["/faq", "প্রশ্নোত্তর", "FAQ"],
       ["/feedback", "মতামত দিন", "Give Feedback"],
       ["/support", "সাহায্য করুন", "Support Us"],
@@ -231,7 +229,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     function col(bn, en, list) {
       return (
         "<div><h4>" + bi(bn, en) + "</h4>" +
-        list.map(function (l) { return '<a href="' + l[0] + '">' + bi(l[1], l[2]) + "</a>"; }).join("") +
+        list.map(function (l) { return '<a href="' + l[0] + '"' + (l[3] ? ' target="_blank" rel="noopener"' : "") + ">" + bi(l[1], l[2]) + "</a>"; }).join("") +
         "</div>"
       );
     }
