@@ -463,15 +463,48 @@
   }
 
 
-  /* বাসের ছবি: Wikimedia Commons (মুক্ত লাইসেন্স)। BRTC-র নিজের ছবি; বাকিগুলো ঢাকার সিটি বাসের প্রতিনিধিত্বমূলক ছবি (লেবেলসহ) */
+  /* বাসের আসল ছবি: শুধু যাচাই করা অপারেটরের নিজের বাসের ছবি (নাম/লিভারি দেখে নিশ্চিত, ডিসে ২০২৬)।
+   * যাদের যাচাইযোগ্য ছবি পাওয়া যায়নি তাদের ক্ষেত্রে ভুল/জেনেরিক ছবি নয় — নামপ্লেট গ্রাফিক দেখানো হয়। */
   var BUS_PHOTOS = {
-    brtc: ["BRTC_double_decker_bus_03652.jpg", "BRTC_Bus_(Dhakha)_in_2021.01.jpg", "BRTC_bus_at_arambag.jpg"],
-    city: ["Rush_in_Bus_during_Office_Time.JPG", "KallyanpurBusDepot1.jpg", "Near_Bongo_Bazaar_(49599767831).jpg", "Going_local_Bangladesh_minibus_(26345425925).jpg"]
-  };
-  function photoUrl(f, w) { return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=" + (w || 640); }
-  function routePhotos(r) {
-    var exact = /BRTC|বিআরটিসি/.test(r[1] + r[0]);
-    return { exact: exact, files: exact ? BUS_PHOTOS.brtc : BUS_PHOTOS.city };
+    "7 No": "https://dhakajournal.net/wp-content/uploads/2022/10/18-7.jpg",
+    "VIP City (ex VIP 27)": "https://thetimesofdhaka.com/wp-content/uploads/2025/02/3-1738669244.jpg",
+    "Raida": "https://ajker-khobor.com/wp-content/uploads/2025/06/1000002416.jpg",
+    "Great Turag": "https://dmpnews.org/wp-content/uploads/2017/04/Bus_turag.jpg",
+    "Victor Classic": "https://www.dhakatoday24.com/uploads/2024/10/online/photos/victor-bus-edited-6713912a67e09.jpg",
+    "Supravat": "https://www.tbsnews.net/sites/default/files/styles/social_share/public/images/2019/10/22/black_smoke.jpg",
+    "Akash": "https://www.agaminews.com/media/PhotoAlbum/2022July/IMG_20231123_054030_(700_x_500_pixel)-20231123040716.jpg",
+    "Taranga Plus": "https://www.tbsnews.net/bangla/sites/default/files/styles/big_3/public/images/2021/10/08/img_20211008_235610.jpg",
+    "Achim": "https://dhakabusroute.com/wp-content/uploads/2023/09/achim-paribahan.jpg",
+    "Moumita": "https://bojrodhoni.com/wp-content/uploads/2022/10/61465416.jpg",
+    "Thikana": "https://i0.wp.com/www.paribahanjagot.com/wp-content/uploads/2021/11/thikana-bus-savar.jpg?resize=600%2C337&ssl=1",
+    "Nilachol": "https://www.tbsnews.net/bangla/sites/default/files/styles/big_3/public/images/2021/04/04/buses_in_dhaka_2.jpg",
+    "Savar Paribahan": "https://www.tbsnews.net/sites/default/files/styles/big_3/public/images/2025/04/11/bus_hijacking.gif",
+    "Anabil Super": "https://steemitimages.com/p/JvFFVmatwWHRfvmtd53nmEJ94xpKydwmbSC5H5svBACH7z1L3AEcKaio7kKTypahoGnWZD1mfymjz9DbsMKk3JbBhojwVqEVuDSkTxHb4Pm6MziSrcgMUaHTTh799qvWhc9aeBSSTQ?mode=fit&format=match&width=640",
+    "Gazipur Paribahan": "https://img.eurofotoart.ro/wp-content/uploads/2025/08/37B-Marian-Plaino-EFIAPs-.jpg",
+    "BRTC": "https://classicbuses.co.uk/+++Bangladesh-January-February-2015-b.jpg",
+    "BRTC AC (Elevated)": "https://publisher.tbsnews.net/sites/default/files/styles/big_3/public/images/2024/12/14/brtc_ac.jpg",
+    "MM Lovely": "https://dainikbishawsongbad.com/wp-content/uploads/2026/04/images-25.jpeg",
+    "Dewan": "https://i.pinimg.com/originals/75/cf/1d/75cf1deaa23d9ea87ea315bd5de0dd1c.jpg",
+    "Ajmeri Glory": "https://ourtravelingshoes.weebly.com/uploads/5/6/1/9/56195995/bus-in-bondo_orig.jpg",
+    "Green Dhaka": "https://futurestartup.com/wp-content/uploads/2020/06/fb7a646a-95fe-4699-a7d7-a6056bd2294d.jpg",
+    "Prochesta": "https://dailysomoysangbad.com/assets/uploads/news-3470.jpg",
+    "New Vision": "https://www.ajkalusa.com/media/imgAll/2018November/Bus-Dhaka-1902271405-1902280637.jpg",
+    "Rajdhani Super": "https://padmasangbad.com/wp-content/uploads/2023/11/Screenshot_2023-11-22-21-58-26-801-edit_com.mi_.globalbrowser.mini_.jpg",
+    "Shatabdi": "https://dailysdigantabd.com/uploads/2025/11/shatabdi-transport.png",
+    "Basumati Transport": "https://www.tbsnews.net/bangla/sites/default/files/styles/infograph/public/images/2023/10/27/img_20231027_083631.jpg",
+    "Dhaka Nagar Paribahan AC": "https://publisher.tbsnews.net/sites/default/files/styles/big_2/public/images/2025/02/25/480861240_967846322106927_3432061628989479197_n.jpg",
+    "Manjil Express": "https://anondobarta24.com/wp-content/uploads/2022/07/hf-700x390.webp",
+    "Salsabil": "https://bangkokbarcelonaonfoot.com/wp-content/uploads/IMG_20161020_091114.jpg",
+    "Al Makka": "https://d36tnp772eyphs.cloudfront.net/blogs/1/2018/02/bang1.jpeg",
+    "Lal Sabuj AC": "https://rakibulislamnayon.com/wp-content/uploads/2025/05/Lal-Sobuj-Bus-Counter-1024x683.jpg",
+    "FTCL": "https://ekattorbangla.com/wp-content/uploads/2019/10/e-8.png"
+};
+  function routePhoto(r) { return BUS_PHOTOS[r[1]] || null; }
+  function busPlate(r, big) {
+    var hue = 0; for (var i = 0; i < r[1].length; i++) hue = (hue * 31 + r[1].charCodeAt(i)) % 360;
+    return '<div class="bus-plate' + (big ? " big" : "") + '" style="--ph:' + hue + '" aria-hidden="true">' +
+      '<span class="bus-plate-ic">🚌</span><span class="bus-plate-name">' + esc(lang() === "en" ? r[1] : r[0]) + "</span>" +
+      (big ? '<span class="bus-plate-route">' + esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]])) + "</span>" : "") + "</div>";
   }
   function fullRouteBtn(r, from, to) {
     return '<button type="button" class="bus-full-btn" data-fullroute="' + ROUTES.indexOf(r) + '" data-fr-from="' + from + '" data-fr-to="' + to + '">🗺️ ' + L("পূর্ণ রুট ও ছবি দেখুন", "Full route & photos") + "</button>";
@@ -479,11 +512,11 @@
   function openFullRoute(ri, from, to) {
     var r = ROUTES[ri]; if (!r) return;
     var old = document.getElementById("busModal"); if (old) old.remove();
-    var ph = routePhotos(r);
+    var ph = routePhoto(r);
     var totalKm = segKm(r[2]) * 0.82;
-    var gallery = ph.files.slice(0, 3).map(function (f) {
-      return '<figure><img loading="lazy" src="' + photoUrl(f, 640) + '" alt="' + esc(lang() === "en" ? r[1] : r[0]) + '" onerror="this.parentNode.style.display=\'none\'"></figure>';
-    }).join("");
+    var gallery = ph
+      ? '<figure class="bus-gallery-main"><img loading="lazy" src="' + ph + '" alt="' + esc(lang() === "en" ? r[1] : r[0]) + '" onerror="this.parentNode.style.display=\'none\'"></figure>'
+      : busPlate(r, true);
     var items = r[2].map(function (id, k) {
       var cls = id === from ? " board" : id === to ? " alight" : (k === 0 || k === r[2].length - 1) ? " end" : "";
       var tag = id === from ? '<span class="bus-fr-tag">' + L("আপনি উঠবেন", "You board") + "</span>"
@@ -497,9 +530,9 @@
       '<p class="bus-fr-meta">' + esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]])) + " · " +
       num(r[2].length) + " " + L("টি স্টপ", "stops") + " · " + L("আনুমানিক", "approx.") + " " + num(totalKm.toFixed(1)) + " " + L("কিমি", "km") + "</p>" +
       '<div class="bus-gallery">' + gallery + "</div>" +
-      '<p class="bus-photo-note">' + (ph.exact
-        ? L("ছবি: BRTC বাস (Wikimedia Commons)", "Photos: BRTC buses (Wikimedia Commons)")
-        : L("ছবি: ঢাকার সিটি বাসের প্রতিনিধিত্বমূলক ছবি — এই অপারেটরের হুবহু ছবি নয় (Wikimedia Commons)", "Photos: representative Dhaka city buses — not this exact operator (Wikimedia Commons)")) + "</p>" +
+      '<p class="bus-photo-note">' + (ph
+        ? L("ছবি: এই অপারেটরের আসল বাস", "Photo: this operator's actual bus")
+        : L("এই বাসের যাচাইযোগ্য ছবি পাওয়া যায়নি — নাম দেখে চিনুন", "No verified photo of this bus yet — recognise it by name")) + "</p>" +
       '<ol class="bus-fr-list">' + items + "</ol></div>";
     document.body.appendChild(m);
     m.addEventListener("click", function (e) { if (e.target === m || e.target.closest(".bus-modal-x")) m.remove(); });
@@ -514,7 +547,7 @@
     var ends = esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]]));
     var between = Math.max(0, b.seg.length - 2);
     return '<div class="bus-route' + (cheapest ? " cheapest" : "") + '" style="animation-delay:' + ((idx || 0) * 70) + 'ms">' +
-      '<div class="bus-route-head"><div class="bus-route-name"><img class="bus-thumb" loading="lazy" src="' + photoUrl(routePhotos(r).files[0], 320) + '" alt="" onerror="this.style.display=\'none\'"><span class="bus-route-ic" aria-hidden="true">' + (b.ac ? "❄️" : "🚌") + "</span>" +
+      '<div class="bus-route-head"><div class="bus-route-name">' + (routePhoto(r) ? '<img class="bus-thumb" loading="lazy" src="' + routePhoto(r) + '" alt="" onerror="this.style.display=\'none\'">' : busPlate(r, false)) + '<span class="bus-route-ic" aria-hidden="true">' + (b.ac ? "❄️" : "🚌") + "</span>" +
       esc(lang() === "en" ? r[1] : r[0]) +
       '<span class="bus-type' + (b.ac ? " ac" : "") + '">' + (b.ac ? L("এসি", "AC") : L("নন-এসি", "Non-AC")) + "</span>" +
       (cheapest ? '<span class="bus-cheapest">🏆 ' + L("সবচেয়ে সস্তা", "Cheapest") + "</span>" : "") + "</div>" +

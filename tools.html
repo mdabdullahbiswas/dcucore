@@ -210,6 +210,15 @@ body.dark .bus-step span{color:var(--gold-light)}
  .bus-trip{font-size:13px}
 }
 
+.bus-plate{flex:none;width:64px;height:44px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;text-align:center;padding:3px;background:linear-gradient(135deg,hsl(var(--ph,160) 65% 32%),hsl(calc(var(--ph,160) + 40) 70% 45%));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.bus-plate-ic{font-size:15px;line-height:1}
+.bus-plate-name{font-size:8.5px;font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bus-plate.big{width:100%;height:150px;border-radius:16px;gap:6px}
+.bus-plate.big .bus-plate-ic{font-size:44px}
+.bus-plate.big .bus-plate-name{font-size:22px;-webkit-line-clamp:1}
+.bus-plate-route{font-size:13px;opacity:.92}
+.bus-gallery-main{grid-column:1/-1}
+.bus-gallery .bus-gallery-main img{height:190px}
 .bus-thumb{flex:none;width:64px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
 .bus-full-btn{margin-top:12px;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft);color:var(--accent-deep);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
 .bus-step .bus-full-btn{margin-top:8px;min-height:36px;padding:5px 12px;font-size:12.5px}
