@@ -2112,8 +2112,11 @@ update();
  var d=$('dept'),cc=$('courseCode'),cn=$('courseName'),lg=$('lang');
  if(d){d.addEventListener('input',fill);d.addEventListener('change',fill)}
  if(lg)lg.addEventListener('change',function(){fill();fillClassSession()});
- if(cc)cc.addEventListener('change',function(){var m=list().filter(function(c){return c.code===cc.value.trim()})[0];if(m&&cn&&!cn.value.trim()){cn.value=LibData.name(m,lang());fire(cn)}});
- if(cn)cn.addEventListener('change',function(){var v=cn.value.trim();var m=list().filter(function(c){return c.en===v||c.bn===v})[0];if(m&&cc&&!cc.value.trim()){cc.value=m.code;fire(cc)}});
+ /* কোড বাছলে নাম, নাম বাছলে কোড অটো বসবে; ম্যানুয়ালি লিখলে (মিল না থাকলে) অন্য ঘর বদলাবে না */
+ function syncFromCode(){var m=list().filter(function(c){return c.code===cc.value.trim()})[0];if(m&&cn){var n=LibData.name(m,lang());if(cn.value!==n){cn.value=n;fire(cn)}}}
+ function syncFromName(){var v=cn.value.trim();var m=list().filter(function(c){return c.en===v||c.bn===v})[0];if(m&&cc&&cc.value!==m.code){cc.value=m.code;fire(cc)}}
+ if(cc){cc.addEventListener('input',syncFromCode);cc.addEventListener('change',syncFromCode)}
+ if(cn){cn.addEventListener('input',syncFromName);cn.addEventListener('change',syncFromName)}
  fill();fillClassSession();
 })();
 
