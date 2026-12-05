@@ -221,8 +221,6 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       ["/blood", "ডোনার ডিরেক্টরি", "Donor Directory"],
       ["/library", "লাইব্রেরি", "Library"],
       ["https://dcu-student-network.vercel.app/", "DCU Student Network", "DCU Student Network", true],
-      ["https://www.facebook.com/dcucore", "ফেসবুক পেজ", "Facebook Page", true],
-      ["https://www.youtube.com/@dcucore", "ইউটিউব চ্যানেল", "YouTube Channel", true],
       ["/faq", "প্রশ্নোত্তর", "FAQ"],
       ["/feedback", "মতামত দিন", "Give Feedback"],
       ["/support", "সাহায্য করুন", "Support Us"],
@@ -246,6 +244,10 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       ) + "</p>" +
       '<div class="dl-badges"><span class="dl-bdg">' + bi("ব্রাউজারে চলে", "Runs in your browser") + '</span><span class="dl-bdg">' +
       bi("সার্ভারে আপলোড নেই", "No server uploads") + '</span><span class="dl-bdg">' + bi("বিনামূল্যে", "Free") + "</span></div>" +
+      '<div style="display:flex;gap:12px;margin-top:16px">' +
+      '<a href="https://www.facebook.com/dcucore" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1877f2,#0d4fb3);box-shadow:0 6px 16px rgba(24,119,242,.4)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>' +
+      '<a href="https://www.youtube.com/@dcucore" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff3b30,#c40000);box-shadow:0 6px 16px rgba(255,59,48,.4)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>' +
+      "</div>" +
       "</div></div>" +
       col("টুলস", "Tools", toolLinks) +
       col("সাইট", "Site", siteLinks) +
