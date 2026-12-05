@@ -180,7 +180,20 @@
     ["matuail", "মাতুয়াইল", "Matuail", 23.700, 90.460],
     ["sanarpar", "সানারপাড়", "Sanarpar", 23.698, 90.468],
     ["dayaganj", "দয়াগঞ্জ", "Dayaganj", 23.708, 90.422],
-    ["tatibazar", "তাঁতীবাজার", "Tati Bazar", 23.711, 90.408]
+    ["tatibazar", "তাঁতীবাজার", "Tati Bazar", 23.711, 90.408],
+    ["shahjahanpur", "শাহজাহানপুর", "Shahjahanpur", 23.741, 90.421],
+    ["khilgaonrailgate", "খিলগাঁও রেলগেট", "Khilgaon Railgate", 23.748, 90.421],
+    ["sahepratap", "সাহেপ্রতাপ মোড় (নরসিংদী)", "Sahepratap Mor (Narsingdi)", 23.90974, 90.68794],
+    ["gausia", "গাউছিয়া", "Gausia", 23.79181, 90.61204],
+    ["kanchan", "কাঞ্চন", "Kanchan", 23.83158, 90.56177],
+    ["feet300", "৩০০ ফিট", "300 Feet", 23.828, 90.470],
+    ["panthapath", "পান্থপথ", "Panthapath", 23.751, 90.386],
+    ["kawla", "কাওলা", "Kawla", 23.839, 90.409],
+    ["rajdhanimarket", "রাজধানী মার্কেট", "Rajdhani Market", 23.722, 90.422],
+    ["joykali", "জয়কলী মন্দির", "Joy Kali Mandir", 23.7235, 90.419],
+    ["rayerbag", "রায়েরবাগ", "Rayerbag", 23.701, 90.448],
+    ["kajla", "কাজলা", "Kajla", 23.704, 90.437],
+    ["raysahebbazar", "রায় সাহেব বাজার", "Ray Saheb Bazar", 23.710, 90.412]
   ];
   var BY = {};
   STOPS.forEach(function (s) { BY[s[0]] = s; });
@@ -278,11 +291,24 @@
     ["চলন্তিকা (তিতুমীর)", "Cholontika (Titumir)", ["gulistan", "kakrail", "malibagh", "rampura", "gulshan1", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৭:৩০ গুলিস্তান থেকে, ফেরত বিকেল ৩:১০", "7:30 AM from Gulistan, return 3:10 PM"] }],
     ["BRTC (তিতুমীর ক্যাম্পাস)", "BRTC (Titumir Campus)", ["nabinagar", "savar", "gabtoli", "shyamoli", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৭টা নবীনগর থেকে, ফেরত বিকেল ৩:১০", "7:00 AM from Nabinagar, return 3:10 PM"] }],
     ["অগ্নিবীণা (কবি নজরুল)", "Agnibina (Kabi Nazrul)", ["demra", "chittagongroad", "signboard", "shanirakhra", "jatrabari", "sayedabad", "gulistan", "sadarghat"], { campus: 1, college: ["কবি নজরুল কলেজ", "Kabi Nazrul College"], sched: ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন", "Up 7:15 AM, down 3:00 PM"] }],
-    ["বিদ্রোহী (কবি নজরুল)", "Bidrohi (Kabi Nazrul)", ["rampurabridge", "tvcenter", "malibagh", "khilgaon", "mugda", "sayedabad", "gulistan", "tatibazar", "sadarghat"], { campus: 1, college: ["কবি নজরুল কলেজ", "Kabi Nazrul College"], sched: ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন", "Up 7:15 AM, down 3:00 PM"] }],
+    ["বিদ্রোহী (কবি নজরুল)", "Bidrohi (Kabi Nazrul)", ["rampurabridge", "tvcenter", "malibagh", "khilgaon", "khilgaonrailgate", "mugda", "sayedabad", "gulistan", "tatibazar", "raysahebbazar", "sadarghat"], { campus: 1, college: ["কবি নজরুল কলেজ", "Kabi Nazrul College"], sched: ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন", "Up 7:15 AM, down 3:00 PM"] }],
     ["ক্যাম্পাস রুট ০১ (সোহরাওয়ার্দী)", "Campus Route 01 (Suhrawardy)", ["chittagongroad", "sanarpar", "signboard", "matuail", "shanirakhra", "jatrabari", "dholaipar", "dayaganj", "sadarghat"], { campus: 1, college: ["শহীদ সোহরাওয়ার্দী কলেজ", "Shaheed Suhrawardy College"], sched: ["ছাড়ার সময় কলেজ অফিস থেকে যাচাই করুন", "Verify departure time from college office"] }],
     ["ক্যাম্পাস রুট ০২ (সোহরাওয়ার্দী)", "Campus Route 02 (Suhrawardy)", ["baddalink", "rampura", "malibagh", "khilgaon", "basabo", "kamalapur", "mugda", "sayedabad", "dayaganj", "sadarghat"], { campus: 1, college: ["শহীদ সোহরাওয়ার্দী কলেজ", "Shaheed Suhrawardy College"], sched: ["ছাড়ার সময় কলেজ অফিস থেকে যাচাই করুন", "Verify departure time from college office"] }],
-    ["রজনীগন্ধা (ইডেন)", "Rajanigandha (Eden)", ["kanchpur", "chittagongroad", "signboard", "shanirakhra", "jatrabari", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭টা কাঁচপুর থেকে, ফেরত বিকেল ৩টা", "7:00 AM from Kanchpur, return 3:00 PM"] }],
-    ["অপরাজিতা (ইডেন)", "Aparajita (Eden)", ["nabinagar", "savar", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭:১৫, ফেরত বিকেল ৩টা", "7:15 AM, return 3:00 PM"] }]
+    ["রজনীগন্ধা (ইডেন)", "Rajanigandha (Eden)", ["kanchpur", "chittagongroad", "signboard", "rayerbag", "matuail", "shanirakhra", "kajla", "jatrabari", "dayaganj", "rajdhanimarket", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭টা কাঁচপুর থেকে, ফেরত বিকেল ৩টা", "7:00 AM from Kanchpur, return 3:00 PM"] }],
+    ["অপরাজিতা (ইডেন)", "Aparajita (Eden)", ["nabinagar", "savar", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭:১৫, ফেরত বিকেল ৩টা; রুট বদলেছে বলে খবর আছে — কলেজ নোটিশে যাচাই করুন", "7:15 AM, return 3:00 PM; route reportedly changed — verify from college notice"] }],
+    ["দোলনচাঁপা (ইডেন)", "Dolonchapa (Eden)", ["abdullahpur", "housebuilding", "uttara", "rajlakshmi", "jasimuddin", "airport", "kawla", "khilkhet", "kuril", "shewra", "banani", "mohakhali", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭টা আব্দুল্লাহপুর থেকে, ফেরত বিকেল ৩টা (শিক্ষার্থীদের পোস্ট অনুযায়ী — যাচাই করুন)", "7:00 AM from Abdullahpur, return 3:00 PM (per student post — verify)"] }],
+    ["রক্তকরবী (ইডেন)", "Raktokorobi (Eden)", ["jatrabari", "dholaipar", "dayaganj", "rajdhanimarket", "joykali", "gulistan", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭:৪৫, ফেরত বিকেল ৩:১৫ (শিক্ষার্থীদের তথ্য অনুযায়ী — যাচাই করুন)", "7:45 AM, return 3:15 PM (per student info — verify)"] }],
+    ["বীরশ্রেষ্ঠ মতিউর রহমান (তিতুমীর)", "Birshreshtha Motiur Rahman (Titumir)", ["sahepratap", "gausia", "kanchan", "feet300", "kuril", "banani", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৬:৪৫/৬:৫০ সাহেপ্রতাপ মোড় থেকে (সময় যাচাই করুন), ফেরত বিকেল ৩:১০", "6:45/6:50 AM from Sahepratap Mor (verify time), return 3:10 PM"] }],
+    ["অগ্নিবীণা (তিতুমীর)", "Agnibina (Titumir)", ["azimpur", "newmarket", "kalabagan", "panthapath", "farmgate", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["পুরনো শিডিউল অনুযায়ী সকাল ৭:২০, ফেরত বিকেল ৩টা — কলেজ নোটিশে যাচাই করুন", "Older schedule: 7:20 AM, return 3:00 PM — verify from college notice"] }],
+    ["সোনার তরী (তিতুমীর)", "Sonar Tori (Titumir)", ["banglacollege", "mirpur1", "mirpur2", "mirpur10", "kazipara", "shewrapara", "agargaon", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["পুরনো শিডিউল অনুযায়ী সকাল ৭:২০, ফেরত বিকেল ৩টা — কলেজ নোটিশে যাচাই করুন", "Older schedule: 7:20 AM, return 3:00 PM — verify from college notice"] }],
+    ["রুট ১ (ঢাকা কলেজ)", "Dhaka College Route 1", ["newmarket", "jigatola", "mohammadpur", "bosila"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; বসিলা (বেড়িবাঁধ) থেকে ৭টা/৯টা (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Bosila 7:00/9:00 (official notice, Sep 2026)"] }],
+    ["রুট ২ (ঢাকা কলেজ)", "Dhaka College Route 2", ["newmarket", "asadgate", "technical", "mirpur1", "mirpur10"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; মিরপুর ১০ থেকে ৬:৪৫/৮:৫০ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Mirpur 10 6:45/8:50 (official notice, Sep 2026)"] }],
+    ["রুট ৩ (ঢাকা কলেজ)", "Dhaka College Route 3", ["newmarket", "farmgate", "mohakhali", "airport", "rajlakshmi"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; রাজলক্ষ্মী থেকে ৬:৩৫/৮:৫০ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Rajlakshmi 6:35/8:50 (official notice, Sep 2026)"] }],
+    ["রুট ৪ (ঢাকা কলেজ)", "Dhaka College Route 4", ["newmarket", "hatirjheel", "madhyabadda"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; মধ্য বাড্ডা থেকে ৭টা/৮:৫৫ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Madhya Badda 7:00/8:55 (official notice, Sep 2026)"] }],
+    ["রুট ৫ (ঢাকা কলেজ)", "Dhaka College Route 5", ["newmarket", "kakrail", "shahjahanpur", "khilgaonrailgate"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; খিলগাঁও রেলগেট থেকে ৭টা/৮:৫৫ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Khilgaon Railgate 7:00/8:55 (official notice, Sep 2026)"] }],
+    ["পুষ্পক / রুট ৬ (ঢাকা কলেজ)", "Pushpak (Dhaka College Route 6)", ["newmarket", "signboard", "chittagongroad"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["হানিফ ফ্লাইওভার হয়ে; কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; চিটাগাং রোড থেকে ৬:৫০/৮:৫৫ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "Via Hanif Flyover; from college 6:00/7:30/11:30/2:30; from Chittagong Road 6:50/8:55 (official notice, Sep 2026)"] }],
+    ["রুট ৭ক (ঢাকা কলেজ)", "Dhaka College Route 7A", ["newmarket", "hemayetpur"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; হেমায়েতপুর থেকে ৮:৩০ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Hemayetpur 8:30 (official notice, Sep 2026)"] }],
+    ["রুট ৭খ (ঢাকা কলেজ)", "Dhaka College Route 7B", ["newmarket", "signboard", "chittagongroad"], { campus: 1, college: ["ঢাকা কলেজ", "Dhaka College"], sched: ["কলেজ থেকে ৬টা/৭:৩০/১১:৩০/২:৩০; চিটাগাং রোড থেকে ৬:৫০ (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "From college 6:00/7:30/11:30/2:30; from Chittagong Road 6:50 (official notice, Sep 2026)"] }]
   ];
 
   function distKm(a, b) {
@@ -539,7 +565,32 @@
     "Salsabil": "https://bangkokbarcelonaonfoot.com/wp-content/uploads/IMG_20161020_091114.jpg",
     "Al Makka": "https://d36tnp772eyphs.cloudfront.net/blogs/1/2018/02/bang1.jpeg",
     "Lal Sabuj AC": "https://rakibulislamnayon.com/wp-content/uploads/2025/05/Lal-Sobuj-Bus-Counter-1024x683.jpg",
-    "FTCL": "https://ekattorbangla.com/wp-content/uploads/2019/10/e-8.png"
+    "FTCL": "https://ekattorbangla.com/wp-content/uploads/2019/10/e-8.png",
+    "Falgun": "https://dgikh81ssvyrj.cloudfront.net/media/images/road-safety-banne.2e16d0ba.fill-600x400-c100.format-jpeg.jpg",
+    "PPB City (ex Bikash/Prajapati)": "https://images.ajkerpatrika.com/original_images/d3ca3b9d89e6db400ffa4a5853c876da-6159875d8a477.jpg",
+    "Victor Paribahan": "https://www.dhakatoday24.com/uploads/2024/10/online/photos/victor-bus-edited-6713912a67e09.jpg",
+    "Shikhor": "https://cdn.steemitimages.com/DQmQs2VJqMEB6zXgvv4P98p6pFxyfBbfox43rGjM8mRgYjo/1000049448.jpg",
+    "Alif": "https://cdn.read.cash/images/1/d/d/imgd128e13de80982af-640.webp",
+    "Himachal": "https://satkahonbd.com/wp-content/uploads/2026/10/Screenshot-2026-10-22-151943.png",
+    "Green Anabil": "https://stock.pasgab.com/api/media/stock/d6325463-6c21-5c55-a35f-51e3011da734?variant=thumbnail",
+    "Balaka": "https://bn.dailynewnation.com/wp-content/uploads/previewlayer-images/1785248873161147.jpg",
+    "Labbaik": "https://ik.imagekit.io/o1sxwop3n/srb/buses/labbayek.jpg",
+    "Shadhin": "https://ik.imagekit.io/o1sxwop3n/srb/buses/shadhin.jpg",
+    "Shadhin Express": "https://cdn.read.cash/images/f/b/c/imgf36b8a7e31ea47bf-1600.webp",
+    "Asmani": "https://ik.imagekit.io/o1sxwop3n/srb/buses/asmani.jpg",
+    "Skyline": "https://ik.imagekit.io/o1sxwop3n/srb/buses/skyline.jpg",
+    "Provati Banasree": "https://www.bhorerkagoj.net/uploads/2026/09/online/photos/Untitled-9-6ab3778224df4.jpg",
+    "Tetulia": "https://ik.imagekit.io/o1sxwop3n/srb/buses/tetulia.jpg",
+    "Robrob": "https://ik.imagekit.io/o1sxwop3n/srb/buses/robrob.jpg",
+    "Bahon": "https://ik.imagekit.io/o1sxwop3n/srb/buses/bahon.jpg",
+    "Bondhu Paribahan": "https://rudrabarta24.net/wp-content/uploads/2024/02/05-copy-2402042049.jpg",
+    "Elite / Jabale Noor": "https://pbs.twimg.com/media/Djhl-6YVAAAfgbX.jpg",
+    "Akik": "https://ik.imagekit.io/o1sxwop3n/srb/buses/akik.jpg",
+    "Ashirbad": "https://ik.imagekit.io/o1sxwop3n/srb/buses/ashirbad_pahibahan.jpg",
+    "Bijoy (Bangla College)": "https://www.bastobchitro.com/storage/media/2026/11/auto_6af1293953692_1794189625.webp",
+    "Mukti (Bangla College)": "https://media.dainikanandabazar.com/dainikanandabazar/2026/10/fdf6852693a642f88bf194b5044faa98_og.jpg",
+    "Raktokorobi (Eden)": "https://pbs.twimg.com/media/GkzgLgtXcAARAmW.jpg",
+    "Pushpak (Dhaka College Route 6)": "https://cjimages.czn24.com/original_images/CznNewsLabed668415-1fca-42df-b5cb-26afc3a42e00.jpg"
 };
   function routePhoto(r) { return BUS_PHOTOS[r[1]] || null; }
   function busPlate(r, big) {
@@ -757,11 +808,12 @@
     ["🎓 ঢাকা কলেজ", "🎓 Dhaka College", [
       ["বাস: বিজয় ৭১, শঙ্খনীল, পুষ্পক, পদ্মনীলসহ একাধিক", "Buses: Bijoy 71, Shankhoneel, Pushpak, Padmanil and more"],
       ["৭টি রুট (মিরপুর, উত্তরা, খিলগাঁও, চিটাগাং রোডসহ); কলেজ থেকে ছাড়ে সকাল ৬টা, ৯:৩০, ১১:৩০, দুপুর ২:৩০ (সেপ্টে ২০২৬ নোটিশ)", "7 routes (Mirpur, Uttara, Khilgaon, Chittagong Road etc.); departures 6:00, 9:30, 11:30, 2:30 (Sep 2026 notice)"],
-      ["পূর্ণ রুট/সময়সূচি অনলাইনে পাওয়া যায়নি — কলেজ অফিস থেকে যাচাই করুন", "Full timetable not found online — verify from college office"]]],
+      ["রুট ১ বসিলা, ২ মিরপুর ১০, ৩ রাজলক্ষ্মী, ৪ মধ্য বাড্ডা, ৫ খিলগাঁও রেলগেট, ৬ পুষ্পক চিটাগাং রোড, ৭ হেমায়েতপুর/চিটাগাং রোড — পূর্ণ রুট বাস সার্চে দেখুন (অফিসিয়াল নোটিশ, সেপ্টে ২০২৬)", "Route 1 Bosila, 2 Mirpur 10, 3 Rajlakshmi, 4 Madhya Badda, 5 Khilgaon Railgate, 6 Pushpak Chittagong Road, 7 Hemayetpur/Chittagong Road — see full routes in bus search (official notice, Sep 2026)"]]],
     ["🎓 ইডেন মহিলা কলেজ", "🎓 Eden Mohila College", [
       ["৫টি বাস: অপরাজিতা, দোলনচাঁপা, রক্তকরবী, রজনীগন্ধা, চন্দ্রমল্লিকা", "5 buses: Aparajita, Dolonchapa, Raktokorobi, Rajanigandha, Chandramallika"],
       ["রজনীগন্ধা: কাঁচপুর–চিটাগাং রোড–সাইনবোর্ড–শনির আখড়া–যাত্রাবাড়ী–কলেজ; সকাল ৭টা কাঁচপুর থেকে, বিকেল ৩টা কলেজ থেকে", "Rajanigandha: Kanchpur–Chittagong Road–Signboard–Shanir Akhra–Jatrabari–College; 7:00 AM from Kanchpur, 3:00 PM from college"],
-      ["অপরাজিতা: সাভার/নবীনগর রুট; সকাল ৭:১৫, ফেরত বিকেল ৩টা (২০২৫ নোটিশ)", "Aparajita: Savar/Nabinagar route; 7:15 AM, return 3:00 PM (2025 notice)"],
+      ["অপরাজিতা: সাভার/নবীনগর রুট; সকাল ৭:১৫, ফেরত বিকেল ৩টা — রুট বদলেছে বলে খবর আছে, কলেজ নোটিশে যাচাই করুন", "Aparajita: Savar/Nabinagar route; 7:15 AM, return 3:00 PM — route reportedly changed, verify from college notice"],
+      ["দোলনচাঁপা: আব্দুল্লাহপুর সকাল ৭টা–উত্তরা–এয়ারপোর্ট–কুড়িল–বনানী–মহাখালী–কলেজ; রক্তকরবী: যাত্রাবাড়ী সকাল ৭:৪৫–ধোলাইপাড়–গুলিস্তান–কলেজ (শিক্ষার্থীদের তথ্য — যাচাই করুন)", "Dolonchapa: Abdullahpur 7:00 AM–Uttara–Airport–Kuril–Banani–Mohakhali–College; Raktokorobi: Jatrabari 7:45 AM–Dholaipar–Gulistan–College (student info — verify)"],
       ["রুট বদলাতে পারে — কলেজ অফিস থেকে যাচাই করুন", "Routes may change — verify from college office"]]],
     ["🎓 বেগম বদরুন্নেসা কলেজ", "🎓 Begum Badrunnesa College", [
       ["বাস: মধুবিলতা (BRTC দোতলা), নয়নতারা, দোলনচাঁপা, শাপলা + আরও একটি BRTC দোতলা", "Buses: Madhobilata (BRTC double-decker), Nayantara, Dolon Chapa, Shapla + one more BRTC double-decker"],
@@ -789,6 +841,8 @@
       ["সাদা সুন্দরী লাইভ লোকেশন/নোটিশ: sadasundoricommunity.netlify.app (ডিসে ২০২৬)", "Sada Sundori live location/notices: sadasundoricommunity.netlify.app (Dec 2026)"],
       ["পরীক্ষার দিনে (নোটিশ অনুযায়ী): সকাল ১১টায় তিতুমীর থেকে বাংলা কলেজ, বিজয় সরণি–মিরপুর ১০ হয়ে, মাঝপথে থামে না; বিকেলে গাজীপুর রুট বন্ধ থাকে", "On exam days (per notice): 11:00 AM Titumir to Bangla College via Bijoy Sarani–Mirpur 10, no mid-way stops; afternoon Gazipur trip off"],
       ["চলন্তিকা: গুলিস্তান জিরো পয়েন্ট সকাল ৭:৩০–কাকরাইল–মালিবাগ–রামপুরা–গুলশান ১–ক্যাম্পাস; BRTC: নবীনগর সকাল ৭টা–সাভার–গাবতলী–শ্যামলী–ক্যাম্পাস", "Cholontika: Gulistan Zero Point 7:30 AM–Kakrail–Malibagh–Rampura–Gulshan 1–Campus; BRTC: Nabinagar 7:00 AM–Savar–Gabtoli–Shyamoli–Campus"],
+      ["বীরশ্রেষ্ঠ মতিউর রহমান: সাহেপ্রতাপ মোড় সকাল ৬:৪৫/৬:৫০–গাউছিয়া–কাঞ্চন–৩০০ ফিট–কুড়িল–বনানী–ক্যাম্পাস", "Birshreshtha Motiur Rahman: Sahepratap Mor 6:45/6:50 AM–Gausia–Kanchan–300 Feet–Kuril–Banani–Campus"],
+      ["অগ্নিবীণা ও সোনার তরী পুরনো শিডিউল অনুযায়ী বাস সার্চে দেওয়া — কলেজ নোটিশে যাচাই করুন", "Agnibina and Sonar Tori shown in bus search per older schedule — verify from college notice"],
       ["আইডি কার্ড সঙ্গে রাখুন; স্টপেজের সময় চালক/হেলপারের কাছে নিশ্চিত করুন", "Carry college ID; confirm stoppage times with driver/helper"]]]
   ];
   function renderCampus() {
