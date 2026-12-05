@@ -33,15 +33,22 @@
   var hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});
   function hijri(d,off){off=off==null?-1:off;var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+off,12);var p={};hf.formatToParts(x).forEach(o=>p[o.type]=+o.value.replace(/\D/g,''));return{d:p.day,m:p.month-1,y:p.relatedYear||p.year}}
   var FX={'2-21':['শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস','Language Martyrs’ Day'],'3-26':['স্বাধীনতা দিবস','Independence Day'],'4-14':['পহেলা বৈশাখ','Pohela Boishakh'],'5-1':['মে দিবস','May Day'],'8-5':['জুলাই গণঅভ্যুত্থান দিবস','July Uprising Day'],'11-7':['জাতীয় বিপ্লব ও সংহতি দিবস','National Revolution & Solidarity Day'],'12-16':['বিজয় দিবস','Victory Day'],'12-25':['বড়দিন','Christmas']};
-  var RL={2026:{'5-1':['বুদ্ধ পূর্ণিমা','Buddha Purnima'],'9-4':['জন্মাষ্টমী','Janmashtami'],'10-20':['বিজয়া দশমী (দুর্গাপূজা)','Bijoya Dashami'],'11-8':['শ্রী শ্রী শ্যামা পূজা','Shree Shree Shyama Puja']},2027:{'5-20':['বুদ্ধ পূর্ণিমা','Buddha Purnima'],'8-25':['জন্মাষ্টমী','Janmashtami']}};
+  var RL={2026:{'5-1':['বুদ্ধ পূর্ণিমা','Buddha Purnima'],'9-4':['জন্মাষ্টমী','Janmashtami'],'10-20':['মহানবমী (দুর্গাপূজা)','Mahanabami (Durga Puja)'],'10-21':['বিজয়া দশমী (দুর্গাপূজা)','Bijoya Dashami'],'11-8':['শ্রী শ্রী শ্যামা পূজা','Shree Shree Shyama Puja']},2027:{'5-20':['বুদ্ধ পূর্ণিমা','Buddha Purnima'],'8-25':['জন্মাষ্টমী','Janmashtami'],'10-9':['মহানবমী (দুর্গাপূজা)','Mahanabami (Durga Puja)'],'10-10':['বিজয়া দশমী (দুর্গাপূজা)','Bijoya Dashami'],'10-28':['শ্রী শ্রী শ্যামা পূজা','Shree Shree Shyama Puja']}};
 
   function holiday(d, off) {
     var h = hijri(d, off), wk = d.getDay(), key = (d.getMonth() + 1) + '-' + d.getDate(), r = null, t = '';
     if (wk == 5 || wk == 6) { r = ['সাপ্তাহিক ছুটি (শুক্র-শনি)', 'Weekend (Fri–Sat)']; t = 'w'; }
     function o(a, tp) { r = a; t = tp; }
-    var f = FX[key] || (RL[d.getFullYear()] || {})[key]; if (f) o(f, 'h');
-    if (h.m == 9 && h.d <= 3) o(['ঈদুল ফিতর', 'Eid ul-Fitr'], 'h');
-    if (h.m == 11 && h.d >= 9 && h.d <= 12) o(['ঈদুল আযহা', 'Eid ul-Adha'], 'h');
+    var fx = FX[key], rl = (RL[d.getFullYear()] || {})[key];
+    if (fx && rl) o([fx[0] + ' ও ' + rl[0], fx[1] + ' & ' + rl[1]], 'h'); else if (fx || rl) o(fx || rl, 'h');
+    if (h.m == 8 && h.d >= 29) o(['ঈদুল ফিতরের ছুটি', 'Eid ul-Fitr holiday'], 'h');
+    if (h.m == 9 && h.d == 1) o(['ঈদুল ফিতর', 'Eid ul-Fitr'], 'h');
+    if (h.m == 9 && h.d >= 2 && h.d <= 3) o(['ঈদুল ফিতরের ছুটি', 'Eid ul-Fitr holiday'], 'h');
+    if (h.m == 8 && wk == 5 && hijri(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7), off).m != 8) o(['জুমাতুল বিদা', 'Jumatul Bida'], 'h');
+    if (h.m == 11 && h.d >= 8 && h.d <= 9) o(['ঈদুল আযহার ছুটি', 'Eid ul-Adha holiday'], 'h');
+    if (h.m == 11 && h.d == 10) o(['ঈদুল আযহা', 'Eid ul-Adha'], 'h');
+    if (h.m == 11 && h.d >= 11 && h.d <= 13) o(['ঈদুল আযহার ছুটি', 'Eid ul-Adha holiday'], 'h');
+    if (h.m == 6 && h.d == 27) o(['শবে মেরাজ', 'Shab-e-Meraj'], 'h');
     if (h.m == 0 && h.d == 10) o(['পবিত্র আশুরা', 'Ashura'], 'h');
     if (h.m == 2 && h.d == 12) o(['ঈদে মিলাদুন্নবী (সা.)', 'Eid-e-Miladunnabi'], 'h');
     if (h.m == 7 && h.d == 15) o(['শবে বরাত', 'Shab-e-Barat'], 'h');

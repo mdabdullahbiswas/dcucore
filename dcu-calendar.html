@@ -834,7 +834,7 @@ function hj(d){return DCUTime.hijri(d,OFF)}
 const cache={};
 function info(d){const k=+d,c=cache[k];if(c)return c;const b=DCUTime.holiday(d,OFF);let r=b.r,t=b.t;
  const ce=evs(d).find(e=>e.h);if(ce){r=[ce.t,ce.t];t='h'}
- const out={h:b.h,b:b.b,r,t,rz:b.rz,isl:b.h.m==8||(r&&/ঈদ|আশুরা|শবে/.test(r[0]))};cache[k]=out;return out}
+ const out={h:b.h,b:b.b,r,t,rz:b.rz,isl:b.h.m==8||(r&&/ঈদ|আশুরা|শবে|জুমাতুল/.test(r[0]))};cache[k]=out;return out}
 const AC=['#1d4ed8','#ca8a04','#be185d','#c2410c','#15803d','#0369a1','#4338ca','#0f766e','#7e22ce','#be123c','#b45309','#0e7490'];
 const MAPG=[3,4,5,6,7,8,9,10,11,0,1,2],BNE=['boishakh','joishtho','asharh','srabon','bhadro','ashwin','kartik','agrahayan','poush','magh','falgun','choitro'],IMGBASE='';
 function img(b){return `<img class="bph" src="${IMG[BNE[b]]}" alt="" onload="this.parentNode.classList.add('hi')" onerror="this.remove()">`}
@@ -1048,12 +1048,12 @@ function holData(y){const out=[];let tot=0,wkd=0,isl=0;
   for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x);if(f.t!='h'){cur=null;continue}
    const w=x.getDay(),onw=w==5||w==6;tot++;if(!onw)wkd++;if(f.isl)isl++;
    if(cur&&cur.k==f.r[1]&&cur.d2==d-1){cur.d2=d;cur.w2=w;cur.on=cur.on&&onw}
-   else{cur={k:f.r[1],name:f.r[L=='bn'?0:1],d1:d,d2:d,w1:w,w2:w,on:onw,b:f.b};rows.push(cur)}}
+   else{cur={k:f.r[1],name:f.r[L=='bn'?0:1],d1:d,d2:d,w1:w,w2:w,on:onw,b:f.b,isl:f.isl};rows.push(cur)}}
   out.push({m,rows})}
  return{out,tot,wkd,isl}}
 function buildHV(){const i=L=='bn'?0:1,H=holData(Y),e=$('#hv');
  const card=({m,rows})=>{const ac=AC[MAPG[bn(new Date(Y,m,16)).m]],dys=rows.reduce((a,r)=>a+r.d2-r.d1+1,0);
-  return`<section class="hc" style="--ac:${ac}"><div class="hh"><b>${GM[m][i]}</b>${dys?`<span>${nb(dys)} ${T('দিন','days')}</span>`:''}</div>${rows.length?rows.map(r=>`<div class="hr${r.on?' wh':''}" data-dt="${Y}-${m}-${r.d1}" tabindex="0"><u>${r.d1==r.d2?nb(r.d1):nb(r.d1)+'–'+nb(r.d2)}</u><p><b>${r.name}</b><small>${DN[r.w1][i]}${r.w1!=r.w2?'–'+DN[r.w2][i]:''} • ${nb(r.b.d)} ${BM[r.b.m][i]}</small></p></div>`).join(''):`<div class="hn">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Weekends only (Fri–Sat)')}</div>`}</section>`};
+  return`<section class="hc" style="--ac:${ac}"><div class="hh"><b>${GM[m][i]}</b>${dys?`<span>${nb(dys)} ${T('দিন','days')}</span>`:''}</div>${rows.length?rows.map(r=>`<div class="hr${r.on?' wh':''}" data-dt="${Y}-${m}-${r.d1}" tabindex="0"><u>${r.d1==r.d2?nb(r.d1):nb(r.d1)+'–'+nb(r.d2)}</u><p><b>${r.isl?'🌙 ':'🎉 '}${r.name}</b><small>${DN[r.w1][i]}${r.w1!=r.w2?'–'+DN[r.w2][i]:''} • ${nb(r.b.d)} ${BM[r.b.m][i]}</small></p></div>`).join(''):`<div class="hn">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Weekends only (Fri–Sat)')}</div>`}</section>`};
  e.innerHTML=`<div class="hvt"><div class="yg"><button data-a="hp" ${Y<=MINY?'disabled':''} aria-label="prev year">◀</button><span>${nb(Y)}</span><button data-a="hn" ${Y>=MAXY?'disabled':''} aria-label="next year">▶</button></div><div class="ac"><button data-a="hics">📅 ${T('ক্যালেন্ডারে নিন','Add to calendar')}</button><button class="pri" data-a="hpr">🖨 ${T('প্রিন্ট / PDF','Print / PDF')}</button><button data-a="hx" aria-label="close">✕</button></div></div>
  <div class="sheet"><div class="hhd"><div><h1>📋 ${T('ছুটির তালিকা','Holiday List')} ${nb(Y)}</h1><p>DCU Core • ${T('ঢাকা সেন্ট্রাল ইউনিভার্সিটি','Dhaka Central University')} • ${T('শুক্র-শনি সাপ্তাহিক ছুটি আলাদা','Fri–Sat weekends not listed')}</p></div>
  <div class="hst"><i><b>${nb(H.tot)}</b><span>${T('মোট ছুটির দিন','Holiday days')}</span></i><i><b>${nb(H.wkd)}</b><span>${T('কর্মদিবসে','On working days')}</span></i><i><b>${nb(H.isl)}</b><span>${T('ইসলামিক','Islamic')}</span></i></div></div>
