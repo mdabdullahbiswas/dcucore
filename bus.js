@@ -704,7 +704,7 @@
      ঢাকা কলেজ: bdnews24.com/campus/e91b48d823a3 ; ইডেন: observerbd.com/news/596025, today.thefinancialexpress.com.bd/editorial/eden-college-needs-more-buses-1776870096
      বদরুন্নেসা: facebook.com/bbggc1948 (৩ অক্টো ২০২৬ নোটিশ); কবি নজরুল: অফিসিয়াল নোটিশ ৩০ নভে ২০২৬ (ফেসবুক)
      সোহরাওয়ার্দী: gssc.college.gov.bd নোটিশ ২১ সেপ্টে ২০২৬, dhakapost.com/campus/498421
-     বাংলা কলেজ: thedailycampus.com (মুক্তি বাস, ৩০ এপ্রি ২০২৫); তিতুমীর: অফিসিয়াল নোটিশ ৩০ আগস্ট ২০২৬, সাদা সুন্দরী পরীক্ষা নোটিশ ২ নভে ২০২৬, sadasundoricommunity.netlify.app
+     বাংলা কলেজ: thedailycampus.com (মুক্তি, ৩০ এপ্রি ২০২৫), facebook.com/groups/governmentbanglacollege (বিজয় রুট জানু ২০২৫, স্বাধীনতা ঘাটারচর মে ২০২৫ ও কুড়িল অক্টো ২০২৫, মুক্তি GPS সেপ্টে ২০২৬); তিতুমীর: অফিসিয়াল নোটিশ ৩০ আগস্ট ২০২৬, সাদা সুন্দরী পরীক্ষা নোটিশ ২ নভে ২০২৬, sadasundoricommunity.netlify.app
      যেখানে নির্ভরযোগ্য তথ্য মেলেনি সেখানে সময়/রুট বানানো হয়নি — কলেজ অফিস থেকে যাচাই করতে বলা হয়েছে। */
   var CAMPUS = [
     ["🎓 ঢাকা কলেজ", "🎓 Dhaka College", [
@@ -728,10 +728,12 @@
       ["রুট ০১: চিটাগাং রোড–সানারপাড়–সাইনবোর্ড–মাতুয়াইল–শনির আখড়া–যাত্রাবাড়ী–ধোলাইরপাড়–দয়াগঞ্জ–ক্যাম্পাস", "Route 01: Chittagong Road–Sanarpar–Signboard–Matuail–Shanir Akhra–Jatrabari–Dholairpar–Dayaganj–Campus"],
       ["রুট ০২: বাড্ডা লিংক রোড–রামপুরা–মালিবাগ–খিলগাঁও–বাসাবো–কমলাপুর–মুগদা–সায়েদাবাদ–দয়াগঞ্জ–ক্যাম্পাস", "Route 02: Badda Link Road–Rampura–Malibagh–Khilgaon–Bashabo–Kamalapur–Mugda–Sayedabad–Dayaganj–Campus"],
       ["ছাড়ার সময় অনলাইনে পাওয়া যায়নি — কলেজ অফিস থেকে যাচাই করুন", "Departure times not found online — verify from college office"]]],
-    ["🎓 সরকারি বাংলা কলেজ", "🎓 Govt Bangla College", [
-      ["৩টি বাস: বিজয়, স্বাধীনতা, মুক্তি (BRTC দোতলা)", "3 buses: Bijoy, Swadhinata, Mukti (BRTC double-decker)"],
-      ["মুক্তি: নবীনগর (সেনা মার্কেট)–সাভার–হেমায়েতপুর–গাবতলী–ক্যাম্পাস; সকাল প্রায় ৭:৩০, ফেরত দুপুর ২:৩০", "Mukti: Nabinagar (Sena Market)–Savar–Hemayetpur–Gabtoli–Campus; about 7:30 AM, return 2:30 PM"],
-      ["অন্য বাস কুড়িল বিশ্বরোড রুটে চলে; পূর্ণ সময়সূচি পাওয়া যায়নি — অফিস থেকে যাচাই করুন", "Other buses run to Kuril Bishwa Road; full timetable not found — verify from office"]]],
+    ["🎓 সরকারি বাঙলা কলেজ", "🎓 Govt Bangla College", [
+      ["৩টি বাস: বিজয় (হলুদ), স্বাধীনতা (সাদা), মুক্তি (লাল, BRTC দোতলা)", "3 buses: Bijoy (yellow), Swadhinata (white), Mukti (red, BRTC double-decker)"],
+      ["বিজয়: নবীনগর সেনা শপিং ৭:৩৫–জাহাঙ্গীরনগর ৭:৪০–রেডিও কলোনি ৭:৪৫–সাভার বাজার ৭:৫০–সাভার থানা ৭:৫৫–গ্যান্ডা ৮:০০–ব্যাংক টাউন ৮:০৫–ফুলবাড়িয়া ৮:১০–ঝোলপুর ৮:১৫–হেমায়েতপুর ৮:২০–বলিয়ারপুর ৮:২৫–ভাঙ্গা ব্রিজ ৮:৩০–আমিন বাজার ৮:৩৫–গাবতলী ৮:৪০–ক্যাম্পাস ৮:৪৫ (ফেসবুক গ্রুপ, জানু ২০২৫)", "Bijoy: Nabinagar Sena Shopping 7:35–Jahangirnagar 7:40–Radio Colony 7:45–Savar Bazar 7:50–Savar Thana 7:55–Genda 8:00–Bank Town 8:05–Fulbaria 8:10–Jholpur 8:15–Hemayetpur 8:20–Boliarpur 8:25–Bhanga Bridge 8:30–Amin Bazar 8:35–Gabtoli 8:40–Campus 8:45 (Facebook group, Jan 2025)"],
+      ["মুক্তি: নবীনগর সেনা মার্কেট সকাল ৭:২৫/৭:৩০–সাভার–হেমায়েতপুর–গাবতলী–ক্যাম্পাস; ফেরত দুপুর ২:৩০। My Gps অ্যাপে লাইভ ট্র্যাকিং (সেপ্টে ২০২৬)", "Mukti: Nabinagar Sena Market 7:25/7:30 AM–Savar–Hemayetpur–Gabtoli–Campus; return 2:30 PM. Live tracking in My Gps app (Sep 2026)"],
+      ["স্বাধীনতা: কুড়িল বিশ্বরোড (BRTC কাউন্টার) সকাল ৭:৪০–কুর্মিটোলা–মাটিকাটা–ইসিবি–কালশী–মিরপুর ২ স্টেডিয়াম–মিরপুর ১–ক্যাম্পাস (ফেসবুক গ্রুপ, অক্টো ২০২৫)", "Swadhinata: Kuril Bishwa Road (BRTC counter) 7:40 AM–Kurmitola–Matikata–ECB–Kalshi–Mirpur 2 Stadium–Mirpur 1–Campus (Facebook group, Oct 2025)"],
+      ["আগের রুটে স্বাধীনতা ঘাটারচর সকাল ৭:২০–মোহাম্মদপুর–আসাদগেট–শ্যামলী–কল্যাণপুর–ক্যাম্পাস চলত (মে ২০২৫); রুট বদলাতে পারে — অফিস/নোটিশ থেকে যাচাই করুন", "Earlier Swadhinata ran Ghatachar 7:20 AM–Mohammadpur–Asad Gate–Shyamoli–Kalyanpur–Campus (May 2025); routes may change — verify from office/notices"]]],
     ["🎓 সরকারি তিতুমীর কলেজ", "🎓 Govt Titumir College", [
       ["৯টি বাস: BRTC, সম্পর্ক, অগ্নিবীণা, সোনার তরী, সাদা সুন্দরী, চলন্তিকা, সৌহার্দ্য, বীরশ্রেষ্ঠ মতিউর রহমান, অনিন্দ্য; সব বাস ক্যাম্পাস থেকে বিকেল ৩:১০-এ ফেরে", "9 buses: BRTC, Somporko, Agnibina, Sonar Tori, Sada Sundori, Cholontika, Souhardya, Birshreshtha Motiur Rahman, Anindya; all return from campus at 3:10 PM"],
       ["সাদা সুন্দরী: জাতীয় বিশ্ববিদ্যালয় বোর্ড বাজার সকাল ৬:৫৫–উত্তরা–ক্যাম্পাস", "Sada Sundori: National University Board Bazar 6:55 AM–Uttara–Campus"],
