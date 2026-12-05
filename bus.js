@@ -1,6 +1,9 @@
 /* bus.js — বাস ভাড়া ও রুট (আনুমানিক গাইড)
- * ভাড়া: BRTA ঢাকা মহানগর নন-এসি ৳২.৭০/কিমি, সর্বনিম্ন ৳১০; শিক্ষার্থী হাফ ভাড়া (আইডি কার্ডসহ, সকাল ৭টা–রাত ৮টা, কর্মদিবসে)।
- * দূরত্ব: স্টপের অবস্থান থেকে সরলরেখা × ১.৩ (সড়কপথের আনুমানিক হিসাব)। */
+ * ভাড়া: BRTA ঢাকা মহানগর নন-এসি ৳২.৭০/কিমি, সর্বনিম্ন ৳১০; শিক্ষার্থী হাফ ভাড়া (আইডি কার্ডসহ, সকাল ৭টা–রাত ৮টা, কর্মদিবসে), শিক্ষার্থীর ক্ষেত্রেও সর্বনিম্ন ৳১০। এসি বাসে হাফ ভাড়া নেই, আনুমানিক ৳৫–৭/কিমি (সর্বনিম্ন ৳৩০)।
+ * দূরত্ব: স্টপের অবস্থান থেকে সরলরেখা × ১.৩ (সড়কপথের আনুমানিক হিসাব); প্রতি বাসের ভাড়া তার নিজের রুটের স্টপ-থেকে-স্টপ দূরত্ব যোগ করে হিসাব করা।
+ * রুটের তথ্যসূত্র (যাচাই: ডিসেম্বর ২০২৬): dhakabusroutes.com, dhakabusroute.com, sadikhasan.com/bus-route.php,
+ * smartroutebd.com, allofbd.com, lifebd360.blogspot.com (ঢাকার লোকাল বাস রুট তালিকা), BRTA ভাড়ার হার সংক্রান্ত সংবাদ (সেপ্টেম্বর ২০২৬)।
+ * রুট গাইড হিসেবে দেওয়া — সব স্টপেজ নয়, বাসে ওঠার আগে যাচাই করে নিন। */
 (function () {
   "use strict";
   var $ = function (i) { return document.getElementById(i); };
@@ -47,35 +50,103 @@
     ["gazipur", "গাজীপুর চৌরাস্তা", "Gazipur Chowrasta", 23.9980, 90.4200],
     ["savar", "সাভার", "Savar", 23.8583, 90.2667],
     ["demra", "ডেমরা / স্টাফ কোয়ার্টার", "Demra / Staff Quarter", 23.7200, 90.4850],
-    ["narayanganj", "নারায়ণগঞ্জ (চাষাড়া)", "Narayanganj (Chashara)", 23.6238, 90.5000]
+    ["narayanganj", "নারায়ণগঞ্জ (চাষাড়া)", "Narayanganj (Chashara)", 23.6238, 90.5000],
+    ["mirpur11", "মিরপুর ১১", "Mirpur 11", 23.8160, 90.3680],
+    ["mirpur12", "মিরপুর ১২", "Mirpur 12", 23.8270, 90.3640],
+    ["mirpur14", "মিরপুর ১৪", "Mirpur 14", 23.7970, 90.3850],
+    ["kazipara", "কাজীপাড়া", "Kazipara", 23.7975, 90.3740],
+    ["shewrapara", "শেওড়াপাড়া", "Shewrapara", 23.7900, 90.3770],
+    ["agargaon", "আগারগাঁও", "Agargaon", 23.7780, 90.3790],
+    ["bijoy", "বিজয় সরণি", "Bijoy Sarani", 23.7650, 90.3870],
+    ["asadgate", "আসাদ গেট", "Asad Gate", 23.7610, 90.3720],
+    ["dhanmondi27", "ধানমন্ডি ২৭", "Dhanmondi 27", 23.7560, 90.3730],
+    ["dhanmondi32", "ধানমন্ডি ৩২", "Dhanmondi 32", 23.7490, 90.3770],
+    ["kalabagan", "কলাবাগান", "Kalabagan", 23.7440, 90.3820],
+    ["sciencelab", "সায়েন্স ল্যাব / এলিফ্যান্ট রোড", "Science Lab / Elephant Road", 23.7390, 90.3870],
+    ["nilkhet", "নীলক্ষেত", "Nilkhet", 23.7330, 90.3890],
+    ["palashi", "পলাশী", "Palashi", 23.7250, 90.3890],
+    ["chankharpul", "চাঁনখারপুল", "Chankharpul", 23.7230, 90.3980],
+    ["paltan", "পল্টন", "Paltan", 23.7320, 90.4090],
+    ["kakrail", "কাকরাইল", "Kakrail", 23.7360, 90.4080],
+    ["shantinagar", "শান্তিনগর", "Shantinagar", 23.7390, 90.4130],
+    ["moghbazar", "মগবাজার", "Moghbazar", 23.7510, 90.4090],
+    ["hatirjheel", "হাতিরঝিল / গুলশান লিংক", "Hatirjheel / Gulshan Link", 23.7660, 90.4130],
+    ["banasree", "বনশ্রী", "Banasree", 23.7620, 90.4320],
+    ["aftabnagar", "আফতাবনগর", "Aftabnagar", 23.7680, 90.4380],
+    ["bashundhara", "বসুন্ধরা / যমুনা ফিউচার পার্ক", "Bashundhara / Jamuna Future Park", 23.8140, 90.4240],
+    ["notunbazar", "নতুন বাজার / নর্দা", "Notun Bazar / Nadda", 23.7990, 90.4260],
+    ["shahjadpur", "শাহজাদপুর", "Shahjadpur", 23.7920, 90.4270],
+    ["gulshan2", "গুলশান ২", "Gulshan 2", 23.7920, 90.4150],
+    ["khilkhet", "খিলক্ষেত", "Khilkhet", 23.8310, 90.4120],
+    ["jasimuddin", "জসিমউদ্দিন (উত্তরা)", "Jasimuddin (Uttara)", 23.8580, 90.3980],
+    ["housebuilding", "হাউস বিল্ডিং (উত্তরা)", "House Building (Uttara)", 23.8680, 90.3980],
+    ["diabari", "দিয়াবাড়ী / মেট্রো", "Diabari / Metro", 23.8730, 90.3640],
+    ["boardbazar", "বোর্ড বাজার (গাজীপুর)", "Board Bazar (Gazipur)", 23.9450, 90.4100],
+    ["mugda", "মুগদা", "Mugda", 23.7320, 90.4280],
+    ["basabo", "বাসাবো", "Basabo", 23.7420, 90.4270],
+    ["hazaribagh", "হাজারীবাগ", "Hazaribagh", 23.7340, 90.3680],
+    ["bosila", "বসিলা / ঘাটারচর", "Bosila / Ghatarchar", 23.7500, 90.3420],
+    ["adabor", "আদাবর", "Adabor", 23.7700, 90.3590],
+    ["kalyanpur", "কল্যাণপুর", "Kalyanpur", 23.7780, 90.3620],
+    ["darussalam", "দারুস সালাম", "Darus Salam", 23.7810, 90.3550],
+    ["mirpurzoo", "মিরপুর চিড়িয়াখানা", "Mirpur Zoo", 23.8110, 90.3430],
+    ["ecb", "ইসিবি চত্বর", "ECB Chattar", 23.8220, 90.3950],
+    ["kalshi", "কালশী", "Kalshi", 23.8240, 90.3800],
+    ["purabi", "পুরবী (মিরপুর)", "Purabi (Mirpur)", 23.8220, 90.3700]
   ];
   var BY = {};
   STOPS.forEach(function (s) { BY[s[0]] = s; });
 
-  /* [বাংলা নাম, English name, স্টপের ক্রম] — পরিচিত রুটের গাইড, স্টপ সবগুলো নয় */
+  /* [বাংলা নাম, English name, স্টপের ক্রম, {ac:1} এসি হলে] — পরিচিত রুটের গাইড, স্টপ সবগুলো নয় */
   var ROUTES = [
-    ["৭ নং", "7 No", ["gabtoli", "technical", "shyamoli", "mohammadpur", "jigatola", "newmarket", "azimpur", "bakshi", "gulistan", "sadarghat"]],
-    ["ফাল্গুন", "Falgun", ["azimpur", "newmarket", "shahbagh", "karwan", "malibagh", "rampura", "badda", "kuril", "airport", "uttara", "tongi"]],
-    ["অনিক / সূচনা", "Anik / Suchona", ["azimpur", "newmarket", "shahbagh", "farmgate", "mohakhali", "banani", "airport", "uttara", "tongi"]],
-    ["ভিআইপি ২৭", "VIP 27", ["azimpur", "newmarket", "shahbagh", "farmgate", "mohakhali", "banani", "airport", "uttara", "tongi", "gazipur"]],
-    ["বিকাশ", "Bikash", ["azimpur", "newmarket", "shahbagh", "farmgate", "mohakhali", "banani", "airport", "uttara"]],
-    ["রাইদা", "Raida", ["sadarghat", "jatrabari", "sayedabad", "khilgaon", "rampura", "badda", "kuril", "airport", "uttara"]],
-    ["গ্রেট তুরাগ", "Great Turag", ["jatrabari", "sayedabad", "khilgaon", "malibagh", "rampura", "badda", "kuril", "airport", "tongi"]],
-    ["ভিক্টর ক্লাসিক", "Victor Classic", ["sadarghat", "gulistan", "motijheel", "malibagh", "rampura", "badda", "kuril", "airport", "uttara"]],
-    ["মিডলাইন", "Midline", ["sadarghat", "gulistan", "shahbagh", "farmgate", "mohakhali", "banani", "airport", "uttara"]],
-    ["প্রজাপতি / পরিস্থান", "Prajapati / Paristhan", ["gabtoli", "shyamoli", "farmgate", "karwan", "shahbagh", "gulistan", "motijheel", "sayedabad", "jatrabari"]],
-    ["রমজান আলী", "Ramzan Ali", ["mohammadpur", "jigatola", "newmarket", "shahbagh", "malibagh", "rampura", "khilgaon", "demra"]],
-    ["দিশারী / তানজিল", "Dishari / Tanjil", ["pallabi", "mirpur10", "mirpur1", "banglacollege", "technical", "shyamoli", "mohammadpur", "jigatola", "newmarket", "azimpur", "bakshi", "keraniganj"]],
-    ["৬ নং", "6 No", ["kamalapur", "motijheel", "malibagh", "mohakhali", "banani", "gulshan1", "badda"]],
-    ["শিখর", "Shikhor", ["mirpur10", "farmgate", "karwan", "shahbagh", "gulistan", "sayedabad", "jatrabari"]],
-    ["বেস্ট ট্রান্সপোর্ট (১৫ নং)", "Best Transport (15 No)", ["mirpur10", "farmgate", "shahbagh", "motijheel", "sayedabad", "jatrabari"]],
-    ["বৈশাখী", "Boishakhi", ["savar", "gabtoli", "technical", "shyamoli", "mohakhali", "gulshan1", "badda"]],
-    ["অনাবিল সুপার", "Anabil Super", ["jatrabari", "sayedabad", "malibagh", "rampura", "badda", "kuril", "airport", "tongi", "gazipur"]],
-    ["গ্রিন অনাবিল", "Green Anabil", ["narayanganj", "jatrabari", "sayedabad", "malibagh", "rampura", "badda", "airport", "tongi", "gazipur"]],
-    ["বিআরটিসি", "BRTC", ["motijheel", "gulistan", "shahbagh", "farmgate", "mohakhali", "banani", "airport", "tongi"]],
-    ["আছিম", "Achim", ["gabtoli", "technical", "shyamoli", "farmgate", "karwan", "malibagh", "rampura", "khilgaon", "demra"]],
-    ["রাজধানী সুপার", "Rajdhani Super", ["gabtoli", "mirpur1", "mirpur10", "kuril", "badda", "rampura", "demra"]],
-    ["তরঙ্গ প্লাস", "Taranga Plus", ["mohammadpur", "jigatola", "shahbagh", "malibagh", "rampura"]]
+    ["৭ নং", "7 No", ["gabtoli", "technical", "kalyanpur", "shyamoli", "asadgate", "dhanmondi27", "dhanmondi32", "kalabagan", "sciencelab", "shahbagh", "paltan", "gulistan", "sadarghat"]],
+    ["৮ নং", "8 No", ["gabtoli", "technical", "kalyanpur", "shyamoli", "asadgate", "farmgate", "karwan", "shahbagh", "paltan", "motijheel", "sayedabad", "jatrabari"]],
+    ["১৩ নং", "13 No", ["mohammadpur", "jigatola", "newmarket", "nilkhet", "azimpur"]],
+    ["ফাল্গুন", "Falgun", ["azimpur", "nilkhet", "newmarket", "sciencelab", "shahbagh", "kakrail", "shantinagar", "malibagh", "rampura", "badda", "shahjadpur", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "jasimuddin", "housebuilding"]],
+    ["অনিক", "Anik", ["azimpur", "nilkhet", "newmarket", "kalabagan", "karwan", "moghbazar", "mohakhali", "banani", "kuril", "khilkhet", "airport", "jasimuddin", "housebuilding", "tongi"]],
+    ["সূচনা", "Suchona", ["azimpur", "nilkhet", "newmarket", "sciencelab", "farmgate", "bijoy", "mohakhali", "banani", "kuril", "khilkhet", "airport", "uttara", "tongi"]],
+    ["ভিআইপি ২৭", "VIP 27", ["gazipur", "boardbazar", "tongi", "housebuilding", "uttara", "airport", "kuril", "banani", "mohakhali", "bijoy", "farmgate", "kalabagan", "newmarket", "azimpur", "bakshi"]],
+    ["বিকাশ", "Bikash", ["azimpur", "nilkhet", "newmarket", "sciencelab", "farmgate", "mohakhali", "banani", "kuril", "airport", "uttara", "housebuilding", "tongi"]],
+    ["বেস্ট শতাব্দী এসি", "Best Satabdi AC", ["azimpur", "nilkhet", "newmarket", "kalabagan", "dhanmondi32", "dhanmondi27", "farmgate", "mohakhali", "banani", "kuril", "khilkhet", "airport", "jasimuddin", "housebuilding", "diabari"], { ac: 1 }],
+    ["রাইদা", "Raida", ["diabari", "housebuilding", "uttara", "airport", "kuril", "bashundhara", "notunbazar", "badda", "rampura", "malibagh", "khilgaon", "basabo", "mugda", "sayedabad", "jatrabari"]],
+    ["গ্রেট তুরাগ", "Great Turag", ["jatrabari", "sayedabad", "mugda", "basabo", "khilgaon", "malibagh", "rampura", "badda", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "uttara", "tongi"]],
+    ["ভিক্টর ক্লাসিক", "Victor Classic", ["sadarghat", "gulistan", "motijheel", "malibagh", "rampura", "badda", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "uttara", "diabari"]],
+    ["ভিক্টর পরিবহন", "Victor Paribahan", ["sadarghat", "gulistan", "malibagh", "rampura", "badda", "kuril"]],
+    ["সুপ্রভাত", "Supravat", ["sadarghat", "gulistan", "malibagh", "rampura", "badda", "kuril", "airport", "uttara", "tongi"]],
+    ["আকাশ", "Akash", ["keraniganj", "sadarghat", "gulistan", "kakrail", "shantinagar", "malibagh", "rampura", "badda", "bashundhara", "kuril", "airport", "tongi"]],
+    ["মিডলাইন", "Midline", ["mohammadpur", "jigatola", "sciencelab", "shahbagh", "paltan", "motijheel"]],
+    ["মেগা সিটি / রাজা সিটি", "Mega City / Raja City", ["mohammadpur", "jigatola", "sciencelab", "shahbagh", "paltan", "gulistan", "motijheel"]],
+    ["তরঙ্গ প্লাস", "Taranga Plus", ["mohammadpur", "jigatola", "sciencelab", "shahbagh", "paltan", "motijheel", "malibagh", "rampura", "banasree"]],
+    ["রাজধানী এক্সপ্রেস", "Rajdhani Express", ["mohammadpur", "shyamoli", "asadgate", "kalabagan", "sciencelab", "shahbagh", "gulistan", "motijheel", "kamalapur"]],
+    ["প্রজাপতি / পরিস্থান", "Prajapati / Paristhan", ["gabtoli", "technical", "mirpur1", "mirpur10", "kalshi", "ecb", "kuril", "airport", "uttara", "tongi"]],
+    ["রমজান আলী", "Ramzan Ali", ["bosila", "mohammadpur", "jigatola", "sciencelab", "shahbagh", "kakrail", "shantinagar", "malibagh", "rampura", "banasree", "demra"]],
+    ["দিশারী / তানজিল", "Dishari / Tanjil", ["mirpurzoo", "banglacollege", "technical", "kalyanpur", "shyamoli", "asadgate", "kalabagan", "sciencelab", "shahbagh", "paltan", "gulistan", "keraniganj"]],
+    ["ঢাকা মেট্রো", "Dhaka Metro", ["mirpur1", "technical", "kalyanpur", "shyamoli", "asadgate", "kalabagan", "sciencelab", "newmarket", "nilkhet", "azimpur"]],
+    ["বিকল্প সুপার", "Bikalpa Super", ["mirpur12", "pallabi", "purabi", "mirpur11", "mirpur10", "kazipara", "shewrapara", "agargaon", "shyamoli", "asadgate", "dhanmondi27", "dhanmondi32", "kalabagan", "newmarket", "nilkhet", "azimpur", "palashi"]],
+    ["নিসর্গ", "Nishorgo", ["mirpur14", "mirpur10", "kazipara", "shewrapara", "agargaon", "mohammadpur", "jigatola", "sciencelab", "newmarket", "nilkhet", "azimpur"]],
+    ["৬ নং", "6 No", ["kamalapur", "motijheel", "gulistan", "paltan", "kakrail", "shantinagar", "malibagh", "moghbazar", "karwan", "farmgate", "bijoy", "mohakhali", "gulshan1", "gulshan2", "notunbazar"]],
+    ["শিখর", "Shikhor", ["mirpur12", "mirpur11", "mirpur10", "kazipara", "shewrapara", "agargaon", "bijoy", "farmgate", "karwan", "shahbagh", "paltan", "gulistan", "sayedabad", "jatrabari"]],
+    ["বেস্ট ট্রান্সপোর্ট (১৫ নং)", "Best Transport (15 No)", ["mirpur10", "kazipara", "shewrapara", "agargaon", "farmgate", "karwan", "shahbagh", "paltan", "gulistan", "motijheel", "sayedabad", "jatrabari"]],
+    ["আলিফ", "Alif", ["mirpur1", "mirpur10", "kazipara", "shewrapara", "agargaon", "bijoy", "mohakhali", "gulshan1", "badda", "rampura", "banasree"]],
+    ["হিমাচল", "Himachal", ["mirpur1", "mirpur10", "kazipara", "shewrapara", "mohakhali", "gulshan1", "badda", "rampura", "khilgaon"]],
+    ["বিহঙ্গ", "Bihongo", ["mirpur12", "mirpur11", "mirpur10", "kazipara", "shewrapara", "agargaon", "mohakhali", "gulshan1", "badda", "notunbazar"]],
+    ["অ্যাকটিভ", "Active", ["mohammadpur", "adabor", "shyamoli", "technical", "mirpur1", "mirpur10", "mirpur11", "purabi", "kalshi", "ecb", "kuril", "khilkhet", "airport", "jasimuddin", "housebuilding", "tongi"]],
+    ["আছিম", "Achim", ["gabtoli", "technical", "mirpur1", "mirpur10", "mirpur11", "purabi", "kalshi", "ecb", "kuril", "bashundhara", "notunbazar", "shahjadpur", "badda", "rampura", "banasree", "demra"]],
+    ["বৈশাখী", "Boishakhi", ["savar", "gabtoli", "technical", "kalyanpur", "shyamoli", "agargaon", "mohakhali", "gulshan1", "badda", "shahjadpur", "notunbazar"]],
+    ["অগ্রদূত", "Agradut", ["savar", "gabtoli", "technical", "kalyanpur", "shyamoli", "agargaon", "bijoy", "mohakhali", "gulshan1", "badda", "notunbazar"]],
+    ["মৌমিতা", "Moumita", ["narayanganj", "jatrabari", "sayedabad", "gulistan", "chankharpul", "bakshi", "azimpur", "nilkhet", "newmarket", "kalabagan", "dhanmondi32", "dhanmondi27", "asadgate", "shyamoli", "kalyanpur", "darussalam", "technical", "gabtoli", "savar"]],
+    ["ঠিকানা", "Thikana", ["jatrabari", "sayedabad", "gulistan", "chankharpul", "bakshi", "azimpur", "nilkhet", "newmarket", "kalabagan", "dhanmondi32", "dhanmondi27", "asadgate", "shyamoli", "kalyanpur", "technical", "gabtoli", "savar"]],
+    ["নিলাচল", "Nilachol", ["jatrabari", "sayedabad", "gulistan", "chankharpul", "bakshi", "azimpur", "nilkhet", "newmarket", "kalabagan", "dhanmondi32", "dhanmondi27", "asadgate", "shyamoli", "kalyanpur", "technical", "gabtoli", "savar"]],
+    ["সাভার পরিবহন", "Savar Paribahan", ["sadarghat", "gulistan", "paltan", "shahbagh", "sciencelab", "kalabagan", "dhanmondi32", "dhanmondi27", "asadgate", "shyamoli", "kalyanpur", "technical", "gabtoli", "savar"]],
+    ["আজমী", "Ajmi", ["savar", "gabtoli", "technical", "kalyanpur", "shyamoli", "asadgate", "dhanmondi27", "dhanmondi32", "kalabagan", "newmarket", "nilkhet", "azimpur", "bakshi", "gulistan", "jatrabari"]],
+    ["অনাবিল সুপার", "Anabil Super", ["jatrabari", "sayedabad", "mugda", "basabo", "khilgaon", "malibagh", "rampura", "badda", "shahjadpur", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "uttara", "tongi", "boardbazar", "gazipur"]],
+    ["গ্রিন অনাবিল", "Green Anabil", ["narayanganj", "jatrabari", "sayedabad", "malibagh", "rampura", "badda", "kuril", "airport", "tongi", "boardbazar", "gazipur"]],
+    ["বলাকা", "Balaka", ["sayedabad", "kamalapur", "malibagh", "moghbazar", "mohakhali", "banani", "khilkhet", "airport", "uttara", "tongi", "boardbazar", "gazipur"]],
+    ["এয়ারপোর্ট বঙ্গবন্ধু এভিনিউ", "Airport Bangabandhu Avenue", ["gulistan", "paltan", "shahbagh", "farmgate", "bijoy", "mohakhali", "banani", "kuril", "khilkhet", "airport", "jasimuddin", "housebuilding", "tongi"]],
+    ["গাজীপুর পরিবহন", "Gazipur Paribahan", ["motijheel", "moghbazar", "mohakhali", "banani", "airport", "uttara", "tongi", "boardbazar", "gazipur"]],
+    ["বিআরটিসি", "BRTC", ["motijheel", "gulistan", "shahbagh", "farmgate", "mohakhali", "banani", "kuril", "airport", "uttara", "tongi"]],
+    ["বিআরটিসি এসি (এলিভেটেড)", "BRTC AC (Elevated)", ["jasimuddin", "airport", "farmgate", "bijoy"], { ac: 1 }],
+    ["ঢাকা নগর পরিবহন এসি", "Dhaka Nagar Paribahan AC", ["gabtoli", "shyamoli", "kalabagan", "sciencelab", "shahbagh", "gulistan", "jatrabari", "narayanganj"], { ac: 1 }]
   ];
 
   function distKm(a, b) {
@@ -113,14 +184,41 @@
     return out.slice(0, 4);
   }
 
-  function routeCard(r, from, to, idx) {
+  function segKm(seg) {
+    var km = 0;
+    for (var i = 1; i < seg.length; i++) km += distKm(BY[seg[i - 1]], BY[seg[i]]);
+    return km;
+  }
+  function busFare(r, from, to) {
     var i = r[2].indexOf(from), j = r[2].indexOf(to);
     var seg = i < j ? r[2].slice(i, j + 1) : r[2].slice(j, i + 1).reverse();
-    var chips = seg.map(function (id, k) {
-      var on = k === 0 || k === seg.length - 1;
+    /* স্টপ-থেকে-স্টপ যোগফলে সড়ক-গুণক দুবার ধরা পড়ে, তাই ক্যালিব্রেশন: সরাসরি দূরত্বের কাছাকাছি রেখে রুটের ঘোরাপথ অনুযায়ী বাড়ে */
+    var km = Math.max(distKm(BY[from], BY[to]) * 0.92, segKm(seg) * 0.82), ac = !!(r[3] && r[3].ac);
+    var lo, hi, stu;
+    if (ac) { lo = Math.max(30, Math.round(km * 5)); hi = Math.max(lo, Math.round(km * 7)); stu = null; }
+    else { lo = hi = fare(km); stu = Math.max(10, Math.round(lo / 2)); }
+    return { r: r, seg: seg, km: km, ac: ac, lo: lo, hi: hi, stu: stu };
+  }
+  function fareTxt(b) { return b.lo === b.hi ? "৳" + num(b.lo) : "৳" + num(b.lo) + "–" + num(b.hi); }
+
+  function routeCard(b, idx, cheapest) {
+    var r = b.r;
+    var chips = b.seg.map(function (id, k) {
+      var on = k === 0 || k === b.seg.length - 1;
       return '<span class="bus-chip' + (on ? " on" : "") + '">' + esc(name(BY[id])) + "</span>";
     }).join('<span class="bus-arr">→</span>');
-    return '<div class="bus-route" style="animation-delay:' + ((idx || 0) * 70) + 'ms"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? r[1] : r[0]) + "</div>" +
+    var ends = esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]]));
+    var between = Math.max(0, b.seg.length - 2);
+    return '<div class="bus-route' + (cheapest ? " cheapest" : "") + '" style="animation-delay:' + ((idx || 0) * 70) + 'ms">' +
+      '<div class="bus-route-head"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">' + (b.ac ? "❄️" : "🚌") + "</span>" +
+      esc(lang() === "en" ? r[1] : r[0]) +
+      '<span class="bus-type' + (b.ac ? " ac" : "") + '">' + (b.ac ? L("এসি", "AC") : L("নন-এসি", "Non-AC")) + "</span>" +
+      (cheapest ? '<span class="bus-cheapest">🏆 ' + L("সবচেয়ে সস্তা", "Cheapest") + "</span>" : "") + "</div>" +
+      '<div class="bus-route-fare"><b>' + fareTxt(b) + "</b><small>" +
+      (b.ac ? L("এসি আনুমানিক · হাফ ভাড়া নেই", "AC estimate · no half fare")
+            : "🎓 " + L("শিক্ষার্থী", "Student") + " ৳" + num(b.stu)) + "</small></div></div>" +
+      '<div class="bus-route-meta">' + ends + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + " · " +
+      (between ? num(between) + " " + L("টি স্টপ মাঝে", "stops between") : L("মাঝে কোনো স্টপ নেই", "no stops between")) + "</div>" +
       '<div class="bus-path">' + chips + "</div></div>";
   }
 
@@ -152,16 +250,19 @@
       '<div class="bus-actions">' +
       '<button type="button" class="bus-act' + (isFav ? " on" : "") + '" id="busFavBtn">' + (isFav ? "★ " + L("ফেভারিটে আছে", "Saved as favourite") : "☆ " + L("ফেভারিট সেভ করুন", "Save favourite")) + "</button>" +
       '<button type="button" class="bus-act gold" id="busShareBtn">📤 ' + L("শেয়ার / কপি করুন", "Share / copy") + "</button></div>";
-    var ds = direct(from, to);
+    var ds = direct(from, to).map(function (r) { return busFare(r, from, to); })
+      .sort(function (a, b) { return a.lo - b.lo || a.km - b.km; });
     if (ds.length) {
-      h += '<h3 class="bus-h">' + L("সরাসরি বাস", "Direct buses") + " (" + num(ds.length) + ")</h3>" +
-        ds.map(function (r, i) { return routeCard(r, from, to, i); }).join("");
+      h += '<h3 class="bus-h">' + L("কোন বাসে কত খরচ", "Cost per bus") + " (" + num(ds.length) + ")</h3>" +
+        ds.map(function (b, i) { return routeCard(b, i, i === 0 && ds.length > 1); }).join("");
     } else {
       var oc = oneChange(from, to);
       if (oc.length) {
         h += '<h3 class="bus-h">' + L("সরাসরি বাস নেই — একবার বদলে যান", "No direct bus — change once") + "</h3>" +
           oc.map(function (o, i) {
-            return '<div class="bus-route" style="animation-delay:' + (i * 70) + 'ms"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? o.a[1] : o.a[0]) + "</div>" +
+            var fa = busFare(o.a, from, o.mid), fb = busFare(o.b, o.mid, to);
+            return '<div class="bus-route" style="animation-delay:' + (i * 70) + 'ms"><div class="bus-route-head"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? o.a[1] : o.a[0]) + " + " + esc(lang() === "en" ? o.b[1] : o.b[0]) + "</div>" +
+              '<div class="bus-route-fare"><b>৳' + num(fa.lo + fb.lo) + (fa.hi + fb.hi > fa.lo + fb.lo ? "–" + num(fa.hi + fb.hi) : "") + '</b><small>' + fareTxt(fa) + " + " + fareTxt(fb) + "</small></div></div>" +
               '<div class="bus-path"><span class="bus-chip on">' + esc(name(BY[from])) + '</span><span class="bus-arr">→</span><span class="bus-chip">' + L("নামুন", "get off at") + ": " + esc(name(BY[o.mid])) + '</span><span class="bus-arr">→</span><span class="bus-chip on">🚌 ' + esc(lang() === "en" ? o.b[1] : o.b[0]) + "</span></div></div>";
           }).join("");
       } else {
@@ -259,5 +360,5 @@
     render();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-  window.DCUBus = { STOPS: STOPS, ROUTES: ROUTES, distKm: distKm, fare: fare, direct: direct };
+  window.DCUBus = { STOPS: STOPS, ROUTES: ROUTES, distKm: distKm, fare: fare, direct: direct, busFare: busFare };
 })();

@@ -147,6 +147,21 @@ body.dark .bus-card.gold b{color:#0b1f3a}body.dark .bus-card.student b{color:#ff
 .bus-act:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px var(--accent)}
 .bus-act.gold{background:var(--brand-grad);color:var(--navy);border-color:transparent;box-shadow:0 14px 26px -14px rgba(185,138,44,.95)}
 .bus-act.on{background:var(--accent-grad);color:#fff;border-color:transparent}
+.bus-route-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bus-route-fare{text-align:right;flex:none}
+.bus-route-fare b{display:block;font-size:22px;line-height:1.15;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+body.dark .bus-route-fare b{color:var(--gold-light)}
+.bus-route-fare small{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin-top:2px}
+.bus-type{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--mu)}
+.bus-type.ac{background:#e0f2fe;border-color:#7dd3fc;color:#0369a1}
+body.dark .bus-type.ac{background:rgba(56,189,248,.16);color:#7dd3fc}
+.bus-cheapest{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:linear-gradient(120deg,#f7e3a1,#d4af37);color:#0b1f3a;box-shadow:0 6px 14px -8px rgba(185,138,44,.9)}
+.bus-route.cheapest{border-color:color-mix(in srgb,var(--gold) 65%,var(--border));box-shadow:0 16px 32px -18px rgba(185,138,44,.75)}
+.bus-route-meta{margin-top:7px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.bus-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
+.bus-info-card{border:1px solid var(--border);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:0 12px 24px -18px rgba(15,23,42,.4)}
+.bus-info-card h3{margin:0 0 6px;font-size:14.5px;font-weight:800}
+.bus-info-card p{margin:0;font-size:13px;line-height:1.65;color:var(--mu)}
 .bus-saved{margin-top:14px}
 .bus-saved-label{font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--accent-deep);margin-bottom:8px}
 .bus-saved-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -672,6 +687,12 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div id="busRecent"></div>
 </div>
 <div id="busOut" aria-live="polite"></div>
+<div class="bus-info">
+<div class="bus-info-card"><h3 class="t">🎓 শিক্ষার্থী হাফ ভাড়া|🎓 Student half fare</h3><p class="t">বৈধ স্টুডেন্ট আইডি কার্ডসহ সকাল ৭টা–রাত ৮টা, কর্মদিবসে নন-এসি বাসে অর্ধেক ভাড়া। ছুটির দিন ও এসি বাসে প্রযোজ্য নয়।|Half fare on non-AC buses with a valid student ID, 7am–8pm on working days. Not on holidays or AC buses.</p></div>
+<div class="bus-info-card"><h3 class="t">🎟️ সর্বনিম্ন ভাড়া ৳১০|🎟️ Minimum fare Tk 10</h3><p class="t">যত কাছেই যান, ভাড়া ১০ টাকার নিচে হবে না—শিক্ষার্থীদের হাফ ভাড়ার ক্ষেত্রেও একই নিয়ম।|However short the trip, the fare is never below Tk 10 — this applies to student half fare too.</p></div>
+<div class="bus-info-card"><h3 class="t">📏 BRTA হার ৳২.৭০/কিমি|📏 BRTA rate Tk 2.70/km</h3><p class="t">ঢাকা মহানগরে নন-এসি বাসের সরকারি হার প্রতি কিলোমিটার ২.৭০ টাকা। এসি বাসের ভাড়া অপারেটর ঠিক করে, আনুমানিক ৳৫–৭/কিমি।|The official Dhaka non-AC rate is Tk 2.70 per km. AC fares are set by operators, roughly Tk 5–7/km.</p></div>
+<div class="bus-info-card"><h3 class="t">💡 টিপস|💡 Tips</h3><p class="t">আইডি কার্ড সবসময় সাথে রাখুন। ই-টিকিটিং বাসে টিকিটে সঠিক ভাড়া লেখা থাকে—সুযোগ থাকলে ই-টিকিট নিন, বেশি ভাড়া চাইলে ভাড়ার চার্ট দেখতে চান।|Always carry your ID card. E-ticketing buses print the exact fare — take the e-ticket when available, and ask for the fare chart if overcharged.</p></div>
+</div>
 </div></section>
 </main>
 <section id="faqBox" data-faq-page="tools"></section>
