@@ -209,6 +209,29 @@ body.dark .bus-step span{color:var(--gold-light)}
  .bus-cards{grid-template-columns:1fr 1fr}.bus-card:first-child{grid-column:1/-1}
  .bus-trip{font-size:13px}
 }
+
+.bus-thumb{flex:none;width:64px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--border)}
+.bus-full-btn{margin-top:12px;min-height:42px;padding:8px 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);background:var(--accent-soft);color:var(--accent-deep);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+.bus-step .bus-full-btn{margin-top:8px;min-height:36px;padding:5px 12px;font-size:12.5px}
+.bus-modal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.62);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.bus-modal-card{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:22px 22px 0 0;padding:20px 20px 28px;box-shadow:0 -18px 50px rgba(0,0,0,.35)}
+@media(min-width:640px){.bus-modal{align-items:center;padding:20px}.bus-modal-card{border-radius:22px}}
+.bus-modal-card h3{margin:0 40px 4px 0;font-size:20px}
+.bus-modal-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:inherit;font-size:16px;cursor:pointer}
+.bus-fr-meta{color:var(--mu);font-weight:700;margin:0 0 12px}
+.bus-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bus-gallery figure{margin:0}
+.bus-gallery img{width:100%;height:104px;object-fit:cover;border-radius:12px;border:1px solid var(--border);display:block}
+.bus-photo-note{font-size:11.5px;color:var(--mu);margin:8px 0 14px;line-height:1.6}
+.bus-fr-list{list-style:none;margin:0;padding:0;position:relative}
+.bus-fr-list::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--accent),var(--gold,#d4af37))}
+.bus-fr-stop{position:relative;display:flex;align-items:center;gap:12px;padding:7px 0 7px 2px;font-weight:600}
+.bus-fr-dot{flex:none;width:13px;height:13px;border-radius:50%;background:var(--surface,#fff);border:3px solid var(--muted,#94a3b8);z-index:1}
+.bus-fr-stop.end .bus-fr-dot{border-color:var(--navy,#0b1f3a)}
+.bus-fr-stop.board{font-weight:800}.bus-fr-stop.board .bus-fr-dot{background:#059669;border-color:#059669;box-shadow:0 0 0 5px rgba(5,150,105,.2)}
+.bus-fr-stop.alight{font-weight:800}.bus-fr-stop.alight .bus-fr-dot{background:#dc2626;border-color:#dc2626;box-shadow:0 0 0 5px rgba(220,38,38,.18)}
+.bus-fr-tag{font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;background:#d1fae5;color:#065f46}
+.bus-fr-tag.alt{background:#fee2e2;color:#991b1b}
 @media (prefers-reduced-motion:reduce){.bus-hero::after,.bus-hero-ic,.bus-line,.bus-line i,.bus-card,.bus-route{animation:none!important}.bus-card,.bus-route,.bus-swap,#bus .bus-colleges .dchip{transition:none!important}}
 </style>
 <link rel="stylesheet" href="calculator.css">
