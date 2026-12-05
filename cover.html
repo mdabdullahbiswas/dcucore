@@ -325,8 +325,8 @@ html[data-theme="dark"] .fx-trk{background:#475569}
       <p class="hint"><span class="t-en" data-d="Up to 8 members are shown on the declaration." data-a="Up to 8 members are shown on the approval letter." data-ak="Up to 8 members are shown on the acknowledgment." data-tc="Student details appear only when “Show student &amp; course details” is on.">Up to 8 members are shown on the cover.</span><span class="t-sep"> · </span><span class="t-bn" data-d="সর্বোচ্চ ৮ জন সদস্য ঘোষণাপত্রে দেখানো হয়।" data-a="সর্বোচ্চ ৮ জন সদস্য অনুমোদনপত্রে দেখানো হয়।" data-ak="সর্বোচ্চ ৮ জন সদস্য কৃতজ্ঞতা স্বীকারে দেখানো হয়।" data-tc="“শিক্ষার্থী ও কোর্সের তথ্য দেখান” চালু থাকলে তবেই শিক্ষার্থীর তথ্য আসে।">সর্বোচ্চ ৮ জন সদস্য কভারে দেখানো হয়।</span></p>
     </div>
     <div class="g2">
-      <div><label for="sClass"><span class="t-en">Class / Degree</span><em class="t-bn">ক্লাস / ডিগ্রি</em></label><input id="sClass" type="text" placeholder="e.g. BSc Honours 1st Year" autocomplete="off"></div>
-      <div><label for="session"><span class="t-en">Session</span><em class="t-bn">সেশন</em></label><input id="session" type="text" placeholder="e.g. 2025-26" autocomplete="off"></div>
+      <div><label for="sClass"><span class="t-en">Class / Degree</span><em class="t-bn">ক্লাস / ডিগ্রি</em></label><input id="sClass" type="text" list="sClassList" placeholder="e.g. BSc Honours 1st Year" autocomplete="off"><datalist id="sClassList"></datalist></div>
+      <div><label for="session"><span class="t-en">Session</span><em class="t-bn">সেশন</em></label><input id="session" type="text" list="sessionList" placeholder="e.g. 2025-26" autocomplete="off"><datalist id="sessionList"></datalist></div>
       <div class="cov-only" style="grid-column:1/-1"><label for="mobile"><span class="t-en">Mobile number</span><em class="t-bn">মোবাইল নম্বর</em></label><input id="mobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="off"></div>
       <div class="dtx" id="dateBox" style="grid-column:1/-1">
         <label for="date"><span class="t-en" data-d="Date of declaration" data-a="Date of approval" data-ak="Date of acknowledgment" data-tc="Date of submission">Submission date</span><em class="t-bn" data-d="ঘোষণার তারিখ" data-a="অনুমোদনের তারিখ" data-ak="কৃতজ্ঞতা স্বীকারের তারিখ" data-tc="জমাদানের তারিখ">জমাদানের তারিখ</em></label>
@@ -493,6 +493,7 @@ html[data-theme="dark"] .fx-trk{background:#475569}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="btn fab" id="pvFab" aria-controls="pvSec" aria-expanded="false" aria-label="Open live preview"><span class="fab-th" id="fabTh" aria-hidden="true" hidden></span><span class="fab-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="eye" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle class="pup" cx="12" cy="12" r="3"/></svg></span><span class="fab-tx"><span class="t-en">Preview</span><small class="t-bn">প্রিভিউ</small></span></button>
 
+<script src="lib-data.js"></script>
 <script src="cover.js"></script>
 <script src="faq-data.js"></script>
 <script src="faq-widget.js"></script>

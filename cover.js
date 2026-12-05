@@ -2056,45 +2056,65 @@ update();
  var lg=$('lang');if(lg)lg.addEventListener('change',fill);
 })();
 
-/* ===== বিভাগভিত্তিক কোর্স তালিকা (কোড + নাম) — ডিপার্টমেন্ট বাছলে কোর্স সাজেশন আসে ===== */
-/* সূত্র: ঢাবি অধিভুক্ত ৭ কলেজের এনইউ-ভিত্তিক অনার্স ২য় বর্ষের পেপার কোড। ডিসিইউর অফিশিয়াল তালিকা পেলে শুধু এই COURSES অবজেক্টে যোগ/সংশোধন করুন। */
+/* ===== বিভাগভিত্তিক কোর্স তালিকা (কোড + নাম) — lib-data.js থেকে সব বিভাগ, সব বর্ষ ===== */
 (function(){
  var $=function(i){return document.getElementById(i)};
- var ENG=['221109','English (Compulsory)'],POL=['221909','Political Organization and Political System of UK and USA'],SOC=['222009','Sociology of Bangladesh'],BSC=['222115','Bangladesh Society and Culture'];
- /* Y(year, list): প্রতিটি কোর্সে বর্ষের লেবেল যোগ করে (ড্রপডাউনে দেখায়) */
- function Y(y,a){return a.map(function(c){return [c[0],c[1],y]})}
- var COURSES={
-  'BANGLA':[['221001','History of Bengali Literature-1 (Ancient and Medieval)'],['221003','Poetry of Medieval Age'],['221005','Bengali Poetry-2'],['221007','Bengali Drama-1'],SOC,BSC,POL,ENG],
-  'ENGLISH':[['221101','Introduction to Drama'],['221103','Romantic Poetry'],['221105','Advanced Reading and Writing'],['221107','History of English Literature'],SOC,BSC,POL],
-  'ARABIC':[['221201','Classical Poetry'],['221203','Communicative Arabic-2'],['221205','Arabic Grammar (Nahu)'],['221207','History of Arabic Literature (750-1258 A.D)'],['221209','Islamic Ideology-2'],POL,ENG],
-  'ECONOMICS':Y('1st Year',[['212201','Basic Microeconomics'],['212203','Basic Macroeconomics'],['212205','Basic Mathematics'],['212207','Basic Statistics'],['211501','History of the Emergence of Independent Bangladesh'],['212009','Introducing Sociology'],['212111','Introduction to Social Work']]).concat(
-   Y('2nd Year',[['222201','Intermediate Microeconomics'],['222203','Mathematical Economics'],['222205','Introduction to Business (In English/Bengali)'],['222207','Computer and Information Technology'],POL,SOC,BSC,ENG]),
-   Y('3rd Year',[['232201','Intermediate Macroeconomics'],['232203','Statistics for Economics'],['232205','Studies on Bangladesh Economy'],['232207','Development Economics'],['232209','International Economics I'],['232211','Public Finance'],['232213','Urban Economics'],['232215','Agricultural and Rural Economics']]),
-   Y('4th Year',[['242201','Money, Banking and Finance'],['242203','International Economics-II'],['242205','Research Methodology'],['242207','Industrial Economics'],['242209','Environmental and Resource Economics'],['242211','Population and Health Economics'],['242213','Economic Thought']]),
-   Y('4th Year · Optional (Any Two)',[['242215','Econometrics'],['242217','Economic Systems and Development Patterns'],['242219','Economics of Planning'],['242221','Islamic Economics']]),
-   Y('4th Year',[['242222','Viva-voce']])),
-  'CHEMISTRY':[['222801','Physical Chemistry-II'],['222803','Organic Chemistry'],['222805','Chemistry of the Representative Elements'],['222806','Quantitative Inorganic Analysis (Practical)'],['222707','Physics-III (Electricity and Modern Physics)'],['222708','Physics-IV (Physics Practical)'],['223707','Calculus-II'],['223708','Math Lab (Practical)'],ENG],
-  'BOTANY':[['223001','Higher Cryptogams'],['223003','Taxonomy of Angiosperms'],['223005','Plant Anatomy and Embryology'],['223006','Practical-II'],['222807','General Chemistry-II'],['222809','Environmental Chemistry'],['223107','Zoology-II'],['223108','Zoology Practical-II'],ENG],
-  'GEOGRAPHY & ENVIRONMENT':[['223201','Geomorphology'],['223203','Climatology'],['223205','Economic Geography'],['223206','Practical-II'],['222807','General Chemistry-II'],['222809','Environmental Chemistry'],['223707','Calculus-II'],ENG],
-  'ACCOUNTING':[['222501','Computer and Information Technology (Accounting)'],['222503','Taxation in Bangladesh'],['222505','Intermediate Accounting'],['222507','Business Mathematics'],['222509','Business Statistics'],['222511','Macro Economics'],['222513','Business Communication and Report Writing']],
-  'FINANCE & BANKING':[['222401','Business Statistics'],['222403','Macro Economics'],['222405','Business Mathematics'],['222407','Law and Practices of Banking and Insurance'],['222409','Computer and Information Technology'],['222411','Legal Aspects of Business'],['222413','Business Communication and Report Writing']]
- };
- /* ডিপার্টমেন্ট ইনপুট (ইংরেজি/বাংলা) → COURSES-এর কী */
- var BN={'বাংলা':'BANGLA','ইংরেজি':'ENGLISH','আরবি':'ARABIC','অর্থনীতি':'ECONOMICS','রসায়ন':'CHEMISTRY','উদ্ভিদবিজ্ঞান':'BOTANY','ভূগোল ও পরিবেশ':'GEOGRAPHY & ENVIRONMENT','হিসাববিজ্ঞান':'ACCOUNTING','ফিন্যান্স অ্যান্ড ব্যাংকিং':'FINANCE & BANKING'};
- function key(v){v=String(v||'').replace(/&amp;/g,'&').trim();if(!v)return '';var u=v.toUpperCase().replace(/^DEPARTMENT OF\s+/,'');if(COURSES[u])return u;u=v.replace(/\s*বিভাগ$/,'').trim();return BN[u]||''}
+ function lang(){return ($('lang')||{}).value==='bn'?'bn':'en'}
  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
  function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
- function list(){return COURSES[key(($('dept')||{}).value)]||[]}
- function fill(){
-  var L=list(),cl=$('courseCodeList'),nl=$('courseNameList');
-  if(cl)cl.innerHTML=L.map(function(c){return '<option value="'+esc(c[0])+'" label="'+esc((c[2]?c[2]+' · ':'')+c[1])+'"></option>'}).join('');
-  if(nl)nl.innerHTML=L.map(function(c){return '<option value="'+esc(c[1])+'" label="'+esc(c[0])+'"></option>'}).join('');
+ /* ডিপার্টমেন্ট ইনপুট (ইংরেজি/বাংলা, "DEPARTMENT OF X" / "X বিভাগ") → বিভাগের slug */
+ function slug(v){
+  if(!window.LibData)return '';
+  v=String(v||'').replace(/&amp;/g,'&').trim();if(!v)return '';
+  var en=v.toUpperCase().replace(/^DEPARTMENT OF\s+/,'').trim();
+  var bn=v.replace(/\s*বিভাগ$/,'').trim();
+  var ds=LibData.departments();
+  for(var i=0;i<ds.length;i++){
+   if(ds[i].en.toUpperCase()===en||ds[i].bn===bn)return ds[i].slug;
+  }
+  return '';
  }
- var d=$('dept'),cc=$('courseCode'),cn=$('courseName');
+ function list(){
+  if(!window.LibData)return [];
+  var sl=slug(($('dept')||{}).value);
+  return sl?LibData.courses(sl):[];
+ }
+ function yearLabel(c,l){
+  var y=window.LibData&&LibData.year?LibData.year(c.year):null;
+  var t=y?LibData.name(y,l):'';
+  if(c.opt)t+=(l==='bn'?' · ঐচ্ছিক':' · Optional');
+  return t;
+ }
+ function fill(){
+  var L=list(),l=lang(),cl=$('courseCodeList'),nl=$('courseNameList');
+  if(cl)cl.innerHTML=L.map(function(c){return '<option value="'+esc(c.code)+'" label="'+esc(yearLabel(c,l)+' · '+LibData.name(c,l))+'"></option>'}).join('');
+  if(nl)nl.innerHTML=L.map(function(c){return '<option value="'+esc(LibData.name(c,l))+'" label="'+esc(c.code)+'"></option>'}).join('');
+ }
+ /* ক্লাস / ডিগ্রি ও সেশনের সাজেশন */
+ function fillClassSession(){
+  var bn=lang()==='bn',cl=$('sClassList'),sl=$('sessionList');
+  if(cl){
+   var degs=bn?['বিএসসি অনার্স','বিএ অনার্স','বিএসএস অনার্স','বিবিএ অনার্স']:['BSc Honours','BA Honours','BSS Honours','BBA Honours'];
+   var yrs=bn?['১ম বর্ষ','২য় বর্ষ','৩য় বর্ষ','৪র্থ বর্ষ']:['1st Year','2nd Year','3rd Year','4th Year'];
+   var h='';
+   degs.forEach(function(dg){yrs.forEach(function(y){h+='<option value="'+esc(dg+' '+y)+'"></option>'})});
+   cl.innerHTML=h;
+  }
+  if(sl){
+   var now=new Date().getFullYear()-1,out='';
+   [0,-1,-2,-3,1].forEach(function(off){
+    var y=now+off;
+    out+='<option value="'+y+'-'+String(y+1).slice(2)+'"></option>';
+   });
+   sl.innerHTML=out;
+  }
+ }
+ var d=$('dept'),cc=$('courseCode'),cn=$('courseName'),lg=$('lang');
  if(d){d.addEventListener('input',fill);d.addEventListener('change',fill)}
- if(cc)cc.addEventListener('change',function(){var m=list().filter(function(c){return c[0]===cc.value.trim()})[0];if(m&&cn&&!cn.value.trim()){cn.value=m[1];fire(cn)}});
- if(cn)cn.addEventListener('change',function(){var m=list().filter(function(c){return c[1]===cn.value.trim()})[0];if(m&&cc&&!cc.value.trim()){cc.value=m[0];fire(cc)}});
- fill();
+ if(lg)lg.addEventListener('change',function(){fill();fillClassSession()});
+ if(cc)cc.addEventListener('change',function(){var m=list().filter(function(c){return c.code===cc.value.trim()})[0];if(m&&cn&&!cn.value.trim()){cn.value=LibData.name(m,lang());fire(cn)}});
+ if(cn)cn.addEventListener('change',function(){var v=cn.value.trim();var m=list().filter(function(c){return c.en===v||c.bn===v})[0];if(m&&cc&&!cc.value.trim()){cc.value=m.code;fire(cc)}});
+ fill();fillClassSession();
 })();
 
 /* Header menu links look like /cover/lab: open that cover type (on load and on hash change) */
