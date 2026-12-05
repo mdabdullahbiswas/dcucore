@@ -1270,3 +1270,19 @@ body .lib-vw-rb { display: flex; flex-wrap: wrap; gap: 8px; }
 /* জমাদাতার নাম (ঐচ্ছিক, পাবলিক) */
 body .lib-file-by { font-style: italic; }
 body .lib-vw-by { display: inline-block; margin-top: 2px; font-weight: 600; color: var(--ink, #0F172A); }
+
+/* বিগত বছরের প্রশ্ন — কোর্সের ভিতরে (lib-questions.js) */
+body .lib-qsec{margin:22px 0 8px;padding:20px;border-radius:22px;color:#fff;background:radial-gradient(420px 200px at 88% -30%,rgba(232,196,108,.55),transparent 60%),linear-gradient(120deg,#06162b,var(--navy,#0a2240) 52%,#065f46 125%);box-shadow:0 18px 38px -16px rgba(6,22,43,.65)}
+body .lib-qsec h3{margin:0 0 6px;font-size:clamp(20px,3.4vw,28px);line-height:1.35}
+body .lib-qsec>p{margin:0 0 16px;opacity:.92;line-height:1.6}
+body .lib-qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+body .lib-qcard{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;text-decoration:none;color:inherit;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -14px rgba(0,0,0,.55);transition:transform .18s ease,background .18s ease;overflow-wrap:anywhere}
+body .lib-qcard:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
+body .lib-qcard .lib-qico{font-size:26px;line-height:1;flex:none}
+body .lib-qcard .lib-qbody{display:flex;flex-direction:column;gap:3px;min-width:0}
+body .lib-qcard b{line-height:1.45}
+body .lib-qcard small{opacity:.88}
+body .lib-qcard .lib-qsrc{color:var(--gold-light,#E8C46C);font-weight:700;opacity:1}
+body .lib-qbadge{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(232,196,108,.22);border:1px solid rgba(232,196,108,.55);font-size:.78em;font-weight:700}
+@media(max-width:640px){body .lib-qsec{padding:16px 14px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){body .lib-qcard{transition:none}body .lib-qcard:hover{transform:none}}

@@ -459,10 +459,10 @@ function courseListView(dept, yearObj) {
   h += '<div class="lib-courses">';
   courses.forEach((c, i) => {
     const n = c.files.length;
-    h += '<a class="lib-course' + (phase === "ready" && !n ? " is-empty" : "") + '" href="' + esc(href({ dept: dept.slug, year: yearObj.n, course: c.code })) + '" data-dept="' + esc(dept.slug) + '" data-year="' + yearObj.n + '" data-course="' + esc(c.code) + '" style="--i:' + Math.min(i, 14) + '">' +
+    h += '<a class="lib-course" href="' + esc(href({ dept: dept.slug, year: yearObj.n, course: c.code })) + '" data-dept="' + esc(dept.slug) + '" data-year="' + yearObj.n + '" data-course="' + esc(c.code) + '" style="--i:' + Math.min(i, 14) + '">' +
       '<span class="lib-course-code">' + esc(c.code) + "</span>" +
       '<span class="lib-course-name">' + esc(c.name || c.code) + (c.opt ? ' <em class="lib-opt">' + esc(tx("ঐচ্ছিক", "Optional")) + "</em>" : "") + "</span>" +
-      '<span class="lib-course-n">' + (phase === "ready" ? esc(n ? filesWord(n) : tx("ফাইল নেই", "No files")) : "") + "</span>" + CHEVRON + "</a>";
+      '<span class="lib-course-n">' + (phase === "ready" ? esc((n ? filesWord(n) + " · " : "") + tx("বিগত প্রশ্ন", "Past questions")) : "") + "</span>" + CHEVRON + "</a>";
   });
   h += "</div>";
   if (phase === "error") h += retryBox();
@@ -555,6 +555,29 @@ function searchView() {
   return h + fileSection(base, true);
 }
 
+/* ---------- বিগত বছরের প্রশ্ন (কোর্সের ভিতরে; lib-questions.js) ---------- */
+function questionSection(dept, yearObj, code) {
+  const Q = window.LibQuestions;
+  if (!Q) return "";
+  const list = Q.forCourse(dept.slug, yearObj.n, code);
+  if (!list.length) return "";
+  const en = lang() === "en";
+  const badge = r => r.scope === "course" ? tx("এই কোর্সের প্রশ্ন", "This course")
+    : r.scope === "dept" ? tx("বিভাগের প্রশ্ন", "Department") : tx("সকল বিভাগ", "All departments");
+  let h = '<section class="lib-qsec" aria-label="' + esc(tx("বিগত বছরের প্রশ্ন", "Previous year questions")) + '">';
+  h += "<h3>📚 " + esc(tx("বিগত বছরের প্রশ্ন", "Previous year questions")) + "</h3>";
+  h += "<p>" + esc(tx("জাতীয় বিশ্ববিদ্যালয়ের অনার্স প্রশ্ন ৭ কলেজে একই। কার্ডে ক্লিক করলে সূত্র খুলবে; সিলেবাস মিলিয়ে নিন।",
+    "NU honours questions are common to the 7 colleges. Cards open the source; check against your syllabus.")) + "</p>";
+  h += '<div class="lib-qgrid">' + list.map(r =>
+    '<a class="lib-qcard" href="' + esc(r.url) + '" target="_blank" rel="noopener">' +
+    '<span class="lib-qico" aria-hidden="true">📄</span><span class="lib-qbody">' +
+    "<b>" + esc(en ? r.en : r.bn) + "</b>" +
+    '<span><span class="lib-qbadge">' + esc(badge(r)) + "</span>" +
+    (r.years ? " <small>" + esc(r.years) + "</small>" : "") + "</span>" +
+    '<small class="lib-qsrc">' + esc(r.src) + " ↗</small></span></a>").join("") + "</div></section>";
+  return h;
+}
+
 /* ---------- কোর্সের ফাইল ---------- */
 function filesView(dept, yearObj, code) {
   const l = lang();
@@ -575,14 +598,15 @@ function filesView(dept, yearObj, code) {
   ]);
   h += '<div class="lib-dhead"><h2 tabindex="-1" data-focus><span class="lib-file-code lib-big">' + esc(shownCode) + "</span> " + esc(display) + "</h2>" + headCollege() + "</div>";
 
-  if (phase === "loading") return h + '<div class="lib-files" aria-busy="true">' + skFiles(4) + "</div>";
-  if (phase === "error") return h + retryBox();
+  const qsec = questionSection(dept, yearObj, shownCode);
+  if (phase === "loading") return h + qsec + '<div class="lib-files" aria-busy="true">' + skFiles(4) + "</div>";
+  if (phase === "error") return h + qsec + retryBox();
   if (!fs.length) {
-    return h + emptyBox("note", tx("এই কোর্সে এখনো কোনো ফাইল নেই", "No files for this course yet"),
+    return h + qsec + emptyBox("note", tx("এই কোর্সে এখনো কোনো ফাইল নেই", "No files for this course yet"),
       college() ? tx("অন্য কলেজ বেছে দেখুন, অথবা আপনিই প্রথম ফাইল জমা দিন।", "Try another college, or be the first to submit a file.")
                 : tx("আপনিই প্রথম ফাইল জমা দিন।", "Be the first to submit a file."), submitBtn());
   }
-  return h + fileSection(fs, false);
+  return h + qsec + fileSection(fs, false);
 }
 
 /* ---------- মূল আঁকা ----------
