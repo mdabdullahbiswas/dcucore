@@ -163,7 +163,24 @@
     ["aminbazar", "আমিন বাজার", "Amin Bazar", 23.8005, 90.3255],
     ["hemayetpur", "হেমায়েতপুর", "Hemayetpur", 23.8225, 90.3055],
     ["balughat", "বালুঘাট", "Balughat", 23.8225, 90.3985],
-    ["adamjee", "আদমজী ক্যান্টনমেন্ট কলেজ", "Adamjee Cantonment College", 23.7855, 90.3945]
+    ["adamjee", "আদমজী ক্যান্টনমেন্ট কলেজ", "Adamjee Cantonment College", 23.7855, 90.3945],
+    ["nabinagar", "নবীনগর", "Nabinagar", 23.887, 90.259],
+    ["jahangirnagar", "জাহাঙ্গীরনগর", "Jahangirnagar", 23.878, 90.266],
+    ["radiocolony", "রেডিও কলোনি", "Radio Colony", 23.866, 90.260],
+    ["genda", "গ্যান্ডা", "Genda", 23.846, 90.278],
+    ["banktown", "ব্যাংক টাউন", "Bank Town", 23.839, 90.288],
+    ["fulbariasavar", "ফুলবাড়িয়া (সাভার)", "Fulbaria (Savar)", 23.833, 90.295],
+    ["jholpur", "ঝোলপুর", "Jholpur", 23.828, 90.300],
+    ["boliarpur", "বলিয়ারপুর", "Boliarpur", 23.815, 90.312],
+    ["bhangabridge", "ভাঙ্গা ব্রিজ", "Bhanga Bridge", 23.807, 90.320],
+    ["kurmitola", "কুর্মিটোলা", "Kurmitola", 23.832, 90.405],
+    ["matikata", "মাটিকাটা", "Matikata", 23.825, 90.397],
+    ["kanchpur", "কাঁচপুর", "Kanchpur", 23.705, 90.505],
+    ["shanirakhra", "শনির আখড়া", "Shanir Akhra", 23.702, 90.442],
+    ["matuail", "মাতুয়াইল", "Matuail", 23.700, 90.460],
+    ["sanarpar", "সানারপাড়", "Sanarpar", 23.698, 90.468],
+    ["dayaganj", "দয়াগঞ্জ", "Dayaganj", 23.708, 90.422],
+    ["tatibazar", "তাঁতীবাজার", "Tati Bazar", 23.711, 90.408]
   ];
   var BY = {};
   STOPS.forEach(function (s) { BY[s[0]] = s; });
@@ -250,7 +267,22 @@
     ["আশীর্বাদ", "Ashirbad", ["mirpur2", "mirpur1", "ansarcamp", "technical", "kalyanpur", "shyamoli", "shishumela", "collegegate", "asadgate", "dhanmondi27", "dhanmondi32", "kalabagan", "citycollege", "newmarket", "nilkhet", "azimpur"]],
     ["লাল সবুজ এসি", "Lal Sabuj AC", ["savar", "hemayetpur", "aminbazar", "gabtoli", "technical", "kalyanpur", "shyamoli", "shishumela", "collegegate", "asadgate", "khamarbari", "farmgate", "karwan", "banglamotor", "shahbagh", "pressclub", "paltan", "gpo", "gulistan", "motijheel"], { ac: 1 }],
     ["সিটি লিংক", "City Link", ["chittagongroad", "signboard", "jatrabari", "sayedabad", "gulistan", "gpo", "paltan", "pressclub", "matsyabhaban", "shahbagh", "batasignal", "sciencelab", "citycollege", "jigatola", "dhanmondi15", "shankar", "mohammadpur", "bosila"]],
-    ["এফটিসিএল", "FTCL", ["mohammadpur", "shankar", "jigatola", "citycollege", "sciencelab", "batasignal", "shahbagh", "matsyabhaban", "pressclub", "paltan", "gpo", "gulistan", "sayedabad", "jatrabari", "signboard", "chittagongroad"]]
+    ["এফটিসিএল", "FTCL", ["mohammadpur", "shankar", "jigatola", "citycollege", "sciencelab", "batasignal", "shahbagh", "matsyabhaban", "pressclub", "paltan", "gpo", "gulistan", "sayedabad", "jatrabari", "signboard", "chittagongroad"]],
+    /* ক্যাম্পাস বাস — প্ল্যানারের ভিতরেই; ভাড়া বানানো হয়নি, কলেজ/পাস থেকে যাচাই করতে হবে */
+    ["বিজয় (বাংলা কলেজ)", "Bijoy (Bangla College)", ["nabinagar", "jahangirnagar", "radiocolony", "savar", "genda", "banktown", "fulbariasavar", "jholpur", "hemayetpur", "boliarpur", "bhangabridge", "aminbazar", "gabtoli", "banglacollege"], { campus: 1, college: ["সরকারি বাঙলা কলেজ", "Govt Bangla College"], sched: ["সকাল ৭:৩৫ নবীনগর থেকে, ক্যাম্পাস ৮:৪৫", "7:35 AM from Nabinagar, campus 8:45"] }],
+    ["মুক্তি (বাংলা কলেজ)", "Mukti (Bangla College)", ["nabinagar", "savar", "hemayetpur", "gabtoli", "banglacollege"], { campus: 1, college: ["সরকারি বাঙলা কলেজ", "Govt Bangla College"], sched: ["সকাল ৭:২৫/৭:৩০ নবীনগর থেকে, ফেরত দুপুর ২:৩০", "7:25/7:30 AM from Nabinagar, return 2:30 PM"] }],
+    ["স্বাধীনতা (বাংলা কলেজ)", "Swadhinata (Bangla College)", ["kuril", "kurmitola", "matikata", "ecb", "kalshi", "mirpur2", "mirpur1", "banglacollege"], { campus: 1, college: ["সরকারি বাঙলা কলেজ", "Govt Bangla College"], sched: ["সকাল ৭:৪০ কুড়িল বিশ্বরোড থেকে", "7:40 AM from Kuril Bishwa Road"] }],
+    ["সৌহার্দ্য (তিতুমীর)", "Souhardya (Titumir)", ["abdullahpur", "housebuilding", "uttara", "rajlakshmi", "jasimuddin", "airport", "khilkhet", "kuril", "bashundhara", "notunbazar", "uttarbadda", "baddalink", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৭টা আব্দুল্লাহপুর থেকে, ফেরত বিকেল ৩:১০", "7:00 AM from Abdullahpur, return 3:10 PM"] }],
+    ["সাদা সুন্দরী (তিতুমীর)", "Sada Sundori (Titumir)", ["boardbazar", "uttara", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৬:৫৫ বোর্ড বাজার থেকে, ফেরত বিকেল ৩:১০", "6:55 AM from Board Bazar, return 3:10 PM"] }],
+    ["সম্পর্ক (তিতুমীর)", "Somporko (Titumir)", ["signboard", "matuail", "mugda", "gulshan1", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৬:৪৫ সাইনবোর্ড থেকে, ফেরত বিকেল ৩:১০", "6:45 AM from Signboard, return 3:10 PM"] }],
+    ["চলন্তিকা (তিতুমীর)", "Cholontika (Titumir)", ["gulistan", "kakrail", "malibagh", "rampura", "gulshan1", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৭:৩০ গুলিস্তান থেকে, ফেরত বিকেল ৩:১০", "7:30 AM from Gulistan, return 3:10 PM"] }],
+    ["BRTC (তিতুমীর ক্যাম্পাস)", "BRTC (Titumir Campus)", ["nabinagar", "savar", "gabtoli", "shyamoli", "mohakhali"], { campus: 1, college: ["সরকারি তিতুমীর কলেজ", "Govt Titumir College"], sched: ["সকাল ৭টা নবীনগর থেকে, ফেরত বিকেল ৩:১০", "7:00 AM from Nabinagar, return 3:10 PM"] }],
+    ["অগ্নিবীণা (কবি নজরুল)", "Agnibina (Kabi Nazrul)", ["demra", "chittagongroad", "signboard", "shanirakhra", "jatrabari", "sayedabad", "gulistan", "sadarghat"], { campus: 1, college: ["কবি নজরুল কলেজ", "Kabi Nazrul College"], sched: ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন", "Up 7:15 AM, down 3:00 PM"] }],
+    ["বিদ্রোহী (কবি নজরুল)", "Bidrohi (Kabi Nazrul)", ["rampurabridge", "tvcenter", "malibagh", "khilgaon", "mugda", "sayedabad", "gulistan", "tatibazar", "sadarghat"], { campus: 1, college: ["কবি নজরুল কলেজ", "Kabi Nazrul College"], sched: ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন", "Up 7:15 AM, down 3:00 PM"] }],
+    ["ক্যাম্পাস রুট ০১ (সোহরাওয়ার্দী)", "Campus Route 01 (Suhrawardy)", ["chittagongroad", "sanarpar", "signboard", "matuail", "shanirakhra", "jatrabari", "dholaipar", "dayaganj", "sadarghat"], { campus: 1, college: ["শহীদ সোহরাওয়ার্দী কলেজ", "Shaheed Suhrawardy College"], sched: ["ছাড়ার সময় কলেজ অফিস থেকে যাচাই করুন", "Verify departure time from college office"] }],
+    ["ক্যাম্পাস রুট ০২ (সোহরাওয়ার্দী)", "Campus Route 02 (Suhrawardy)", ["baddalink", "rampura", "malibagh", "khilgaon", "basabo", "kamalapur", "mugda", "sayedabad", "dayaganj", "sadarghat"], { campus: 1, college: ["শহীদ সোহরাওয়ার্দী কলেজ", "Shaheed Suhrawardy College"], sched: ["ছাড়ার সময় কলেজ অফিস থেকে যাচাই করুন", "Verify departure time from college office"] }],
+    ["রজনীগন্ধা (ইডেন)", "Rajanigandha (Eden)", ["kanchpur", "chittagongroad", "signboard", "shanirakhra", "jatrabari", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭টা কাঁচপুর থেকে, ফেরত বিকেল ৩টা", "7:00 AM from Kanchpur, return 3:00 PM"] }],
+    ["অপরাজিতা (ইডেন)", "Aparajita (Eden)", ["nabinagar", "savar", "azimpur"], { campus: 1, college: ["ইডেন মহিলা কলেজ", "Eden Mohila College"], sched: ["সকাল ৭:১৫, ফেরত বিকেল ৩টা", "7:15 AM, return 3:00 PM"] }]
   ];
 
   function distKm(a, b) {
@@ -279,10 +311,10 @@
   function oneChange(from, to) {
     var out = [], seen = {};
     ROUTES.forEach(function (r1) {
-      if (r1[2].indexOf(from) < 0) return;
+      if (isCampus(r1) || r1[2].indexOf(from) < 0) return;
       r1[2].forEach(function (mid) {
         if (mid === from || mid === to || seen[mid]) return;
-        var r2 = ROUTES.filter(function (r) { return r !== r1 && r[2].indexOf(mid) > -1 && r[2].indexOf(to) > -1; })[0];
+        var r2 = ROUTES.filter(function (r) { return r !== r1 && !isCampus(r) && r[2].indexOf(mid) > -1 && r[2].indexOf(to) > -1; })[0];
         if (r2) { seen[mid] = 1; out.push({ mid: mid, a: r1, b: r2 }); }
       });
     });
@@ -294,17 +326,22 @@
     for (var i = 1; i < seg.length; i++) km += distKm(BY[seg[i - 1]], BY[seg[i]]);
     return km;
   }
+  function isCampus(r) { return !!(r[3] && r[3].campus); }
+  function campusCollege(r) { return r[3] && r[3].college ? (lang() === "en" ? r[3].college[1] : r[3].college[0]) : ""; }
+  function campusSched(r) { return r[3] && r[3].sched ? (lang() === "en" ? r[3].sched[1] : r[3].sched[0]) : ""; }
+  function campusFareTxt() { return L("🏫 ক্যাম্পাস বাস — ভাড়া/পাস কলেজ থেকে যাচাই করুন", "🏫 Campus bus — verify fare/pass from college"); }
   function busFare(r, from, to) {
     var i = r[2].indexOf(from), j = r[2].indexOf(to);
     var seg = i < j ? r[2].slice(i, j + 1) : r[2].slice(j, i + 1).reverse();
     /* স্টপ-থেকে-স্টপ যোগফলে সড়ক-গুণক দুবার ধরা পড়ে, তাই ক্যালিব্রেশন: সরাসরি দূরত্বের কাছাকাছি রেখে রুটের ঘোরাপথ অনুযায়ী বাড়ে */
     var km = Math.max(distKm(BY[from], BY[to]) * 0.92, segKm(seg) * 0.82), ac = !!(r[3] && r[3].ac);
     var lo, hi, stu;
-    if (ac) { lo = Math.max(30, Math.round(km * 5)); hi = Math.max(lo, Math.round(km * 7)); stu = null; }
+    if (isCampus(r)) { lo = hi = stu = null; }
+    else if (ac) { lo = Math.max(30, Math.round(km * 5)); hi = Math.max(lo, Math.round(km * 7)); stu = null; }
     else { lo = hi = fare(km); stu = Math.max(10, Math.round(lo / 2)); }
-    return { r: r, seg: seg, km: km, ac: ac, lo: lo, hi: hi, stu: stu };
+    return { r: r, seg: seg, km: km, ac: ac, campus: isCampus(r), lo: lo, hi: hi, stu: stu };
   }
-  function fareTxt(b) { return b.lo === b.hi ? "৳" + num(b.lo) : "৳" + num(b.lo) + "–" + num(b.hi); }
+  function fareTxt(b) { return b.campus ? campusFareTxt() : (b.lo === b.hi ? "৳" + num(b.lo) : "৳" + num(b.lo) + "–" + num(b.hi)); }
 
 /* ---------- জার্নি প্ল্যানার (Google Maps-ধাঁচে): হাঁটা + বাস + বদলি, সবচেয়ে কাছের/দ্রুত পথ ---------- */
   function rawKm(a, b) { return distKm(a, b) / 1.3; }
@@ -404,14 +441,14 @@
     });
     /* শুরু/শেষে ৮০ মিটারের কম হাঁটা বাদ */
     legs = legs.filter(function (l) { return l.type !== "walk" || l.km >= 0.08; });
-    var fareLo = 0, fareHi = 0, stu = 0, buses = [];
+    var fareLo = 0, fareHi = 0, stu = 0, buses = [], hasCampus = false;
     legs.forEach(function (l) {
       if (l.type !== "bus") return;
       var b = busFare(ROUTES[l.route], l.from, l.to);
-      l.fare = b; fareLo += b.lo; fareHi += b.hi; stu += b.ac ? b.lo : b.stu;
+      l.fare = b; if (b.campus) hasCampus = true; else { fareLo += b.lo; fareHi += b.hi; stu += b.ac ? b.lo : b.stu; }
       buses.push(l.route);
     });
-    return { legs: legs, time: res.time, fareLo: fareLo, fareHi: fareHi, stu: stu,
+    return { legs: legs, time: res.time, fareLo: fareLo, fareHi: fareHi, stu: stu, hasCampus: hasCampus,
              sig: buses.join(",") || "walk", buses: buses };
   }
 
@@ -445,20 +482,25 @@
           "<small>" + esc(name(BY[l.from])) + " → " + esc(name(BY[l.to])) + "</small></div></div>";
       }
       var r = ROUTES[l.route], b = l.fare;
-      return '<div class="bus-step bus"><span class="bus-step-ic">' + (b.ac ? "❄️" : "🚌") + '</span><div><b>' +
-        esc(lang() === "en" ? r[1] : r[0]) + "</b> <span>" + fareTxt(b) +
-        (b.ac ? "" : " · 🎓 ৳" + num(b.stu)) + "</span>" +
+      return '<div class="bus-step bus"><span class="bus-step-ic">' + (b.campus ? "🏫" : b.ac ? "❄️" : "🚌") + '</span><div><b>' +
+        esc(lang() === "en" ? r[1] : r[0]) + "</b> " +
+        (b.campus ? '<span class="bus-type campus">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + " · " + esc(campusCollege(r)) + "</span> <span>" + fareTxt(b) + "</span>"
+                  : "<span>" + fareTxt(b) + (b.ac ? "" : " · 🎓 ৳" + num(b.stu)) + "</span>") +
         "<small>" + esc(name(BY[l.from])) + " → " + esc(name(BY[l.to])) + " · " +
-        num(l.stops) + " " + L("স্টপ", "stops") + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + "</small>" + fullRouteBtn(r, l.from, l.to) + "</div></div>";
+        num(l.stops) + " " + L("স্টপ", "stops") + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + "</small>" +
+        (b.campus && campusSched(r) ? "<small>🕘 " + esc(campusSched(r)) + "</small>" : "") + fullRouteBtn(r, l.from, l.to) + "</div></div>";
     }).join('<div class="bus-step-arrow">↓</div>');
     var tLo = j.time * 0.85, tHi = j.time * 1.4;
     return '<div class="bus-journey' + (fastest ? " fastest" : "") + '" style="animation-delay:' + (idx * 70) + 'ms">' +
       '<div class="bus-journey-head"><div class="bus-journey-badges">' +
       (fastest ? '<span class="bus-jbadge fast">⚡ ' + L("দ্রুততম", "Fastest") + "</span>" : "") +
       (cheapest ? '<span class="bus-jbadge cheap">🏆 ' + L("সবচেয়ে সস্তা", "Cheapest") + "</span>" : "") +
+      (j.hasCampus ? '<span class="bus-jbadge campus">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + "</span>" : "") +
       '<span class="bus-jbadge">' + (j.buses.length ? num(j.buses.length) + " " + L("টি বাস", j.buses.length > 1 ? "buses" : "bus") : L("শুধু হাঁটা", "Walk only")) + "</span></div>" +
       '<div class="bus-journey-total"><b>' + fmtMin(tLo) + " – " + fmtMin(tHi) + "</b><small>" +
-      (j.fareLo ? "৳" + num(j.fareLo) + (j.fareHi > j.fareLo ? "–" + num(j.fareHi) : "") + " · 🎓 ৳" + num(j.stu) : L("ফ্রি", "Free")) +
+      (j.hasCampus && !j.fareLo ? campusFareTxt()
+        : j.fareLo ? "৳" + num(j.fareLo) + (j.fareHi > j.fareLo ? "–" + num(j.fareHi) : "") + " · 🎓 ৳" + num(j.stu) + (j.hasCampus ? " + 🏫" : "")
+        : L("ফ্রি", "Free")) +
       "</small></div></div>" + steps + "</div>";
   }
 
@@ -526,7 +568,8 @@
     var m = document.createElement("div");
     m.id = "busModal"; m.className = "bus-modal";
     m.innerHTML = '<div class="bus-modal-card" role="dialog" aria-modal="true"><button type="button" class="bus-modal-x" aria-label="Close">✕</button>' +
-      "<h3>" + (r[3] && r[3].ac ? "❄️ " : "🚌 ") + esc(lang() === "en" ? r[1] : r[0]) + "</h3>" +
+      "<h3>" + (isCampus(r) ? "🏫 " : r[3] && r[3].ac ? "❄️ " : "🚌 ") + esc(lang() === "en" ? r[1] : r[0]) + "</h3>" +
+      (isCampus(r) ? '<p class="bus-fr-meta">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + " · " + esc(campusCollege(r)) + (campusSched(r) ? " · 🕘 " + esc(campusSched(r)) : "") + "<br>" + campusFareTxt() + "</p>" : "") +
       '<p class="bus-fr-meta">' + esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]])) + " · " +
       num(r[2].length) + " " + L("টি স্টপ", "stops") + " · " + L("আনুমানিক", "approx.") + " " + num(totalKm.toFixed(1)) + " " + L("কিমি", "km") + "</p>" +
       '<div class="bus-gallery">' + gallery + "</div>" +
@@ -547,12 +590,14 @@
     var ends = esc(name(BY[r[2][0]])) + " ⇄ " + esc(name(BY[r[2][r[2].length - 1]]));
     var between = Math.max(0, b.seg.length - 2);
     return '<div class="bus-route' + (cheapest ? " cheapest" : "") + '" style="animation-delay:' + ((idx || 0) * 70) + 'ms">' +
-      '<div class="bus-route-head"><div class="bus-route-name">' + (routePhoto(r) ? '<img class="bus-thumb" loading="lazy" src="' + routePhoto(r) + '" alt="" onerror="this.style.display=\'none\'">' : busPlate(r, false)) + '<span class="bus-route-ic" aria-hidden="true">' + (b.ac ? "❄️" : "🚌") + "</span>" +
+      '<div class="bus-route-head"><div class="bus-route-name">' + (routePhoto(r) ? '<img class="bus-thumb" loading="lazy" src="' + routePhoto(r) + '" alt="" onerror="this.style.display=\'none\'">' : busPlate(r, false)) + '<span class="bus-route-ic" aria-hidden="true">' + (b.campus ? "🏫" : b.ac ? "❄️" : "🚌") + "</span>" +
       esc(lang() === "en" ? r[1] : r[0]) +
-      '<span class="bus-type' + (b.ac ? " ac" : "") + '">' + (b.ac ? L("এসি", "AC") : L("নন-এসি", "Non-AC")) + "</span>" +
+      (b.campus ? '<span class="bus-type campus">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + " · " + esc(campusCollege(r)) + "</span>"
+                : '<span class="bus-type' + (b.ac ? " ac" : "") + '">' + (b.ac ? L("এসি", "AC") : L("নন-এসি", "Non-AC")) + "</span>") +
       (cheapest ? '<span class="bus-cheapest">🏆 ' + L("সবচেয়ে সস্তা", "Cheapest") + "</span>" : "") + "</div>" +
-      '<div class="bus-route-fare"><b>' + fareTxt(b) + "</b><small>" +
-      (b.ac ? L("এসি আনুমানিক · হাফ ভাড়া নেই", "AC estimate · no half fare")
+      '<div class="bus-route-fare"><b>' + (b.campus ? "🏫" : fareTxt(b)) + "</b><small>" +
+      (b.campus ? campusFareTxt() + (campusSched(r) ? "<br>🕘 " + esc(campusSched(r)) : "")
+        : b.ac ? L("এসি আনুমানিক · হাফ ভাড়া নেই", "AC estimate · no half fare")
             : "🎓 " + L("শিক্ষার্থী", "Student") + " ৳" + num(b.stu)) + "</small></div></div>" +
       '<div class="bus-route-meta">' + ends + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + " · " +
       (between ? num(between) + " " + L("টি স্টপ মাঝে", "stops between") : L("মাঝে কোনো স্টপ নেই", "no stops between")) + "</div>" +
@@ -604,15 +649,17 @@
       '<button type="button" class="bus-act gold" id="busShareBtn">📤 ' + L("শেয়ার / কপি করুন", "Share / copy") + "</button></div>";
     var journeys = planJourneys(from, to);
     if (journeys.length) {
-      var minFare = Math.min.apply(null, journeys.map(function (j) { return j.fareLo; }));
+      var pubJ = journeys.filter(function (j) { return !j.hasCampus && j.fareLo; });
+      var minFare = pubJ.length ? Math.min.apply(null, pubJ.map(function (j) { return j.fareLo; })) : null;
       h += '<h3 class="bus-h">🧭 ' + L("সেরা রুট (হাঁটা + বাস)", "Best routes (walk + bus)") + "</h3>" +
-        journeys.map(function (j, i) { return journeyCard(j, i, i === 0, j.fareLo === minFare && journeys.length > 1); }).join("");
+        journeys.map(function (j, i) { return journeyCard(j, i, i === 0, !j.hasCampus && minFare !== null && j.fareLo === minFare && journeys.length > 1); }).join("");
     }
     var ds = direct(from, to).map(function (r) { return busFare(r, from, to); })
-      .sort(function (a, b) { return a.lo - b.lo || a.km - b.km; });
+      .sort(function (a, b) { return (b.campus - a.campus) || ((a.lo || 0) - (b.lo || 0)) || a.km - b.km; });
     if (ds.length) {
+      var firstPub = ds.findIndex(function (b) { return !b.campus; });
       h += '<h3 class="bus-h">' + L("কোন বাসে কত খরচ", "Cost per bus") + " (" + num(ds.length) + ")</h3>" +
-        ds.map(function (b, i) { return routeCard(b, i, i === 0 && ds.length > 1); }).join("");
+        ds.map(function (b, i) { return routeCard(b, i, i === firstPub && ds.length > 1); }).join("");
     } else {
       var oc = oneChange(from, to);
       if (oc.length) {
