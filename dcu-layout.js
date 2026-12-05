@@ -222,6 +222,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       ["/library", "লাইব্রেরি", "Library"],
       ["https://dcu-student-network.vercel.app/", "DCU Student Network", "DCU Student Network", true],
       ["https://www.facebook.com/dcucore", "ফেসবুক পেজ", "Facebook Page", true],
+      ["https://www.youtube.com/@dcucore", "ইউটিউব চ্যানেল", "YouTube Channel", true],
       ["/faq", "প্রশ্নোত্তর", "FAQ"],
       ["/feedback", "মতামত দিন", "Give Feedback"],
       ["/support", "সাহায্য করুন", "Support Us"],
