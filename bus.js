@@ -130,7 +130,7 @@
       box.innerHTML = '<p class="hint">' + L("কোথা থেকে কোথায় যাবেন বেছে নিন।", "Choose where you are going from and to.") + "</p>";
       return;
     }
-    var km = distKm(BY[from], BY[to]), f = fare(km), sf = Math.max(5, Math.round(f / 2));
+    var km = distKm(BY[from], BY[to]), f = fare(km), sf = Math.max(10, Math.round(f / 2));
     var kmTxt = num(km.toFixed(1));
     if (record) {
       var rec = store("dcucore-bus-recent").filter(function (x) { return !(x[0] === from && x[1] === to); });
