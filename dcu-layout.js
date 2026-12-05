@@ -62,7 +62,8 @@
     { href: "/tools#frame", bn: "প্রোফাইল ফ্রেম", en: "Profile Frame" },
     { href: "/tools#pdf", bn: "PDF টুলকিট", en: "PDF Toolkit" },
     { href: "/tools#calc", bn: "সায়েন্টিফিক ক্যালকুলেটর", en: "Scientific Calculator" },
-    { href: "/tools#result", bn: "রেজাল্ট", en: "Results Portal" }
+    { href: "/tools#result", bn: "রেজাল্ট", en: "Results Portal" },
+    { href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" }
   ];
 
   /* tools mega menu: groups + per-tool icon / one-line description.  nw:true shows a small NEW badge */
@@ -90,6 +91,8 @@
       ic: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1-2.6 3-3.6 5.5-3.6s4.5 1 5.5 3.6"/>' },
     "/tools#calc": { g: "util", nw: false, d: ["ফ্র্যাকশন ও ডিগ্রি মোডসহ", "With fraction & degree modes"],
       ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>' },
+    "/tools#bus": { g: "util", nw: true, d: ["কোথা থেকে কোথায় কত ভাড়া, কোন বাস চলে", "Fares and which bus to take"],
+      ic: '<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 21l1.5-4M17 21l-1.5-4"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>' },
     "/tools#result": { g: "util", nw: false, d: ["ঢাবি অধিভুক্ত ৭ কলেজের ফল", "Results of 7 DU-affiliated colleges"],
       ic: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/>' }
   };
@@ -532,7 +535,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 
   /* ---------- current location: highlight the matching menu item ---------- */
   /* tools: the page shows the tab named by #hash (unknown/empty -> card), same as tools.html */
-  var TOOL_IDS = ["card", "frame", "routine", "cgpa", "exam", "pdf", "calc", "result"];
+  var TOOL_IDS = ["card", "frame", "routine", "cgpa", "exam", "pdf", "calc", "result", "bus"];
 
   function activeTab() {
     var h = (location.hash || "").slice(1);
@@ -598,7 +601,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     { id: "calendar", href: "/dcu-calendar", bn: "স্টুডেন্ট ক্যালেন্ডার", en: "Student Calendar" },
     { id: "pdf", href: "/tools#pdf", bn: "PDF টুলকিট", en: "PDF Toolkit" },
     { id: "calc", href: "/tools#calc", bn: "সায়েন্টিফিক ক্যালকুলেটর", en: "Scientific Calculator" },
-    { id: "result", href: "/tools#result", bn: "রেজাল্ট", en: "Results" }
+    { id: "result", href: "/tools#result", bn: "রেজাল্ট", en: "Results" },
+    { id: "bus", href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" }
   ];
 
   function mountToolTabs(hdr) {

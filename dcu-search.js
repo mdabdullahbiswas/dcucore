@@ -103,7 +103,8 @@
     "/tools#frame": "frame profile photo picture dp ফ্রেম ছবি প্রোফাইল",
     "/tools#pdf": "pdf image merge convert jpg png পিডিএফ ছবি",
     "/tools#calc": "scientific calculator math sin cos log ক্যালকুলেটর গণিত",
-    "/tools#result": "result portal marks রেজাল্ট ফলাফল"
+    "/tools#result": "result portal marks রেজাল্ট ফলাফল",
+    "/tools#bus": "bus fare route transport ভাড়া বাস রুট যাতায়াত"
   };
   var COVER_EXTRA = {
     assignment: "এসাইনমেন্ট assignment homework",

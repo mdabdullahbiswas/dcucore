@@ -65,6 +65,23 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border:1px soli
 #pm{font-weight:600}
 @media print{.np,.tabs{display:none!important}body{background:#fff}.bx{border:0}}
 .kh{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--ln);font-size:14px}
+
+/* বাস ভাড়া ও রুট */
+.bus-form{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:6px}
+.bus-swap{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ln);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer}
+.bus-colleges{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.bus-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.bus-card{border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:center;background:var(--cd)}
+.bus-card small{display:block;color:var(--mu);font-size:12.5px;font-weight:600}
+.bus-card b{font-size:26px;color:var(--navy)}body.dark .bus-card b{color:var(--gold)}
+.bus-card.gold{background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.05));border-color:var(--gold)}
+.bus-h{margin:16px 0 8px;font-size:16px}
+.bus-route{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:8px}
+.bus-path{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
+.bus-chip{border:1.5px solid var(--ln);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.bus-chip.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.bus-arr{color:var(--mu);font-size:12px}
+@media(max-width:560px){.bus-form{grid-template-columns:1fr}.bus-swap{justify-self:center;transform:rotate(90deg)}}
 </style>
 <link rel="stylesheet" href="calculator.css">
 <link rel="stylesheet" href="scanner.css">
@@ -303,7 +320,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <main class="tw">
 <div class="pv np">🔒 <b class="t">আপনার তথ্য শুধু আপনার ডিভাইসে থাকে।|Your data stays only on your device.</b> <span class="t">এখানে দেওয়া সব তথ্য, ছবি ও ফাইল আপনার ব্রাউজারেই প্রসেস ও সংরক্ষিত হয়; কোনো সার্ভারে পাঠানো হয় না, তাই কেউ চাইলেও তা দেখতে পারে না।|Everything you enter, including photos and files, is processed and saved in your browser only. Nothing is sent to a server, so nobody else can see it.</span></div>
 <div class="tabs" role="tablist">
-<button data-t="card" class="t">শেয়ার কার্ড|Share Card</button><button data-t="frame" class="t">প্রোফাইল ফ্রেম|Profile Frame</button><a class="cvst t" href="/cv">সিভি স্টুডিও|CV Studio</a><button data-t="routine" class="t">ক্লাস রুটিন|Class Routine</button><button data-t="cgpa" class="t">CGPA ক্যালকুলেটর|CGPA Calculator</button><button data-t="exam" class="t">পরীক্ষা প্ল্যানার|Exam Planner</button><a class="cvst t" href="/dcu-calendar">স্টুডেন্ট ক্যালেন্ডার|Student Calendar</a><button data-t="pdf" class="t">PDF টুলকিট|PDF Toolkit</button><button data-t="scan" class="t">ডকুমেন্ট স্ক্যানার|Doc Scanner</button><button data-t="calc" class="t">সায়েন্টিফিক ক্যালকুলেটর|Scientific Calculator</button><button data-t="result" class="t">রেজাল্ট|Results</button>
+<button data-t="card" class="t">শেয়ার কার্ড|Share Card</button><button data-t="frame" class="t">প্রোফাইল ফ্রেম|Profile Frame</button><a class="cvst t" href="/cv">সিভি স্টুডিও|CV Studio</a><button data-t="routine" class="t">ক্লাস রুটিন|Class Routine</button><button data-t="cgpa" class="t">CGPA ক্যালকুলেটর|CGPA Calculator</button><button data-t="exam" class="t">পরীক্ষা প্ল্যানার|Exam Planner</button><a class="cvst t" href="/dcu-calendar">স্টুডেন্ট ক্যালেন্ডার|Student Calendar</a><button data-t="pdf" class="t">PDF টুলকিট|PDF Toolkit</button><button data-t="scan" class="t">ডকুমেন্ট স্ক্যানার|Doc Scanner</button><button data-t="calc" class="t">সায়েন্টিফিক ক্যালকুলেটর|Scientific Calculator</button><button data-t="result" class="t">রেজাল্ট|Results</button><button data-t="bus" class="t">🚌 বাস ভাড়া ও রুট|🚌 Bus Fare &amp; Routes</button>
 </div>
 
 <!-- ============ শেয়ার কার্ড ============ -->
@@ -551,10 +568,24 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
   </div>
   
 </div></section>
+<!-- ============ বাস ভাড়া ও রুট ============ -->
+<section id="bus" class="sec-2"><div class="bx">
+<h2 class="t">🚌 বাস ভাড়া ও রুট|🚌 Bus Fare &amp; Routes</h2>
+<p class="hint t">কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক ভাড়া, শিক্ষার্থী হাফ ভাড়া আর কোন বাস চলে দেখুন।|Pick where you are going from and to — see the estimated fare, student half fare and which buses run.</p>
+<div class="bus-form">
+<div><label class="t" for="busFrom">কোথা থেকে|From</label><select id="busFrom"></select></div>
+<button type="button" id="busSwap" class="bus-swap" aria-label="Swap / অদলবদল">⇄</button>
+<div><label class="t" for="busTo">কোথায়|To</label><select id="busTo"></select></div>
+</div>
+<label class="t">কলেজে যাবেন?|Going to a college?</label>
+<div id="busColleges" class="bus-colleges"></div>
+<div id="busOut" aria-live="polite"></div>
+</div></section>
 </main>
 <section id="faqBox" data-faq-page="tools"></section>
 <div id="ftr"></div>
 <script src="site.js"></script>
+<script src="bus.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=$L;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -594,7 +625,7 @@ function dragPan(el,cv,xs,ys,get){let st=null;
  ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>st=null));
 }
 
-const TB=['card','frame','routine','cgpa','exam','pdf','scan','calc','result'];
+const TB=['card','frame','routine','cgpa','exam','pdf','scan','calc','result','bus'];
 /* tab from the clean path /tools/<tab>; old #tab links are turned into that path */
 function curTab(){return location.hash.slice(1)}
 function keepTabVisible(){const bar=document.querySelector('.tabs'),a=bar&&bar.querySelector('.on');if(!a)return;const sr=bar.getBoundingClientRect(),ar=a.getBoundingClientRect();bar.scrollLeft+=(ar.left-sr.left)-(sr.width-ar.width)/2}
