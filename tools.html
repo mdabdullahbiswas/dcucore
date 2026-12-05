@@ -165,6 +165,29 @@ body.dark .bus-type.ac{background:rgba(56,189,248,.16);color:#7dd3fc}
 .bus-walk-tx span{font-size:14.5px;font-weight:700;color:rgba(255,255,255,.95)}
 .bus-walk-tx small{font-size:12.5px;color:rgba(255,255,255,.82)}
 @media(max-width:480px){.bus-walk{padding:14px}.bus-walk-ic{width:48px;height:48px;font-size:26px;border-radius:15px}.bus-walk-tx b{font-size:17px}}
+.bus-journey{position:relative;border:1px solid var(--border);border-radius:18px;padding:15px 16px;margin-top:10px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 26px -18px rgba(15,23,42,.4);animation:busUp .55s var(--ease) backwards;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.bus-journey:hover{transform:translateY(-3px);box-shadow:0 20px 36px -18px rgba(15,23,42,.45)}
+.bus-journey.fastest{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));box-shadow:0 16px 32px -18px rgba(5,150,105,.75)}
+.bus-journey-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.bus-journey-badges{display:flex;flex-wrap:wrap;gap:6px}
+.bus-jbadge{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--mu)}
+.bus-jbadge.fast{background:linear-gradient(120deg,#34d399,#059669);color:#fff;border-color:transparent}
+.bus-jbadge.cheap{background:linear-gradient(120deg,#f7e3a1,#d4af37);color:#0b1f3a;border-color:transparent}
+.bus-journey-total{text-align:right;flex:none}
+.bus-journey-total b{display:block;font-size:19px;line-height:1.2;font-weight:800;color:var(--accent-deep);font-variant-numeric:tabular-nums}
+body.dark .bus-journey-total b{color:var(--gold-light)}
+.bus-journey-total small{display:block;font-size:12px;font-weight:700;color:var(--mu);margin-top:2px}
+.bus-step{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.bus-step.walk{background:color-mix(in srgb,#059669 9%,var(--surface));border-style:dashed}
+.bus-step-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:19px;border-radius:12px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.bus-step.walk .bus-step-ic{background:color-mix(in srgb,#059669 16%,transparent)}
+.bus-step>div{min-width:0}
+.bus-step b{font-size:15px;font-weight:800}
+.bus-step span{font-size:13px;font-weight:700;color:var(--accent-deep)}
+body.dark .bus-step span{color:var(--gold-light)}
+.bus-step small{display:block;font-size:12.5px;font-weight:600;color:var(--mu);margin-top:1px;overflow-wrap:anywhere}
+.bus-step-arrow{text-align:center;color:var(--accent);font-size:14px;font-weight:800;line-height:1.5}
+@media(max-width:480px){.bus-journey{padding:13px}.bus-journey-total b{font-size:16px}.bus-step{padding:8px 10px}}
 .bus-route-meta{margin-top:7px;font-size:12.5px;font-weight:600;color:var(--mu)}
 .bus-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}
 .bus-info-card{border:1px solid var(--border);border-radius:16px;padding:14px;background:color-mix(in srgb,var(--surface) 78%,transparent);box-shadow:0 12px 24px -18px rgba(15,23,42,.4)}
