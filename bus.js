@@ -666,6 +666,56 @@
     }).join("");
   }
 
+
+  /* ক্যাম্পাস বাস (ডিসেম্বর ২০২৬ পর্যন্ত পাওয়া তথ্য; সূত্র: কলেজের অফিসিয়াল নোটিশ/ফেসবুক পেজ, সংবাদ)
+     ঢাকা কলেজ: bdnews24.com/campus/e91b48d823a3 ; ইডেন: observerbd.com/news/596025, today.thefinancialexpress.com.bd/editorial/eden-college-needs-more-buses-1776870096
+     বদরুন্নেসা: facebook.com/bbggc1948 (৩ অক্টো ২০২৬ নোটিশ); কবি নজরুল: অফিসিয়াল নোটিশ ৩০ নভে ২০২৬ (ফেসবুক)
+     সোহরাওয়ার্দী: gssc.college.gov.bd নোটিশ ২১ সেপ্টে ২০২৬, dhakapost.com/campus/498421
+     বাংলা কলেজ: thedailycampus.com (মুক্তি বাস, ৩০ এপ্রি ২০২৫); তিতুমীর: অফিসিয়াল নোটিশ ৩০ আগস্ট ২০২৬, সাদা সুন্দরী পরীক্ষা নোটিশ ২ নভে ২০২৬, sadasundoricommunity.netlify.app
+     যেখানে নির্ভরযোগ্য তথ্য মেলেনি সেখানে সময়/রুট বানানো হয়নি — কলেজ অফিস থেকে যাচাই করতে বলা হয়েছে। */
+  var CAMPUS = [
+    ["🎓 ঢাকা কলেজ", "🎓 Dhaka College", [
+      ["বাস: বিজয় ৭১, শঙ্খনীল, পুষ্পক, পদ্মনীলসহ একাধিক", "Buses: Bijoy 71, Shankhoneel, Pushpak, Padmanil and more"],
+      ["৭টি রুট (মিরপুর, উত্তরা, খিলগাঁও, চিটাগাং রোডসহ); কলেজ থেকে ছাড়ে সকাল ৬টা, ৯:৩০, ১১:৩০, দুপুর ২:৩০ (সেপ্টে ২০২৬ নোটিশ)", "7 routes (Mirpur, Uttara, Khilgaon, Chittagong Road etc.); departures 6:00, 9:30, 11:30, 2:30 (Sep 2026 notice)"],
+      ["পূর্ণ রুট/সময়সূচি অনলাইনে পাওয়া যায়নি — কলেজ অফিস থেকে যাচাই করুন", "Full timetable not found online — verify from college office"]]],
+    ["🎓 ইডেন মহিলা কলেজ", "🎓 Eden Mohila College", [
+      ["৫টি বাস: অপরাজিতা, দোলনচাঁপা, রক্তকরবী, রজনীগন্ধা, চন্দ্রমল্লিকা", "5 buses: Aparajita, Dolonchapa, Raktokorobi, Rajanigandha, Chandramallika"],
+      ["রজনীগন্ধা: কাঁচপুর–চিটাগাং রোড–সাইনবোর্ড–শনির আখড়া–যাত্রাবাড়ী–কলেজ; সকাল ৭টা কাঁচপুর থেকে, বিকেল ৩টা কলেজ থেকে", "Rajanigandha: Kanchpur–Chittagong Road–Signboard–Shanir Akhra–Jatrabari–College; 7:00 AM from Kanchpur, 3:00 PM from college"],
+      ["অপরাজিতা: সাভার/নবীনগর রুট; সকাল ৭:১৫, ফেরত বিকেল ৩টা (২০২৫ নোটিশ)", "Aparajita: Savar/Nabinagar route; 7:15 AM, return 3:00 PM (2025 notice)"],
+      ["রুট বদলাতে পারে — কলেজ অফিস থেকে যাচাই করুন", "Routes may change — verify from college office"]]],
+    ["🎓 বেগম বদরুন্নেসা কলেজ", "🎓 Begum Badrunnesa College", [
+      ["বাস: মধুবিলতা (BRTC দোতলা), নয়নতারা, দোলনচাঁপা, শাপলা + আরও একটি BRTC দোতলা", "Buses: Madhobilata (BRTC double-decker), Nayantara, Dolon Chapa, Shapla + one more BRTC double-decker"],
+      ["সকালে বিভিন্ন পয়েন্ট থেকে কলেজে আসে (আগস্ট ২০২৫ নোটিশে সকাল ৭:৩০), ক্লাস শেষে ফেরত", "Morning pickup from various points (7:30 AM in Aug 2025 notice), return after classes"],
+      ["রুটের স্টপেজের নির্ভরযোগ্য তালিকা পাওয়া যায়নি — কলেজ অফিস থেকে যাচাই করুন", "No reliable stop list found — verify from college office"]]],
+    ["🎓 কবি নজরুল কলেজ", "🎓 Kabi Nazrul College", [
+      ["অগ্নিবীণা: ডেমরা স্টাফ কোয়ার্টার–চিটাগাং রোড–সাইনবোর্ড–শনির আখড়া–যাত্রাবাড়ী–সায়েদাবাদ–গুলিস্তান–কলেজ", "Agnibina: Demra Staff Quarter–Chittagong Road–Signboard–Shanir Akhra–Jatrabari–Sayedabad–Gulistan–College"],
+      ["বিদ্রোহী: রামপুরা ব্রিজ–টিভি সেন্টার–মালিবাগ–খিলগাঁও–মুগদা–সায়েদাবাদ–গুলিস্তান–তাঁতীবাজার–কলেজ", "Bidrohi: Rampura Bridge–TV Center–Malibagh–Khilgaon–Mugda–Sayedabad–Gulistan–Tati Bazar–College"],
+      ["সকাল ৭:১৫ আপ, বিকেল ৩টা ডাউন (১–১৫ ডিসে ২০২৬ নোটিশ); আইডি কার্ড সঙ্গে রাখুন", "Up 7:15 AM, down 3:00 PM (1–15 Dec 2026 notice); carry college ID"]]],
+    ["🎓 শহীদ সোহরাওয়ার্দী কলেজ", "🎓 Shaheed Suhrawardy College", [
+      ["রুট ০১: চিটাগাং রোড–সানারপাড়–সাইনবোর্ড–মাতুয়াইল–শনির আখড়া–যাত্রাবাড়ী–ধোলাইরপাড়–দয়াগঞ্জ–ক্যাম্পাস", "Route 01: Chittagong Road–Sanarpar–Signboard–Matuail–Shanir Akhra–Jatrabari–Dholairpar–Dayaganj–Campus"],
+      ["রুট ০২: বাড্ডা লিংক রোড–রামপুরা–মালিবাগ–খিলগাঁও–বাসাবো–কমলাপুর–মুগদা–সায়েদাবাদ–দয়াগঞ্জ–ক্যাম্পাস", "Route 02: Badda Link Road–Rampura–Malibagh–Khilgaon–Bashabo–Kamalapur–Mugda–Sayedabad–Dayaganj–Campus"],
+      ["ছাড়ার সময় অনলাইনে পাওয়া যায়নি — কলেজ অফিস থেকে যাচাই করুন", "Departure times not found online — verify from college office"]]],
+    ["🎓 সরকারি বাংলা কলেজ", "🎓 Govt Bangla College", [
+      ["৩টি বাস: বিজয়, স্বাধীনতা, মুক্তি (BRTC দোতলা)", "3 buses: Bijoy, Swadhinata, Mukti (BRTC double-decker)"],
+      ["মুক্তি: নবীনগর (সেনা মার্কেট)–সাভার–হেমায়েতপুর–গাবতলী–ক্যাম্পাস; সকাল প্রায় ৭:৩০, ফেরত দুপুর ২:৩০", "Mukti: Nabinagar (Sena Market)–Savar–Hemayetpur–Gabtoli–Campus; about 7:30 AM, return 2:30 PM"],
+      ["অন্য বাস কুড়িল বিশ্বরোড রুটে চলে; পূর্ণ সময়সূচি পাওয়া যায়নি — অফিস থেকে যাচাই করুন", "Other buses run to Kuril Bishwa Road; full timetable not found — verify from office"]]],
+    ["🎓 সরকারি তিতুমীর কলেজ", "🎓 Govt Titumir College", [
+      ["৯টি বাস: BRTC, সম্পর্ক, অগ্নিবীণা, সোনার তরী, সাদা সুন্দরী, চলন্তিকা, সৌহার্দ্য, বীরশ্রেষ্ঠ মতিউর রহমান, অনিন্দ্য; সব বাস ক্যাম্পাস থেকে বিকেল ৩:১০-এ ফেরে", "9 buses: BRTC, Somporko, Agnibina, Sonar Tori, Sada Sundori, Cholontika, Souhardya, Birshreshtha Motiur Rahman, Anindya; all return from campus at 3:10 PM"],
+      ["সাদা সুন্দরী: জাতীয় বিশ্ববিদ্যালয় বোর্ড বাজার সকাল ৬:৫৫–উত্তরা–ক্যাম্পাস", "Sada Sundori: National University Board Bazar 6:55 AM–Uttara–Campus"],
+      ["সম্পর্ক: সাইনবোর্ড সকাল ৬:৪৫–মাতুয়াইল–মুগদা–গুলশান ১–ক্যাম্পাস; সৌহার্দ্য: আব্দুল্লাহপুর সকাল ৭টা–ক্যাম্পাস", "Somporko: Signboard 6:45 AM–Matuail–Mugda–Gulshan 1–Campus; Souhardya: Abdullahpur 7:00 AM–Campus"],
+      ["চলন্তিকা: গুলিস্তান জিরো পয়েন্ট সকাল ৭:৩০–কাকরাইল–মালিবাগ–রামপুরা–গুলশান ১–ক্যাম্পাস; BRTC: নবীনগর সকাল ৭টা–সাভার–গাবতলী–শ্যামলী–ক্যাম্পাস", "Cholontika: Gulistan Zero Point 7:30 AM–Kakrail–Malibagh–Rampura–Gulshan 1–Campus; BRTC: Nabinagar 7:00 AM–Savar–Gabtoli–Shyamoli–Campus"],
+      ["আইডি কার্ড সঙ্গে রাখুন; স্টপেজের সময় চালক/হেলপারের কাছে নিশ্চিত করুন", "Carry college ID; confirm stoppage times with driver/helper"]]]
+  ];
+  function renderCampus() {
+    var el = $("busCampus"); if (!el) return;
+    el.innerHTML = '<h3 class="bus-campus-h">🏫 ' + L("ক্যাম্পাস বাস (৭ কলেজ)", "Campus buses (7 colleges)") + "</h3>" +
+      '<p class="hint">' + L("কলেজের নিজস্ব বাসের তথ্য — নোটিশ অনুযায়ী বদলাতে পারে, যাওয়ার আগে কলেজ অফিস/নোটিশ থেকে যাচাই করে নিন।", "College-owned bus info — may change by notice; verify from college office/notices before travelling.") + "</p>" +
+      '<div class="bus-campus-grid">' + CAMPUS.map(function (c) {
+        return '<div class="bus-campus-card"><h4>' + esc(lang() === "en" ? c[1] : c[0]) + "</h4><ul>" +
+          c[2].map(function (x) { return "<li>" + esc(lang() === "en" ? x[1] : x[0]) + "</li>"; }).join("") + "</ul></div>";
+      }).join("") + "</div>";
+  }
+
   function init() {
     if (!$("busFrom")) return;
     fillSelects();
@@ -682,8 +732,8 @@
     });
     bindSaved("busFavs", "dcucore-bus-fav");
     bindSaved("busRecent", "dcucore-bus-recent");
-    renderSaved();
-    new MutationObserver(function () { fillSelects(); renderSaved(); render(); })
+    renderSaved(); renderCampus();
+    new MutationObserver(function () { fillSelects(); renderSaved(); renderCampus(); render(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     render();
   }

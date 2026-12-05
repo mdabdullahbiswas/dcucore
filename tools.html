@@ -232,6 +232,13 @@ body.dark .bus-step span{color:var(--gold-light)}
 .bus-fr-stop.alight{font-weight:800}.bus-fr-stop.alight .bus-fr-dot{background:#dc2626;border-color:#dc2626;box-shadow:0 0 0 5px rgba(220,38,38,.18)}
 .bus-fr-tag{font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;background:#d1fae5;color:#065f46}
 .bus-fr-tag.alt{background:#fee2e2;color:#991b1b}
+
+.bus-campus-h{margin:26px 0 4px;font-size:19px}
+.bus-campus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.bus-campus-card{border:1px solid var(--border);border-radius:18px;padding:15px 16px;background:color-mix(in srgb,var(--surface) 84%,transparent);box-shadow:0 12px 26px -18px rgba(15,23,42,.4)}
+.bus-campus-card h4{margin:0 0 8px;font-size:16px}
+.bus-campus-card ul{margin:0;padding-left:18px;line-height:1.75;font-size:13.5px}
+.bus-campus-card .none{color:var(--mu);font-size:13.5px;line-height:1.7}
 @media (prefers-reduced-motion:reduce){.bus-hero::after,.bus-hero-ic,.bus-line,.bus-line i,.bus-card,.bus-route{animation:none!important}.bus-card,.bus-route,.bus-swap,#bus .bus-colleges .dchip{transition:none!important}}
 </style>
 <link rel="stylesheet" href="calculator.css">
@@ -741,6 +748,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div id="busRecent"></div>
 </div>
 <div id="busOut" aria-live="polite"></div>
+<div id="busCampus"></div>
 <div class="bus-info">
 <div class="bus-info-card"><h3 class="t">🎓 শিক্ষার্থী হাফ ভাড়া|🎓 Student half fare</h3><p class="t">বৈধ স্টুডেন্ট আইডি কার্ডসহ সকাল ৭টা–রাত ৮টা, কর্মদিবসে নন-এসি বাসে অর্ধেক ভাড়া। ছুটির দিন ও এসি বাসে প্রযোজ্য নয়।|Half fare on non-AC buses with a valid student ID, 7am–8pm on working days. Not on holidays or AC buses.</p></div>
 <div class="bus-info-card"><h3 class="t">🎟️ সর্বনিম্ন ভাড়া ৳১০|🎟️ Minimum fare Tk 10</h3><p class="t">যত কাছেই যান, ভাড়া ১০ টাকার নিচে হবে না—শিক্ষার্থীদের হাফ ভাড়ার ক্ষেত্রেও একই নিয়ম।|However short the trip, the fare is never below Tk 10 — this applies to student half fare too.</p></div>
