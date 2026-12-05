@@ -66,22 +66,104 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border:1px soli
 @media print{.np,.tabs{display:none!important}body{background:#fff}.bx{border:0}}
 .kh{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--ln);font-size:14px}
 
-/* বাস ভাড়া ও রুট */
-.bus-form{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:6px}
-.bus-swap{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ln);background:var(--navy);color:var(--gold);font-size:20px;cursor:pointer}
-.bus-colleges{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
-.bus-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
-.bus-card{border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:center;background:var(--cd)}
-.bus-card small{display:block;color:var(--mu);font-size:12.5px;font-weight:600}
-.bus-card b{font-size:26px;color:var(--navy)}body.dark .bus-card b{color:var(--gold)}
-.bus-card.gold{background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.05));border-color:var(--gold)}
-.bus-h{margin:16px 0 8px;font-size:16px}
-.bus-route{border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:8px}
-.bus-path{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:8px}
-.bus-chip{border:1.5px solid var(--ln);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
-.bus-chip.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
-.bus-arr{color:var(--mu);font-size:12px}
-@media(max-width:560px){.bus-form{grid-template-columns:1fr}.bus-swap{justify-self:center;transform:rotate(90deg)}}
+/* বাস ভাড়া ও রুট — premium */
+#bus{scroll-margin-top:84px}
+#bus .bus-bx{padding:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 45%,var(--surface)),var(--surface) 340px)}
+.bus-hero{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;border-radius:20px;padding:22px 20px;color:#fff;background:radial-gradient(420px 200px at 88% -30%,rgba(232,196,108,.55),transparent 60%),radial-gradient(360px 220px at -10% 120%,rgba(52,211,153,.5),transparent 60%),linear-gradient(120deg,#06162b 0%,var(--navy) 45%,#065f46 115%);box-shadow:0 18px 38px -16px rgba(6,22,43,.65)}
+.bus-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:22px 22px;opacity:.35;pointer-events:none}
+.bus-hero::after{content:"";position:absolute;left:24px;right:24px;bottom:14px;height:2px;background:repeating-linear-gradient(90deg,rgba(232,196,108,.9) 0 10px,transparent 10px 20px);opacity:.55;animation:busDash 1.6s linear infinite;pointer-events:none}
+@keyframes busDash{to{background-position:20px 0}}
+.bus-hero-ic{position:relative;flex:none;width:72px;height:72px;display:grid;place-items:center;font-size:38px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px -12px rgba(0,0,0,.55);animation:busFloat 3.4s ease-in-out infinite}
+@keyframes busFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bus-hero-tx{position:relative;min-width:0;padding-bottom:10px}
+.bus-hero h2{margin:0;font-size:clamp(22px,5.4vw,30px);line-height:1.25;font-weight:800;letter-spacing:.2px;color:#fff}
+.bus-hero p{margin:5px 0 0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.85)}
+.bus-hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.bus-hero-tags span{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;color:#ffe9a8;background:rgba(212,175,55,.16);border:1px solid rgba(232,196,108,.45);backdrop-filter:blur(6px)}
+.bus-panel{margin-top:16px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--border));border-radius:20px;padding:16px;background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 34px -20px rgba(15,23,42,.35),inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent)}
+body.dark .bus-panel{box-shadow:0 16px 34px -18px rgba(0,0,0,.7)}
+.bus-form{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end}
+.bus-form label,#bus .bus-college-label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.3px;color:var(--accent-deep);margin-top:0}
+.bus-dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--accent-grad);box-shadow:0 0 0 4px var(--accent-soft)}
+.bus-dot.to{background:var(--brand-grad);box-shadow:0 0 0 4px var(--brand-soft);border-radius:3px;transform:rotate(45deg)}
+#bus select{appearance:none;-webkit-appearance:none;margin-top:7px;min-height:52px;padding:12px 42px 12px 15px;border-radius:14px;border:1.5px solid var(--border);font-weight:600;font-size:15.5px;background-color:var(--surface-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;box-shadow:inset 0 1px 2px rgba(15,23,42,.05);transition:border-color .25s,box-shadow .25s,background-color .25s}
+#bus select:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+#bus select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.bus-swap{width:50px;height:50px;border-radius:50%;border:0;background:var(--brand-grad);color:var(--navy);font-size:21px;font-weight:800;cursor:pointer;box-shadow:0 12px 24px -10px rgba(185,138,44,.9),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .35s var(--ease),box-shadow .3s}
+.bus-swap:hover{transform:rotate(180deg) scale(1.06);box-shadow:0 16px 30px -10px rgba(185,138,44,1)}
+.bus-swap:active{transform:rotate(180deg) scale(.94)}
+#bus .bus-college-label{margin-top:16px}
+.bus-colleges{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+#bus .bus-colleges .dchip{border:1.5px solid color-mix(in srgb,var(--accent) 30%,transparent);background:var(--accent-soft);color:var(--accent-deep);padding:8px 15px;min-height:40px;box-shadow:0 6px 14px -10px var(--accent);transition:transform .2s var(--ease),box-shadow .25s,background .25s,color .25s}
+#bus .bus-colleges .dchip:hover{transform:translateY(-2px);background:var(--accent-grad);color:#fff;border-color:transparent;box-shadow:0 12px 20px -10px var(--accent)}
+.bus-trip{display:flex;align-items:center;gap:10px;margin:20px 2px 4px;font-weight:700;font-size:14.5px}
+.bus-trip .bus-place{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bus-trip .bus-place:last-child{text-align:right}
+.bus-line{position:relative;flex:1;min-width:44px;height:3px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 17px);animation:busDash 1.2s linear infinite}
+.bus-line::before,.bus-line::after{content:"";position:absolute;top:50%;width:11px;height:11px;border-radius:50%;transform:translateY(-50%);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.bus-line::before{left:-2px}.bus-line::after{right:-2px;background:var(--gold);box-shadow:0 0 0 4px var(--brand-soft)}
+.bus-line i{position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);font-style:normal;font-size:19px;filter:drop-shadow(0 4px 6px rgba(15,23,42,.3));animation:busRide 2.6s ease-in-out infinite}
+@keyframes busRide{0%,100%{transform:translate(-130%,-58%)}50%{transform:translate(30%,-58%)}}
+.bus-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+.bus-card{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;padding:16px 12px 14px;text-align:center;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 28px -18px rgba(15,23,42,.4);animation:busUp .55s var(--ease) backwards;transition:transform .25s var(--ease),box-shadow .25s}
+.bus-card:hover{transform:translateY(-3px);box-shadow:0 20px 34px -18px rgba(15,23,42,.45)}
+.bus-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--accent-grad)}
+.bus-card small{display:block;color:var(--mu);font-size:12.5px;font-weight:700;letter-spacing:.3px}
+.bus-card b{display:block;margin-top:3px;font-size:clamp(24px,6vw,34px);line-height:1.25;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+body.dark .bus-card b{color:var(--gold-light)}
+.bus-card.gold{background:linear-gradient(140deg,#f7e3a1,#e8c46c 55%,#d4af37);border-color:transparent;box-shadow:0 18px 34px -16px rgba(185,138,44,.95)}
+.bus-card.gold::before{background:rgba(255,255,255,.65)}
+.bus-card.gold small{color:#6b4e0e}.bus-card.gold b{color:#0b1f3a}
+.bus-card.student{background:linear-gradient(140deg,#34d399,#059669 60%,#047857);border-color:transparent;box-shadow:0 18px 34px -16px rgba(5,150,105,.95)}
+.bus-card.student::before{background:rgba(255,255,255,.55)}
+.bus-card.student{padding-top:30px}.bus-card.student small{color:rgba(255,255,255,.9)}.bus-card.student b{color:#fff}
+body.dark .bus-card.gold b{color:#0b1f3a}body.dark .bus-card.student b{color:#fff}
+.bus-badge{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#047857;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+@keyframes busUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bus-h{display:flex;align-items:center;gap:9px;margin:22px 0 10px;font-size:17px;font-weight:800}
+.bus-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,transparent),transparent)}
+.bus-route{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:18px;padding:15px 16px 15px 20px;margin-top:10px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 26px -18px rgba(15,23,42,.4);animation:busUp .55s var(--ease) backwards;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.bus-route::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent-grad)}
+.bus-route:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--border));box-shadow:0 20px 36px -18px rgba(15,23,42,.45)}
+.bus-route-name{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:800}
+.bus-route-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;font-size:19px;border-radius:12px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.bus-path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+.bus-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border);background:var(--surface-2);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;transition:transform .2s,border-color .2s}
+.bus-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--muted)}
+.bus-chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.bus-chip.on{background:linear-gradient(120deg,var(--navy),var(--navy-2));color:var(--gold-light);border-color:transparent;box-shadow:0 8px 16px -10px rgba(11,31,58,.9)}
+.bus-chip.on::before{background:var(--gold-light)}
+.bus-arr{color:var(--accent);font-size:13px;font-weight:800}
+#busOut>.hint{margin-top:16px;padding:12px 15px;border-radius:14px;background:var(--surface-2);border:1px dashed color-mix(in srgb,var(--accent) 40%,var(--border));line-height:1.7}
+
+.bus-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.bus-mini-card{border:1px solid var(--border);border-radius:16px;padding:13px 12px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 24px -18px rgba(15,23,42,.4);animation:busUp .55s var(--ease) backwards;transition:transform .25s var(--ease)}
+.bus-mini-card:hover{transform:translateY(-3px)}
+.bus-mini-card small{display:flex;align-items:center;gap:6px;color:var(--mu);font-size:12px;font-weight:700}
+.bus-mini-card b{display:block;margin-top:4px;font-size:clamp(17px,4.6vw,21px);line-height:1.35;font-weight:800;color:var(--ink)}
+.bus-mini-card span{display:block;font-size:11.5px;color:var(--mu);margin-top:2px}
+.bus-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bus-act{flex:1;min-width:150px;min-height:48px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--accent) 40%,transparent);background:var(--accent-soft);color:var(--accent-deep);font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .25s,background .25s,color .25s}
+.bus-act:hover{transform:translateY(-2px);box-shadow:0 14px 24px -14px var(--accent)}
+.bus-act.gold{background:var(--brand-grad);color:var(--navy);border-color:transparent;box-shadow:0 14px 26px -14px rgba(185,138,44,.95)}
+.bus-act.on{background:var(--accent-grad);color:#fff;border-color:transparent}
+.bus-saved{margin-top:14px}
+.bus-saved-label{font-size:12.5px;font-weight:800;letter-spacing:.3px;color:var(--accent-deep);margin-bottom:8px}
+.bus-saved-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bus-saved-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 8px 7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .25s}
+.bus-saved-chip:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 18px -12px var(--accent)}
+.bus-saved-chip .bus-x{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--mu);font-size:12px;font-weight:800}
+.bus-saved-chip .bus-x:hover{background:#fee2e2;color:#b91c1c}
+@media(max-width:640px){.bus-mini{grid-template-columns:1fr}.bus-mini-card{display:flex;align-items:center;gap:12px}.bus-mini-card b{margin-top:0;margin-left:auto;text-align:right}.bus-mini-card span{display:none}}
+@media(max-width:640px){
+ #bus .bus-bx{padding:13px}.bus-hero{padding:18px 16px 24px;gap:13px}.bus-hero-ic{width:56px;height:56px;font-size:30px;border-radius:18px}
+ .bus-panel{padding:14px}.bus-form{grid-template-columns:1fr;gap:9px}
+ .bus-swap{justify-self:center;transform:rotate(90deg)}
+ .bus-swap:hover{transform:rotate(270deg) scale(1.06)}.bus-swap:active{transform:rotate(270deg) scale(.94)}
+ .bus-cards{grid-template-columns:1fr 1fr}.bus-card:first-child{grid-column:1/-1}
+ .bus-trip{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.bus-hero::after,.bus-hero-ic,.bus-line,.bus-line i,.bus-card,.bus-route{animation:none!important}.bus-card,.bus-route,.bus-swap,#bus .bus-colleges .dchip{transition:none!important}}
 </style>
 <link rel="stylesheet" href="calculator.css">
 <link rel="stylesheet" href="scanner.css">
@@ -569,16 +651,26 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
   
 </div></section>
 <!-- ============ বাস ভাড়া ও রুট ============ -->
-<section id="bus" class="sec-2"><div class="bx">
-<h2 class="t">🚌 বাস ভাড়া ও রুট|🚌 Bus Fare &amp; Routes</h2>
-<p class="hint t">কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক ভাড়া, শিক্ষার্থী হাফ ভাড়া আর কোন বাস চলে দেখুন।|Pick where you are going from and to — see the estimated fare, student half fare and which buses run.</p>
-<div class="bus-form">
-<div><label class="t" for="busFrom">কোথা থেকে|From</label><select id="busFrom"></select></div>
-<button type="button" id="busSwap" class="bus-swap" aria-label="Swap / অদলবদল">⇄</button>
-<div><label class="t" for="busTo">কোথায়|To</label><select id="busTo"></select></div>
+<section id="bus" class="sec-2"><div class="bx bus-bx">
+<div class="bus-hero">
+<div class="bus-hero-ic" aria-hidden="true">🚌</div>
+<div class="bus-hero-tx">
+<h2 class="t">বাস ভাড়া ও রুট|Bus Fare &amp; Routes</h2>
+<p class="t">কোথা থেকে কোথায় যাবেন বেছে নিন — আনুমানিক ভাড়া, শিক্ষার্থী হাফ ভাড়া আর কোন বাস চলে দেখুন।|Pick where you are going from and to — see the estimated fare, student half fare and which buses run.</p>
+<div class="bus-hero-tags"><span class="t">BRTA হার ৳২.৭০/কিমি|BRTA rate Tk 2.70/km</span><span class="t">শিক্ষার্থী হাফ ভাড়া|Student half fare</span><span class="t">৭ কলেজের রুট|Routes to 7 colleges</span></div>
 </div>
-<label class="t">কলেজে যাবেন?|Going to a college?</label>
+</div>
+<div class="bus-panel">
+<div class="bus-form">
+<div><label class="t" for="busFrom"><i class="bus-dot" aria-hidden="true"></i>কোথা থেকে|From</label><select id="busFrom"></select></div>
+<button type="button" id="busSwap" class="bus-swap" aria-label="Swap / অদলবদল">⇄</button>
+<div><label class="t" for="busTo"><i class="bus-dot to" aria-hidden="true"></i>কোথায়|To</label><select id="busTo"></select></div>
+</div>
+<label class="t bus-college-label">🎓 কলেজে যাবেন?|🎓 Going to a college?</label>
 <div id="busColleges" class="bus-colleges"></div>
+<div id="busFavs"></div>
+<div id="busRecent"></div>
+</div>
 <div id="busOut" aria-live="polite"></div>
 </div></section>
 </main>

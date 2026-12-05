@@ -86,6 +86,13 @@
   }
   function fare(km) { return Math.max(10, Math.round(km * 2.70)); }
   function name(s) { return lang() === "en" ? s[2] : s[1]; }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)) || []; localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return []; } }
+  function fmtMin(m) {
+    m = Math.max(5, Math.round(m / 5) * 5);
+    if (m < 60) return num(m) + " " + L("মিনিট", "min");
+    var h = Math.floor(m / 60), r = m % 60;
+    return num(h) + " " + L("ঘণ্টা", "h") + (r ? " " + num(r) + " " + L("মিনিট", "min") : "");
+  }
 
   function direct(from, to) {
     return ROUTES.filter(function (r) {
@@ -106,18 +113,18 @@
     return out.slice(0, 4);
   }
 
-  function routeCard(r, from, to) {
+  function routeCard(r, from, to, idx) {
     var i = r[2].indexOf(from), j = r[2].indexOf(to);
     var seg = i < j ? r[2].slice(i, j + 1) : r[2].slice(j, i + 1).reverse();
     var chips = seg.map(function (id, k) {
       var on = k === 0 || k === seg.length - 1;
       return '<span class="bus-chip' + (on ? " on" : "") + '">' + esc(name(BY[id])) + "</span>";
     }).join('<span class="bus-arr">→</span>');
-    return '<div class="bus-route"><b>🚌 ' + esc(lang() === "en" ? r[1] : r[0]) + "</b>" +
+    return '<div class="bus-route" style="animation-delay:' + ((idx || 0) * 70) + 'ms"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? r[1] : r[0]) + "</div>" +
       '<div class="bus-path">' + chips + "</div></div>";
   }
 
-  function render() {
+  function render(record) {
     var from = $("busFrom").value, to = $("busTo").value, box = $("busOut");
     if (!from || !to || from === to) {
       box.innerHTML = '<p class="hint">' + L("কোথা থেকে কোথায় যাবেন বেছে নিন।", "Choose where you are going from and to.") + "</p>";
@@ -125,22 +132,37 @@
     }
     var km = distKm(BY[from], BY[to]), f = fare(km), sf = Math.max(5, Math.round(f / 2));
     var kmTxt = num(km.toFixed(1));
-    var h = '<div class="bus-cards">' +
-      '<div class="bus-card"><small>' + L("আনুমানিক দূরত্ব", "Approx. distance") + '</small><b>' + kmTxt + " " + L("কিমি", "km") + "</b></div>" +
-      '<div class="bus-card gold"><small>' + L("আনুমানিক ভাড়া", "Estimated fare") + '</small><b>৳' + num(f) + "</b></div>" +
-      '<div class="bus-card"><small>' + L("শিক্ষার্থী হাফ ভাড়া", "Student half fare") + '</small><b>৳' + num(sf) + "</b></div></div>";
+    if (record) {
+      var rec = store("dcucore-bus-recent").filter(function (x) { return !(x[0] === from && x[1] === to); });
+      rec.unshift([from, to]); store("dcucore-bus-recent", rec.slice(0, 5)); renderSaved();
+    }
+    var tOff = km / 18 * 60, tPeak = km / 10 * 60;
+    var acLo = Math.max(30, Math.round(km * 5)), acHi = Math.max(acLo, Math.round(km * 7));
+    var monthly = sf * 2 * 22;
+    var isFav = store("dcucore-bus-fav").some(function (x) { return x[0] === from && x[1] === to; });
+    var h = '<div class="bus-trip"><span class="bus-place">' + esc(name(BY[from])) + '</span><span class="bus-line" aria-hidden="true"><i>🚌</i></span><span class="bus-place">' + esc(name(BY[to])) + "</span></div>" +
+      '<div class="bus-cards">' +
+      '<div class="bus-card"><small>📍 ' + L("আনুমানিক দূরত্ব", "Approx. distance") + '</small><b>' + kmTxt + " " + L("কিমি", "km") + "</b></div>" +
+      '<div class="bus-card gold" style="animation-delay:70ms"><small>🎟️ ' + L("আনুমানিক ভাড়া", "Estimated fare") + '</small><b>৳' + num(f) + "</b></div>" +
+      '<div class="bus-card student" style="animation-delay:140ms"><span class="bus-badge">' + L("৫০% ছাড়", "50% off") + '</span><small>🎓 ' + L("শিক্ষার্থী হাফ ভাড়া", "Student half fare") + '</small><b>৳' + num(sf) + "</b></div></div>" +
+      '<div class="bus-mini">' +
+      '<div class="bus-mini-card"><small>⏱️ ' + L("আনুমানিক সময়", "Travel time") + '</small><b>' + fmtMin(tOff) + " – " + fmtMin(tPeak) + '</b><span>' + L("অফ-পিক – পিক আওয়ার", "Off-peak – peak hour") + "</span></div>" +
+      '<div class="bus-mini-card" style="animation-delay:70ms"><small>❄️ ' + L("এসি বাস ভাড়া", "AC bus fare") + '</small><b>৳' + num(acLo) + "–" + num(acHi) + '</b><span>' + L("আনুমানিক, অপারেটরভেদে ভিন্ন", "Estimate, varies by operator") + "</span></div>" +
+      '<div class="bus-mini-card" style="animation-delay:140ms"><small>🗓️ ' + L("মাসিক খরচ (শিক্ষার্থী)", "Monthly cost (student)") + '</small><b>৳' + num(monthly) + '</b><span>' + L("২২ দিন যাওয়া-আসা, হাফ ভাড়ায়", "22 days round trip, half fare") + "</span></div></div>" +
+      '<div class="bus-actions">' +
+      '<button type="button" class="bus-act' + (isFav ? " on" : "") + '" id="busFavBtn">' + (isFav ? "★ " + L("ফেভারিটে আছে", "Saved as favourite") : "☆ " + L("ফেভারিট সেভ করুন", "Save favourite")) + "</button>" +
+      '<button type="button" class="bus-act gold" id="busShareBtn">📤 ' + L("শেয়ার / কপি করুন", "Share / copy") + "</button></div>";
     var ds = direct(from, to);
     if (ds.length) {
       h += '<h3 class="bus-h">' + L("সরাসরি বাস", "Direct buses") + " (" + num(ds.length) + ")</h3>" +
-        ds.map(function (r) { return routeCard(r, from, to); }).join("");
+        ds.map(function (r, i) { return routeCard(r, from, to, i); }).join("");
     } else {
       var oc = oneChange(from, to);
       if (oc.length) {
         h += '<h3 class="bus-h">' + L("সরাসরি বাস নেই — একবার বদলে যান", "No direct bus — change once") + "</h3>" +
-          oc.map(function (o) {
-            return '<div class="bus-route"><b>🚌 ' + esc(lang() === "en" ? o.a[1] : o.a[0]) + "</b> → " +
-              L("নামুন", "get off at") + " <b>" + esc(name(BY[o.mid])) + "</b> → <b>🚌 " +
-              esc(lang() === "en" ? o.b[1] : o.b[0]) + "</b></div>";
+          oc.map(function (o, i) {
+            return '<div class="bus-route" style="animation-delay:' + (i * 70) + 'ms"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? o.a[1] : o.a[0]) + "</div>" +
+              '<div class="bus-path"><span class="bus-chip on">' + esc(name(BY[from])) + '</span><span class="bus-arr">→</span><span class="bus-chip">' + L("নামুন", "get off at") + ": " + esc(name(BY[o.mid])) + '</span><span class="bus-arr">→</span><span class="bus-chip on">🚌 ' + esc(lang() === "en" ? o.b[1] : o.b[0]) + "</span></div></div>";
           }).join("");
       } else {
         h += '<p class="hint">' + L("এই রুটে সরাসরি বাসের তথ্য নেই। কাছের বড় স্টপ থেকে চেষ্টা করুন।", "No direct bus info for this route. Try a nearby major stop.") + "</p>";
@@ -149,6 +171,55 @@
     h += '<p class="hint">' + L("ভাড়া BRTA হার (৳২.৭০/কিমি, সর্বনিম্ন ৳১০) অনুযায়ী আনুমানিক। শিক্ষার্থী হাফ ভাড়া আইডি কার্ডসহ সকাল ৭টা–রাত ৮টা (কর্মদিবসে)। রুট গাইড হিসেবে দেওয়া, বাসে ওঠার আগে যাচাই করে নিন।",
       "Fare is estimated at the BRTA rate (Tk 2.70/km, minimum Tk 10). Student half fare with ID, 7am–8pm on working days. Routes are a guide — please confirm before boarding.") + "</p>";
     box.innerHTML = h;
+    var fb = $("busFavBtn"), sb = $("busShareBtn");
+    if (fb) fb.addEventListener("click", function () {
+      var favs = store("dcucore-bus-fav");
+      if (favs.some(function (x) { return x[0] === from && x[1] === to; }))
+        favs = favs.filter(function (x) { return !(x[0] === from && x[1] === to); });
+      else favs.unshift([from, to]);
+      store("dcucore-bus-fav", favs.slice(0, 8)); renderSaved(); render();
+    });
+    if (sb) sb.addEventListener("click", function () {
+      var ds2 = direct(from, to).map(function (r) { return lang() === "en" ? r[1] : r[0]; }).join(", ");
+      var txt = "🚌 " + name(BY[from]) + " → " + name(BY[to]) + "\n" +
+        L("দূরত্ব", "Distance") + ": " + kmTxt + " " + L("কিমি", "km") + " · " +
+        L("ভাড়া", "Fare") + ": ৳" + num(f) + " · " + L("শিক্ষার্থী", "Student") + ": ৳" + num(sf) + "\n" +
+        (ds2 ? L("সরাসরি বাস", "Direct buses") + ": " + ds2 + "\n" : "") +
+        "https://dcucore.vercel.app/tools#bus";
+      function done() { sb.textContent = "✓ " + L("কপি হয়েছে!", "Copied!"); setTimeout(render, 1800); }
+      if (navigator.share) { navigator.share({ title: "DCUCore", text: txt }).catch(function () {}); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, done);
+      else { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
+    });
+  }
+
+  function savedChips(list, kind) {
+    return list.filter(function (x) { return BY[x[0]] && BY[x[1]]; }).map(function (x) {
+      return '<button type="button" class="bus-saved-chip" data-' + kind + '="' + x[0] + "|" + x[1] + '">' +
+        esc(name(BY[x[0]])) + " → " + esc(name(BY[x[1]])) +
+        '<span class="bus-x" data-' + kind + '-x="' + x[0] + "|" + x[1] + '" aria-label="Remove">✕</span></button>';
+    }).join("");
+  }
+  function renderSaved() {
+    var favs = store("dcucore-bus-fav"), rec = store("dcucore-bus-recent");
+    var fe = $("busFavs"), re = $("busRecent");
+    if (fe) fe.innerHTML = favs.length ? '<div class="bus-saved"><div class="bus-saved-label">★ ' + L("ফেভারিট রুট", "Favourite routes") + '</div><div class="bus-saved-chips">' + savedChips(favs, "fav") + "</div></div>" : "";
+    if (re) re.innerHTML = rec.length ? '<div class="bus-saved"><div class="bus-saved-label">🕘 ' + L("সাম্প্রতিক খোঁজ", "Recent searches") + '</div><div class="bus-saved-chips">' + savedChips(rec, "rec") + "</div></div>" : "";
+  }
+  function bindSaved(id, key) {
+    var el = $(id); if (!el) return;
+    el.addEventListener("click", function (e) {
+      var x = e.target.closest("[data-fav-x],[data-rec-x]");
+      if (x) {
+        e.stopPropagation();
+        var p = (x.getAttribute("data-fav-x") || x.getAttribute("data-rec-x")).split("|");
+        store(key, store(key).filter(function (v) { return !(v[0] === p[0] && v[1] === p[1]); }));
+        renderSaved(); render(); return;
+      }
+      var b = e.target.closest("[data-fav],[data-rec]"); if (!b) return;
+      var q = (b.getAttribute("data-fav") || b.getAttribute("data-rec")).split("|");
+      $("busFrom").value = q[0]; $("busTo").value = q[1]; render(true);
+    });
   }
 
   function fillSelects() {
@@ -171,16 +242,19 @@
     fillSelects();
     $("busFrom").value = "mirpur10";
     $("busTo").value = "newmarket";
-    $("busFrom").addEventListener("change", render);
-    $("busTo").addEventListener("change", render);
+    $("busFrom").addEventListener("change", function () { render(true); });
+    $("busTo").addEventListener("change", function () { render(true); });
     $("busSwap").addEventListener("click", function () {
-      var a = $("busFrom").value; $("busFrom").value = $("busTo").value; $("busTo").value = a; render();
+      var a = $("busFrom").value; $("busFrom").value = $("busTo").value; $("busTo").value = a; render(true);
     });
     $("busColleges").addEventListener("click", function (e) {
       var b = e.target.closest("[data-bus-to]"); if (!b) return;
-      $("busTo").value = b.getAttribute("data-bus-to"); render();
+      $("busTo").value = b.getAttribute("data-bus-to"); render(true);
     });
-    new MutationObserver(function () { fillSelects(); render(); })
+    bindSaved("busFavs", "dcucore-bus-fav");
+    bindSaved("busRecent", "dcucore-bus-recent");
+    renderSaved();
+    new MutationObserver(function () { fillSelects(); renderSaved(); render(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     render();
   }
