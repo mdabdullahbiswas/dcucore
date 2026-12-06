@@ -530,6 +530,7 @@
         });
       });
     }
+    out = out.filter(function (j) { return !(j.hasCampus && j.buses.length > 1); });
     out.sort(function (a, b) { return a.time - b.time; });
     return out;
   }
