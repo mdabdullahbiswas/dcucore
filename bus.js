@@ -871,9 +871,12 @@
     var el = $("busCampus"); if (!el) return;
     el.innerHTML = '<h3 class="bus-campus-h">🏫 ' + L("ক্যাম্পাস বাস", "Campus buses") + "</h3>" +
       '<div class="bus-campus-grid">' + CAMPUS.map(function (c) {
+        var mapQ = encodeURIComponent((c[1].replace("🎓 ", "")) + ", Dhaka");
         return '<details class="bus-campus-card"><summary>🎓 ' + esc(lang() === "en" ? c[1] : c[0]) +
           ' <span class="bus-campus-more">' + L("বিস্তারিত", "Details") + ' ▾</span></summary><ul>' +
-          c[2].map(function (x) { return "<li>" + esc(lang() === "en" ? x[1] : x[0]) + "</li>"; }).join("") + "</ul></details>";
+          c[2].map(function (x) { return "<li>" + esc(lang() === "en" ? x[1] : x[0]) + "</li>"; }).join("") + "</ul>" +
+          '<div class="bus-map"><iframe title="Campus map" loading="lazy" src="https://www.google.com/maps?q=' + mapQ + '&t=k&z=17&output=embed"></iframe>' +
+          '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + mapQ + '">' + L("Google Maps-এ 3D দেখুন", "View 3D in Google Maps") + " ↗</a></div></details>";
       }).join("") + "</div>" +
       '<p class="hint">' + L("সময় বদলাতে পারে — কলেজ নোটিশ দেখুন।", "Times may change — check college notices.") + "</p>";
   }
