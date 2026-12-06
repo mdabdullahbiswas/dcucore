@@ -65,7 +65,8 @@
     { href: "/tools#result", bn: "রেজাল্ট", en: "Results Portal" },
     { href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" },
     { href: "/tools#examroutine", bn: "পরীক্ষার রুটিন", en: "Exam Routine" },
-    { href: "/tools#photoresize", bn: "ছবি-স্বাক্ষর রিসাইজার", en: "Photo & Signature Resizer" }
+    { href: "/tools#photoresize", bn: "ছবি-স্বাক্ষর রিসাইজার", en: "Photo & Signature Resizer" },
+    { href: "/tools#buslive", bn: "ক্যাম্পাস বাস লাইভ", en: "Campus Bus Live" }
   ];
 
   /* tools mega menu: groups + per-tool icon / one-line description.  nw:true shows a small NEW badge */
@@ -99,6 +100,8 @@
       ic: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h4M8 17h7"/>' },
     "/tools#photoresize": { g: "util", nw: true, d: ["ফর্মের ছবি ৩০০×৩০০, স্বাক্ষর ৩০০×৮০", "Form photo 300x300, signature 300x80"],
       ic: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 19 5-5 3 3 3-3 3 3"/>' },
+    "/tools#buslive": { g: "util", nw: true, d: ["বাস এখন কোথায়, ছাত্রদের লাইভ রিপোর্ট", "Where the bus is now, live student reports"],
+      ic: '<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 21l1.5-4M17 21l-1.5-4"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>' },
     "/tools#result": { g: "util", nw: false, d: ["ঢাবি অধিভুক্ত ৭ কলেজের ফল", "Results of 7 DU-affiliated colleges"],
       ic: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/>' }
   };
@@ -610,7 +613,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     { id: "result", href: "/tools#result", bn: "রেজাল্ট", en: "Results" },
     { id: "bus", href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" },
     { id: "examroutine", href: "/tools#examroutine", bn: "পরীক্ষার রুটিন", en: "Exam Routine" },
-    { id: "photoresize", href: "/tools#photoresize", bn: "ছবি-স্বাক্ষর রিসাইজার", en: "Photo & Signature Resizer" }
+    { id: "photoresize", href: "/tools#photoresize", bn: "ছবি-স্বাক্ষর রিসাইজার", en: "Photo & Signature Resizer" },
+    { id: "buslive", href: "/tools#buslive", bn: "ক্যাম্পাস বাস লাইভ", en: "Campus Bus Live" }
   ];
 
   function mountToolTabs(hdr) {

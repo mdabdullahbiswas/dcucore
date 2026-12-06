@@ -620,7 +620,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <main class="tw">
 <div class="pv np">🔒 <b class="t">আপনার তথ্য শুধু আপনার ডিভাইসে থাকে।|Your data stays only on your device.</b> <span class="t">এখানে দেওয়া সব তথ্য, ছবি ও ফাইল আপনার ব্রাউজারেই প্রসেস ও সংরক্ষিত হয়; কোনো সার্ভারে পাঠানো হয় না, তাই কেউ চাইলেও তা দেখতে পারে না।|Everything you enter, including photos and files, is processed and saved in your browser only. Nothing is sent to a server, so nobody else can see it.</span></div>
 <div class="tabs" role="tablist">
-<button data-t="card" class="t">শেয়ার কার্ড|Share Card</button><button data-t="frame" class="t">প্রোফাইল ফ্রেম|Profile Frame</button><a class="cvst t" href="/cv">সিভি স্টুডিও|CV Studio</a><button data-t="routine" class="t">ক্লাস রুটিন|Class Routine</button><button data-t="cgpa" class="t">CGPA ক্যালকুলেটর|CGPA Calculator</button><button data-t="exam" class="t">পরীক্ষা প্ল্যানার|Exam Planner</button><a class="cvst t" href="/dcu-calendar">স্টুডেন্ট ক্যালেন্ডার|Student Calendar</a><button data-t="pdf" class="t">PDF টুলকিট|PDF Toolkit</button><button data-t="calc" class="t">সায়েন্টিফিক ক্যালকুলেটর|Scientific Calculator</button><button data-t="result" class="t">রেজাল্ট|Results</button><button data-t="bus" class="t">🚌 বাস ভাড়া ও রুট|🚌 Bus Fare &amp; Routes</button><button data-t="examroutine" class="t">📝 পরীক্ষার রুটিন|📝 Exam Routine</button><button data-t="photoresize" class="t">🖼️ ছবি-স্বাক্ষর রিসাইজার|🖼️ Photo &amp; Signature Resizer</button>
+<button data-t="card" class="t">শেয়ার কার্ড|Share Card</button><button data-t="frame" class="t">প্রোফাইল ফ্রেম|Profile Frame</button><a class="cvst t" href="/cv">সিভি স্টুডিও|CV Studio</a><button data-t="routine" class="t">ক্লাস রুটিন|Class Routine</button><button data-t="cgpa" class="t">CGPA ক্যালকুলেটর|CGPA Calculator</button><button data-t="exam" class="t">পরীক্ষা প্ল্যানার|Exam Planner</button><a class="cvst t" href="/dcu-calendar">স্টুডেন্ট ক্যালেন্ডার|Student Calendar</a><button data-t="pdf" class="t">PDF টুলকিট|PDF Toolkit</button><button data-t="calc" class="t">সায়েন্টিফিক ক্যালকুলেটর|Scientific Calculator</button><button data-t="result" class="t">রেজাল্ট|Results</button><button data-t="bus" class="t">🚌 বাস ভাড়া ও রুট|🚌 Bus Fare &amp; Routes</button><button data-t="examroutine" class="t">📝 পরীক্ষার রুটিন|📝 Exam Routine</button><button data-t="photoresize" class="t">🖼️ ছবি-স্বাক্ষর রিসাইজার|🖼️ Photo &amp; Signature Resizer</button><button data-t="buslive" class="t">🚌 ক্যাম্পাস বাস লাইভ|🚌 Campus Bus Live</button>
 </div>
 
 <!-- ============ শেয়ার কার্ড ============ -->
@@ -877,13 +877,15 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 </div></section>
 <section id="examroutine" class="sec-4"><div id="exrRoot"></div></section>
 <section id="photoresize" class="sec-6"><div id="prRoot"></div></section>
+<section id="buslive" class="sec-2"><div id="blRoot"></div></section>
 </main>
 <section id="faqBox" data-faq-page="tools"></section>
 <div id="ftr"></div>
 <script src="site.js"></script>
-<script src="bus.js"></script>
+<meta name="dcu-fb-key" content="AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0">
 <script src="exam-routine.js"></script>
 <script src="photo-resize.js"></script>
+<script src="bus-live.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=$L;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -923,7 +925,7 @@ function dragPan(el,cv,xs,ys,get){let st=null;
  ['pointerup','pointercancel'].forEach(ev=>el.addEventListener(ev,()=>st=null));
 }
 
-const TB=['card','frame','routine','cgpa','exam','pdf','calc','result','bus','examroutine','photoresize'];
+const TB=['card','frame','routine','cgpa','exam','pdf','calc','result','bus','examroutine','photoresize','buslive'];
 /* tab from the clean path /tools/<tab>; old #tab links are turned into that path */
 function curTab(){return location.hash.slice(1)}
 function keepTabVisible(){const bar=document.querySelector('.tabs'),a=bar&&bar.querySelector('.on');if(!a)return;const sr=bar.getBoundingClientRect(),ar=a.getBoundingClientRect();bar.scrollLeft+=(ar.left-sr.left)-(sr.width-ar.width)/2}
