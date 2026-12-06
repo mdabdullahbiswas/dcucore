@@ -708,25 +708,9 @@
         journeys.map(function (j, i) { return journeyCard(j, i, i === 0, !j.hasCampus && minFare !== null && j.fareLo === minFare && journeys.length > 1); }).join("");
     }
     if (window.DCUMetro) h += window.DCUMetro.suggest(BY[from], BY[to], tPeak, sf, journeys.length > 0);
-    var ds = direct(from, to).map(function (r) { return busFare(r, from, to); })
-      .sort(function (a, b) { return (b.campus - a.campus) || ((a.lo || 0) - (b.lo || 0)) || a.km - b.km; });
-    if (ds.length) {
-      var firstPub = ds.findIndex(function (b) { return !b.campus; });
-      h += '<h3 class="bus-h">' + L("কোন বাসে কত খরচ", "Cost per bus") + " (" + num(ds.length) + ")</h3>" +
-        ds.map(function (b, i) { return routeCard(b, i, i === firstPub && ds.length > 1); }).join("");
-    } else {
+    if (!journeys.length) {
       var oc = oneChange(from, to);
-      if (oc.length) {
-        h += '<h3 class="bus-h">' + L("সরাসরি বাস নেই — একবার বদলে যান", "No direct bus — change once") + "</h3>" +
-          oc.map(function (o, i) {
-            var fa = busFare(o.a, from, o.mid), fb = busFare(o.b, o.mid, to);
-            return '<div class="bus-route" style="animation-delay:' + (i * 70) + 'ms"><div class="bus-route-head"><div class="bus-route-name"><span class="bus-route-ic" aria-hidden="true">🚌</span>' + esc(lang() === "en" ? o.a[1] : o.a[0]) + " + " + esc(lang() === "en" ? o.b[1] : o.b[0]) + "</div>" +
-              '<div class="bus-route-fare"><b>৳' + num(fa.lo + fb.lo) + (fa.hi + fb.hi > fa.lo + fb.lo ? "–" + num(fa.hi + fb.hi) : "") + '</b><small>' + fareTxt(fa) + " + " + fareTxt(fb) + "</small></div></div>" +
-              '<div class="bus-path"><span class="bus-chip on">' + esc(name(BY[from])) + '</span><span class="bus-arr">→</span><span class="bus-chip">' + L("নামুন", "get off at") + ": " + esc(name(BY[o.mid])) + '</span><span class="bus-arr">→</span><span class="bus-chip on">🚌 ' + esc(lang() === "en" ? o.b[1] : o.b[0]) + "</span></div></div>";
-          }).join("");
-      } else {
-        h += '<p class="hint">' + L("এই রুটে সরাসরি বাসের তথ্য নেই। কাছের বড় স্টপ থেকে চেষ্টা করুন।", "No direct bus info for this route. Try a nearby major stop.") + "</p>";
-      }
+      if (!oc.length) h += '<p class="hint">' + L("এই রুটে বাসের তথ্য নেই। কাছের বড় স্টপ থেকে চেষ্টা করুন।", "No bus info for this route. Try a nearby major stop.") + "</p>";
     }
     h += '<p class="hint">' + L("ভাড়া আনুমানিক (BRTA হার)। ওঠার আগে যাচাই করুন।", "Fare is estimated (BRTA rate). Confirm before boarding.") + "</p>";
     box.innerHTML = h;
