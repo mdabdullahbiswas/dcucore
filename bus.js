@@ -302,7 +302,6 @@
     ["মিরপুর মেট্রো", "Mirpur Metro", ["mirpur1", "mirpur10", "agargaon", "farmgate", "shahbagh", "newmarket", "azimpur"]],
     ["মিরপুর সুপার লিংক", "Mirpur Super Link", ["mirpur10", "agargaon", "shyamoli", "asadgate", "dhanmondi32", "newmarket", "azimpur"]],
     ["ঢাকা চাকা এসি", "Dhaka Chaka AC", ["tongi", "abdullahpur", "uttara", "airport", "kuril", "badda", "rampura", "malibagh", "motijheel", "gulistan", "azimpur"], { ac: 1 }],
-    ["গুলশান চাকা এসি", "Gulshan Chaka AC", ["mirpur10", "agargaon", "mohakhali", "gulshan1", "badda", "rampura", "khilgaon", "demra"], { ac: 1 }],
     ["হিমালয়", "Himaloy", ["kanchpur", "jatrabari", "sayedabad", "motijheel", "malibagh", "rampura", "badda", "kuril", "airport", "uttara"]],
     ["মেঘালয়", "Meghaloy", ["kanchpur", "jatrabari", "gulistan", "shahbagh", "farmgate", "agargaon", "mirpur10"]],
     ["দোয়েল", "Doel", ["kanchpur", "jatrabari", "sayedabad", "motijheel", "malibagh", "rampura", "badda", "kuril", "airport", "uttara"]],
