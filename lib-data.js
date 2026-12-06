@@ -87,6 +87,9 @@
     { id: "midterm",    bn: "মিডটার্ম",       en: "Midterm" },
     { id: "final",      bn: "ফাইনাল",        en: "Final" },
     { id: "assignment", bn: "অ্যাসাইনমেন্ট",  en: "Assignment" },
+    { id: "incourse1",  bn: "১ম ইনকোর্স",    en: "1st Incourse" },
+    { id: "incourse2",  bn: "২য় ইনকোর্স",    en: "2nd Incourse" },
+    { id: "model-test", bn: "মডেল টেস্ট",    en: "Model Test" },
     { id: "other",      bn: "অন্যান্য",       en: "Other" }
   ];
 
