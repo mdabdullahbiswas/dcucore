@@ -738,7 +738,7 @@
       '<div class="bus-actions">' +
       '<button type="button" class="bus-act' + (isFav ? " on" : "") + '" id="busFavBtn">' + (isFav ? "★ " + L("ফেভারিটে আছে", "Saved as favourite") : "☆ " + L("ফেভারিট সেভ করুন", "Save favourite")) + "</button>" +
       '<button type="button" class="bus-act gold" id="busShareBtn">📤 ' + L("শেয়ার / কপি করুন", "Share / copy") + "</button></div>";
-          '<div class="bus-map"><iframe title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?saddr=' + encodeURIComponent(BY[from][2] + ", Dhaka") + "&daddr=" + encodeURIComponent(BY[to][2] + ", Dhaka") + '&output=embed"></iframe>'
+    h += '<div class="bus-map"><iframe title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?saddr=' + encodeURIComponent(BY[from][2] + ", Dhaka") + "&daddr=" + encodeURIComponent(BY[to][2] + ", Dhaka") + '&output=embed"></iframe>'
       + '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(BY[from][2] + ", Dhaka") + "&destination=" + encodeURIComponent(BY[to][2] + ", Dhaka") + '&travelmode=transit">' + L("Google Maps-এ পুরো রুট দেখুন", "Open full route in Google Maps") + " ↗</a></div>";
     var journeys = planJourneys(from, to);
     if (journeys.length) {
