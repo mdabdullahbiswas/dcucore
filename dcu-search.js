@@ -106,8 +106,7 @@
     "/tools#result": "result portal marks রেজাল্ট ফলাফল",
     "/tools#bus": "bus fare route transport ভাড়া বাস রুট যাতায়াত",
     "/tools#examroutine": "exam routine schedule date পরীক্ষা রুটিন তারিখ আজ পরীক্ষা",
-    "/tools#photoresize": "photo signature resize 300x300 300x80 ছবি স্বাক্ষর রিসাইজ ফর্ম",
-    "/tools#buslive": "campus bus live location track ক্যাম্পাস বাস লাইভ কোথায়"
+    "/tools#photoresize": "photo signature resize 300x300 300x80 ছবি স্বাক্ষর রিসাইজ ফর্ম"
   };
   var COVER_EXTRA = {
     assignment: "এসাইনমেন্ট assignment homework",

@@ -158,7 +158,23 @@ function render(){
   document.getElementById("blReport").onclick=reportStop;
   root.querySelectorAll("[data-confirm]").forEach(function(b){b.onclick=function(){confirmReport(b.getAttribute("data-confirm"),+b.getAttribute("data-cur"));};});
 }
-document.addEventListener("DOMContentLoaded",function(){render();load();setInterval(load,20000);});
+function setMode(live){
+  var bl=document.getElementById("blRoot"),fp=document.getElementById("busFarePanel");
+  var blBtn=document.getElementById("busModeLive"),bfBtn=document.getElementById("busModeFare");
+  if(bl)bl.hidden=!live; if(fp)fp.hidden=live;
+  if(blBtn)blBtn.classList.toggle("on",live);
+  if(bfBtn)bfBtn.classList.toggle("on",!live);
+  try{localStorage.setItem("dcucore-bus-mode",live?"live":"fare");}catch(e){}
+}
+function initMode(){
+  var blBtn=document.getElementById("busModeLive"),bfBtn=document.getElementById("busModeFare");
+  if(blBtn)blBtn.onclick=function(){setMode(true);};
+  if(bfBtn)bfBtn.onclick=function(){setMode(false);};
+  if(location.hash==="#buslive"){location.hash="bus";setMode(true);return;}
+  var saved="fare";try{saved=localStorage.getItem("dcucore-bus-mode")||"fare";}catch(e){}
+  setMode(saved==="live");
+}
+document.addEventListener("DOMContentLoaded",function(){render();load();initMode();setInterval(load,20000);});
 new MutationObserver(function(){render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
-if(document.readyState!=="loading"){render();load();setInterval(load,20000);}
+if(document.readyState!=="loading"){render();load();initMode();setInterval(load,20000);}
 })();
