@@ -161,7 +161,7 @@ function render(){
 function setMode(mode){
   var bl=document.getElementById("blRoot"),fp=document.getElementById("busFarePanel"),mt=document.getElementById("metroRoot");
   var blBtn=document.getElementById("busModeLive"),bfBtn=document.getElementById("busModeFare"),mtBtn=document.getElementById("busModeMetro");
-  if(bl)bl.hidden=mode!=="live"; if(fp)fp.hidden=mode!=="fare"; if(mt)mt.hidden=mode!=="metro";
+  var camp=document.getElementById("busCampus"); if(camp)camp.hidden=mode!=="live"; if(bl)bl.hidden=mode!=="live"; if(fp)fp.hidden=mode!=="fare"; if(mt)mt.hidden=mode!=="metro";
   if(blBtn)blBtn.classList.toggle("on",mode==="live");
   if(bfBtn)bfBtn.classList.toggle("on",mode==="fare");
   if(mtBtn)mtBtn.classList.toggle("on",mode==="metro");
