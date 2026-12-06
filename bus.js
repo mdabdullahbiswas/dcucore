@@ -728,8 +728,7 @@
         h += '<p class="hint">' + L("এই রুটে সরাসরি বাসের তথ্য নেই। কাছের বড় স্টপ থেকে চেষ্টা করুন।", "No direct bus info for this route. Try a nearby major stop.") + "</p>";
       }
     }
-    h += '<p class="hint">' + L("ভাড়া BRTA হার (৳২.৭০/কিমি, সর্বনিম্ন ৳১০) অনুযায়ী আনুমানিক। শিক্ষার্থী হাফ ভাড়া আইডি কার্ডসহ সকাল ৭টা–রাত ৮টা (কর্মদিবসে)। রুট গাইড হিসেবে দেওয়া, বাসে ওঠার আগে যাচাই করে নিন।",
-      "Fare is estimated at the BRTA rate (Tk 2.70/km, minimum Tk 10). Student half fare with ID, 7am–8pm on working days. Routes are a guide — please confirm before boarding.") + "</p>";
+    h += '<p class="hint">' + L("ভাড়া আনুমানিক (BRTA হার)। ওঠার আগে যাচাই করুন।", "Fare is estimated (BRTA rate). Confirm before boarding.") + "</p>";
     box.innerHTML = h;
     box.querySelectorAll("[data-fullroute]").forEach(function (btn) { btn.addEventListener("click", function () { openFullRoute(+btn.getAttribute("data-fullroute"), btn.getAttribute("data-fr-from"), btn.getAttribute("data-fr-to")); }); });
     var fb = $("busFavBtn"), sb = $("busShareBtn");
