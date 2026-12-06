@@ -610,7 +610,6 @@
     "PPB City (ex Bikash/Prajapati)": "https://images.ajkerpatrika.com/original_images/d3ca3b9d89e6db400ffa4a5853c876da-6159875d8a477.jpg",
     "Victor Paribahan": "https://www.dhakatoday24.com/uploads/2024/10/online/photos/victor-bus-edited-6713912a67e09.jpg",
     "Shikhor": "https://cdn.steemitimages.com/DQmQs2VJqMEB6zXgvv4P98p6pFxyfBbfox43rGjM8mRgYjo/1000049448.jpg",
-    "Alif": "https://cdn.read.cash/images/1/d/d/imgd128e13de80982af-640.webp",
     "Himachal": "https://satkahonbd.com/wp-content/uploads/2026/10/Screenshot-2026-10-22-151943.png",
     "Green Anabil": "https://stock.pasgab.com/api/media/stock/d6325463-6c21-5c55-a35f-51e3011da734?variant=thumbnail",
     "Balaka": "https://bn.dailynewnation.com/wp-content/uploads/previewlayer-images/1785248873161147.jpg",
