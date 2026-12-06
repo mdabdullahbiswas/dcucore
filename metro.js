@@ -26,6 +26,34 @@ var FARE=[
  [90,90,80,70,70,60,50,50,40,40,30,20,20,20,0,20],
  [100,90,90,80,70,60,60,50,50,40,30,30,20,20,20,0]
 ];
+var COORD=[[23.872,90.365],[23.860,90.370],[23.851,90.376],[23.8223,90.3654],[23.816,90.368],[23.8069,90.3687],[23.797,90.372],[23.788,90.377],[23.777,90.381],[23.765,90.387],[23.7561,90.3872],[23.7515,90.3935],[23.7389,90.3958],[23.733,90.398],[23.729,90.407],[23.7330,90.4172]];
+function hav(a,b,c,d){var R=6371,p=Math.PI/180;var x=Math.sin((c-a)*p/2),y=Math.sin((d-b)*p/2);var h=x*x+Math.cos(a*p)*Math.cos(c*p)*y*y;return 2*R*Math.asin(Math.sqrt(h));}
+function nearest(lat,lng){var best=-1,bd=1e9;COORD.forEach(function(c,i){var d=hav(lat,lng,c[0],c[1]);if(d<bd){bd=d;best=i;}});return{i:best,km:bd};}
+window.DCUMetro={suggest:function(fromStop,toStop,busPeakMin,studentFare,hasBus){
+  if(!fromStop||!toStop)return "";
+  var a=nearest(fromStop[3],fromStop[4]),b=nearest(toStop[3],toStop[4]);
+  if(a.i===b.i||a.km>1.2||b.km>1.2)return "";
+  var fare=FARE[a.i][b.i],stops=Math.abs(b.i-a.i);
+  var walkMin=(a.km+b.km)/5*60;
+  var total=Math.round(stops*2.27+walkMin+5);
+  var faster=total<busPeakMin*0.85, cheaper=fare<=studentFare;
+  if(hasBus&&!faster&&!cheaper)return "";
+  var reasons=[];
+  if(faster)reasons.push(L("দ্রুত","Faster"));
+  if(cheaper)reasons.push(L("খরচ কম","Cheaper"));
+  if(!hasBus)reasons.push(L("বাসের ভালো উপায় নেই","No good bus option"));
+  if(!reasons.length)reasons.push(L("সহজ","Easier"));
+  function nm(i){return lang()==="en"?ST[i][1]:ST[i][0];}
+  return '<div class="bus-walk" style="background:linear-gradient(120deg,#052e16,#14532d);color:#ecfdf5;border:0">'
+    +'<div class="bus-walk-ic" aria-hidden="true">🚇</div><div class="bus-walk-tx">'
+    +'<b>'+L("মেট্রোরেল সাজেশন","Metro suggestion")+" · "+reasons.join(" · ")+"</b>"
+    +"<span>"+esc2(nm(a.i))+" → "+esc2(nm(b.i))+" · "+L("ভাড়া","Fare")+" ৳"+num(fare)
+    +" ("+L("কার্ডে","card")+" ৳"+num(Math.round(fare*0.9))+") · "+num(stops)+" "+L("স্টেশন","stations")
+    +" · "+L("সব মিলিয়ে প্রায়","about")+" "+num(total)+" "+L("মিনিট","min")+"</span>"
+    +"<small>"+L("স্টেশন পর্যন্ত হাঁটা: ","Walk to station: ")+num(Math.round(a.km*1000))+"m + "+num(Math.round(b.km*1000))+"m · "
+    +L("শুক্রবার বিকেল ৩টার আগে ট্রেন নেই।","No trains before 3pm on Friday.")+"</small></div></div>";
+}};
+function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function lang(){return document.documentElement.getAttribute("data-lang")==="en"?"en":"bn";}
 function L(bn,en){return lang()==="en"?en:bn;}
 function num(n){return lang()==="en"?String(n):String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];});}

@@ -705,6 +705,7 @@
       h += '<h3 class="bus-h">🧭 ' + L("সেরা রুট (হাঁটা + বাস)", "Best routes (walk + bus)") + "</h3>" +
         journeys.map(function (j, i) { return journeyCard(j, i, i === 0, !j.hasCampus && minFare !== null && j.fareLo === minFare && journeys.length > 1); }).join("");
     }
+    if (window.DCUMetro) h += window.DCUMetro.suggest(BY[from], BY[to], tPeak, sf, journeys.length > 0);
     var ds = direct(from, to).map(function (r) { return busFare(r, from, to); })
       .sort(function (a, b) { return (b.campus - a.campus) || ((a.lo || 0) - (b.lo || 0)) || a.km - b.km; });
     if (ds.length) {
