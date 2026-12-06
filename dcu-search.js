@@ -104,7 +104,8 @@
     "/tools#pdf": "pdf image merge convert jpg png পিডিএফ ছবি",
     "/tools#calc": "scientific calculator math sin cos log ক্যালকুলেটর গণিত",
     "/tools#result": "result portal marks রেজাল্ট ফলাফল",
-    "/tools#bus": "bus fare route transport ভাড়া বাস রুট যাতায়াত"
+    "/tools#bus": "bus fare route transport ভাড়া বাস রুট যাতায়াত",
+    "/tools#examroutine": "exam routine schedule date পরীক্ষা রুটিন তারিখ আজ পরীক্ষা"
   };
   var COVER_EXTRA = {
     assignment: "এসাইনমেন্ট assignment homework",

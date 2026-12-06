@@ -63,7 +63,8 @@
     { href: "/tools#pdf", bn: "PDF টুলকিট", en: "PDF Toolkit" },
     { href: "/tools#calc", bn: "সায়েন্টিফিক ক্যালকুলেটর", en: "Scientific Calculator" },
     { href: "/tools#result", bn: "রেজাল্ট", en: "Results Portal" },
-    { href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" }
+    { href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" },
+    { href: "/tools#examroutine", bn: "পরীক্ষার রুটিন", en: "Exam Routine" }
   ];
 
   /* tools mega menu: groups + per-tool icon / one-line description.  nw:true shows a small NEW badge */
@@ -93,6 +94,8 @@
       ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>' },
     "/tools#bus": { g: "util", nw: true, d: ["কোথা থেকে কোথায় কত ভাড়া, কোন বাস চলে", "Fares and which bus to take"],
       ic: '<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 21l1.5-4M17 21l-1.5-4"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>' },
+    "/tools#examroutine": { g: "util", nw: true, d: ["আজ কার কার পরীক্ষা, অফিসিয়াল রুটিন", "Official exam routines, who has exams today"],
+      ic: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h4M8 17h7"/>' },
     "/tools#result": { g: "util", nw: false, d: ["ঢাবি অধিভুক্ত ৭ কলেজের ফল", "Results of 7 DU-affiliated colleges"],
       ic: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/>' }
   };
@@ -602,7 +605,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     { id: "pdf", href: "/tools#pdf", bn: "PDF টুলকিট", en: "PDF Toolkit" },
     { id: "calc", href: "/tools#calc", bn: "সায়েন্টিফিক ক্যালকুলেটর", en: "Scientific Calculator" },
     { id: "result", href: "/tools#result", bn: "রেজাল্ট", en: "Results" },
-    { id: "bus", href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" }
+    { id: "bus", href: "/tools#bus", bn: "বাস ভাড়া ও রুট", en: "Bus Fare & Routes" },
+    { id: "examroutine", href: "/tools#examroutine", bn: "পরীক্ষার রুটিন", en: "Exam Routine" }
   ];
 
   function mountToolTabs(hdr) {
