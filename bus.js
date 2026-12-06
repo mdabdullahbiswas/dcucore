@@ -462,7 +462,13 @@
       });
       if (route === -1) {
         /* বাসে ওঠা: অপেক্ষা ৫ মিনিট + বদলি হলে বাড়তি ৩ মিনিট */
+        var COLLEGE_STOP = { "সরকারি বাঙলা কলেজ": "banglacollege", "সরকারি তিতুমীর কলেজ": "titumircollege", "কবি নজরুল কলেজ": "kabinazrul", "শহীদ সোহরাওয়ার্দী কলেজ": "suhrawardy", "ইডেন মহিলা কলেজ": "edencollege", "ঢাকা কলেজ": "dhakacollege", "বেগম বদরুন্নেসা কলেজ": "badrunnesa" };
         if (rides < 3) ROUTE_AT[stop].forEach(function (rp) {
+          var rr = ROUTES[rp[0]];
+          if (rr[3] && rr[3].campus) {
+            var cs = COLLEGE_STOP[rr[3].college[0]];
+            if (cs && from !== cs && to !== cs) return;
+          }
           var pen = (penalty && penalty[rp[0]]) || 0;
           push(key(stop, rp[0], rides + 1), t + 5 + (rides ? 5 : 0) + pen, k,
             { type: "board", route: rp[0], at: stop });
