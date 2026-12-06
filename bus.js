@@ -858,6 +858,48 @@
       }).join("") + "</div>";
   }
 
+
+  function nearestStop(lat, lng) {
+    var best = null, bd = 1e9;
+    STOPS.forEach(function (s) { var d = distKm({ 3: lat, 4: lng }, s); if (d < bd) { bd = d; best = s; } });
+    return { stop: best, km: bd };
+  }
+  function locMsg(t) { var m = $("busLocMsg"); if (m) m.textContent = t; }
+  function initLocSearch() {
+    var dl = $("busSearchList");
+    if (dl) dl.innerHTML = STOPS.map(function (s) { return '<option value="' + esc(s[1]) + '"></option><option value="' + esc(s[2]) + '"></option>'; }).join("");
+    var my = $("busMyLoc");
+    if (my) my.addEventListener("click", function () {
+      if (!navigator.geolocation) { locMsg(L("এই ডিভাইসে লোকেশন নেই।", "No location on this device.")); return; }
+      locMsg(L("লোকেশন খুঁজছি…", "Finding your location…"));
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var n = nearestStop(pos.coords.latitude, pos.coords.longitude);
+        $("busFrom").value = n.stop[0]; render(true);
+        locMsg(L("আপনার কাছের স্টপ: ", "Your nearest stop: ") + name(n.stop) + " (" + num(Math.round(n.km * 1000)) + "m)");
+      }, function () { locMsg(L("লোকেশন অনুমতি দেওয়া হয়নি।", "Location permission denied.")); }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+    function doSearch() {
+      var q = ($("busSearch").value || "").trim();
+      if (!q) return;
+      var hit = STOPS.find(function (s) { return s[1] === q || s[2].toLowerCase() === q.toLowerCase(); })
+        || STOPS.find(function (s) { return s[1].indexOf(q) >= 0 || s[2].toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+      if (hit) { $("busTo").value = hit[0]; render(true); locMsg(L("গন্তব্য: ", "Destination: ") + name(hit)); return; }
+      locMsg(L("খুঁজছি…", "Searching…"));
+      fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=bd&q=" + encodeURIComponent(q + ", Dhaka"))
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j.length) { locMsg(L("পাওয়া যায়নি, অন্য নামে খুঁজুন।", "Not found, try another name.")); return; }
+          var n = nearestStop(+j[0].lat, +j[0].lon);
+          $("busTo").value = n.stop[0]; render(true);
+          locMsg(L("গন্তব্যের কাছের স্টপ: ", "Nearest stop to destination: ") + name(n.stop) + " (" + num(Math.round(n.km * 1000)) + "m)");
+        })
+        .catch(function () { locMsg(L("খোঁজা যায়নি, আবার চেষ্টা করুন।", "Search failed, try again.")); });
+    }
+    var sb = $("busSearchBtn");
+    if (sb) sb.addEventListener("click", doSearch);
+    var si = $("busSearch");
+    if (si) si.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
+  }
   function init() {
     if (!$("busFrom")) return;
     fillSelects();
@@ -874,7 +916,7 @@
     });
     bindSaved("busFavs", "dcucore-bus-fav");
     bindSaved("busRecent", "dcucore-bus-recent");
-    renderSaved(); renderCampus();
+    renderSaved(); renderCampus(); initLocSearch();
     new MutationObserver(function () { fillSelects(); renderSaved(); renderCampus(); render(); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
     render();
