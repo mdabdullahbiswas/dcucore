@@ -849,12 +849,13 @@
   ];
   function renderCampus() {
     var el = $("busCampus"); if (!el) return;
-    el.innerHTML = '<h3 class="bus-campus-h">🏫 ' + L("ক্যাম্পাস বাস (৭ কলেজ)", "Campus buses (7 colleges)") + "</h3>" +
-      '<p class="hint">' + L("কলেজের নিজস্ব বাসের তথ্য — নোটিশ অনুযায়ী বদলাতে পারে, যাওয়ার আগে কলেজ অফিস/নোটিশ থেকে যাচাই করে নিন।", "College-owned bus info — may change by notice; verify from college office/notices before travelling.") + "</p>" +
+    el.innerHTML = '<h3 class="bus-campus-h">🏫 ' + L("ক্যাম্পাস বাস", "Campus buses") + "</h3>" +
       '<div class="bus-campus-grid">' + CAMPUS.map(function (c) {
-        return '<div class="bus-campus-card"><h4>' + esc(lang() === "en" ? c[1] : c[0]) + "</h4><ul>" +
-          c[2].map(function (x) { return "<li>" + esc(lang() === "en" ? x[1] : x[0]) + "</li>"; }).join("") + "</ul></div>";
-      }).join("") + "</div>";
+        return '<details class="bus-campus-card"><summary>🎓 ' + esc(lang() === "en" ? c[1] : c[0]) +
+          ' <span class="bus-campus-more">' + L("বিস্তারিত", "Details") + ' ▾</span></summary><ul>' +
+          c[2].map(function (x) { return "<li>" + esc(lang() === "en" ? x[1] : x[0]) + "</li>"; }).join("") + "</ul></details>";
+      }).join("") + "</div>" +
+      '<p class="hint">' + L("সময় বদলাতে পারে — কলেজ নোটিশ দেখুন।", "Times may change — check college notices.") + "</p>";
   }
 
 
