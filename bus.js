@@ -384,7 +384,7 @@
   function isCampus(r) { return !!(r[3] && r[3].campus); }
   function campusCollege(r) { return r[3] && r[3].college ? (lang() === "en" ? r[3].college[1] : r[3].college[0]) : ""; }
   function campusSched(r) { return r[3] && r[3].sched ? (lang() === "en" ? r[3].sched[1] : r[3].sched[0]) : ""; }
-  function campusFareTxt() { return L("🏫 ক্যাম্পাস বাস — ভাড়া/পাস কলেজ থেকে যাচাই করুন", "🏫 Campus bus — verify fare/pass from college"); }
+  function campusFareTxt() { return L("🏫 ক্যাম্পাস বাস", "🏫 Campus bus"); }
   function busFare(r, from, to) {
     var i = r[2].indexOf(from), j = r[2].indexOf(to);
     var seg = i < j ? r[2].slice(i, j + 1) : r[2].slice(j, i + 1).reverse();
@@ -546,7 +546,7 @@
       var r = ROUTES[l.route], b = l.fare;
       return '<div class="bus-step bus"><span class="bus-step-ic">' + (b.campus ? "🏫" : b.ac ? "❄️" : "🚌") + '</span><div><b>' +
         esc(lang() === "en" ? r[1] : r[0]) + "</b> " +
-        (b.campus ? '<span class="bus-type campus">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + " · " + esc(campusCollege(r)) + "</span> <span>" + fareTxt(b) + "</span>"
+        (b.campus ? '<span class="bus-type campus">🏫 ' + L("ক্যাম্পাস বাস", "Campus bus") + " · " + esc(campusCollege(r)) + "</span>"
                   : "<span>" + fareTxt(b) + (b.ac ? "" : " · 🎓 ৳" + num(b.stu)) + "</span>") +
         "<small>" + esc(name(BY[l.from])) + " → " + esc(name(BY[l.to])) + " · " +
         num(l.stops) + " " + L("স্টপ", "stops") + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + "</small>" +
