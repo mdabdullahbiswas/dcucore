@@ -1101,3 +1101,20 @@ body #hdr.is-scrolled .dl-brand-txt small { max-height: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .dl-ind.dl-ind-on { transition: opacity 0.15s ease; }
 }
+
+/* compact footer: same links/social/copyright, less height */
+.dl-foot{margin-top:32px;}
+.dl-foot-in{padding:24px 22px 16px;gap:24px;}
+.dl-foot-brand{gap:10px;}
+.dl-foot-brand img{width:36px;height:36px;}
+.dl-foot-brand b{font-size:1.05rem;}
+.dl-foot-brand p{margin-top:2px;font-size:0.8rem;line-height:1.5;}
+.dl-badges{gap:5px;margin-top:8px;}
+.dl-bdg{padding:3px 9px 3px 5px;font-size:0.72rem;}
+.dl-bdg::before{width:13px;height:13px;}
+.dl-foot-col h4{margin-bottom:8px;font-size:0.66rem;}
+.dl-foot-col a{padding:2px 0;font-size:0.84rem;line-height:1.45;}
+.dl-foot a[aria-label="Facebook"],.dl-foot a[aria-label="YouTube"]{width:28px !important;height:28px !important;}
+.dl-foot a[aria-label="Facebook"] svg,.dl-foot a[aria-label="YouTube"] svg{width:14px;height:14px;}
+.dl-foot-bar{padding:9px 22px 11px;gap:4px 14px;font-size:0.74rem;}
+@media(max-width:760px){.dl-foot{margin-top:24px;}.dl-foot-in{padding:18px 16px 12px;gap:16px;}.dl-foot-col h4{margin-bottom:6px;}.dl-foot-col a{padding:2px 0;font-size:0.82rem;}.dl-foot-bar{padding:8px 16px 10px;}}
