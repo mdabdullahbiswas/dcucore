@@ -399,28 +399,6 @@ body.dark .bus-full-btn{color:#ddd6fe}
 <link rel="manifest" href="manifest.json">
 
 <style>
-/* কলেজ কার্ড: Premium Color System — সেক্টর ২ (Emerald), সাদা কার্ড, accent স্ট্রিপ */
-.cx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px;perspective:1000px}
-.cx-card{position:relative;padding:20px 20px 18px;border-radius:18px;overflow:hidden;background:var(--surface,#fff);color:var(--ink,#0F172A);border:1px solid var(--border,#E2E8F0);box-shadow:0 12px 30px rgba(15,23,42,.07);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--ty,14px),0);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .7s,box-shadow .5s,border-color .4s}
-.cx-card.cx-in{opacity:1;--ty:0px}
-.cx-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent-grad,linear-gradient(135deg,#34D399,#059669));pointer-events:none}
-.cx-card::after{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),var(--accent-soft,#D1FAE5),transparent 65%);opacity:0;transition:opacity .4s;pointer-events:none}
-.cx-card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,-4px,0);box-shadow:0 22px 44px -14px rgba(15,23,42,.16);border-color:var(--accent,#059669)}
-.cx-card:hover::after{opacity:.55}
-.cx-top{display:flex;justify-content:space-between;align-items:center}
-.cx-no{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:15px;font-weight:800;color:#fff;background:var(--accent-grad,linear-gradient(135deg,#34D399,#059669));box-shadow:0 8px 18px -8px var(--accent,#059669);font-variant-numeric:tabular-nums}
-.cx-pin{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft,#D1FAE5)}
-.cx-pin svg{width:18px;height:18px;fill:none;stroke:var(--accent-deep,#065F46);stroke-width:2}
-.cx-card .cx-bn{margin:16px 0 4px;font-size:16px;line-height:1.4;color:var(--ink,#0F172A);font-weight:800}
-.cx-en{margin:0;font-size:12px;line-height:1.45;color:var(--ink-2,#475569)}
-.cx-map{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:800;text-decoration:none;color:#0B1F3A;background:var(--brand-grad,linear-gradient(135deg,#E8C46C 0%,#D4AF37 45%,#B98A2C 100%));box-shadow:0 10px 22px -12px rgba(212,175,55,.9);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.cx-map::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:cxShimmer 3.2s ease-in-out infinite;pointer-events:none}
-.cx-map i{font-style:normal;transition:transform .3s}
-.cx-map:hover{transform:translateY(-2px);box-shadow:0 16px 28px -12px rgba(212,175,55,1)}
-.cx-map:hover i{transform:translate(2px,-2px)}
-.cx-map:active{transform:scale(.97)}
-@keyframes cxShimmer{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-@media (prefers-reduced-motion:reduce){.cx-card,.cx-map,.cx-map::after{animation:none!important;transition:none!important;opacity:1;transform:none}.cx-card{opacity:1}}
 .need{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;font-size:14px;line-height:1.6}
 .need li::marker{color:#B8862B;font-weight:800}
 @media (max-width:520px){.clg{grid-template-columns:1fr}}
@@ -806,48 +784,6 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div class="pv" style="margin-top:12px"><span class="t">রেজাল্ট সরাসরি ইউনিভার্সিটির পোর্টাল থেকে আসে। এই সাইট রেজাল্ট সংরক্ষণ বা পরিবর্তন করে না।|Results come directly from the university portal. This site does not store or alter results.</span></div>
 <p class="hint t" style="margin-top:14px">নিচে পোর্টালটি সরাসরি দেখানো হলো। ফর্ম না এলে উপরের বাটনে চেপে নতুন ট্যাবে খুলুন।|The portal is shown directly below. If the form does not appear, open it in a new tab with the button above.</p>
 <iframe id="rf" data-src="https://resapi.eco.du.ac.bd/" title="রেজাল্ট পোর্টাল|Result Portal" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:640px;border:1px solid rgba(0,0,0,.12);border-radius:14px;margin-top:8px;background:#fff"></iframe></div>
-<div class="bx cx-wrap sec-2">
-  <h2 class="t">ঢাকা সেন্ট্রাল ইউনিভার্সিটির সাতটি কলেজ|The Seven Colleges of Dhaka Central University</h2>
-  <p class="hint t">কার্ডে চাপ দিয়ে কলেজের অবস্থান মানচিত্রে দেখুন।|Tap a card to see the college on the map.</p>
-  
-  <div class="cx-grid" id="cxGrid">
-<article class="cx-card" data-s="ঢাকা কলেজ Dhaka College">
-  <div class="cx-top"><span class="cx-no">01</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">ঢাকা কলেজ|Dhaka College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Dhaka+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="ইডেন মহিলা কলেজ Eden Mohila College">
-  <div class="cx-top"><span class="cx-no">02</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">ইডেন মহিলা কলেজ|Eden Mohila College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Eden+Mohila+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="বেগম বদরুন্নেসা সরকারি মহিলা কলেজ Begum Badrunnesa Govt. Girls College">
-  <div class="cx-top"><span class="cx-no">03</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">বেগম বদরুন্নেসা সরকারি মহিলা কলেজ|Begum Badrunnesa Govt. Girls College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Begum+Badrunnesa+Govt.+Girls+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="কবি নজরুল সরকারি কলেজ Kabi Nazrul Govt. College">
-  <div class="cx-top"><span class="cx-no">04</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">কবি নজরুল সরকারি কলেজ|Kabi Nazrul Govt. College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Kabi+Nazrul+Govt.+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="শহীদ সোহরাওয়ার্দী সরকারি কলেজ Government Shaheed Suhrawardy College">
-  <div class="cx-top"><span class="cx-no">05</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">শহীদ সোহরাওয়ার্দী সরকারি কলেজ|Government Shaheed Suhrawardy College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Government+Shaheed+Suhrawardy+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="সরকারি বাংলা কলেজ Govt. Bangla College">
-  <div class="cx-top"><span class="cx-no">06</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">সরকারি বাঙলা কলেজ|Govt. Bangla College</h3>
-  <a class="cx-map" href="https://maps.app.goo.gl/YVKgxJoU1DMaqyuMA" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-<article class="cx-card" data-s="সরকারি তিতুমীর কলেজ Govt. Titumir College">
-  <div class="cx-top"><span class="cx-no">07</span><span class="cx-pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span></div>
-  <h3 class="cx-bn t">সরকারি তিতুমীর কলেজ|Govt. Titumir College</h3>
-  <a class="cx-map" href="https://www.google.com/maps/search/?api=1&amp;query=Govt.+Titumir+College+Dhaka" target="_blank" rel="noopener noreferrer"><span class="t">অবস্থান দেখুন|View location</span><i aria-hidden="true">↗</i></a>
-</article>
-  </div>
-  
 </div></section>
 <!-- ============ বাস ভাড়া ও রুট ============ -->
 <section id="bus" class="sec-2"><div class="bx bus-bx">
@@ -1423,30 +1359,7 @@ window.onLang=()=>{$$('textarea[data-p]').forEach(e=>e.placeholder=L(e.dataset.p
 window.onLang();tdraw();
 </script>
 <script src="premium.js"></script>
-<script>
-/* College cards: spotlight + tilt on hover, staggered reveal. */
-(function(){
-  var grid=document.getElementById('cxGrid'); if(!grid) return;
-  var cards=[].slice.call(grid.querySelectorAll('.cx-card'));
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce && window.IntersectionObserver){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ var i=cards.indexOf(e.target); e.target.style.transitionDelay=(i%4)*90+'ms'; e.target.classList.add('cx-in'); io.unobserve(e.target);} });
-    },{threshold:.15});
-    cards.forEach(function(c){ io.observe(c); });
-  } else { cards.forEach(function(c){ c.classList.add('cx-in'); }); }
-  if(!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    cards.forEach(function(c){
-      c.addEventListener('pointermove',function(e){
-        var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-        c.style.setProperty('--mx',(x*100).toFixed(1)+'%'); c.style.setProperty('--my',(y*100).toFixed(1)+'%');
-        c.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg'); c.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg');
-      });
-      c.addEventListener('pointerleave',function(){ c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); });
-    });
-  }
-})();
-</script>
+
 <script src="faq-data.js"></script>
 <script src="faq-widget.js"></script>
 </body>
