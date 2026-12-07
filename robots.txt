@@ -7,5 +7,6 @@ Disallow: /library-admin
 Disallow: /jobs-admin
 Disallow: /support-admin
 Disallow: /visitors-admin
+Disallow: /jobs-my
 
 Sitemap: https://dcucore.vercel.app/sitemap.xml
