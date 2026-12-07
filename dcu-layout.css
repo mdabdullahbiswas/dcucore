@@ -1124,9 +1124,10 @@ body #hdr.is-scrolled .dl-brand-txt small { max-height: 0; opacity: 0; }
 .dl-badges .dl-bdg::before{width:13px;height:13px;}
 @media(max-width:760px){.dl-foot h4{margin-bottom:6px;}.dl-foot-in>div>a,.dl-foot-in>div>div>a{padding:2px 0;font-size:0.82rem;}}
 
-/* dropdown top border flush with the header yellow bottom line, at page top and scrolled */
+@media (min-width: 961px) { /* dropdown top border flush with the header yellow bottom line, at page top and scrolled */
 body #hdr { anchor-name: --dl-hdr; }
 body #hdr .dl-nav { align-self: stretch; }
 body #hdr .dl-dd { align-self: stretch; display: flex; align-items: center; }
 body #hdr .dl-menu { top: calc(100% + 11px); top: anchor(--dl-hdr bottom, calc(100% + 11px)); }
 body #hdr.is-scrolled .dl-menu { top: calc(100% + 6px); top: anchor(--dl-hdr bottom, calc(100% + 6px)); }
+}
