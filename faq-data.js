@@ -332,7 +332,7 @@
       link: { href: "/about", bn: "আমাদের সম্পর্কে", en: "About" } }
   ];
 
-  w.DCU_FAQ = {
+  items.push({id:"all-tools",cat:"start",pages:[],top:false,q:{bn:"সব টুল কোথায় পাবো?",en:"Where can I find all the tools?"},a:{bn:"হোমপেজের টুলস সেকশনে এবং উপরের টুলস, ক্যাম্পাস ও আরও মেনুতে সব টুল পাবেন। কভার পেজ স্টুডিও, ডোনার ডিরেক্টরি, লাইব্রেরি, ক্যালেন্ডার, রেজাল্ট, বাস ভাড়া ও রুট এবং পরীক্ষার রুটিনও মেনু থেকে খোলা যায়।",en:"Use the Tools section on the home page and the Tools, Campus and More menus at the top. Cover Page Studio, Donor Directory, Library, Calendar, Result, Bus Fare & Route and Exam Routine are also available from the menus."},link:{href:"/tools",bn:"সব টুলস",en:"All tools"}},{id:"free-tools",cat:"start",pages:[],top:false,q:{bn:"DCUCore-এর টুল ব্যবহার করতে টাকা লাগে?",en:"Do DCUCore tools cost money?"},a:{bn:"না, সব টুল ফ্রি ব্যবহার করা যায়। অনুদান সম্পূর্ণ ঐচ্ছিক।",en:"No, every tool is free to use. Donations are completely optional."}},{id:"language-theme",cat:"start",pages:[],top:false,q:{bn:"ভাষা বা থিম কীভাবে বদলাবো?",en:"How do I change the language or theme?"},a:{bn:"পেজের উপরের ভাষা বোতাম দিয়ে বাংলা/English এবং থিম বোতাম দিয়ে লাইট/ডার্ক মোড বদলাতে পারবেন।",en:"Use the language button at the top for Bangla/English and the theme button for light/dark mode."}}); w.DCU_FAQ = {
     cats: cats,
     items: items,
     /* items for one feature page, in file order */
