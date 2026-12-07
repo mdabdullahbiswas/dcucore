@@ -6,8 +6,8 @@
  *   id     short slug, used in the URL (#id) so one question can be shared
  *   cat    category key (see DCU_FAQ.cats)
  *   pages  which feature pages show this question in their own box
- *          (cover | cv | tools | blood | library | jobs | events | support)
- *   top    true = shown in the short list on the home page (6 items)
+ *          (cover | cv | tools | blood | library | support)
+ *   top    true = shown in the short list on the home page (5 items)
  *   q, a   { bn, en }  question and answer. In answers, "\n" starts a new line.
  *   link   optional { href, bn, en } button shown under the answer
  *
@@ -27,8 +27,8 @@
     { id: "tools",   bn: "অন্যান্য টুলস",     en: "Other tools" },
     { id: "blood",   bn: "রক্তদান",          en: "Blood donors" },
     { id: "library", bn: "লাইব্রেরি",        en: "Library" },
-    { id: "jobs",    bn: "জব ও টিউশন",      en: "Jobs & tuition" },
-    { id: "events",  bn: "ইভেন্ট",           en: "Events" },
+    
+    
     { id: "support", bn: "সাহায্য ও যোগাযোগ", en: "Support & contact" }
   ];
 
@@ -37,8 +37,8 @@
     /* ---------- শুরু করুন ---------- */
     { id: "what-is", cat: "start", pages: [], top: true,
       q: { bn: "DCUCore কী? কারা ব্যবহার করতে পারবে?", en: "What is DCUCore? Who can use it?" },
-      a: { bn: "DCUCore ঢাকা সেন্ট্রাল ইউনিভার্সিটির (DCU) শিক্ষার্থীদের জন্য বানানো একটি ডিজিটাল টুলকিট। এখানে কভার পেজ, সিভি, ক্লাস রুটিন, CGPA ক্যালকুলেটর, রক্তদাতা খোঁজা, লাইব্রেরি, জব ও টিউশন এবং ইভেন্ট একসাথে পাবেন।\nযেকেউ সাইটটি ব্যবহার করতে পারেন। ডিসিইউর শিক্ষার্থীদের জন্য এটি বিশেষভাবে সাজানো।",
-           en: "DCUCore is a digital toolkit made for students of Dhaka Central University (DCU). It brings together cover pages, CV, class routine, a CGPA calculator, a blood donor directory, a library, jobs and tuition, and events.\nAnyone can use the site, but it is designed with DCU students in mind." } },
+      a: { bn: "DCUCore ঢাকা সেন্ট্রাল ইউনিভার্সিটির (DCU) শিক্ষার্থীদের জন্য বানানো একটি ডিজিটাল টুলকিট। এখানে কভার পেজ, সিভি, ক্লাস রুটিন, CGPA ক্যালকুলেটর, রক্তদাতা খোঁজা, লাইব্রেরি একসাথে পাবেন।\nযেকেউ সাইটটি ব্যবহার করতে পারেন। ডিসিইউর শিক্ষার্থীদের জন্য এটি বিশেষভাবে সাজানো।",
+           en: "DCUCore is a digital toolkit made for students of Dhaka Central University (DCU). It brings together cover pages, CV, class routine, a CGPA calculator, a blood donor directory, a library.\nAnyone can use the site, but it is designed with DCU students in mind." } },
 
     { id: "official", cat: "start", pages: [], top: false,
       q: { bn: "এটা কি DCU-র সরকারি বা অফিসিয়াল ওয়েবসাইট?", en: "Is this the official DCU website?" },
@@ -53,8 +53,8 @@
 
     { id: "login-needed", cat: "start", pages: ["tools"], top: false,
       q: { bn: "কোন টুল লগইন ছাড়াই চলে?", en: "Which tools work without signing in?" },
-      a: { bn: "কভার পেজ, সিভি, ক্লাস রুটিন, CGPA ক্যালকুলেটর, PDF টুলকিট এবং বাকি টুলস লগইন ছাড়াই চলে।\nGoogle দিয়ে সাইন ইন লাগে শুধু কমিউনিটির কিছু কাজে: ডোনার হিসেবে নিবন্ধন, ডোনারের নম্বর দেখা, জরুরি রক্তের অনুরোধ, ইভেন্ট বা জব পোস্ট করা এবং রিপোর্ট করা।",
-           en: "Cover pages, CV, class routine, the CGPA calculator, the PDF toolkit and the other tools all work without signing in.\nGoogle sign-in is needed only for community actions: registering as a donor, viewing a donor's number, posting an urgent blood request, posting an event or a job, and sending reports." } },
+      a: { bn: "কভার পেজ, সিভি, ক্লাস রুটিন, CGPA ক্যালকুলেটর, PDF টুলকিট এবং বাকি টুলস লগইন ছাড়াই চলে।\nGoogle দিয়ে সাইন ইন লাগে শুধু কমিউনিটির কিছু কাজে: ডোনার হিসেবে নিবন্ধন, ডোনারের নম্বর দেখা, জরুরি রক্তের অনুরোধ করা এবং রিপোর্ট করা।",
+           en: "Cover pages, CV, class routine, the CGPA calculator, the PDF toolkit and the other tools all work without signing in.\nGoogle sign-in is needed only for community actions: registering as a donor, viewing a donor's number, posting an urgent blood request, and sending reports." } },
 
     { id: "devices", cat: "start", pages: [], top: false,
       q: { bn: "মোবাইল ও কম্পিউটার, দুটোতেই কি চলে?", en: "Does it work on both phone and computer?" },
@@ -74,7 +74,7 @@
     /* ---------- গোপনীয়তা ---------- */
     { id: "data-upload", cat: "privacy", pages: ["cover", "cv", "tools"], top: true,
       q: { bn: "আমার দেওয়া তথ্য কি কোথাও আপলোড হয়?", en: "Is the information I enter uploaded anywhere?" },
-      a: { bn: "কভার পেজ, সিভি, রুটিন, CGPA ও PDF টুলের তথ্য আপনার ব্রাউজারেই থাকে। সেগুলো আমাদের সার্ভারে পাঠানো হয় না।\nশুধু কমিউনিটির কাজ (যেমন ডোনার নিবন্ধন, ইভেন্ট বা জব পোস্ট) আপনি নিজে জমা দিলে তবেই সংরক্ষিত হয়।",
+      a: { bn: "কভার পেজ, সিভি, রুটিন, CGPA ও PDF টুলের তথ্য আপনার ব্রাউজারেই থাকে। সেগুলো আমাদের সার্ভারে পাঠানো হয় না।\nশুধু কমিউনিটির কাজ (যেমন ডোনার নিবন্ধন) আপনি নিজে জমা দিলে তবেই সংরক্ষিত হয়।",
            en: "Information you enter in the cover page, CV, routine, CGPA and PDF tools stays in your browser. It is not sent to our servers.\nOnly community actions, such as donor registration, events or job posts, are saved, and only when you submit them yourself." } },
 
     { id: "lose-work", cat: "privacy", pages: ["cover", "cv", "tools"], top: false,
@@ -82,20 +82,20 @@
       a: { bn: "হ্যাঁ, হারাতে পারে। আপনার কাজ ওই ব্রাউজারে সংরক্ষিত থাকে। ব্রাউজার বা ডিভাইস বদলালে, বা সাইটের ডেটা মুছলে, সেটি আর পাবেন না।\nগুরুত্বপূর্ণ কাজ শেষ হলে সাথে সাথে PDF বা ছবি হিসেবে ডাউনলোড করে রাখুন।",
            en: "It can be lost. Your work is saved in that browser only. If you switch browser or device, or clear site data, it will be gone.\nWhen you finish something important, download it right away as a PDF or an image." } },
 
-    { id: "why-google", cat: "privacy", pages: ["blood", "jobs", "events"], top: false,
+    { id: "why-google", cat: "privacy", pages: ["blood"], top: false,
       q: { bn: "Google দিয়ে সাইন ইন কেন লাগে? কী তথ্য রাখা হয়?", en: "Why is Google sign-in needed? What do you store?" },
-      a: { bn: "সাইন ইন দিয়ে বোঝা যায় কে কী জমা দিচ্ছে, যাতে ভুয়া বা স্প্যাম কমানো যায়। আমরা কোনো পাসওয়ার্ড রাখি না, সেটি Google-এর কাছেই থাকে।\nআপনার অ্যাকাউন্টের ইমেইল ও ইউজার আইডি আপনার জমা দেওয়া কাজের সাথে যুক্ত থাকে। ডোনার, জব ও ইভেন্টের মতো কাজে এটি যাচাইয়ের জন্য লাগে।",
-           en: "Signing in lets us know who submitted what, which helps cut down fakes and spam. We never store your password; that stays with Google.\nYour account email and user ID are linked to what you submit. For donors, jobs and events this is used for verification." } },
+      a: { bn: "সাইন ইন দিয়ে বোঝা যায় কে কী জমা দিচ্ছে, যাতে ভুয়া বা স্প্যাম কমানো যায়। আমরা কোনো পাসওয়ার্ড রাখি না, সেটি Google-এর কাছেই থাকে।\nআপনার অ্যাকাউন্টের ইমেইল ও ইউজার আইডি আপনার জমা দেওয়া কাজের সাথে যুক্ত থাকে। ডোনারের মতো কাজে এটি যাচাইয়ের জন্য লাগে।",
+           en: "Signing in lets us know who submitted what, which helps cut down fakes and spam. We never store your password; that stays with Google.\nYour account email and user ID are linked to what you submit. For donors, this is used for verification." } },
 
     { id: "who-sees-phone", cat: "privacy", pages: ["blood"], top: false,
       q: { bn: "আমার ফোন নম্বর কে দেখতে পারে?", en: "Who can see my phone number?" },
       a: { bn: "ডোনারের নম্বর শুধু সাইন ইন করা ব্যবহারকারীরা দেখতে পান, সবার জন্য খোলা নয়। কেউ আপনার নম্বর দেখলে তার নাম, নম্বর ও এলাকা একটি লগে রাখা হয়। সেই লগ আপনি নিজে দেখতে পারেন।\nজরুরি রক্তের অনুরোধের নম্বরও আলাদা জায়গায় থাকে এবং শুধু সাইন ইন করা ব্যক্তি দেখতে পান।",
            en: "A donor's number is visible only to signed-in users, not to everyone. When someone views your number, their name, phone and area are logged, and you can see that log.\nThe contact number on an urgent blood request is also kept separately and is visible only to signed-in users." } },
 
-    { id: "delete-data", cat: "privacy", pages: ["blood", "jobs", "events"], top: false,
+    { id: "delete-data", cat: "privacy", pages: ["blood"], top: false,
       q: { bn: "আমার তথ্য বা পোস্ট মুছব কীভাবে?", en: "How do I delete my information or posts?" },
-      a: { bn: "ডোনার: ডোনার পাতায় নিজের প্রোফাইল থেকে \"তথ্য মুছে ফেলুন\" চাপুন। মুছলে পরে আবার নিবন্ধন করা যায়।\nজব ও ইভেন্ট: নিজের পোস্ট নিজেই মুছতে পারবেন। জব পোস্ট \"আমার পোস্ট\" থেকে।\nরক্তের অনুরোধ: নিজের অনুরোধ মুছতে বা \"রক্ত পাওয়া গেছে\" দিতে পারবেন।",
-           en: "Donors: press \"Delete Information\" on your profile in the donor page. You can register again later.\nJobs and events: you can delete your own posts. Job posts are under \"My posts\".\nBlood requests: you can delete your request or mark it \"Blood found\"." } },
+      a: { bn: "ডোনার: ডোনার পাতায় নিজের প্রোফাইল থেকে \"তথ্য মুছে ফেলুন\" চাপুন। মুছলে পরে আবার নিবন্ধন করা যায়।\nরক্তের অনুরোধ: নিজের অনুরোধ মুছতে বা \"রক্ত পাওয়া গেছে\" দিতে পারবেন।",
+           en: "Donors: press \"Delete Information\" on your profile in the donor page. You can register again later.\nBlood requests: you can delete your request or mark it \"Blood found\"." } },
 
     /* ---------- কভার পেজ ---------- */
     { id: "cover-types", cat: "cover", pages: ["cover"], top: false,
@@ -207,7 +207,7 @@
       a: { bn: "ডোনার বা অনুরোধের কার্ডে \"রিপোর্ট\" বোতাম আছে। কারণ লিখে জমা দিন। শুধু অ্যাডমিন রিপোর্টগুলো দেখেন এবং ব্যবস্থা নেন। একজন একটি অনুরোধ একবারই রিপোর্ট করতে পারেন।",
            en: "Donor and request cards have a \"Report\" button. Add a reason and submit. Only admins see reports and take action. One person can report a given request once." } },
 
-    { id: "blue-tick", cat: "blood", pages: ["blood", "events", "jobs"], top: false,
+    { id: "blue-tick", cat: "blood", pages: ["blood"], top: false,
       q: { bn: "নীল টিক (ভেরিফায়েড) মানে কী?", en: "What does the blue tick (verified) mean?" },
       a: { bn: "নীল টিক অ্যাডমিনের দেওয়া একটি ব্যাজ। এর মানে অ্যাডমিন ওই ব্যক্তি বা প্রোফাইলকে নিজে চেনেন বা যাচাই করেছেন। কেউ নিজে এটি যোগ করতে পারে না।",
            en: "The blue tick is a badge given by an admin. It means the admin has checked or knows that person or profile. Nobody can add it to themselves." } },
@@ -246,61 +246,6 @@
       a: { bn: "ফাইলটি খুলে \"রিপোর্ট\" বোতামে চাপুন, কারণ বেছে নিন (নষ্ট লিংক, ভুল ফাইল, কপিরাইট ইত্যাদি) এবং ছোট একটি নোট লিখুন। কপিরাইটধারীরা ফিডব্যাক পাতা থেকেও জানাতে পারেন। অ্যাডমিন ফাইলটি লুকাতে বা মুছতে পারেন।\nমূল ফাইল থাকে জমাদাতার Google Drive-এ; এখান থেকে সরালে সেটি মোছা হয় না।",
            en: "Open the file, press \"Report\", choose a reason (broken link, wrong file, copyright and so on) and add a short note. Copyright owners can also write via the feedback page. An admin may hide or delete the file.\nThe original stays in the submitter's Google Drive; removing it here does not delete it there." },
       link: { href: "/library-rules", bn: "নিয়মাবলি ও অপসারণ অনুরোধ", en: "Rules and removal requests" } },
-
-    /* ---------- জব ও টিউশন ---------- */
-    { id: "jobs-what", cat: "jobs", pages: ["jobs"], top: false,
-      q: { bn: "জব ও টিউশনে কী কী পোস্ট করা যায়?", en: "What can I post in Jobs & Tuition?" },
-      a: { bn: "চারটি ধরন: টিউশন চাই (অভিভাবকদের জন্য), টিউটর প্রোফাইল (শিক্ষার্থীদের জন্য), পার্টটাইম কাজ এবং ফ্রিল্যান্স কাজ।",
-           en: "Four types: tuition wanted (for guardians), tutor profile (for students), part-time work and freelance work." },
-      link: { href: "/jobs", bn: "জব ও টিউশন", en: "Jobs & Tuition" } },
-
-    { id: "jobs-rules-limit", cat: "jobs", pages: ["jobs"], top: false,
-      q: { bn: "পোস্টের আগে ইমেইল যাচাই কেন লাগে? দিনে ২টির সীমা কেন?", en: "Why is a verified email needed, and why only 2 posts a day?" },
-      a: { bn: "Google দিয়ে সাইন ইন ও যাচাই করা ইমেইল থাকলে ভুয়া পোস্ট কমে। আর স্প্যাম ঠেকাতে একজন দিনে সর্বোচ্চ ২টি পোস্ট করতে পারেন। পরের দিন আবার সীমা নতুন হয়।",
-           en: "Signing in with a verified Google email cuts down fake posts, and the limit of 2 posts a day prevents spam. The limit resets the next day." } },
-
-    { id: "jobs-approval", cat: "jobs", pages: ["jobs"], top: false,
-      q: { bn: "পোস্ট করার পর কখন সবাই দেখতে পাবে? পোস্ট কতদিন থাকে?", en: "When will my post be visible, and how long does it last?" },
-      a: { bn: "নতুন পোস্ট প্রথমে অনুমোদনের অপেক্ষায় থাকে। অ্যাডমিন দেখে অনুমোদন দিলে সবাই দেখতে পায়। এতে সাধারণত ১-২ দিন লাগে।\nঅনুমোদনের পর ৩০ দিন পোস্ট চালু থাকে। \"আমার পোস্ট\" থেকে মেয়াদ বাড়ানো, বন্ধ করা বা \"পূরণ হয়েছে\" চিহ্নিত করা যায়।",
-           en: "A new post first waits for approval. Once an admin approves it, everyone can see it. This usually takes 1-2 days.\nAfter approval a post stays live for 30 days. From \"My posts\" you can renew it, close it or mark it as filled." } },
-
-    { id: "jobs-edit", cat: "jobs", pages: ["jobs"], top: false,
-      q: { bn: "পোস্টের লেখা বদলাতে চাইলে কী করব?", en: "How do I change the text of my post?" },
-      a: { bn: "জমা দেওয়ার পর লেখা সরাসরি বদলানো যায় না। পুরনো পোস্ট মুছে নতুন করে পোস্ট করতে হবে, যাতে নতুন লেখাটিও অ্যাডমিনের দেখা হয়। শুধু বন্ধ করা, \"পূরণ হয়েছে\" চিহ্নিত করা বা মেয়াদ বাড়ানো সরাসরি করা যায়।",
-           en: "Post text cannot be edited after submission. Delete the old post and make a new one, so that the new text is also reviewed by an admin. Closing, marking as filled or renewing can be done directly." } },
-
-    { id: "jobs-scam", cat: "jobs", pages: ["jobs"], top: true,
-      q: { bn: "কেউ অগ্রিম টাকা চাইলে কী করব? প্রতারণা এড়াব কীভাবে?", en: "What if someone asks for advance money? How do I avoid scams?" },
-      a: { bn: "কখনো অগ্রিম টাকা (রেজিস্ট্রেশন, ফি, ডিপোজিট) দেবেন না। ব্যাংক বা বিকাশ/নগদের পিন, OTP বা পাসওয়ার্ড কাউকে বলবেন না।\nপ্রথম দেখা কোনো পাবলিক জায়গায় করুন এবং কাউকে জানিয়ে যান। পোস্টের নিচে \"রিপোর্ট\" বোতামে চেপে জানিয়ে দিন।\nমনে রাখবেন, \"অনুমোদিত\" মানে অ্যাডমিন শুধু পোস্টের লেখা দেখেছেন, পোস্টদাতার পরিচয় যাচাই করা হয়নি।",
-           en: "Never pay advance money (registration, fee, deposit). Never share bank, bKash or Nagad PINs, OTPs or passwords.\nMeet in a public place first and tell someone where you are going. Use the \"Report\" button on the post.\nRemember: \"Approved\" only means an admin read the post's text. The poster's identity has not been verified." },
-      link: { href: "/jobs-rules", bn: "নিয়মাবলি ও সতর্কতা", en: "Rules and warnings" } },
-
-    { id: "jobs-contact", cat: "jobs", pages: ["jobs"], top: false,
-      q: { bn: "পোস্টদাতার ফোন নম্বর কে দেখতে পায়?", en: "Who can see the poster's phone number?" },
-      a: { bn: "যোগাযোগের নম্বর পোস্টের লেখায় না দিয়ে আলাদা ঘরে দিতে হয়। সেটি শুধু সাইন ইন করা ব্যবহারকারীরা, আর শুধু প্রকাশিত (অনুমোদিত) পোস্টে দেখতে পান।",
-           en: "The contact number goes in a separate field, not in the post text. Only signed-in users can see it, and only on published (approved) posts." } },
-
-    /* ---------- ইভেন্ট ---------- */
-    { id: "event-post", cat: "events", pages: ["events"], top: false,
-      q: { bn: "ইভেন্ট জমা দেব কীভাবে? অনুমোদন কীভাবে হয়?", en: "How do I submit an event? How is it approved?" },
-      a: { bn: "Google দিয়ে সাইন ইন করুন (ইমেইল যাচাই করা থাকতে হবে) এবং ইভেন্টের শিরোনাম, তারিখ, স্থান, আয়োজক ও বিবরণ দিয়ে জমা দিন। অ্যাডমিন দেখে অনুমোদন দিলে ইভেন্টটি সবার জন্য দেখা যায়। এতে সাধারণত ১-২ দিন লাগে।\nঅ্যাডমিনের বিশ্বস্ত তালিকায় থাকা আয়োজকদের ইভেন্ট সরাসরি প্রকাশিত হতে পারে।",
-           en: "Sign in with Google (your email must be verified) and submit the title, date, venue, organizer and details. Once an admin approves it, everyone can see it. This usually takes 1-2 days.\nOrganizers on the admin's trusted list may have events published directly." },
-      link: { href: "/events", bn: "ইভেন্ট", en: "Events" } },
-
-    { id: "event-badge", cat: "events", pages: ["events"], top: false,
-      q: { bn: "আয়োজকের পাশে ভেরিফায়েড ব্যাজ কী?", en: "What is the verified badge next to an organizer?" },
-      a: { bn: "ব্যাজ মানে অ্যাডমিন ওই আয়োজককে চেনেন বা যাচাই করেছেন। এটি আয়োজক নিজে বসাতে পারেন না।",
-           en: "The badge means an admin knows or has verified that organizer. Organizers cannot add it themselves." } },
-
-    { id: "event-edit", cat: "events", pages: ["events"], top: false,
-      q: { bn: "জমা দেওয়া ইভেন্ট পরে বদলাতে বা মুছতে পারব?", en: "Can I edit or delete my event later?" },
-      a: { bn: "হ্যাঁ। নিজের ইভেন্টের শিরোনাম, সময়, স্থান, বিবরণ ও পোস্টার বদলাতে এবং ইভেন্ট মুছতে পারবেন। তবে বদলানোর পর ইভেন্টটি আবার অনুমোদনের অপেক্ষায় যেতে পারে।",
-           en: "Yes. You can change your event's title, time, venue, details and poster, or delete it. After a change it may go back to waiting for approval." } },
-
-    { id: "event-report", cat: "events", pages: ["events"], top: false,
-      q: { bn: "ভুল বা ভুয়া ইভেন্ট কীভাবে জানাব?", en: "How do I report a wrong or fake event?" },
-      a: { bn: "ইভেন্টের \"রিপোর্ট\" বোতামে চাপুন, কারণ বেছে নিন (ভুল তারিখ, ভুল স্থান, ভুয়া, আপত্তিকর বা অন্য) এবং ছোট একটি নোট লিখুন। রিপোর্ট জমা দিতে সাইন ইন লাগে না। শুধু অ্যাডমিন এটি দেখেন।",
-           en: "Press \"Report\" on the event, choose a reason (wrong date, wrong venue, fake, abusive or other) and add a short note. No sign-in is needed to report. Only admins see it." } },
 
     /* ---------- সাহায্য ও যোগাযোগ ---------- */
     { id: "donate-why", cat: "support", pages: ["support"], top: false,
