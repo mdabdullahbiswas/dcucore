@@ -52,22 +52,22 @@ document.getElementById('alertClose').onclick=function(){document.getElementById
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import{getFirestore,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0",authDomain:"dcu-blood-bank.firebaseapp.com",projectId:"dcu-blood-bank",storageBucket:"dcu-blood-bank.firebasestorage.app",messagingSenderId:"104928374651",appId:"1:104928374651:web:9f8e7d6c5b4a3210fedcba"};
-const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);
+const config={apiKey:"AIzaSyBgaBkZAAwzHI7ahGKqzbrX9MknWWIm9j0",authDomain:"dcu-blood-bank.firebaseapp.com",projectId:"dcu-blood-bank",storageBucket:"dcu-blood-bank.firebasestorage.app",messagingSenderId:"835221249900",appId:"1:835221249900:web:facf545941825a4efa5d49"};
+const app=initializeApp(config,"dcu-admin"),db=getFirestore(app),auth=getAuth(app);
+const pending=v=>!v||['pending','new','waiting'].includes(String(v).toLowerCase());
 const sources=[
-{key:'blood',label:'ব্লাড ডোনার',coll:'donors',filter:d=>d.approved!==true&&d.status!=='rejected'},
-{key:'support',label:'সহায়তা',coll:'supportRequests',filter:d=>d.status==='pending'||d.status==='new'||!d.status},
-{key:'library',label:'লাইব্রেরি',coll:'bookRequests',filter:d=>d.status==='pending'||d.status==='new'||!d.status}
+{key:'blood',label:'নতুন ব্লাড ডোনার / জরুরি রক্তের সাবমিশন',section:'section-blood',items:[['donors',d=>d.approved!==true&&pending(d.status)],['blood_requests',d=>pending(d.status)]]},
+{key:'support',label:'নতুন সাপোর্ট রিকোয়েস্ট',section:'section-support',items:[['support_requests',d=>pending(d.status)]]},
+{key:'library',label:'নতুন লাইব্রেরি সাবমিশন / রিপোর্ট',section:'section-library',items:[['lib_resources',d=>pending(d.status)],['lib_reports',d=>pending(d.status)]]}
 ];
-const counts={blood:0,support:0,library:0};const known={};let ready=false;
+const counts={blood:0,support:0,library:0},known={},parts={};let ready=false,started=false;
 const notifyBtn=document.getElementById('notifyBtn');
-function syncNotifyBtn(){const on=('Notification'in window&&Notification.permission==='granted');notifyBtn.classList.toggle('on',on);notifyBtn.textContent=on?'🔔 নোটিফিকেশন চালু':'🔔 নোটিফিকেশন চালু করুন'}
-notifyBtn.onclick=async()=>{if(!('Notification'in window)){alert('এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না');return}try{await Notification.requestPermission()}catch(e){}syncNotifyBtn();beep()};
-syncNotifyBtn();
-function beep(){try{const Ctx=window.AudioContext||window.webkitAudioContext;const ctx=new Ctx();[880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);const t=ctx.currentTime+i*.18;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.18)})}catch(e){}}
-function render(){let total=0;for(const k in counts)total+=counts[k];document.querySelectorAll('[data-badge]').forEach(el=>{const n=counts[el.dataset.badge]||0;el.textContent=n;el.classList.toggle('on',n>0)});const t=document.getElementById('totalBadge');t.textContent=total;t.classList.toggle('on',total>0);document.title=(total?'('+total+') ':'')+'এডমিন প্যানেল · DCUCore'}
-function alertNew(s){const msg='🔔 নতুন '+s.label+' সাবমিশন এসেছে!';document.getElementById('alertText').textContent=msg;document.getElementById('alertBanner').classList.add('on');beep();if('Notification'in window&&Notification.permission==='granted'){try{const n=new Notification('DCUCore এডমিন',{body:msg,icon:'/logo.webp',tag:'dcu-'+s.key});n.onclick=()=>{window.focus();activateTab(s.key);n.close()}}catch(e){}}}
-let unsubs=[];
-onAuthStateChanged(auth,user=>{unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];ready=false;if(!user){for(const k in counts)counts[k]=0;render();return}let pending=sources.length;sources.forEach(s=>{const unsub=onSnapshot(collection(db,s.coll),snap=>{let n=0;const ids=new Set();snap.forEach(doc=>{const d=doc.data()||{};if(s.filter(d)){n++;ids.add(doc.id)}});const prev=known[s.key];counts[s.key]=n;render();if(ready&&prev){for(const id of ids){if(!prev.has(id)){alertNew(s);break}}}known[s.key]=ids;if(pending>0){pending--;if(pending===0)setTimeout(()=>{ready=true},1500)}},err=>{console.warn(s.coll,err);if(pending>0){pending--;if(pending===0)ready=true}});unsubs.push(unsub)})});
+function paintNotify(){const granted='Notification'in window&&Notification.permission==='granted';notifyBtn.classList.toggle('on',granted);notifyBtn.textContent=granted?'🔔 নোটিফিকেশন চালু আছে':'🔔 নোটিফিকেশন চালু করুন'}
+notifyBtn.onclick=async()=>{if(!('Notification'in window)){alert('এই ব্রাউজার নোটিফিকেশন সাপোর্ট করে না');return}try{await Notification.requestPermission()}catch(e){}paintNotify();beep()};paintNotify();
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C();[880,1174].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);const t=ctx.currentTime+i*.18;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.18)})}catch(e){}}
+function render(){let total=0;for(const k in counts)total+=counts[k];document.querySelectorAll('[data-badge]').forEach(el=>{const n=counts[el.dataset.badge]||0;el.textContent=n;el.classList.toggle('on',n>0)});const t=document.getElementById('totalBadge');t.textContent=total;t.classList.toggle('on',total>0);document.title=(total?'('+total+' pending) ':'')+'এডমিন প্যানেল · DCUCore'}
+function alertNew(s){const msg='🔔 '+s.label+' এসেছে – DCUCore Admin';document.getElementById('alertText').textContent=msg;document.getElementById('alertBanner').classList.add('on');beep();if('Notification'in window&&Notification.permission==='granted'){try{const n=new Notification('DCUCore Admin – নতুন সাবমিশন',{body:msg,icon:'/logo.webp',tag:'dcu-'+s.key});n.onclick=()=>{window.focus();activateTab(s.key);n.close()}}catch(e){}}}
+function watch(){if(started)return;started=true;let pendingLoads=0;sources.forEach(s=>s.items.forEach(([coll,fn])=>{pendingLoads++;const partKey=s.key+':'+coll;parts[partKey]=0;onSnapshot(collection(db,coll),snap=>{let n=0;const ids=new Set();snap.forEach(doc=>{try{if(fn(doc.data()||{})){n++;ids.add(doc.id)}}catch(e){}});const prev=known[partKey];counts[s.key]+=n-(parts[partKey]||0);parts[partKey]=n;render();if(ready&&prev){for(const id of ids)if(!prev.has(id)){alertNew(s);break}}known[partKey]=ids;if(pendingLoads>0){pendingLoads--;if(!pendingLoads)setTimeout(()=>ready=true,1500)}},err=>{console.warn(coll,err);if(pendingLoads>0){pendingLoads--;if(!pendingLoads)ready=true}})}))}
+onAuthStateChanged(auth,()=>watch());setTimeout(watch,3500);
 </script>
 </body></html>
