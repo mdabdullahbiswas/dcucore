@@ -327,6 +327,7 @@ html:not([data-lang="en"]) .ht-cw{font-size:.66rem}
 .ht-sttl{margin:9px 0 3px;font-size:1.28rem;line-height:1.25;color:#3d1230}
 .ht-sds{margin:0 0 11px;color:#5b6579;font-size:.82rem;line-height:1.5}
 .ht-dpt{display:grid;gap:7px}
+.ht-sbg + .ht-dpt{margin-top:11px}
 .ht-dr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fdf0f3;border:1px solid #f6dde4}
 .ht-dr i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:#f9dbe3;font-size:.95rem}
 .ht-dr small{display:block;color:#8a7f8c;font-size:.66rem;line-height:1.25}

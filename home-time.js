@@ -158,7 +158,7 @@
     if (info.t === "h") { kind = "hol"; title = info.r[i]; desc = T("আজ সরকারি/বিশ্ববিদ্যালয় ছুটি।", "Public / university holiday today."); bc = "#dc2626"; em = "🎉"; bdg = T("সরকারি ছুটি", "Public holiday"); }
     else if (info.t === "w") { kind = "wk"; title = T("সাপ্তাহিক ছুটি", "Weekly holiday"); desc = T("শুক্র ও শনিবার বিশ্ববিদ্যালয়ের সাপ্তাহিক ছুটি।", "Friday and Saturday are the weekly holidays."); bc = "#b8860b"; em = "🌴"; bdg = T("সাপ্তাহিক ছুটি", "Weekend"); }
     else if (info.rz) { kind = "rz"; title = T("রমজানের দিন", "A day of Ramadan"); desc = T("সংযম, ইবাদত ও দানের পবিত্র মাস রমজান চলছে।", "The blessed month of fasting, worship and charity."); bc = "#0f766e"; em = "🌙"; bdg = T("রমজান মাস", "Ramadan"); }
-    else { kind = "wd"; title = T("সাধারণ কর্মদিবস", "Regular working day"); desc = T("এদিনে কোনো সরকারি ছুটি নেই।", "No official holiday on this day."); bc = "#475569"; em = "📚"; bdg = T("কর্মদিবস", "Working day"); }
+    else { kind = "wd"; title = ""; desc = ""; bc = "#475569"; em = "📚"; bdg = T("কর্মদিবস", "Working day"); }
     var badge = '<span class="ht-badge is-' + kind + '">' + bdg + "</span>";
     var IMG = ["boishakh", "joishtho", "asharh", "srabon", "bhadro", "ashwin", "kartik", "agrahayan", "poush", "magh", "falgun", "choitro"];
     var row = function (ic, lab, val) {
@@ -170,7 +170,7 @@
       '<div class="ht-sdn"><b>' + dg(d.getDate()) + '</b><div><strong>' + DT.WD[d.getDay()][i] + "</strong>" +
       DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</div></div></div>" +
       '<div class="ht-sbd"><div class="ht-sbg"><span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span><small>" + T("আজ", "Today") + "</small></div>" +
-      '<h3 class="ht-sttl">' + title + '</h3><p class="ht-sds">' + desc + "</p>" +
+      (title ? '<h3 class="ht-sttl">' + title + "</h3>" : "") + (desc ? '<p class="ht-sds">' + desc + "</p>" : "") +
       '<div class="ht-dpt">' +
       row("🌾", T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
       row("☪", T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
