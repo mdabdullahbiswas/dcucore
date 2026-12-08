@@ -145,3 +145,84 @@
 .hp-tpl .tpl-prestige .dc-pts li:last-child{margin-bottom:6px}
 .hp-tpl .tpl-prestige .dc-stamp{color:var(--a);background:rgba(255,255,255,.06)}
 .hp-tpl .tpl-prestige.ack .ak-th{background:color-mix(in srgb,var(--a) 14%,#fff)}
+
+/* CV Studio templates in hero (actual cv.css .cvs rules, scoped) */
+.hp-tpl .hp-cslide>.cvs{position:absolute;left:0;top:0;height:1122px;overflow:hidden;transform-origin:0 0;transform:scale(var(--k,.4484))}
+.hp-tpl .cvs{
+  display:block;width:794px;min-height:1123px;background:#fff;color:#1f2933;position:relative;
+  font-family:var(--ff,'Inter','Noto Serif Bengali',sans-serif);font-size:13.5px;line-height:1.55;text-align:left;
+  transform-origin:0 0;
+}
+.hp-tpl .cvs h1{margin:0;font-size:34px;line-height:1.15;color:var(--p);font-weight:700}
+.hp-tpl .cvs h3{
+  margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p);
+  padding-bottom:4px;border-bottom:1.5px solid var(--a);
+}
+.hp-tpl .cvs p{margin:3px 0}
+.hp-tpl .cvs ul{margin:3px 0;padding-left:18px}
+.hp-tpl .cvs li{margin:1px 0}
+.hp-tpl .cvs .pad{padding:44px 56px}
+.hp-tpl .cvs .sec{margin-bottom:18px}
+.hp-tpl .cvs .it{margin-bottom:11px;break-inside:avoid}
+.hp-tpl .cvs .bd{min-width:0}
+.hp-tpl .cvs .r1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.hp-tpl .cvs .r1 b{font-weight:600;color:#111827}
+.hp-tpl .cvs .meta{color:#5b6775;font-size:12px;white-space:nowrap}
+.hp-tpl .cvs .sub{color:#5b6775;font-style:italic}
+.hp-tpl .cvs .jt{font-size:15px;font-weight:600;color:var(--a);margin-top:4px}
+.hp-tpl .cvs .ct{margin-top:10px;font-size:12.5px;color:#4b5563}
+.hp-tpl .cvs .dot{margin:0 8px;color:var(--a)}
+.hp-tpl .cvs .chs{display:flex;flex-wrap:wrap;gap:6px}
+.hp-tpl .cvs .ch{border:1px solid #cfd7e0;border-radius:14px;padding:1px 10px;font-size:12.5px}
+.hp-tpl .cvs .ph{width:108px;height:108px;object-fit:cover;border-radius:50%;border:3px solid var(--a);flex:none;display:block}
+.hp-tpl .cvs .hd{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hp-tpl .cvs .hl{min-width:0}
+.hp-tpl .cvs .ci{font-size:12.5px;margin-bottom:6px;overflow-wrap:anywhere}
+
+/* 1. Classic — base */
+
+/* 2. Modern sidebar */
+.hp-tpl .cvs.t-sidebar .grid{display:grid;grid-template-columns:240px 1fr;min-height:1123px}
+.hp-tpl .cvs.t-sidebar aside{background:var(--p);color:#fff;padding:40px 22px}
+.hp-tpl .cvs.t-sidebar aside h3{color:#fff;border-bottom-color:var(--a)}
+.hp-tpl .cvs.t-sidebar aside .ci{color:#fff}
+.hp-tpl .cvs.t-sidebar aside .ch{color:#fff;border-color:rgba(255,255,255,.45)}
+.hp-tpl .cvs.t-sidebar aside .ph{margin:0 auto 22px;width:150px;height:150px}
+.hp-tpl .cvs.t-sidebar main{padding:44px 40px}
+.hp-tpl .cvs.t-sidebar main .jt{color:var(--p);opacity:.85}
+
+/* 3. Elegant (centred) */
+.hp-tpl .cvs.t-elegant .pad{padding:52px 60px}
+.hp-tpl .cvs.t-elegant .hd{flex-direction:column;justify-content:center;text-align:center}
+.hp-tpl .cvs.t-elegant .hl{width:100%}
+.hp-tpl .cvs.t-elegant h1{font-family:'Inter','Noto Serif Bengali',sans-serif;letter-spacing:.04em;font-size:36px}
+.hp-tpl .cvs.t-elegant .ct{text-align:center}
+.hp-tpl .cvs.t-elegant h3{text-align:center;border-bottom:none;padding-bottom:0}
+.hp-tpl .cvs.t-elegant h3::after{content:"";display:block;width:56px;height:2px;background:var(--a);margin:6px auto 0}
+.hp-tpl .cvs.t-elegant .ch{border-color:var(--a)}
+
+/* 4. Minimal */
+.hp-tpl .cvs.t-minimal .pad{padding:60px 64px}
+.hp-tpl .cvs.t-minimal h1{font-weight:300;font-size:40px;letter-spacing:.02em}
+.hp-tpl .cvs.t-minimal h3{border-bottom:none;padding:0;color:#6b7280;letter-spacing:.2em;font-size:11px;font-weight:600}
+.hp-tpl .cvs.t-minimal .jt{color:#6b7280;font-weight:500}
+.hp-tpl .cvs.t-minimal .ph{width:92px;height:92px;border-color:#e5e7eb}
+.hp-tpl .cvs.t-minimal .sec{margin-bottom:22px}
+
+/* 5. Bold banner */
+.hp-tpl .cvs.t-banner .band{background:var(--p);color:#fff;padding:40px 56px 34px}
+.hp-tpl .cvs.t-banner .band h1{color:#fff}
+.hp-tpl .cvs.t-banner .band .jt{color:var(--a)}
+.hp-tpl .cvs.t-banner .band .ph{border-color:#fff}
+.hp-tpl .cvs.t-banner .pad{padding-top:24px}
+.hp-tpl .cvs.t-banner .ct{margin-top:0}
+
+/* 6. Timeline */
+.hp-tpl .cvs.t-timeline .it.tl{
+  display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;
+  border-left:2px solid var(--a);padding-left:14px;margin-left:4px;
+}
+.hp-tpl .cvs.t-timeline .when{color:var(--p);font-size:12px;font-weight:700;padding-top:1px}
+
+/* =====================================================
+.hp-dots{gap:4px}.hp-dots i{width:5px;height:5px}.hp-dots i.on{width:16px}

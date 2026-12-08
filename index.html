@@ -403,7 +403,7 @@ body.dark .sh .mn{background:transparent}
 <link rel="stylesheet" href="dcu-lang.css">
 <link rel="stylesheet" href="home-faq.css">
 <link rel="stylesheet" href="home-time.css">
-<link rel="stylesheet" href="cover-hero.css?v=3">
+<link rel="stylesheet" href="cover-hero.css?v=4">
 <script src="dcu-layout.js" defer></script>
 <script src="i18n-index.js" defer></script>
 <script src="dcu-lang.js" defer></script>
@@ -946,7 +946,10 @@ var T=[
 ['prestige','#24205a','#e3b55b','THESIS','THESIS TITLE','Machine Learning in Healthcare','CSE-499 \u2014 Final Year Thesis',52],
 ['corporate','#063b6e','#3cc4c0','QUIZ','TOPIC','Data Structures \u2014 Quiz 1','CSE-203 \u2014 Data Structures',52],
 ['executive','#15181d','#c9a227','EXAM','SUBJECT','Principles of Economics','ECO-101 \u2014 Microeconomics',52],
-['minimal','#7a0c1e','#e8c46c','DECLARATION','DECLARATION OF ORIGINALITY','I hereby declare that this work is my own','Academic Integrity \u2014 Dhaka Central University',44]];
+['minimal','#7a0c1e','#e8c46c','DECLARATION','DECLARATION OF ORIGINALITY','I hereby declare that this work is my own','Academic Integrity \u2014 Dhaka Central University',44],
+['classic','#4a1942','#e0b97a','APPROVAL','CERTIFICATE OF APPROVAL','Approved by the Department','CSE-499 \u2014 Final Year Thesis',52],
+['elegant','#6b1d2a','#d4a373','ACKNOWLEDGMENT','WITH GRATITUDE','Thanks to my supervisor, family and well-wishers','CSE-499 \u2014 Final Year Thesis',38],
+['modern','#1f3d2b','#b08d57','TABLE OF CONTENTS','CHAPTERS & PAGE NUMBERS','Introduction \u00b7 Literature Review \u00b7 Methodology','CSE-499 \u2014 Final Year Thesis',40]];
 var track=document.createElement('div');track.className='hp-ctrack';
 T.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide';
  var sh=base.cloneNode(true);sh.className='sheet tpl-'+x[0];
@@ -957,14 +960,43 @@ T.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide
  var tt=sh.querySelector('.tt');if(tt)tt.textContent=x[5];
  var cs=sh.querySelector('.cs');if(cs)cs.textContent=x[6];
  s.appendChild(sh);track.appendChild(s)});
+
+/* Actual CV Studio templates (cv.js TPLS + cv.css .cvs, scoped in cover-hero.css), sample profile */
+var CV=[['classic','#0b1f3a','#c9a227'],['sidebar','#0f4c5c','#2a9d8f'],['elegant','#6b1d2a','#d4a373'],['minimal','#334155','#38bdf8'],['banner','#312e81','#f472b6'],['timeline','#1f3d2b','#b08d57']];
+var PH='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17386A"/><stop offset="1" stop-color="#0B1F3A"/></linearGradient></defs><rect width="360" height="360" fill="url(#g)"/><circle cx="180" cy="142" r="64" fill="#E8C46C"/><path d="M58 360c12-82 62-124 122-124s110 42 122 124z" fill="#E8C46C"/></svg>');
+function sec(h,b){return '<div class="sec"><h3>'+h+'</h3>'+b+'</div>'}
+function ent(tl,items){return items.map(function(x){var body='<div class="bd"><div class="r1"><b>'+x[0]+'</b>'+(tl?'':'<span class="meta">'+x[2]+'</span>')+'</div><div class="sub">'+x[1]+'</div>'+(x[3]?'<p>'+x[3]+'</p>':'')+'</div>';return tl?'<div class="it tl"><div class="when">'+x[2]+'</div>'+body+'</div>':'<div class="it">'+body+'</div>'}).join('')}
+function chips(a){return '<div class="chs">'+a.map(function(x){return '<span class="ch">'+x+'</span>'}).join('')+'</div>'}
+function cvHTML(tpl){
+ var tl=tpl==='timeline',side=tpl==='sidebar';
+ var contact=['rahim@example.com','+880 1712-345678','Dhaka, Bangladesh','linkedin.com/in/your-name'];
+ var main=sec('Professional Summary','<p>Motivated and detail-oriented graduate with a strong academic foundation, analytical thinking and excellent communication skills.</p>')
+ +sec('Work Experience',ent(tl,[['Research Assistant (Intern)','ABC Research Institute','Jun 2025 \u2013 Aug 2025','Collected and analysed survey data'],['Student Volunteer','University Career Club','2024 \u2013 2025','Organised workshops']]))
+ +sec('Education',ent(tl,[['BSS (Honours) in Economics','Dhaka Central University','2022 \u2013 2026','CGPA 3.50'],['Higher Secondary Certificate','Dhaka College','2020 \u2013 2022','GPA 5.00']]))
+ +sec('Projects',ent(tl,[['Household Income Survey Analysis','Excel, SPSS','2025','Analysed survey data of 200 households.']]))
+ +sec('Achievements & Certifications','<ul><li>Dean\u2019s List 2024</li><li>Certificate in Data Analysis</li></ul>');
+ var skills=sec('Skills',chips(['Microsoft Excel','SPSS','Research Writing','Public Speaking','Teamwork']));
+ var langs=sec('Languages',chips(['Bangla (Native)','English (Professional)']));
+ var ph='<img class="ph" src="'+PH+'" alt="">';
+ if(side)return '<div class="grid"><aside>'+ph+sec('Contact',contact.map(function(x){return '<div class="ci">'+x+'</div>'}).join(''))+skills+langs+'</aside><main><h1>Md. Rahim Uddin</h1><div class="jt">Economics Graduate | Data Analysis &amp; Research</div>'+main+'</main></div>';
+ var head='<header class="hd"><div class="hl"><h1>Md. Rahim Uddin</h1><div class="jt">Economics Graduate | Data Analysis &amp; Research</div></div>'+ph+'</header>';
+ var ct='<div class="ct">'+contact.join('<span class="dot">\u2022</span>')+'</div>';
+ if(tpl==='banner')return '<div class="band">'+head+'</div><div class="pad">'+ct+main+skills+langs+'</div>';
+ return '<div class="pad">'+head+ct+main+skills+langs+'</div>';
+}
+CV.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide';
+ var sh=document.createElement('div');sh.className='cvs t-'+x[0];
+ sh.style.setProperty('--p',x[1]);sh.style.setProperty('--a',x[2]);
+ sh.innerHTML=cvHTML(x[0]);s.appendChild(sh);track.appendChild(s)});
+var N=T.length+CV.length;
 t.innerHTML='';t.appendChild(track);
 var dots=document.createElement('div');dots.className='hp-dots';
-T.forEach(function(){dots.appendChild(document.createElement('i'))});
+for(var di=0;di<N;di++)dots.appendChild(document.createElement('i'));
 t.parentNode.appendChild(dots);
 function fit(){t.style.setProperty('--k',(t.clientWidth/794).toFixed(4))}
 fit();window.addEventListener('resize',fit,{passive:true});
 var i=0,timer=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function show(n){i=(n+T.length)%T.length;track.style.transform='translateX(-'+(i*100)+'%)';
+function show(n){i=(n+N)%N;track.style.transform='translateX(-'+(i*100)+'%)';
  Array.prototype.forEach.call(dots.children,function(d,k){d.className=k===i?'on':''})}
 function play(){if(reduce||timer)return;timer=setInterval(function(){if(!document.hidden)show(i+1)},3500)}
 function stop(){clearInterval(timer);timer=null}
