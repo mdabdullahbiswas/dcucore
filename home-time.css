@@ -343,3 +343,13 @@ html:not([data-lang="en"]) .ht-sbadge{font-size:.8rem}
 .ht-cd{align-self:flex-start;margin-left:auto;flex:none;text-align:right}
 .ht-cd small,.ht-cd .ht-t{display:block;white-space:nowrap}
 @media(max-width:720px){.ht-cd{margin-left:0;align-items:center;text-align:left}.ht-cd .ht-t{text-align:right}}
+
+/* calendar button in date-card empty space */
+.ht-sbd{flex:1}
+.ht-scall{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 16px;border-radius:16px;text-decoration:none;font-weight:700;color:#241a00;background:linear-gradient(145deg,#F9EBC0,#E8C46C 52%,#C99B2F);border:1px solid rgba(185,138,34,.45);box-shadow:0 16px 28px -16px rgba(185,138,34,.85),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .25s,box-shadow .25s}
+.ht-scall:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(185,138,34,.95),inset 0 1px 0 rgba(255,255,255,.85)}
+.ht-scall:focus-visible{outline:3px solid #b98a22;outline-offset:3px}
+.ht-scall svg{width:18px;height:18px;flex:none}
+.ht-scall span{flex:1;text-align:center}
+.ht-dpt{margin-bottom:14px}
+@media(min-width:961px){.ht-link-mob{display:none}}

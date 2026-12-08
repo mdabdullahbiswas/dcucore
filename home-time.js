@@ -175,6 +175,7 @@
       row("🌾", T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
       row("☪", T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
       "</div>" +
+      '<a class="ht-scall" href="/dcu-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>' + T("ক্যালেন্ডার দেখুন", "Open calendar") + "</span>" + ARROW + "</a>" +
       "</div></aside>" +
       '<div class="ht-line" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
       '<span class="ht-l1">' + DT.WD[d.getDay()][i] + ", " + dg(d.getDate()) + " " + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</span>" +
@@ -316,7 +317,7 @@
       '<button type="button" class="ht-i" data-info aria-expanded="false" aria-label="' + T("আনুমানিক সময়", "Approximate times") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg></button>' +
       '<span class="ht-in">' + T("সময়গুলো আনুমানিক", "Times are approximate") + "</span>" +
       '<span class="ht-sp"></span>' +
-      '<a class="ht-link" href="/dcu-calendar">' + T("ক্যালেন্ডার দেখুন", "Open calendar") + ARROW + "</a></div>" +
+      '<a class="ht-link ht-link-mob" href="/dcu-calendar">' + T("ক্যালেন্ডার দেখুন", "Open calendar") + ARROW + "</a></div>" +
       "</div></div>";
     host.setAttribute("aria-label", T("নামাজের সময়সূচি", "Prayer times"));
     host.hidden = false;
