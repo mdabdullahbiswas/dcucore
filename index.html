@@ -473,7 +473,30 @@ body.dark .tc p,:root[data-theme="dark"] .tc p{color:#C7D2E4}
 body.dark .tc-go,:root[data-theme="dark"] .tc-go{background:rgba(255,255,255,.06);color:var(--gold-light)}
 @media(max-width:1020px){.hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hp-grid{gap:10px}.tc{padding:15px 14px 14px;border-radius:16px}.tc-top{margin-bottom:10px}.ti{width:40px;height:40px;border-radius:12px}.ti svg{width:20px;height:20px}.tc-go{width:26px;height:26px}.tc p{display:-webkit-box;font-size:12.5px;line-height:1.45}}
-</style></head>
+</style><style id="hp-cover-v2">
+/* Hero cover v2: realistic A4 assignment page, stacked paper */
+.hp-mockwrap{width:min(100%,272px)}
+.hp-tilt:before{inset:-8%}
+.hp-mock{aspect-ratio:1/1.32;border-radius:6px 14px 14px 6px;padding:26px 24px 20px;text-align:center;background:linear-gradient(100deg,#F3EAD2 0,#FFFDF6 6%,#FFFFFF 55%,#FBF4DF 100%);box-shadow:inset 4px 0 10px rgba(185,138,44,.18),inset -1px 0 0 rgba(185,138,44,.35),0 34px 55px -20px rgba(0,0,0,.65);animation:hpFloat2 7s ease-in-out infinite}
+.hp-mock:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(11,31,58,.14),transparent 7%);pointer-events:none}
+@keyframes hpFloat2{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.4deg) translateY(-8px)}}
+.hp-frame{inset:11px;border:1.6px solid var(--navy);border-radius:3px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px rgba(185,138,44,.75)}
+.hp-m-logo{width:52px;height:52px;object-fit:contain;margin:2px auto 6px;display:block;filter:drop-shadow(0 4px 8px rgba(11,31,58,.25))}
+.hp-m-top{font-size:10.5px;letter-spacing:1.6px;color:var(--navy)}
+.hp-m-sub{font-size:8.5px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold-deep);margin-top:3px;font-weight:600}
+.hp-m-title{font-size:25px;letter-spacing:3.5px;margin:14px 0 2px}
+.hp-m-rule{width:46%;margin:7px auto 16px}
+.hp-m-fields{margin:0 6px 14px;text-align:left}
+.hp-m-fields p,.hp-m-cols p{display:flex;align-items:flex-end;gap:7px;margin:0 0 9px;font-size:9.5px;color:#475569;font-weight:600;letter-spacing:.4px}
+.hp-m-fields b{font-weight:700;color:var(--navy);white-space:nowrap}
+.hp-m-fields span,.hp-m-cols span{flex:1;border-bottom:1.4px dotted rgba(71,85,105,.55);height:9px}
+.hp-m-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 6px;text-align:left}
+.hp-m-cols h4{margin:0 0 9px;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,var(--navy),var(--navy-2));padding:5px 8px;border-radius:4px;text-align:center}
+.hp-m-cols p{font-size:8.5px;margin-bottom:8px}
+.hp-chip{margin-top:10px;padding:5px 13px;font-size:9.5px;letter-spacing:1.6px;box-shadow:0 8px 16px -8px rgba(11,31,58,.7)}
+@media(max-width:700px){.hp-mockwrap{width:min(100%,240px)}}
+</style>
+</head>
 <body data-page="index" class="hp">
 <div class="bg-orbs" aria-hidden="true">
   <span class="bg-orb o1"></span><span class="bg-orb o2"></span><span class="bg-orb o3"></span>
@@ -508,13 +531,19 @@ body.dark .tc-go,:root[data-theme="dark"] .tc-go{background:rgba(255,255,255,.06
     <div class="hp-tilt">
       <div class="hp-mock">
         <span class="hp-frame"></span>
+        <img class="hp-m-logo" src="logo.webp" alt="" width="54" height="54" onerror="this.style.display='none'">
         <div class="hp-m-top">DHAKA CENTRAL UNIVERSITY</div>
+        <div class="hp-m-sub">Dhaka, Bangladesh</div>
         <div class="hp-m-title">ASSIGNMENT</div>
         <div class="hp-m-rule"></div>
-        <div class="hp-ring"><i>DCU</i></div>
-        <div class="hp-sk" style="width:80%"></div>
-        <div class="hp-sk" style="width:62%"></div>
-        <div class="hp-sk" style="width:72%"></div>
+        <div class="hp-m-fields">
+          <p><b>Course Title</b><span></span></p>
+          <p><b>Course Code</b><span></span></p>
+        </div>
+        <div class="hp-m-cols">
+          <div><h4>Submitted By</h4><p>Name<span></span></p><p>ID<span></span></p><p>Department<span></span></p><p>Session<span></span></p></div>
+          <div><h4>Submitted To</h4><p>Name<span></span></p><p>Designation<span></span></p><p>Department<span></span></p></div>
+        </div>
         <span class="hp-chip">PREMIUM COVER</span>
       </div>
     </div>
