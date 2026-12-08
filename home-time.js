@@ -161,8 +161,8 @@
     else { kind = "wd"; title = ""; desc = ""; bc = "#475569"; em = "📚"; bdg = T("কর্মদিবস", "Working day"); }
     var badge = '<span class="ht-badge is-' + kind + '">' + bdg + "</span>";
     var IMG = ["boishakh", "joishtho", "asharh", "srabon", "bhadro", "ashwin", "kartik", "agrahayan", "poush", "magh", "falgun", "choitro"];
-    var row = function (ic, lab, val) {
-      return '<div class="ht-dr"><i>' + ic + '</i><span><small>' + lab + "</small>" + val + "</span></div>";
+    var row = function (lab, val) {
+      return '<div class="ht-dr"><span><small>' + lab + "</small><b>" + val + "</b></span></div>";
     };
     return (
       '<aside class="ht-date ht-scal" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
@@ -172,8 +172,8 @@
       '<div class="ht-sbd"><div class="ht-sbg"><span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span><small>" + T("আজ", "Today") + "</small></div>" +
       (title ? '<h3 class="ht-sttl">' + title + "</h3>" : "") + (desc ? '<p class="ht-sds">' + desc + "</p>" : "") +
       '<div class="ht-dpt">' +
-      row("🌾", T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
-      row("☪", T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
+      row(T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
+      row(T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
       "</div>" +
       '<a class="ht-scall" href="/dcu-calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>' + T("ক্যালেন্ডার দেখুন", "Open calendar") + "</span>" + ARROW + "</a>" +
       "</div></aside>" +
