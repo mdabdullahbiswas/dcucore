@@ -298,15 +298,15 @@ html:not([data-lang="en"]) .ht-alt i{font-size:.78rem}
 .ht-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
 .ht-cw{font-size:.58rem;font-weight:700;color:#8e9ab0;padding:2px 0}
 .ht-cw.is-we{color:#d8c58a}
-.ht-cd{position:relative;font-size:.72rem;font-weight:600;line-height:1;padding:6px 0 7px;border-radius:8px;color:#cbd5e1;font-variant-numeric:tabular-nums}
-.ht-cd.is-we{color:#e9d391}
-.ht-cd.is-hol::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:#f87171;transform:translateX(-50%)}
-.ht-cd.is-today{background:linear-gradient(145deg,#F9EBC0,#E8C46C 55%,#C99B2F);color:#1d1400;font-weight:800;box-shadow:0 8px 16px -8px rgba(212,175,55,.9)}
+.ht-cday{position:relative;font-size:.72rem;font-weight:600;line-height:1;padding:6px 0 7px;border-radius:8px;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.ht-cday.is-we{color:#e9d391}
+.ht-cday.is-hol::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:#f87171;transform:translateX(-50%)}
+.ht-cday.is-today{background:linear-gradient(145deg,#F9EBC0,#E8C46C 55%,#C99B2F);color:#1d1400;font-weight:800;box-shadow:0 8px 16px -8px rgba(212,175,55,.9)}
 .ht-cal-bar{display:block;height:4px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
 .ht-cal-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b98a22,#F6E3A8)}
 .ht-alt{flex-direction:row;gap:8px}
 .ht-alt span{flex:1;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-size:.78rem}
-html:not([data-lang="en"]) .ht-cd{font-size:.82rem}
+html:not([data-lang="en"]) .ht-cday{font-size:.82rem}
 html:not([data-lang="en"]) .ht-cw{font-size:.66rem}
 
 /* ----- Student Calendar "today" card embedded in date panel (replaces mini month grid) ----- */
@@ -336,3 +336,9 @@ html:not([data-lang="en"]) .ht-sds{font-size:.94rem}
 html:not([data-lang="en"]) .ht-dr span{font-size:.96rem}
 html:not([data-lang="en"]) .ht-dr small{font-size:.75rem}
 html:not([data-lang="en"]) .ht-sbadge{font-size:.8rem}
+
+/* countdown box alignment (class-collision fix above) */
+.ht-head{align-items:flex-start}
+.ht-cd{align-self:flex-start;margin-left:auto;flex:none;text-align:right}
+.ht-cd small,.ht-cd .ht-t{display:block;white-space:nowrap}
+@media(max-width:720px){.ht-cd{margin-left:0;align-items:center;text-align:left}.ht-cd .ht-t{text-align:right}}
