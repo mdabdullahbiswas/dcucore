@@ -194,12 +194,7 @@
   });
   host.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("[data-azan]")) { toggleAzan(); return; }
-    var ib = e.target.closest && e.target.closest("[data-info]");
-    if (ib) {
-      var f = ib.closest(".ht-foot"), on = !f.classList.contains("show-info");
-      f.classList.toggle("show-info", on); ib.setAttribute("aria-expanded", on);
-      return;
-    }
+    if (e.target.closest && e.target.closest("[data-qibla]")) { qOpen(); return; }
     var mb = e.target.closest && e.target.closest("[data-more]");
     if (mb) {
       moreOpen = !moreOpen;
@@ -271,6 +266,119 @@
     }).join("") + "</div>";
   }
 
+  /* ---------- Qibla direction (premium button beside the azan bell) ---------- */
+  var qLoc = null, qHead = null, qOv = null;
+  try { var qSaved = JSON.parse(localStorage.getItem("xql") || "null"); if (qSaved && qSaved.me) qLoc = qSaved; } catch (e) {}
+  function qCalc() {
+    var lat = qLoc ? qLoc.lat : DIST[distIdx][2], lon = qLoc ? qLoc.lon : DIST[distIdx][3];
+    var R = Math.PI / 180, p1 = lat * R, p2 = 21.4225 * R, dl = (39.8262 - lon) * R;
+    var b = (Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)) / R + 360) % 360;
+    var a = Math.sin((p2 - p1) / 2) * Math.sin((p2 - p1) / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return { b: b, km: Math.round(12742 * Math.asin(Math.sqrt(a))) };
+  }
+  function qClose() {
+    qStop();
+    if (qOv) { qOv.remove(); qOv = null; }
+    document.removeEventListener("keydown", qKey);
+  }
+  function qKey(e) { if (e.key === "Escape") qClose(); }
+  function qStop() {
+    window.removeEventListener("deviceorientationabsolute", qOnHead, true);
+    window.removeEventListener("deviceorientation", qOnHead, true);
+  }
+  function qOnHead(e) {
+    var h = e.webkitCompassHeading;
+    if (h == null && e.alpha != null && (e.absolute || e.type === "deviceorientationabsolute")) h = (360 - e.alpha) % 360;
+    if (h == null) return;
+    qHead = h; qPaint();
+  }
+  function qPaint() {
+    if (!qOv) return;
+    var q = qCalc(), h = qHead == null ? 0 : qHead;
+    var dial = qOv.querySelector(".ht-qdial");
+    if (dial) dial.setAttribute("transform", "rotate(" + (-h) + ")");
+    var stEl = qOv.querySelector(".ht-qst");
+    if (!stEl || qHead == null) return;
+    var d = ((q.b - h + 540) % 360) - 180, ok = Math.abs(d) < 4;
+    qOv.querySelector(".ht-qsvg").classList.toggle("is-ok", ok);
+    stEl.textContent = ok ? T("আপনি কিবলামুখী", "You are facing the Qibla")
+      : T("আরও ", "Turn ") + dg(Math.abs(Math.round(d))) + "° " + (d > 0 ? T("ডানে ঘুরুন", "right") : T("বাঁয়ে ঘুরুন", "left"));
+    if (ok && !qPaint.v && navigator.vibrate) navigator.vibrate(40);
+    qPaint.v = ok;
+  }
+  function qOpen() {
+    qClose(); qHead = null;
+    var q = qCalc(), i = lang() === "en" ? 1 : 0;
+    var dirs = [["উত্তর","North"],["উত্তর-পূর্ব","North-east"],["পূর্ব","East"],["দক্ষিণ-পূর্ব","South-east"],["দক্ষিণ","South"],["দক্ষিণ-পশ্চিম","South-west"],["পশ্চিম","West"],["উত্তর-পশ্চিম","North-west"]];
+    var ticks = "", n;
+    for (n = 0; n < 72; n++) {
+      var major = n % 18 === 0, mid = n % 6 === 0;
+      ticks += '<line x1="0" y1="-112" x2="0" y2="' + (major ? -94 : mid ? -100 : -105) + '" transform="rotate(' + (n * 5) + ')" class="' + (major ? "ht-qtick-m" : "ht-qtick") + '"/>';
+    }
+    var labs = [["N","উ",0],["E","পূ",90],["S","দ",180],["W","প",270]].map(function (l) {
+      return '<text transform="rotate(' + l[2] + ') translate(0,-80) rotate(' + (-l[2]) + ')" y="5" class="ht-qlab' + (l[2] ? "" : " is-n") + '">' + l[i] + "</text>";
+    }).join("");
+    qOv = document.createElement("div");
+    qOv.className = "ht-qov";
+    qOv.innerHTML =
+      '<div class="ht-qbox" role="dialog" aria-modal="true" aria-label="' + T("কিবলার দিক", "Qibla direction") + '">' +
+      '<div class="ht-qhead"><span class="ht-qkick">' + MOSQUE + T("কিবলার দিক", "Qibla direction") + '</span>' +
+      '<button type="button" class="ht-qx" data-q="close" aria-label="' + T("বন্ধ করুন", "Close") + '">✕</button></div>' +
+      '<svg class="ht-qsvg" viewBox="-130 -130 260 260" aria-hidden="true">' +
+      '<circle class="ht-qr" r="116"/><circle class="ht-qr2" r="66"/>' +
+      '<g class="ht-qdial">' + ticks + labs +
+      '<g transform="rotate(' + q.b + ')"><line class="ht-qline" y1="18" y2="-84"/>' +
+      '<rect class="ht-qkaaba" x="-11" y="-110" width="22" height="22" rx="3"/><rect class="ht-qband" x="-11" y="-103" width="22" height="5"/></g></g>' +
+      '<path class="ht-qarrow" d="M-10 -130 L10 -130 L0 -113 Z"/><circle class="ht-qhub" r="7"/></svg>' +
+      '<p class="ht-qst">' + T("সোনালি রেখা ও কাবা-চিহ্নের দিকে মুখ করুন", "Face the gold line and Kaaba mark") + "</p>" +
+      '<div class="ht-qgrid"><div><small>' + T("কিবলা (উত্তর থেকে)", "Qibla (from North)") + "</small><b>" + dg(q.b.toFixed(1)) + "°</b><span>" + dirs[Math.round(q.b / 45) % 8][i] + "</span></div>" +
+      '<div><small>' + T("মক্কা পর্যন্ত দূরত্ব", "Distance to Makkah") + "</small><b>" + dg(q.km.toLocaleString("en-US")) + "</b><span>" + T("কিমি", "km") + "</span></div></div>" +
+      '<p class="ht-qloc">📍 ' + (qLoc ? T("আপনার বর্তমান অবস্থান", "Your current location") : DIST[distIdx][i]) + "</p>" +
+      '<div class="ht-qbtns"><button type="button" class="ht-qpri" data-q="compass">📱 ' + T("লাইভ কম্পাস চালু", "Start live compass") + "</button>" +
+      '<button type="button" data-q="loc">📍 ' + T("আমার অবস্থান", "My location") + "</button>" +
+      (qLoc ? '<button type="button" data-q="dist">' + T("জেলায় ফিরুন", "Back to district") + "</button>" : "") + "</div>" +
+      '<p class="ht-qnote">' + T("ফোন সমতলে ধরুন, ধাতব বস্তু ও চুম্বক থেকে দূরে রাখুন। লাল তীরের নিচে কাবা-চিহ্ন এলে আপনি কিবলামুখী।", "Hold the phone flat, away from metal and magnets. When the Kaaba mark sits under the red arrow, you are facing the Qibla.") + "</p>" +
+      "</div>";
+    document.body.appendChild(qOv);
+    document.addEventListener("keydown", qKey);
+    qOv.addEventListener("click", function (e) {
+      if (e.target === qOv) { qClose(); return; }
+      var b = e.target.closest && e.target.closest("[data-q]");
+      if (!b) return;
+      var k = b.getAttribute("data-q");
+      if (k === "close") qClose();
+      else if (k === "compass") {
+        var start = function () {
+          qStop();
+          window.addEventListener("deviceorientationabsolute", qOnHead, true);
+          window.addEventListener("deviceorientation", qOnHead, true);
+          setTimeout(function () {
+            var el = qOv && qOv.querySelector(".ht-qst");
+            if (el && qHead == null) el.textContent = T("কম্পাস সেন্সর পাওয়া যায়নি — স্থির দিক দেখুন", "No compass sensor — use the fixed bearing");
+          }, 2500);
+        };
+        if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) {
+          DeviceOrientationEvent.requestPermission().then(function (p) { if (p === "granted") start(); }).catch(function () {});
+        } else start();
+      } else if (k === "loc") {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          qLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude, me: true };
+          try { localStorage.setItem("xql", JSON.stringify(qLoc)); } catch (err) {}
+          qOpen();
+        }, function () {
+          var el = qOv && qOv.querySelector(".ht-qst");
+          if (el) el.textContent = T("অবস্থান পাওয়া যায়নি", "Location unavailable");
+        }, { timeout: 8000 });
+      } else if (k === "dist") {
+        qLoc = null;
+        try { localStorage.removeItem("xql"); } catch (err) {}
+        qOpen();
+      }
+    });
+    var x = qOv.querySelector(".ht-qx"); if (x) x.focus();
+  }
+
   /* ---------- render ---------- */
   var els = {};
 
@@ -314,8 +422,9 @@
       "</div>" + forbidHTML(fbw) +
       '<ul class="ht-list">' + lis + "</ul>" + moreChips(now) +
       '<div class="ht-foot">' + distSel() + azanBtn() +
-      '<button type="button" class="ht-i" data-info aria-expanded="false" aria-label="' + T("আনুমানিক সময়", "Approximate times") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg></button>' +
-      '<span class="ht-in">' + T("সময়গুলো আনুমানিক", "Times are approximate") + "</span>" +
+      '<button type="button" class="ht-qb" data-qibla aria-haspopup="dialog" aria-label="' + T("কিবলার দিক দেখুন", "Show Qibla direction") + '" title="' + T("কিবলার দিক", "Qibla direction") + '">' +
+      '<span class="ht-qb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></span>' +
+      "<span>" + T("কিবলা", "Qibla") + "</span></button>" +
       '<span class="ht-sp"></span>' +
       '<a class="ht-link ht-link-mob" href="/dcu-calendar">' + T("ক্যালেন্ডার দেখুন", "Open calendar") + ARROW + "</a></div>" +
       "</div></div>";
