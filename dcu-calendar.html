@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DCU Core – স্টুডেন্ট ক্যালেন্ডার | Student Calendar</title>
 <meta name="description" content="DCUCore – DCU শিক্ষার্থীদের জন্য বিনামূল্যে ডিজিটাল টুলকিট।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6f3ea;--card:#fff;--ink:#14213d;--mut:#6b7a8c;--pri:#0f766e;--acc:#d4a017;--red:#dc2626;--wk:#fbefc7;--hol:#fde4e1;--isl:#d9f2e3;--ln:#e8e0cb}
 :root[data-th=dark]{--bg:#0b1418;--card:#111e24;--ink:#eaf2f0;--mut:#8fa3ad;--wk:#2b2610;--hol:#3a1717;--isl:#10301f;--ln:#1d2f36}
@@ -994,7 +994,7 @@ function skyline(x){const B=1350;x.fillStyle='#021511';
  x.fillStyle='rgba(253,230,138,.95)';
  for(const cx of[452,500,540,580,628]){x.beginPath();x.moveTo(cx-9,1248);x.lineTo(cx-9,1222);x.arc(cx,1222,9,Math.PI,0);x.lineTo(cx+9,1248);x.closePath();x.fill()}
  for(const cx of[262,300,338,742,780,818]){x.beginPath();x.moveTo(cx-6,1248);x.lineTo(cx-6,1230);x.arc(cx,1230,6,Math.PI,0);x.lineTo(cx+6,1248);x.closePath();x.fill()}}
-function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.trim(),cc=CC[SK]||CC.fit,F='"Hind Siliguri",sans-serif';
+function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.trim(),cc=CC[SK]||CC.fit,F='"Noto Serif Bengali","Hind Siliguri",serif',FT='"Tiro Bangla","Noto Serif Bengali",serif';
  let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,cc[0]);g.addColorStop(.5,cc[1]);g.addColorStop(1,'#021511');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  g=x.createRadialGradient(540,300,40,540,300,720);g.addColorStop(0,'rgba(253,230,138,.20)');g.addColorStop(.55,'rgba(253,230,138,.05)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1100);
  // faint geometric watermark
@@ -1015,25 +1015,25 @@ function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.
  cres(x,533,438,21);gst(x,558,424,7);
  x.textAlign='center';
  // occasion label
- x.fillStyle='rgba(247,220,143,.92)';x.font='600 30px '+F;x.fillText(e.n[L=='bn'?0:1],540,540);
+ x.fillStyle='rgba(247,220,143,.92)';x.font='600 32px '+F;x.fillText(e.n[L=='bn'?0:1],540,540);
  // title, fitted
- const o=e.w[L=='bn'?0:1];let fs=112;x.font='700 '+fs+'px '+F;while(x.measureText(o).width>680&&fs>54){fs-=6;x.font='700 '+fs+'px '+F}
+ const o=e.w[L=='bn'?0:1];let fs=112;x.font='400 '+fs+'px '+FT;while(x.measureText(o).width>680&&fs>54){fs-=6;x.font='400 '+fs+'px '+FT}
  g=x.createLinearGradient(0,565,0,680);g.addColorStop(0,'#fff8dc');g.addColorStop(.55,'#f3c94f');g.addColorStop(1,'#c98a1b');
  x.fillStyle=g;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16;x.fillText(o,540,648);x.shadowBlur=0;
  // ornament divider
  x.strokeStyle='rgba(233,199,102,.85)';x.lineWidth=2;x.beginPath();x.moveTo(300,692);x.lineTo(498,692);x.moveTo(582,692);x.lineTo(780,692);x.stroke();
  x.fillStyle='#e9c766';x.beginPath();stp(x,540,692,15);x.fill();
- x.fillStyle='#eef7f1';x.font='400 41px '+F;
+ x.fillStyle='#eef7f1';x.font='500 43px '+F;
  wrp(x,T('আল্লাহ আপনার ও আপনার পরিবারের জীবনে সুখ, শান্তি ও বরকত দান করুন','May Allah fill your life and family with joy, peace and blessings'),540,768,660,58);
- if(n){x.font='700 50px '+F;const w=Math.min(720,x.measureText(n).width+170);
+ if(n){x.font='700 52px '+F;const w=Math.min(720,x.measureText(n).width+170);
   g=x.createLinearGradient(540-w/2,0,540+w/2,0);g.addColorStop(0,'#9a6208');g.addColorStop(.5,'#f3c94f');g.addColorStop(1,'#9a6208');
   x.fillStyle=g;rr(x,540-w/2,892,w,76,38);x.fill();x.strokeStyle='rgba(255,248,220,.65)';x.lineWidth=1.5;x.stroke();
   x.fillStyle='#17301f';x.fillText(n,540,945)}
  else{x.fillStyle='rgba(233,199,102,.9)';[492,540,588].forEach(cx=>{x.beginPath();stp(x,cx,928,11);x.fill()})}
  // footer branding on the silhouette band
- x.fillStyle='#f7dc8f';x.font='600 33px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),540,1300);
+ x.fillStyle='#f7dc8f';x.font='700 34px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),540,1300);
  x.fillStyle='rgba(238,247,241,.82)';x.font='500 27px sans-serif';x.fillText(URL_,540,1336)}
-document.addEventListener('click',ev=>{const b=ev.target.closest('.shb');if(!b)return;SK=b.dataset.o;$('#nm').placeholder=T('আপনার নাম (ঐচ্ছিক)','Your name (optional)');$('#go').textContent=T('শেয়ার / ডাউনলোড','Share / Download');$('#cl').textContent='✕';$('#md').classList.add('o');draw();document.fonts.load('700 90px "Hind Siliguri"').then(draw)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.shb');if(!b)return;SK=b.dataset.o;$('#nm').placeholder=T('আপনার নাম (ঐচ্ছিক)','Your name (optional)');$('#go').textContent=T('শেয়ার / ডাউনলোড','Share / Download');$('#cl').textContent='✕';$('#md').classList.add('o');draw();Promise.all([document.fonts.load('90px "Tiro Bangla"'),document.fonts.load('600 40px "Noto Serif Bengali"'),document.fonts.load('700 90px "Hind Siliguri"')]).then(draw)});
 $('#nm').oninput=draw;$('#cl').onclick=()=>$('#md').classList.remove('o');
 $('#go').onclick=()=>$('#cv').toBlob(async b=>{const f=new File([b],'dcu-wishes.png',{type:'image/png'}),tx=WS[SK].w[L=='bn'?0:1]+' 🌙 https://'+URL_;
  try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text:tx})}catch(e){return}
