@@ -60,10 +60,6 @@
   background:var(--ht-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
 
-/* ----- progress between previous and next prayer ----- */
-.ht-bar{margin:16px 0 16px;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.ht-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#E8C46C;box-shadow:0 0 14px rgba(232,196,108,.6);transition:width 1s linear}
-
 /* ----- five prayers ----- */
 .ht-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .ht-p{
@@ -188,7 +184,7 @@ html:not([data-lang="en"]) .ht .en-t,html[data-lang="en"] .ht .bn-t{display:none
 .ht-fb b{color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ht-fb-d{flex:none;width:9px;height:9px;border-radius:50%;background:#f87171;box-shadow:0 0 0 3px rgba(248,113,113,.25)}
 @media(prefers-reduced-motion:reduce){
-  .ht-p,.ht-bar i{transition:none}
+  .ht-p{transition:none}
   .ht-p.is-next::before{animation:none;opacity:.6}
 }
 
@@ -229,9 +225,7 @@ html:not([data-lang="en"]) .ht .en-t,html[data-lang="en"] .ht .bn-t{display:none
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 34px -24px rgba(0,0,0,.85);
 }
 .ht-t{font-size:clamp(1.8rem,3.6vw,2.35rem)}
-.ht-bar{height:8px;margin:20px 0 18px;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
-.ht-bar i{background:linear-gradient(90deg,#b98a22,#E8C46C 55%,#F6E3A8);box-shadow:0 0 18px rgba(232,196,108,.75)}
-.ht-list{gap:12px}
+.ht-list{gap:12px;margin-top:18px}
 .ht-p{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   min-height:104px;padding:14px 8px 12px;border-radius:20px;

@@ -103,7 +103,7 @@
   function rerender() { render(dhakaNow()); }
 
   /* ---------- state ---------- */
-  var st = { dayKey: "", today: null, tomorrow: null, yesterday: null, rz: false, next: "", prevH: 0, nextH: 0, ex: null, exY: null, cur: "", curEnd: 0, cdH: 0, barA: 0, barB: 1, jumu: false, fbk: "" };
+  var st = { dayKey: "", today: null, tomorrow: null, yesterday: null, rz: false, next: "", prevH: 0, nextH: 0, ex: null, exY: null, cur: "", curEnd: 0, cdH: 0, jumu: false, fbk: "" };
   /* another page or tab changed the district */
   window.addEventListener("dcu:district", function () {
     if (DT.getDistrict() !== distIdx) { distIdx = DT.getDistrict(); st.dayKey = ""; st.nh = null; rerender(); }
@@ -280,7 +280,7 @@
     var k = c.next, cur = c.cur;
     /* headline = the prayer running now; in the gap after sunrise it falls back to the next prayer */
     var hk = cur || k, hs = cur ? c.curStart : c.nextH, hend = cur ? c.curEnd : c.nextH;
-    st.cdH = hend; st.barA = cur ? c.curStart : c.prevH; st.barB = hend;
+    st.cdH = hend;
     var nt = clock(hs), nx = clock(c.nextH % 24);
     var cdLabel = cur
       ? (st.rz && cur === "is" ? T("ইশা ও সেহরি শেষ হতে বাকি", "Until Isha & sehri end") : T(pname(cur) + " শেষ হতে বাকি", "Until " + pname(cur) + " ends"))
@@ -311,7 +311,6 @@
       '<div class="ht-nm"><b>' + pname(hk) + '</b><span class="ht-nt"><i>' + nt.t + "</i><small>" + nt.p + "</small></span></div>" + nxLine + "</div>" +
       '<div class="ht-cd" role="timer"><small>' + cdLabel + '</small><b class="ht-t">' + hms((hend - now.h) * 3600) + "</b></div>" +
       "</div>" + forbidHTML(fbw) +
-      '<div class="ht-bar" aria-hidden="true"><i></i></div>' +
       '<ul class="ht-list">' + lis + "</ul>" + moreChips(now) +
       '<div class="ht-foot">' + distSel() + azanBtn() +
       '<button type="button" class="ht-i" data-info aria-expanded="false" aria-label="' + T("আনুমানিক সময়", "Approximate times") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.01"/></svg></button>' +
@@ -322,14 +321,12 @@
     host.setAttribute("aria-label", T("নামাজের সময়সূচি", "Prayer times"));
     host.hidden = false;
     els.t = host.querySelector(".ht-t");
-    els.bar = host.querySelector(".ht-bar i");
     tick(now);
   }
 
   function tick(now) {
     if (!els.t) return;
     els.t.textContent = hms((st.cdH - now.h) * 3600);
-    var span = st.barB - st.barA, pct = span > 0 ? (now.h - st.barA) / span : 0;
     var ms = host.querySelectorAll(".ht-m[data-s]");
     for (var i = 0; i < ms.length; i++) {
       var a = ms[i].getAttribute("data-s"), b = ms[i].getAttribute("data-e");
@@ -339,7 +336,6 @@
     if (mt) mt.classList.toggle("has-on", !!host.querySelector(".ht-m.is-on"));
     var fb = host.querySelector(".ht-fb");
     if (fb && now.h >= +fb.getAttribute("data-e")) fb.parentNode.removeChild(fb);
-    els.bar.style.width = Math.min(100, Math.max(0, pct * 100)).toFixed(2) + "%";
   }
 
   function loop() {
