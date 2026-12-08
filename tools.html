@@ -50,6 +50,45 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(
 .sc{overflow-x:auto}.sc canvas{width:100%;min-width:760px;box-shadow:none;border:1px solid var(--ln);border-radius:8px}
 .dy{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dy label{margin:0;font-weight:500;border:1.5px solid var(--ln);border-radius:20px;padding:3px 12px;cursor:pointer;display:flex;align-items:center}
 .rw{display:grid;grid-template-columns:2fr .8fr .9fr 1fr auto;gap:6px;align-items:center;margin-top:6px}.rw input,.rw select{margin:0}
+
+/* CGPA premium + easy */
+#cgpa .bx{border-radius:20px;box-shadow:0 10px 30px -18px rgba(11,31,58,.35)}
+#cgpa h2{font-size:19px}
+.cg-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.cg-steps div{display:flex;gap:8px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:600}
+.cg-steps b{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));color:#0B1F3A}
+@media(max-width:640px){.cg-steps{grid-template-columns:1fr}.cg-steps div{padding:7px 10px}}
+#cgpa .cg-hero{color:#fff;border:0;background:radial-gradient(420px 220px at 92% -20%,rgba(232,196,108,.55),transparent 65%),linear-gradient(135deg,#050F20,#0B1F3A 55%,#17386A)}
+#cgpa .cg-hero .hint{color:#C7D2E4}
+#cgpa .cg-hero .big{font-size:58px;color:var(--gold-light);letter-spacing:.5px}
+#cgcl{font-size:16px;color:#fff}
+.cg-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:10px 0 4px}
+.cg-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));transition:width .5s ease}
+#cgpa .cg-hero .bs{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35);border-radius:99px;padding:8px 14px}
+#cgpa .cg-hero .bs:hover{background:rgba(232,196,108,.25)}
+#cgpa .cg-hero details.bx2{border-color:rgba(255,255,255,.25)}
+#cgpa .cg-hero .cb i{background:linear-gradient(var(--gold-light),rgba(212,175,55,.35))}
+#cgpa .cg-hero .gd i{background:linear-gradient(90deg,var(--gold-deep),var(--gold-light))}
+#cgpa .cg-tool{border-top:4px solid var(--gold)}
+.cg-presets{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.cg-presets .bs{border-radius:99px;padding:8px 13px;background:var(--brand-soft);border-color:var(--gold);color:var(--ink)}
+.cg-presets .bs:hover{background:var(--gold-light)}
+#cgpa input,#cgpa select{border-radius:12px;padding:11px 12px}
+#cgpa input:focus,#cgpa select:focus{border-color:var(--gold);outline:3px solid rgba(212,175,55,.25)}
+#cgl .cg-year{padding:18px}
+#cgl .hd b{font-size:18px}
+#cgl .hd .gp{background:linear-gradient(135deg,#0B1F3A,#17386A);color:var(--gold-light);border-radius:99px;padding:4px 14px}
+.cg-cols{display:grid;grid-template-columns:2fr .8fr .9fr 1fr auto;gap:6px;font-size:12px;font-weight:700;color:var(--mu);padding:0 10px;margin-top:8px}
+@media(max-width:760px){.cg-cols{display:none}}
+#cgl .rw{background:var(--surface-2);border:1px solid var(--ln);border-radius:14px;padding:8px;margin-top:8px}
+#cgl .rw [data-k=c],#cgl .rw [data-k=m]{text-align:center;font-weight:700}
+#cgl .rw select{font-weight:800;text-align:center;color:var(--accent-deep)}
+#cgl .ic{border-radius:10px;color:#DC2626}
+.cg-add{width:100%;margin-top:12px;padding:11px;border:1.5px dashed var(--gold);border-radius:14px;background:transparent;font-weight:700;color:var(--accent-deep);cursor:pointer;font-family:inherit}
+.cg-add:hover{background:var(--brand-soft)}
+.cg-credit{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mu)}
+.cg-credit .bs{border-radius:99px;padding:4px 10px}
+#cga{background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));color:#0B1F3A;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px -12px rgba(185,138,44,.8)}
 .tvb{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(212,175,55,.12);border:1px dashed var(--gold);font-weight:600;line-height:1.7}
 .gd{display:grid;grid-template-columns:48px 1fr 28px;gap:8px;align-items:center;margin-top:6px;font-size:13px}.gd i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--navy))}
 @media(max-width:760px){#cgl .rw{grid-template-columns:1fr 1fr 1fr auto;gap:8px}#cgl .rw>:first-child{grid-column:1/-1}#cgpa input,#cgpa select{font-size:16px;min-height:46px}#cgl .ic{min-height:46px;min-width:46px}#cgpa .bs,#cgpa .bt{min-height:44px}}
@@ -677,7 +716,8 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 
 <!-- ============ CGPA ============ -->
 <section id="cgpa" class="sec-3">
-<div class="g2"><div class="bx"><div class="hint t">মোট CGPA|Cumulative CGPA</div><div class="big" id="cgv">—</div><div id="cgcl" style="font-weight:700"></div><div class="hint"><span class="t">মোট ক্রেডিট|Total credits</span>: <b id="cgc">0</b> · <span class="t">সেরা ইয়ার|Best year</span>: <b id="cgb">—</b></div>
+<div class="cg-steps"><div><b>১</b><span class="t">ক্রেডিট ঠিক করুন|Set the credit</span></div><div><b>২</b><span class="t">নম্বর লিখুন বা গ্রেড বাছুন|Type marks or pick a grade</span></div><div><b>৩</b><span class="t">CGPA অটো হিসাব হবে|CGPA calculates automatically</span></div></div>
+<div class="g2"><div class="bx cg-hero"><div class="hint t">মোট CGPA|Cumulative CGPA</div><div class="big" id="cgv">—</div><div class="cg-bar"><i id="cgbar"></i></div><div id="cgcl" style="font-weight:700"></div><div class="hint"><span class="t">মোট ক্রেডিট|Total credits</span>: <b id="cgc">0</b> · <span class="t">সেরা ইয়ার|Best year</span>: <b id="cgb">—</b></div>
 <div class="chart" id="cgch" aria-label="GPA chart"></div><div id="cgd"></div>
 <label class="t" style="display:none">গ্রেড স্কেল|Grade scale</label><select id="cgs" style="display:none"><option value="ugc" class="t">UGC স্কেল (A+ = ৪.০০)|UGC scale (A+ = 4.00)</option><option value="alt" class="t">বিকল্প ৪.০০ স্কেল (A = ৪.০০)|Alternative 4.00 scale (A = 4.00)</option></select>
 <label class="ck"><input type="checkbox" id="cgr"><span class="t">রিটেক: একই নামের কোর্সের সেরা গ্রেড ধরুন|Retake: count the best grade (same course name)</span></label>
@@ -687,14 +727,14 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <details class="bx2"><summary class="t">নম্বর → গ্রেড (UGC ৪.০০)|Marks → Grade (UGC 4.00)</summary><div class="hint">৮০+ A+ ৪.০০ · ৭৫ A ৩.৭৫ · ৭০ A- ৩.৫০ · ৬৫ B+ ৩.২৫ · ৬০ B ৩.০০ · ৫৫ B- ২.৭৫ · ৫০ C+ ২.৫০ · ৪৫ C ২.২৫ · ৪০ D ২.০০ · &lt;৪০ F ০</div></details></div>
 <div>
 <!-- ১. স্মার্ট ফার্স্ট ক্লাস ও লক্ষ্য সিমুলেটর -->
-<div class="bx"><h2 class="t">🎯 লক্ষ্য সিমুলেটর|Target Simulator</h2>
+<div class="bx cg-tool"><h2 class="t">🎯 লক্ষ্য সিমুলেটর|Target Simulator</h2>
 <p class="hint t">বাকি ক্রেডিটে গড়ে কত GPA লাগবে?|What GPA do you need in the remaining credits?</p>
 <div class="g3">
   <div><label class="t">বাকি ক্রেডিট|Remaining credits</label><input id="tr" type="number" min="1" placeholder="যেমন: ৩০"></div>
   <div><label class="t">লক্ষ্য CGPA|Target CGPA</label><input id="tt" type="number" min="0" max="4" step=".01" placeholder="৩.০০"></div>
 </div>
 <!-- কুইক টার্গেট প্রিসেট বাটন -->
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px;">
+<div class="cg-presets">
   <button type="button" class="bs" onclick="setGoal(3.00)">🏆 ১ম শ্রেণি (৩.০০)</button>
   <button type="button" class="bs" onclick="setGoal(3.25)">🌟 ৩.২৫+</button>
   <button type="button" class="bs" onclick="setGoal(3.50)">💎 ৩.৫০+</button>
@@ -704,7 +744,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 </div>
 
 <!-- ২. রিটেক ইমপ্যাক্ট -->
-<div class="bx"><h2 class="t">🔄 রিটেক ইমপ্যাক্ট|Retake Impact</h2><p class="hint t">রিটেকে CGPA কত বাড়বে?|How much would a retake add?</p><label class="t">কোর্স বাছুন|Pick a course</label><select id="rtc"></select><label class="t">সম্ভাব্য নতুন গ্রেড|Possible new grade</label><select id="rtg"></select><div id="rtv" class="tvb"></div></div>
+<div class="bx cg-tool"><h2 class="t">🔄 রিটেক ইমপ্যাক্ট|Retake Impact</h2><p class="hint t">রিটেকে CGPA কত বাড়বে?|How much would a retake add?</p><label class="t">কোর্স বাছুন|Pick a course</label><select id="rtc"></select><label class="t">সম্ভাব্য নতুন গ্রেড|Possible new grade</label><select id="rtg"></select><div id="rtv" class="tvb"></div></div>
 
 </div></div>
 <div id="cgl"></div><button class="bt t" id="cga">+ ইয়ার যোগ করুন|+ Add Year</button>
@@ -1020,14 +1060,14 @@ const $lang=()=>(document.documentElement.getAttribute('data-lang')||'bn');
 const yl=n=>{if($lang()=='en'){const v=n%100,x=(v>=11&&v<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return n+x+' Year'}
  const b=['','১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম','৯ম','১০ম'][n];return (b||String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])+'তম')+' বর্ষ'};
 function cgR(){$('#cgs').value=C.sc;$('#cgr').checked=!!C.rt;
- $('#cgl').innerHTML=C.s.map((s,i)=>`<div class="bx"><div class="hd"><b>${yl(i+1)}</b><span class="gp" id="sg${i}"></span><button class="bs" data-act="ds" data-s="${i}">${L('মুছুন|Delete')}</button></div>`+
+ $('#cgl').innerHTML=C.s.map((s,i)=>`<div class="bx cg-year"><div class="hd"><b>${yl(i+1)}</b><span class="cg-credit">${L('সব কোর্স|All courses')}<button class="bs" data-act="ac" data-s="${i}" data-c="3">৩ ${L('ক্রেডিট|cr')}</button><button class="bs" data-act="ac" data-s="${i}" data-c="4">৪ ${L('ক্রেডিট|cr')}</button></span><span class="gp" id="sg${i}"></span><button class="bs" data-act="ds" data-s="${i}">${L('মুছুন|Delete')}</button></div><div class="cg-cols"><span>${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}</span><span>${L('ক্রেডিট|Credit')}</span><span>${L('নম্বর|Marks')}</span><span>${L('গ্রেড|Grade')}</span><span></span></div>`+
   s.map((r,j)=>`<div class="rw"><input data-s="${i}" data-i="${j}" data-k="n" value="${esc(r.n)}" placeholder="${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}"><input data-s="${i}" data-i="${j}" data-k="c" type="number" min="0.5" step="0.5" value="${r.c}" aria-label="${L('ক্রেডিট|Credit')}"><input data-s="${i}" data-i="${j}" data-k="m" type="number" min="0" max="100" step="any" inputmode="decimal" value="${r.m??''}" placeholder="${L('নম্বর|Marks')}" aria-label="${L('নম্বর|Marks')}"><select data-s="${i}" data-i="${j}" data-k="g" aria-label="${L('গ্রেড|Grade')}"><option value="">${L('গ্রেড|Grade')}</option>${GS[C.sc].map(a=>`<option${a[0]==r.g?' selected':''}>${a[0]}</option>`).join('')}</select><button class="ic" data-act="dr" data-s="${i}" data-i="${j}" aria-label="Delete">✕</button></div>`).join('')+
-  `<button class="bs" style="margin-top:10px" data-act="ar" data-s="${i}">+ ${L('কোর্স|Course')}</button></div>`).join('');cgC()}
+  `<button class="cg-add" data-act="ar" data-s="${i}">+ ${L('আরেকটি কোর্স যোগ করুন|Add another course')}</button></div>`).join('');cgC()}
 function cgC(){
  const best={};if(C.rt)C.s.forEach((s,i)=>s.forEach((r,j)=>{const p=gp(r.g),k=r.n.trim().toLowerCase();if(p===null||!k)return;if(!best[k]||p>best[k].p)best[k]={p,i,j}}));
  let TC=0,TP=0;const sg=[],cnt={};
  C.s.forEach((s,i)=>{let c=0,p=0;s.forEach((r,j)=>{const q=gp(r.g),k=r.n.trim().toLowerCase();if(q===null||!(r.c>0))return;if(C.rt&&k&&(best[k].i!=i||best[k].j!=j))return;c+=r.c;p+=r.c*q;cnt[r.g]=(cnt[r.g]||0)+1});TC+=c;TP+=p;sg.push(c?p/c:null);const e=$('#sg'+i);if(e)e.textContent=c?'GPA '+(p/c).toFixed(2):'—'});
- const cg=TC?TP/TC:null;$('#cgv').textContent=cg===null?'—':cg.toFixed(2);$('#cgc').textContent=TC;
+ const cg=TC?TP/TC:null;$('#cgv').textContent=cg===null?'—':cg.toFixed(2);$('#cgbar').style.width=(cg?cg/4*100:0)+'%';$('#cgc').textContent=TC;
   $('#cgcl').textContent=cg===null?'':cg>=3?L('🏆 প্রথম শ্রেণি|🏆 First Class'):cg>=2.25?L('দ্বিতীয় শ্রেণি|Second Class'):cg>=2?L('তৃতীয় শ্রেণি|Third Class'):L('⚠️ ২.০০-এর নিচে|⚠️ Below 2.00');
  const bi=sg.reduce((a,v,i)=>v!==null&&(a<0||v>sg[a])?i:a,-1);$('#cgb').textContent=bi<0?'—':`${yl(bi+1)} (${sg[bi].toFixed(2)})`;
  $('#cgch').innerHTML=sg.map((v,i)=>`<div class="cb"><span>${v===null?'—':v.toFixed(2)}</span><i style="height:${v?v/4*80:0}%"></i><small>${yl(i+1)}</small></div>`).join('');
@@ -1077,7 +1117,7 @@ $('#cgkp').onclick=async()=>{cgK();dlBlob(await mkBlob($('#cgcv')),'cgpa-result.
 $('#cgks').onclick=()=>{cgK();shareImg($('#cgcv'),null,'cgpa-result.png',SUM,'cgm')};
 $('#cgkf').onclick=async()=>{try{cgK();const{PDFDocument}=await lp(),d=await PDFDocument.create(),im=await d.embedJpg(await jb($('#cgcv'),.92));d.addPage([540,675]).drawImage(im,{x:0,y:0,width:540,height:675});pdl(await d.save(),'cgpa-result.pdf')}catch(e){say('cgm',L('PDF বানানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।|Could not create the PDF. Check your connection and try again.'))}};
 $('#cgl').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.s,j=+b.dataset.i;
- if(a=='ar')C.s[i].push({n:'',c:4,g:''});if(a=='dr')C.s[i].splice(j,1);if(a=='ds'){if(!confirm(L('এই ইয়ার মুছে ফেলবেন?|Delete this year?')))return;C.s.splice(i,1)}cgR()});
+ if(a=='ar')C.s[i].push({n:'',c:4,g:''});if(a=='ac')C.s[i].forEach(r=>r.c=+b.dataset.c);if(a=='dr')C.s[i].splice(j,1);if(a=='ds'){if(!confirm(L('এই ইয়ার মুছে ফেলবেন?|Delete this year?')))return;C.s.splice(i,1)}cgR()});
 $('#cgl').addEventListener('input',e=>{const d=e.target.dataset;if(d.k===undefined)return;const r=C.s[+d.s][+d.i];const v=e.target.value,w=e.target.closest('.rw');
  if(d.k=='m'){r.m=v;const n=+v;if(v!==''&&n>=0&&n<=100){r.g=MG.find(a=>n>=a[0])[1];w.querySelector('select').value=r.g}}
  else if(d.k=='g'){r.g=v;r.m='';w.querySelector('[data-k=m]').value=''}
