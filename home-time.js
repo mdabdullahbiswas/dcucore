@@ -149,7 +149,7 @@
   }
 
   /* ---------- date panel: Student Calendar "today" card, embedded directly ----------
-   * Season photo, status and 3 dates, compacted for the prayer card. */
+   * Season photo, status and Bangla/Hijri dates, compacted for the prayer card. */
   function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function dateHTML(now) {
     var d = dateOf(now, 0), i = lang() === "en" ? 1 : 0;
@@ -172,7 +172,6 @@
       '<div class="ht-sbd"><div class="ht-sbg"><span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span><small>" + T("আজ", "Today") + "</small></div>" +
       '<h3 class="ht-sttl">' + title + '</h3><p class="ht-sds">' + desc + "</p>" +
       '<div class="ht-dpt">' +
-      row("🗓", T("ইংরেজি তারিখ", "Gregorian"), dg(d.getDate()) + " " + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + ", " + DT.WD[d.getDay()][i]) +
       row("🌾", T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
       row("☪", T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
       "</div>" +
