@@ -353,3 +353,22 @@ html:not([data-lang="en"]) .ht-sbadge{font-size:.8rem}
 .ht-scall span{flex:1;text-align:center}
 .ht-dpt{margin-bottom:14px}
 @media(min-width:961px){.ht-link-mob{display:none}}
+
+/* ----- watermark: subtle Islamic geometric lattice inside the prayer card ----- */
+.ht-card{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23E8C46C' stroke-opacity='.09' stroke-width='1'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='5'/%3E%3Cpath d='M42 0v16M42 68v16M0 42h16M68 42h16'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='84' cy='0' r='3'/%3E%3Ccircle cx='0' cy='84' r='3'/%3E%3Ccircle cx='84' cy='84' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(520px 300px at 88% -12%,rgba(232,196,108,.34),transparent 68%),
+    radial-gradient(460px 300px at -8% 112%,rgba(45,212,191,.18),transparent 70%),
+    linear-gradient(128deg,#07172e 0%,#0d2a52 48%,#123a6d 78%,#0a2144 100%);
+  background-size:84px 84px,auto,auto,auto;
+}
+/* large faint crescent-star watermark, bottom-right, behind the tiles */
+.ht-card::before{
+  opacity:1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='%23E8C46C' fill-opacity='.055' d='M132 14a86 86 0 1 0 54 122A96 96 0 0 1 132 14Z'/%3E%3Cpath fill='%23E8C46C' fill-opacity='.07' d='M150 38l4.7 12.6L168 55l-13.3 4.4L150 72l-4.7-12.6L132 55l13.3-4.4Z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-size:300px 300px;
+  background-position:right -70px bottom -95px;
+  -webkit-mask:none;mask:none;
+}
