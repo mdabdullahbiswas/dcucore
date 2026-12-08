@@ -64,7 +64,7 @@ button.on,.pri{background:linear-gradient(135deg,var(--pri),#047857);color:#fff;
 .lg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .pf{text-align:center;padding:16px;font-size:.88rem;color:var(--mut)}.pf a{color:var(--pri);font-weight:700;text-decoration:none}
 .pt{display:none}
-#md{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9;padding:12px}
+#md{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:210;padding:12px}
 #md.o{display:grid}#md>div{max-height:96vh;overflow:auto;background:var(--card);border-radius:22px;padding:16px;max-width:420px;width:100%;animation:pop .4s both}
 #md canvas{width:100%;border-radius:14px}#md input,#md select{width:100%;margin:6px 0}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
@@ -113,7 +113,7 @@ button:hover{border-color:#c9a227}
 .sw,.tw,.rn,.ban svg *{animation:none!important}
 /* ===== প্রিমিয়াম ডে-পপআপ ===== */
 .c:not(.e){cursor:pointer}.c:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px}
-#dp{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:rgba(6,12,16,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#dp{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:14px;background:rgba(6,12,16,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 #dp.o{opacity:1;visibility:visible}
 .dpc{width:100%;max-width:470px;max-height:94vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:28px;border:1px solid #c9a22780;box-shadow:0 40px 90px -20px #000b,0 0 0 6px #ffffff12;transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
 .dpc::-webkit-scrollbar{display:none}#dp.o .dpc{transform:none}
@@ -143,7 +143,7 @@ button:hover{border-color:#c9a227}
 @media print{#dp{display:none!important}}
 /* ===== v3: পপআপ নম্বর ঠিক, ছুটির তালিকা ভিউ ===== */
 .dpn b{background:none!important;-webkit-background-clip:initial!important;color:#fff!important;filter:none!important;text-shadow:0 4px 22px #000c,0 1px 3px #0008!important}
-#hv{position:fixed;inset:0;z-index:15;overflow:auto;background:var(--bg);background-image:radial-gradient(circle at 10% 0,#14b8a626,transparent 40%),radial-gradient(circle at 95% 10%,#f59e0b2e,transparent 40%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;-webkit-overflow-scrolling:touch}
+#hv{position:fixed;inset:0;z-index:190;overflow:auto;background:var(--bg);background-image:radial-gradient(circle at 10% 0,#14b8a626,transparent 40%),radial-gradient(circle at 95% 10%,#f59e0b2e,transparent 40%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;-webkit-overflow-scrolling:touch}
 #hv.o{opacity:1;visibility:visible}body.hp{overflow:hidden}
 .hvt{position:sticky;top:0;z-index:3;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
 .hvt .yg,.hvt .ac{display:flex;gap:6px;align-items:center}.hvt .yg span{min-width:62px;text-align:center;font-weight:700;font-size:1.05rem}
@@ -188,7 +188,7 @@ body.hp #hv{display:block!important;position:static!important;opacity:1!importan
 .evc{display:flex;gap:10px}.evc b{width:22px;height:22px;border-radius:50%;cursor:pointer;outline:2px solid transparent;outline-offset:2px}.evc b.on{outline-color:var(--ink)}
 .evo{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem}.evo label{display:flex;gap:6px;align-items:center}
 .c .ed{position:absolute;top:5px;right:6px;display:flex;gap:2px;z-index:2}.ed s{width:7px;height:7px}
-#sm{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:14px;background:rgba(6,12,16,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#sm{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:14px;background:rgba(6,12,16,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 #sm.o{opacity:1;visibility:visible}#sm.o .dpc{transform:none}
 .smh{position:relative;display:grid;place-items:center;background:#0b1418;padding:12px}.smh canvas{width:auto;height:auto;max-width:100%;max-height:48vh;border-radius:14px;box-shadow:0 10px 30px #0008}
 .smb{padding:14px 18px 18px;display:grid;gap:8px}.smb small{color:var(--mut);font-size:.75rem}
@@ -234,7 +234,7 @@ body.hp #hv{display:block!important;position:static!important;opacity:1!importan
 .xrz div:last-child{background:linear-gradient(135deg,#7c2d12,#ea580c 60%,#fbbf24)}
 .xrz small{opacity:.9;display:block;font-size:.75rem}.xrz b{font-size:1.15rem}
 .xsk{margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#f59e0b26;border:1px dashed #f59e0b;font-size:.88rem}
-#xm{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:12px;background:#000a}#xm.o{display:grid}
+#xm{position:fixed;inset:0;z-index:230;display:none;place-items:center;padding:12px;background:#000a}#xm.o{display:grid}
 .xmc{max-height:94vh;overflow:auto;width:100%;max-width:520px;background:var(--card);color:var(--ink);border-radius:22px;padding:16px;animation:pop .4s both}
 .xmc h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:1.05rem}.xmc h4{margin:14px 0 6px;font-size:.92rem}
 .xi{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--ln)}
