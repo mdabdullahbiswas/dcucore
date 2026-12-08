@@ -858,7 +858,7 @@ xm:'<path d="M32 6L16 28h8L12 42h14v10h12V42h14L40 28h8z" fill="#15803d"/><circl
 bp:'<circle cx="32" cy="22" r="16" fill="#fde68a"/><path d="M8 48q24-24 48 0q-24 8-48 0zM22 54q10-20 20 0z" fill="#f472b6"/>',
 jm:'<path d="M32 60C18 42 18 20 32 6c14 14 14 36 0 54z" fill="#0ea5a5"/><ellipse cx="32" cy="26" rx="8" ry="11" fill="#1e40af"/><ellipse cx="32" cy="26" rx="3.5" ry="6" fill="#fbbf24"/>',
 ds:'<path d="M32 6v52M18 12q0 16 14 16t14-16M18 12V4M46 12V4" stroke="#b45309" stroke-width="4" fill="none"/>'};
-const IK={'Eid ul-Fitr':'fit','Ramadan':'rz','Eid ul-Adha':'adh','Ashura':'ash','Eid-e-Miladunnabi':'mil','Shab-e-Barat':'bar','Shab-e-Qadr':'qad','Language Martyrs’ Day':'sm','Independence Day':'fl','Victory Day':'fl','July Uprising Day':'fl','Pohela Boishakh':'pb','May Day':'gr','Christmas':'xm','Buddha Purnima':'bp','Janmashtami':'jm','Bijoya Dashami':'ds'};
+const IK={'Eid ul-Fitr':'fit','Ramadan':'rz','Eid ul-Adha':'adh','Ashura':'ash','Eid-e-Miladunnabi':'mil','Shab-e-Barat':'bar','Shab-e-Qadr':'qad','Language Martyrs’ Day':'sm','Independence Day':'fl','Victory Day':'fl','July Uprising Day':'fl','Pohela Boishakh':'pb','May Day':'gr','Christmas':'xm','Buddha Purnima':'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Interior_of_Wat_Had_Siaw_with_a_statue_of_the_seated_Buddha_in_Luang_Prabang_Laos.jpg/960px-Interior_of_Wat_Had_Siaw_with_a_statue_of_the_seated_Buddha_in_Luang_Prabang_Laos.jpg','Janmashtami':'jm','Bijoya Dashami':'ds'};
 const ico=n=>IK[n]?`<svg viewBox="0 0 64 64">${IC[IK[n]]}</svg>`:'';
 const TC='#4d7c5a #3f8a4a #e4572e #d62839 #3a8a3f #2f6a45 #2a5a3c #3f9a52 #4a8f3f #5a8f3a #6a8f3a #3f6e55'.split(' ');
 const P=[['#8da7bd','#c9d8e2','#eef3f5','#fff3d1',560,95,'#7f9c92','#5d8a63','#3f7a4a'],['#4a90d9','#8cc3ee','#fde7a8','#fff0a8',180,70,'#6f9d86','#7fb04e','#d9b81c'],['#f08a5d','#f9c27a','#ffe3b0','#fff2c4',640,100,'#7a9a6b','#5a9a4a','#4c9a3f'],['#3b4a78','#e57c3a','#fcc56b','#ffd27a',400,110,'#6a7d5b','#3f7d3a','#2f7a38'],['#3d8fd1','#8ec9ee','#fde4a6','#fff0b5',200,70,'#5f8f6a','#3f8c46','#2e7d32'],['#52606d','#7d8b97','#aab6bf','#d9e2e8',400,60,'#566e66','#3c6a4d','#2f6a45'],['#2f3a46','#4b5864','#7b8894','#cfd8de',400,60,'#3f564f','#2b5a40','#245a3c'],['#6aa6d8','#a8d4ec','#e6f4f1','#fff7d6',620,80,'#6a9a8a','#4f9a5a','#3f9a52'],['#3a86d6','#8cc4f0','#e9f4fb','#fff6cf',150,75,'#6a9a8f','#6aae52','#7fbf4d'],['#e07a50','#f6b56b','#fde1a0','#ffd37a',300,120,'#6a7f5a','#8aa83e','#d2b13a'],['#d9764a','#f2a65e','#fbd9a0','#ffcf75',600,125,'#6b7a52','#a8a640','#d9b840'],['#9db4c4','#cddbe3','#f1f3ee','#ffe9b5',480,110,'#5f7f73','#3f7a58','#2f6e4a']];
@@ -1016,6 +1016,24 @@ const DS={
 'Buddha Purnima':['গৌতম বুদ্ধের জন্ম, বুদ্ধত্ব লাভ ও মহাপরিনির্বাণের স্মরণে বৌদ্ধদের প্রধান উৎসব।','The main Buddhist festival marking the Buddha’s birth, enlightenment and passing.'],
 'Janmashtami':['শ্রীকৃষ্ণের আবির্ভাব উপলক্ষে হিন্দু সম্প্রদায়ের উৎসব।','Hindu festival celebrating the birth of Lord Krishna.'],
 'Bijoya Dashami':['দুর্গাপূজার শেষ দিন — প্রতিমা বিসর্জন ও শুভেচ্ছা বিনিময়ের উৎসব।','Final day of Durga Puja — immersion and exchange of greetings.']};
+const HIMG={
+'Language Martyrs’ Day':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Central_Shaheed_Minar_-_Dhaka_Medical_College_Campus_-_Dhaka_2015-05-31_2585.JPG/960px-Central_Shaheed_Minar_-_Dhaka_Medical_College_Campus_-_Dhaka_2015-05-31_2585.JPG',
+'Independence Day':'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jatiyo_Smriti_Soudho_left_view_%2801%29.jpg/960px-Jatiyo_Smriti_Soudho_left_view_%2801%29.jpg',
+'Pohela Boishakh':'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Mangal_Shobhajatra_in_Dhaka.jpg/960px-Mangal_Shobhajatra_in_Dhaka.jpg',
+'May Day':'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mannujan_Sufian_at_May_Day_rally_Dhaka_2023-05-01_%28PID-0016269%29.jpg/960px-Mannujan_Sufian_at_May_Day_rally_Dhaka_2023-05-01_%28PID-0016269%29.jpg',
+'July Uprising Day':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Graffiti_in_Rajshahi%2C_Bangladesh_after_July_revolution_02.jpg/960px-Graffiti_in_Rajshahi%2C_Bangladesh_after_July_revolution_02.jpg',
+'Victory Day':'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Victory_Day_Parade.jpg/960px-Victory_Day_Parade.jpg',
+'Christmas':'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/D%C3%BClmen%2C_Buldern%2C_Schloss_Buldern_--_2015_--_0040-4.jpg/960px-D%C3%BClmen%2C_Buldern%2C_Schloss_Buldern_--_2015_--_0040-4.jpg',
+'Eid ul-Fitr':'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Eid_Prayer_at_Lakemba_Mosque.jpg/960px-Eid_Prayer_at_Lakemba_Mosque.jpg',
+'Eid ul-Adha':'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Eid_al-Adha_2018%2C_Asaluyeh_07.jpg/960px-Eid_al-Adha_2018%2C_Asaluyeh_07.jpg',
+'Ashura':'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Ashura_procession_in_Tehran%2C_Iran.jpg/960px-Ashura_procession_in_Tehran%2C_Iran.jpg',
+'Eid-e-Miladunnabi':'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Jaimia_Masjid_Milad_Un_Nabi_Ali_Baig_Arain.jpg/960px-Jaimia_Masjid_Milad_Un_Nabi_Ali_Baig_Arain.jpg',
+'Shab-e-Barat':'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Special_bread_for_Shab-e-Barat%2C_Khilgaon%2C_Dhaka.jpg/960px-Special_bread_for_Shab-e-Barat%2C_Khilgaon%2C_Dhaka.jpg',
+'Shab-e-Qadr':'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Laylat_al-Qadr_in_Quba_Mosque%2C_Sanandaj_%2895871%29.jpg/960px-Laylat_al-Qadr_in_Quba_Mosque%2C_Sanandaj_%2895871%29.jpg',
+'Buddha Purnima':'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Interior_of_Wat_Had_Siaw_with_a_statue_of_the_seated_Buddha_in_Luang_Prabang_Laos.jpg/960px-Interior_of_Wat_Had_Siaw_with_a_statue_of_the_seated_Buddha_in_Luang_Prabang_Laos.jpg',
+'Janmashtami':'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Krishna_janmashtami_5.jpg/960px-Krishna_janmashtami_5.jpg',
+'Bijoya Dashami':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Visarjan_%28immersion%29_in_a_river_on_Bijoya_Dashami%2Cat_Dergaon%2C_Golaghat%2C_Assam.jpg/960px-Visarjan_%28immersion%29_in_a_river_on_Bijoya_Dashami%2Cat_Dergaon%2C_Golaghat%2C_Assam.jpg'};
+const dayImg=(d,f)=>((f&&f.t=='h'&&HIMG[f.r[1]])||IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
 const WDN=[['শনিবার','Saturday'],['রবিবার','Sunday'],['সোমবার','Monday'],['মঙ্গলবার','Tuesday'],['বুধবার','Wednesday'],['বৃহস্পতিবার','Thursday'],['শুক্রবার','Friday']];
 let DD=null;
 const wdi=d=>(d.getDay()+1)%7,ds2=d=>L=='bn'?nb(d.getDate())+' '+GM[d.getMonth()][0]+' '+nb(d.getFullYear()):d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
@@ -1030,7 +1048,7 @@ function rel(d){const t=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getM
  if(!n)return T('আজ','Today');if(n==1)return T('আগামীকাল','Tomorrow');if(n==-1)return T('গতকাল','Yesterday');return n>0?T(nb(n)+' দিন পর',`In ${n} days`):T(nb(-n)+' দিন আগে',`${-n} days ago`)}
 function showDay(d){DD=d;const k=dayData(d),f=k.f,bi=bn(new Date(d.getFullYear(),d.getMonth(),16)).m,i=L=='bn'?0:1,sc=MAPG[bi],el=$('#dp');
  el.style.setProperty('--ac',AC[sc]);
- $('#dpc').innerHTML=`<div class="dph"><img src="${IMG[BNE[bi]]}" alt=""><button class="dpx" id="dpx" aria-label="close">✕</button><div class="dpn"><b>${nb(d.getDate())}</b><div><strong>${WDN[wdi(d)][i]}</strong>${GM[d.getMonth()][i]} ${nb(d.getFullYear())}</div></div></div>
+ $('#dpc').innerHTML=`<div class="dph"><img src="${dayImg(d,f)}" alt="${k.title}" onerror="this.onerror=null;this.src='${IMG[BNE[bi]]}'"><button class="dpx" id="dpx" aria-label="close">✕</button><div class="dpn"><b>${nb(d.getDate())}</b><div><strong>${WDN[wdi(d)][i]}</strong>${GM[d.getMonth()][i]} ${nb(d.getFullYear())}</div></div></div>
  <div class="dpb"><span class="dpbd" style="--bc:${k.bc}">${k.em} ${k.bdg}</span> <small style="color:var(--mut);margin-left:6px">${rel(d)}</small>
  <h3>${k.title}</h3><p class="ds">${k.desc}</p><div class="gl"></div>
  <div class="dpt"><div><i>🗓</i><span><small>${T('ইংরেজি তারিখ','Gregorian')}</small>${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}, ${WDN[wdi(d)][i]}</span></div>
@@ -1126,7 +1144,7 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
 async function dayCanvas(d,k,o){try{await document.fonts.load('700 90px "Hind Siliguri"')}catch(e){}
  const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  x.fillStyle=t.bg;x.fillRect(0,0,W,H);
- const im=await loadImg(IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
+ const im=await loadImg(dayImg(d,info(d)))||await loadImg(IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
  if(im){const r=Math.max(W/im.width,PH/im.height),w=im.width*r,h=im.height*r;if(PR){x.save();x.beginPath();x.rect(0,0,W,PH);x.clip()}x.drawImage(im,(W-w)/2,(PH-h)/2,w,h);if(PR)x.restore()}
  const gs=PR?PH*.82:PH*.55;let g=x.createLinearGradient(0,gs,0,PH);g.addColorStop(0,t.bg+'00');g.addColorStop(1,t.bg);x.fillStyle=g;x.fillRect(0,gs,W,PH-gs+1);
  g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
