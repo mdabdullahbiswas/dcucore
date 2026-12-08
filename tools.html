@@ -87,6 +87,13 @@ canvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(
 .cg-add{width:100%;margin-top:12px;padding:11px;border:1.5px dashed var(--gold);border-radius:14px;background:transparent;font-weight:700;color:var(--accent-deep);cursor:pointer;font-family:inherit}
 .cg-add:hover{background:var(--brand-soft)}
 .cg-credit{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mu)}
+.cg-pick{margin:0 0 14px;border-top:4px solid var(--gold)}
+.cg-pick-grid{display:grid;grid-template-columns:1.4fr .7fr auto;gap:10px;align-items:end}
+.cg-pick-grid label{margin-top:0}
+.cg-pick-grid select{width:100%}
+#cgfill{background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));color:#0B1F3A;border-radius:14px;padding:12px 18px;font-weight:800;white-space:nowrap}
+#cgpickmsg{min-height:20px;margin-top:8px}
+@media(max-width:760px){.cg-pick-grid{grid-template-columns:1fr 1fr}.cg-pick-grid>div:first-child{grid-column:1/-1}#cgfill{width:100%}}
 .cg-credit .bs{border-radius:99px;padding:4px 10px}
 #cga{background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));color:#0B1F3A;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px -12px rgba(185,138,44,.8)}
 .tvb{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(212,175,55,.12);border:1px dashed var(--gold);font-weight:600;line-height:1.7}
@@ -716,14 +723,15 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 
 <!-- ============ CGPA ============ -->
 <section id="cgpa" class="sec-3">
-<div class="cg-steps"><div><b>১</b><span class="t">ক্রেডিট ঠিক করুন|Set the credit</span></div><div><b>২</b><span class="t">নম্বর লিখুন বা গ্রেড বাছুন|Type marks or pick a grade</span></div><div><b>৩</b><span class="t">CGPA অটো হিসাব হবে|CGPA calculates automatically</span></div></div>
+<div class="cg-steps"><div><b>১</b><span class="t">বিষয় ও বর্ষ বাছুন|Pick subject & year</span></div><div><b>২</b><span class="t">কোর্স বাছুন, নম্বর বা গ্রেড দিন|Pick courses, add marks or grades</span></div><div><b>৩</b><span class="t">CGPA অটো হিসাব হবে|CGPA calculates automatically</span></div></div>
+<div class="bx cg-pick"><h2 class="t">🎓 বিষয় ও বর্ষ বাছুন|🎓 Pick subject & year</h2><p class="hint t">বাছার পর কোর্সের নামের ঘরে সাজেশন আসবে। এক ক্লিকে ওই বর্ষের কোর্সগুলো বসাতেও পারবেন, নিজে লেখাও যাবে।|Course-name suggestions will appear after you pick. You can also fill that year's courses in one tap, or type manually.</p><div class="cg-pick-grid"><div><label class="t" for="cgdept">বিষয় / বিভাগ|Subject / Department</label><select id="cgdept"></select></div><div><label class="t" for="cgyear">বর্ষ|Year</label><select id="cgyear"></select></div><button type="button" class="bt t" id="cgfill">কোর্সগুলো বসান|Fill courses</button></div><div class="hint" id="cgpickmsg" role="status"></div></div>
 <div class="g2"><div class="bx cg-hero"><div class="hint t">মোট CGPA|Cumulative CGPA</div><div class="big" id="cgv">—</div><div class="cg-bar"><i id="cgbar"></i></div><div id="cgcl" style="font-weight:700"></div><div class="hint"><span class="t">মোট ক্রেডিট|Total credits</span>: <b id="cgc">0</b> · <span class="t">সেরা ইয়ার|Best year</span>: <b id="cgb">—</b></div>
 <div class="chart" id="cgch" aria-label="GPA chart"></div><div id="cgd"></div>
 <label class="t" style="display:none">গ্রেড স্কেল|Grade scale</label><select id="cgs" style="display:none"><option value="ugc" class="t">UGC স্কেল (A+ = ৪.০০)|UGC scale (A+ = 4.00)</option><option value="alt" class="t">বিকল্প ৪.০০ স্কেল (A = ৪.০০)|Alternative 4.00 scale (A = 4.00)</option></select>
 <label class="ck"><input type="checkbox" id="cgr"><span class="t">রিটেক: একই নামের কোর্সের সেরা গ্রেড ধরুন|Retake: count the best grade (same course name)</span></label>
 <button class="bs t" id="cgy" style="margin-top:10px">ফলাফল কপি করুন|Copy Result</button> <button class="bs t" id="cgx">সব মুছুন|Clear All</button> <button class="bs t" id="cgk">রেজাল্ট কার্ড|Result Card</button>
 <div id="cgcw" class="np" style="display:none;margin-top:12px"><canvas id="cgcv" width="1080" height="1350" style="width:100%;max-width:360px;border-radius:12px;display:block"></canvas><button class="bt t" id="cgkp">ছবি ডাউনলোড|Download Image</button><button class="bt t" id="cgkf">PDF ডাউনলোড|Download PDF</button><button class="bt t" id="cgks">শেয়ার|Share</button><div class="hint" id="cgm"></div></div>
-<p class="hint t">নাম ঐচ্ছিক। ক্রেডিট ঠিক করে নম্বর লিখুন বা গ্রেড বাছুন, বাকিটা অটো।|Name is optional. Set credit, type marks or pick a grade — the rest is automatic.</p>
+<p class="hint t">বিষয় ও বর্ষ বাছলে কোর্সের নাম সাজেশনে আসবে; চাইলে নিজেও লিখতে পারবেন।|Pick a subject and year for course-name suggestions — manual entry still works.</p>
 <details class="bx2"><summary class="t">নম্বর → গ্রেড (UGC ৪.০০)|Marks → Grade (UGC 4.00)</summary><div class="hint">৮০+ A+ ৪.০০ · ৭৫ A ৩.৭৫ · ৭০ A- ৩.৫০ · ৬৫ B+ ৩.২৫ · ৬০ B ৩.০০ · ৫৫ B- ২.৭৫ · ৫০ C+ ২.৫০ · ৪৫ C ২.২৫ · ৪০ D ২.০০ · &lt;৪০ F ০</div></details></div>
 <div>
 <!-- ১. স্মার্ট ফার্স্ট ক্লাস ও লক্ষ্য সিমুলেটর -->
@@ -856,6 +864,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <section id="faqBox" data-faq-page="tools"></section>
 <div id="ftr"></div>
 <script src="site.js"></script>
+<script src="lib-data.js"></script>
 <meta name="dcu-fb-key" content="AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0">
 <script src="bus.js"></script>
 <script src="exam-routine.js"></script>
@@ -1053,15 +1062,24 @@ const GS={ugc:[['A+',4],['A',3.75],['A-',3.5],['B+',3.25],['B',3],['B-',2.75],['
  alt:[['A',4],['A-',3.7],['B+',3.3],['B',3],['B-',2.7],['C+',2.3],['C',2],['C-',1.7],['D+',1.3],['D',1],['F',0]]};
 const MG=[[80,'A+'],[75,'A'],[70,'A-'],[65,'B+'],[60,'B'],[55,'B-'],[50,'C+'],[45,'C'],[40,'D'],[0,'F']];
 const blank=()=>[0,0,0,0,0,0].map(()=>({n:'',c:4,g:''}));
-let C=ld('dcuCg',null);if(!C||!C.s)C={sc:'ugc',rt:0,s:[blank()]};C.sc='ugc';
+let C=ld('dcuCg',null);if(!C||!C.s)C={sc:'ugc',rt:0,s:[blank()]};C.sc='ugc';C.dept=C.dept||'';C.year=[1,2,3,4].includes(+C.year)?+C.year:1;
 const gp=g=>{const r=GS[C.sc].find(a=>a[0]==g);return r?r[1]:null};
 let SUM='';
 const $lang=()=>(document.documentElement.getAttribute('data-lang')||'bn');
 const yl=n=>{if($lang()=='en'){const v=n%100,x=(v>=11&&v<=13)?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');return n+x+' Year'}
  const b=['','১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম','৯ম','১০ম'][n];return (b||String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])+'তম')+' বর্ষ'};
-function cgR(){$('#cgs').value=C.sc;$('#cgr').checked=!!C.rt;
+const cgCourses=(dept,year)=>window.LibData&&dept?LibData.courses(dept,year):[];
+const cgCourseName=c=>LibData.name(c,$lang());
+function cgPickR(){const d=$('#cgdept'),y=$('#cgyear');if(!d||!y)return;
+ const depts=window.LibData?LibData.departments():[];
+ d.innerHTML=`<option value="">${L('বিষয় বাছুন|Select subject')}</option>`+depts.map(a=>`<option value="${esc(a.slug)}"${a.slug==C.dept?' selected':''}>${esc(LibData.name(a,$lang()))}</option>`).join('');
+ y.innerHTML=[1,2,3,4].map(n=>`<option value="${n}"${n==C.year?' selected':''}>${yl(n)}</option>`).join('');
+ const n=cgCourses(C.dept,C.year).length;
+ $('#cgpickmsg').textContent=!C.dept?L('আগে বিষয় বাছুন, তারপর কোর্সের নামে সাজেশন আসবে।|Select a subject first, then course suggestions will appear.'):n?L(`${yl(C.year)}-এর ${String(n).replace(/\d/g,ch=>'০১২৩৪৫৬৭৮৯'[ch])}টি কোর্স সাজেশনে আছে।|${n} courses for ${yl(C.year)} are available as suggestions.`):L('এই বিষয় ও বর্ষের কোর্স তালিকা এখনো নেই; নিজে লিখুন।|No course list for this subject and year yet; type manually.')}
+function cgR(){$('#cgs').value=C.sc;$('#cgr').checked=!!C.rt;cgPickR();
  $('#cgl').innerHTML=C.s.map((s,i)=>`<div class="bx cg-year"><div class="hd"><b>${yl(i+1)}</b><span class="cg-credit">${L('সব কোর্স|All courses')}<button class="bs" data-act="ac" data-s="${i}" data-c="3">৩ ${L('ক্রেডিট|cr')}</button><button class="bs" data-act="ac" data-s="${i}" data-c="4">৪ ${L('ক্রেডিট|cr')}</button></span><span class="gp" id="sg${i}"></span><button class="bs" data-act="ds" data-s="${i}">${L('মুছুন|Delete')}</button></div><div class="cg-cols"><span>${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}</span><span>${L('ক্রেডিট|Credit')}</span><span>${L('নম্বর|Marks')}</span><span>${L('গ্রেড|Grade')}</span><span></span></div>`+
-  s.map((r,j)=>`<div class="rw"><input data-s="${i}" data-i="${j}" data-k="n" value="${esc(r.n)}" placeholder="${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}"><input data-s="${i}" data-i="${j}" data-k="c" type="number" min="0.5" step="0.5" value="${r.c}" aria-label="${L('ক্রেডিট|Credit')}"><input data-s="${i}" data-i="${j}" data-k="m" type="number" min="0" max="100" step="any" inputmode="decimal" value="${r.m??''}" placeholder="${L('নম্বর|Marks')}" aria-label="${L('নম্বর|Marks')}"><select data-s="${i}" data-i="${j}" data-k="g" aria-label="${L('গ্রেড|Grade')}"><option value="">${L('গ্রেড|Grade')}</option>${GS[C.sc].map(a=>`<option${a[0]==r.g?' selected':''}>${a[0]}</option>`).join('')}</select><button class="ic" data-act="dr" data-s="${i}" data-i="${j}" aria-label="Delete">✕</button></div>`).join('')+
+  `<datalist id="cgdl${i}">${cgCourses(C.dept,i+1).map(c=>`<option value="${esc(cgCourseName(c))}" label="${esc(c.code)}"></option>`).join('')}</datalist>`+
+  s.map((r,j)=>`<div class="rw"><input list="cgdl${i}" autocomplete="off" data-s="${i}" data-i="${j}" data-k="n" value="${esc(r.n)}" placeholder="${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}"><input data-s="${i}" data-i="${j}" data-k="c" type="number" min="0.5" step="0.5" value="${r.c}" aria-label="${L('ক্রেডিট|Credit')}"><input data-s="${i}" data-i="${j}" data-k="m" type="number" min="0" max="100" step="any" inputmode="decimal" value="${r.m??''}" placeholder="${L('নম্বর|Marks')}" aria-label="${L('নম্বর|Marks')}"><select data-s="${i}" data-i="${j}" data-k="g" aria-label="${L('গ্রেড|Grade')}"><option value="">${L('গ্রেড|Grade')}</option>${GS[C.sc].map(a=>`<option${a[0]==r.g?' selected':''}>${a[0]}</option>`).join('')}</select><button class="ic" data-act="dr" data-s="${i}" data-i="${j}" aria-label="Delete">✕</button></div>`).join('')+
   `<button class="cg-add" data-act="ar" data-s="${i}">+ ${L('আরেকটি কোর্স যোগ করুন|Add another course')}</button></div>`).join('');cgC()}
 function cgC(){
  const best={};if(C.rt)C.s.forEach((s,i)=>s.forEach((r,j)=>{const p=gp(r.g),k=r.n.trim().toLowerCase();if(p===null||!k)return;if(!best[k]||p>best[k].p)best[k]={p,i,j}}));
@@ -1126,9 +1144,16 @@ $('#cgl').addEventListener('input',e=>{const d=e.target.dataset;if(d.k===undefin
 $('#cga').onclick=()=>{C.s.push(blank());cgR()};
 $('#cgs').onchange=e=>{C.sc=e.target.value;C.s.forEach(s=>s.forEach(r=>{if(gp(r.g)===null)r.g=''}));cgR()};
 $('#cgr').onchange=e=>{C.rt=e.target.checked?1:0;cgC()};
+$('#cgdept').onchange=e=>{C.dept=e.target.value;cgR()};
+$('#cgyear').onchange=e=>{C.year=+e.target.value;cgR()};
+$('#cgfill').onclick=()=>{const list=cgCourses(C.dept,C.year);if(!C.dept){$('#cgdept').focus();return}if(!list.length){cgPickR();return}
+ while(C.s.length<C.year)C.s.push(blank());
+ const rows=C.s[C.year-1],have=new Set(rows.map(r=>r.n.trim().toLowerCase()).filter(Boolean));
+ list.forEach(c=>{const name=cgCourseName(c);if(have.has(name.toLowerCase()))return;const empty=rows.find(r=>!r.n.trim()&&!r.g&&!r.m);if(empty)empty.n=name;else rows.push({n:name,c:4,g:''});have.add(name.toLowerCase())});
+ cgR();const el=document.querySelectorAll('#cgl .cg-year')[C.year-1];if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
 ['tr','tt'].forEach(i=>$('#'+i).oninput=cgC);
 $('#cgy').onclick=async()=>{try{await navigator.clipboard.writeText(SUM||'—')}catch(e){}};
-$('#cgx').onclick=()=>{if(confirm(L('সব তথ্য মুছে ফেলবেন?|Clear all data?'))){C={sc:C.sc,rt:C.rt,s:[blank()]};cgR()}};
+$('#cgx').onclick=()=>{if(confirm(L('সব তথ্য মুছে ফেলবেন?|Clear all data?'))){C={sc:C.sc,rt:C.rt,dept:C.dept,year:C.year,s:[blank()]};cgR()}};
 
 /* ===== ৪. পরীক্ষা প্ল্যানার ===== */
 let E=ld('dcuEx',[]);const DAY=864e5,t0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
