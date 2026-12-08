@@ -403,7 +403,7 @@ body.dark .sh .mn{background:transparent}
 <link rel="stylesheet" href="dcu-lang.css">
 <link rel="stylesheet" href="home-faq.css">
 <link rel="stylesheet" href="home-time.css">
-<link rel="stylesheet" href="cover-hero.css">
+<link rel="stylesheet" href="cover-hero.css?v=3">
 <script src="dcu-layout.js" defer></script>
 <script src="i18n-index.js" defer></script>
 <script src="dcu-lang.js" defer></script>
@@ -938,8 +938,8 @@ var base=t.querySelector('.sheet');if(!base)return;
 var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 /* Actual cover templates (cover.css tpl-*) each in a different actual colour theme (cover.html swatches) */
 var T=[['classic','#0b1f3a','#d4af37'],['elegant','#0a3d33','#c9a24b'],['modern','#0b4a5a','#f08a5d'],['royal','#5a1230','#d8a47f'],['prestige','#24205a','#e3b55b'],['corporate','#063b6e','#3cc4c0'],['executive','#15181d','#c9a227'],['minimal','#7a0c1e','#e8c46c']];
-var track=document.createElement('div');track.className='hp-track';
-T.forEach(function(x){var s=document.createElement('div');s.className='hp-slide';
+var track=document.createElement('div');track.className='hp-ctrack';
+T.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide';
  var sh=base.cloneNode(true);sh.className='sheet tpl-'+x[0];
  sh.style.setProperty('--p',x[1]);sh.style.setProperty('--a',x[2]);
  var dd=sh.querySelector('#hpTplDate');if(dd){dd.removeAttribute('id');dd.textContent=today}

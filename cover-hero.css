@@ -76,15 +76,15 @@
 .hp-tpl .sheet .mid>.dt,.hp-tpl .sheet .mid>.dtb,.hp-tpl .sheet .mid>.tt,.hp-tpl .sheet .mid>.cs{width:100%}
 .hp-tpl .sheet[data-wrap] .uni,.hp-tpl .sheet[data-wrap] .campus,.hp-tpl .sheet[data-wrap] .dept,.hp-tpl .sheet[data-wrap] .dt,.hp-tpl .sheet[data-wrap] .dtb,.hp-tpl .sheet[data-wrap] .tt,.hp-tpl .sheet[data-wrap] .cs,.hp-tpl .sheet[data-wrap] .nm,.hp-tpl .sheet[data-wrap] .tn,.hp-tpl .sheet[data-wrap] .tr,.hp-tpl .sheet[data-wrap] .tm,.hp-tpl .sheet[data-wrap] .rw .v,.hp-tpl .sheet[data-wrap] .mb b,.hp-tpl .sheet[data-wrap] .mb span,.hp-tpl .sheet[data-wrap] .sg .sn{overflow-wrap:anywhere}
 
-.hp-tpl .hp-slide>.sheet{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.4484))!important;box-shadow:none!important;flex:none}
+.hp-tpl .hp-cslide>.sheet{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.4484))!important;box-shadow:none!important;flex:none}
 
 /* Auto-swipe carousel of the actual cover templates, each in a different colour theme */
-.hp-tpl .hp-track{display:flex;height:100%;transition:transform .85s cubic-bezier(.22,.8,.24,1);will-change:transform}
-.hp-tpl .hp-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;background:#fff}
+.hp-tpl .hp-ctrack{display:flex;width:100%;height:100%;transition:transform .85s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.hp-tpl .hp-cslide{position:relative;flex:0 0 100%;width:100%;min-width:100%;height:100%;overflow:hidden;background:#fff}
 .hp-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
 .hp-dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.35);transition:all .45s}
 .hp-dots i.on{width:20px;background:var(--gold,#d4af37)}
-@media(prefers-reduced-motion:reduce){.hp-tpl .hp-track{transition:none}}
+@media(prefers-reduced-motion:reduce){.hp-tpl .hp-ctrack{transition:none}}
 .hp-tpl .tpl-minimal i.frame{display:block;inset:30px;border:5px solid var(--p)}
 .hp-tpl .tpl-minimal i.frame2{display:block;inset:44px;border:1px solid var(--a)}
 .hp-tpl .tpl-executive{padding-left:132px}
