@@ -403,7 +403,7 @@ body.dark .sh .mn{background:transparent}
 <link rel="stylesheet" href="dcu-lang.css">
 <link rel="stylesheet" href="home-faq.css">
 <link rel="stylesheet" href="home-time.css">
-<link rel="stylesheet" href="cover-hero.css?v=4">
+<link rel="stylesheet" href="cover-hero.css?v=5">
 <script src="dcu-layout.js" defer></script>
 <script src="i18n-index.js" defer></script>
 <script src="dcu-lang.js" defer></script>
@@ -959,6 +959,15 @@ T.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide
  var tl=sh.querySelector('.tl');if(tl)tl.textContent=x[4];
  var tt=sh.querySelector('.tt');if(tt)tt.textContent=x[5];
  var cs=sh.querySelector('.cs');if(cs)cs.textContent=x[6];
+ if(x[3]==='TABLE OF CONTENTS'){ /* actual contents sheet (cover.html #sheet2 + tocRender), not a cover */
+  sh.className='sheet dcs toc tpl-'+x[0];
+  var ents=[['Acknowledgment','i'],['Abstract','ii'],['#','Part I'],['Chapter 1: Introduction','1'],['s','Background of the Study','2'],['s','Objectives','4'],['Chapter 2: Literature Review','6'],['Chapter 3: Methodology','12'],['Chapter 4: Results and Discussion','18'],['Chapter 5: Conclusion','25'],['References','27']];
+  var rows=ents.map(function(e){return e[0]==='#'?'<div class="tc-r h"><span class="tt">'+e[1]+'</span></div>':'<div class="tc-r'+(e[0]==='s'?' s':'')+'"><span class="tt">'+(e[0]==='s'?e[1]:e[0])+'</span><span class="dd"></span><span class="pg">'+(e[0]==='s'?e[2]:e[1])+'</span></div>'}).join('');
+  var mid=sh.querySelector('.mid'),ig=sh.querySelector('.ig');
+  var body=document.createElement('div');body.className='dc-body';
+  body.innerHTML='<div class="dc-head"><div class="dc-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></div><div class="dt">TABLE OF CONTENTS</div><div class="rule"></div></div><div class="dc-st"><p class="tc-sub"><span class="dv">Introduction to Artificial Intelligence</span></p><div class="tc-hd">Page</div><div class="tc-list tc-c" style="--rp:11px">'+rows+'</div><div class="tc-end"></div></div>';
+  if(mid)mid.replaceWith(body); if(ig)ig.remove();
+ }
  s.appendChild(sh);track.appendChild(s)});
 
 /* Actual CV Studio templates (cv.js TPLS + cv.css .cvs, scoped in cover-hero.css), sample profile */
