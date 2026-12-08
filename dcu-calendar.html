@@ -620,22 +620,24 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
   .cd .ic{font-size:2.6rem;opacity:.3}
   .xnh .xn{width:58px;height:58px}
 }
-/* ===== ছুটির টাইল: মার্জিত প্রিমিয়াম (ছোট ছবির মেডেলিয়ন, পরিষ্কার লেখা) ===== */
-.c.h{background:linear-gradient(150deg,color-mix(in srgb,var(--hol) 72%,var(--surface)),var(--hol) 58%,color-mix(in srgb,var(--hol) 88%,#f3d9a4));border:1px solid color-mix(in srgb,var(--gold,#c9a227) 52%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 75%,transparent),0 6px 16px -10px rgba(120,72,20,.45)}
-.c.h.ri{background:linear-gradient(150deg,color-mix(in srgb,var(--isl) 72%,var(--surface)),var(--isl) 58%,color-mix(in srgb,var(--isl) 88%,#bfe3c8));border-color:color-mix(in srgb,#0e7a4d 38%,var(--gold,#c9a227))}
-.c.h:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#e8c46c,#b98a2c);z-index:1}
-.c.h.ri:before{background:linear-gradient(180deg,#34b37a,#0e7a4d)}
-.c i.bg{inset:auto;top:7px;right:7px;width:42px;height:42px;border-radius:50%;overflow:hidden;opacity:1;border:2px solid color-mix(in srgb,var(--gold,#c9a227) 78%,#fff);box-shadow:0 4px 10px -3px rgba(60,40,10,.5),0 0 0 2px rgba(255,255,255,.65);z-index:2;background:var(--surface)}
-.c i.bg:empty{display:none}
-.c i.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
-.c.h b{padding-right:48px;text-shadow:none}
-.c.h em{font-weight:700;letter-spacing:.01em}
-.c.h .s{border-top:1px dashed color-mix(in srgb,var(--gold,#c9a227) 42%,transparent);padding-top:3px}
-.c.h .ed{top:auto;bottom:26px;right:7px;z-index:2}
-.c.r:not(.h) i.bg{width:30px;height:30px;opacity:.9;border-width:1.5px}
-.c.r:not(.h) b{padding-right:34px}
-@media(max-width:640px){.c i.bg{width:27px;height:27px;top:4px;right:4px;border-width:1.5px}.c.h b{padding-right:29px}.c.r:not(.h) i.bg{width:22px;height:22px}.c.r:not(.h) b{padding-right:24px}.c.h .ed{bottom:20px;right:4px}}
-@media print{.c i.bg{display:none}.c.h b{padding-right:0}}
+/* ===== ছুটির টাইল: প্রিমিয়াম গ্লাস (FineCal-ধাঁচের — পরিষ্কার, ছবি/মেডেলিয়ন ছাড়া) ===== */
+.c i.bg{display:none!important}
+.c.h{background:linear-gradient(155deg,color-mix(in srgb,var(--s4) 9%,transparent),color-mix(in srgb,var(--surface) 72%,transparent) 55%,color-mix(in srgb,var(--s4) 5%,transparent));border:1px solid color-mix(in srgb,var(--s4) 24%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--s4) 8%,transparent),0 8px 20px -14px color-mix(in srgb,var(--s4) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.c.h.ri{background:linear-gradient(155deg,color-mix(in srgb,var(--s2) 9%,transparent),color-mix(in srgb,var(--surface) 72%,transparent) 55%,color-mix(in srgb,var(--s2) 5%,transparent));border-color:color-mix(in srgb,var(--s2) 26%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 65%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--s2) 8%,transparent),0 8px 20px -14px color-mix(in srgb,var(--s2) 55%,transparent)}
+.c.h:after{content:"";position:absolute;top:11px;right:11px;width:7px;height:7px;border-radius:50%;background:var(--s4);box-shadow:0 0 0 3px color-mix(in srgb,var(--s4) 18%,transparent);z-index:2}
+.c.h.ri:after{background:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb,var(--s2) 18%,transparent)}
+.c.h b,.c.h.ri b{color:var(--s4);padding-right:14px;text-shadow:none;font-weight:800;letter-spacing:-.02em}
+.c.h em{color:color-mix(in srgb,var(--s4-deep) 88%,var(--ink));font-size:.66rem;font-weight:600;letter-spacing:.01em;margin-top:3px}
+.c.h.ri em{color:var(--s2-deep)}
+.c.h .s{border-top:1px solid color-mix(in srgb,var(--s4) 14%,transparent);padding-top:4px}
+.c.h.ri .s{border-top-color:color-mix(in srgb,var(--s2) 16%,transparent)}
+.c.h:hover{border-color:color-mix(in srgb,var(--s4) 45%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 70%,transparent),0 14px 26px -16px color-mix(in srgb,var(--s4) 60%,transparent)}
+.c.h.ri:hover{border-color:color-mix(in srgb,var(--s2) 45%,transparent)}
+.c.h .ed{top:auto;bottom:26px;right:8px;z-index:2}
+.c.r:not(.h){background:linear-gradient(155deg,color-mix(in srgb,var(--s2) 7%,transparent),color-mix(in srgb,var(--surface) 75%,transparent));border-color:color-mix(in srgb,var(--s2) 18%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4)}
+.c.r:not(.h) b{padding-right:0}
+@media(max-width:640px){.c.h:after{top:7px;right:7px;width:6px;height:6px}.c.h b,.c.h.ri b{padding-right:10px}.c.h .ed{bottom:20px;right:5px}}
+@media print{.c.h{background:#fff5f6!important;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.c.h.ri{background:#f2fbf6!important}.c.h:after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
