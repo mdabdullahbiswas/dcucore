@@ -228,7 +228,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <div class="bx sec-1 rv"><h2 class="t">DCUCore কী?|What is DCUCore?</h2>
 <p class="t">DCUCore হলো Dhaka Central University (DCU)-এর শিক্ষার্থীদের জন্য তৈরি একটি অনানুষ্ঠানিক, সম্পূর্ণ বিনামূল্যে ডিজিটাল টুলকিট। প্রতিদিনের একাডেমিক কাজ—কভার পেজ, সিভি, রুটিন, CGPA হিসাব, লাইব্রেরি, বাস রুট ও রক্তদাতা খোঁজা—এক জায়গায় সহজে করার জন্যই এই উদ্যোগ।|DCUCore is an unofficial, completely free digital toolkit built for students of Dhaka Central University (DCU). It brings everyday academic tasks—cover pages, CVs, routines, CGPA calculation, library resources, bus routes and blood-donor search—together in one place.</p>
 <p class="t">আমাদের লক্ষ্য সহজ: শিক্ষার্থীর সময় বাঁচানো, কাজকে গোছানো করা এবং প্রয়োজনীয় টুল সবার কাছে বিনামূল্যে পৌঁছে দেওয়া।|Our goal is simple: save students time, keep their work organised, and make essential tools freely available to everyone.</p>
-<div id="db" class="pf"></div><div class="sk" id="ds"></div></div>
+<div id="db" class="pf"></div></div>
 
 <div class="bx sec-2 rv"><h2 class="t">আমাদের সেবা|What We Offer</h2>
 <div class="fg">
@@ -246,6 +246,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 <div class="bx rv"><h2 class="t">কেন DCUCore তৈরি?|Why DCUCore Exists</h2>
 <p class="t">শিক্ষার্থীদের অনেক ছোট ছোট কাজের জন্য আলাদা আলাদা জায়গায় খুঁজতে হয়—কভার পেজ, রুটিন, CGPA, লাইব্রেরির প্রশ্ন বা বাসের তথ্য। DCUCore সেই প্রয়োজনীয় টুলগুলো এক জায়গায়, সহজ ভাষায় ও মোবাইলেই ব্যবহারযোগ্য করে এনেছে, যাতে পড়াশোনার বাইরের ঝামেলা কমে।|Students often have to search in many different places for small everyday tasks—cover pages, routines, CGPA, library questions or bus information. DCUCore brings those essential tools together in one place, in simple language and usable on a phone, so there is less hassle outside studying.</p>
+<div class="sk" id="ds"></div>
 <div class="steps">
 <div class="ft"><i>1️⃣</i><b class="t">টুল বেছে নিন|Choose a tool</b><span class="t">প্রয়োজন অনুযায়ী কভার, সিভি, রুটিন বা অন্য টুল খুলুন।|Open the cover, CV, routine or other tool you need.</span></div>
 <div class="ft"><i>2️⃣</i><b class="t">তথ্য দিন|Enter your details</b><span class="t">সহজ ফর্মে তথ্য দিন; বেশিরভাগ কাজ ব্রাউজারেই হয়।|Fill a simple form; most work happens in your browser.</span></div>
@@ -303,7 +304,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 function render(){
  const av=$('#av');av.textContent=[...D.name][0]||'D';
  const im=new Image();im.alt='DCUCore logo';im.onload=()=>{av.textContent='';av.appendChild(im)};im.src=PHOTO;
- $('#dn').textContent='DCUCore';$('#dr').textContent=L(ROLE);$('#db').innerHTML=PROFILE.map(([h,t])=>`<h3>${esc(L(h))}</h3><p>${esc(L(t))}</p>`).join('')+`<h3>${L('✨ কেন DCUCore?|✨ Why DCUCore?')}</h3>`;
+ $('#dn').textContent='DCUCore';$('#dr').textContent=L(ROLE);$('#db').innerHTML=PROFILE.map(([h,t])=>`<h3>${esc(L(h))}</h3><p>${esc(L(t))}</p>`).join('');
  const ls=D.links.filter(l=>l[1]&&!HIDE.test(l[0])&&!HIDE.test(l[1])).map(l=>$SOC(l[0],l[1]));
  if(D.email)ls.push($SOC('email','mailto:'+D.email,L('ইমেইল|Email'),false));
  $('#dl').innerHTML=ls.join('');

@@ -16,7 +16,9 @@
   var root = document.documentElement;
   var current = "bn";
   var tracked = [];              // [{node, bn, en}]
+  var trackedHtml = [];          // [{el, bn, en}] whole-element swaps
   var seen = new WeakSet();      // text nodes already parsed
+  var seenHtml = new WeakSet();  // elements already parsed as a whole
 
   /* header + footer strings (Bengali -> English) */
   var DICT = {
@@ -81,15 +83,39 @@
   function scanPageText() {
     applyKeys();
     document.querySelectorAll(".t").forEach(function (el) {
+      if (seenHtml.has(el)) return;
       var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      var nodes = [];
       var n;
-      while ((n = w.nextNode())) {
-        if (seen.has(n)) continue;
-        var d = n.data;
-        var i = d.indexOf("|");
-        if (i < 0) continue;
-        track(n, d.slice(0, i), d.slice(i + 1));
+      while ((n = w.nextNode())) nodes.push(n);
+
+      /* Markup on both sides of the "|", e.g.
+         <li class="t"><b>বাংলা:</b> লেখা।|<b>English:</b> text.</li>
+         The "|" sits in one text node while the <b> labels sit in others,
+         so swapping single text nodes would show both languages at once.
+         Swap the element's whole innerHTML instead. */
+      var pipeNodes = nodes.filter(function (t) { return t.data.indexOf("|") >= 0; });
+      var otherText = nodes.some(function (t) {
+        return t.data.indexOf("|") < 0 && /\S/.test(t.data);
+      });
+      if (pipeNodes.length === 1 && otherText && el.children.length &&
+          !el.querySelector(".t")) {
+        var html = el.innerHTML;
+        var hi = html.indexOf("|");
+        if (hi >= 0) {
+          seenHtml.add(el);
+          nodes.forEach(function (t) { seen.add(t); });
+          trackedHtml.push({ el: el, bn: html.slice(0, hi), en: html.slice(hi + 1) });
+          return;
+        }
       }
+
+      nodes.forEach(function (t) {
+        if (seen.has(t)) return;
+        var i = t.data.indexOf("|");
+        if (i < 0) return;
+        track(t, t.data.slice(0, i), t.data.slice(i + 1));
+      });
     });
   }
 
@@ -123,6 +149,13 @@
       if (!t.node.isConnected) return false;
       var want = attr === "en" ? t.en : t.bn;
       if (t.node.data !== want) t.node.data = want;
+      return true;
+    });
+
+    trackedHtml = trackedHtml.filter(function (t) {
+      if (!t.el.isConnected) return false;
+      var want = attr === "en" ? t.en : t.bn;
+      if (t.el.innerHTML !== want) t.el.innerHTML = want;
       return true;
     });
 
