@@ -620,15 +620,22 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
   .cd .ic{font-size:2.6rem;opacity:.3}
   .xnh .xn{width:58px;height:58px}
 }
-/* ===== ছুটির টাইলে বাস্তব ছবি (আইকন নয়) ===== */
+/* ===== ছুটির টাইল: মার্জিত প্রিমিয়াম (ছোট ছবির মেডেলিয়ন, পরিষ্কার লেখা) ===== */
+.c.h{background:linear-gradient(150deg,color-mix(in srgb,var(--hol) 72%,var(--surface)),var(--hol) 58%,color-mix(in srgb,var(--hol) 88%,#f3d9a4));border:1px solid color-mix(in srgb,var(--gold,#c9a227) 52%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 75%,transparent),0 6px 16px -10px rgba(120,72,20,.45)}
+.c.h.ri{background:linear-gradient(150deg,color-mix(in srgb,var(--isl) 72%,var(--surface)),var(--isl) 58%,color-mix(in srgb,var(--isl) 88%,#bfe3c8));border-color:color-mix(in srgb,#0e7a4d 38%,var(--gold,#c9a227))}
+.c.h:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#e8c46c,#b98a2c);z-index:1}
+.c.h.ri:before{background:linear-gradient(180deg,#34b37a,#0e7a4d)}
+.c i.bg{inset:auto;top:7px;right:7px;width:42px;height:42px;border-radius:50%;overflow:hidden;opacity:1;border:2px solid color-mix(in srgb,var(--gold,#c9a227) 78%,#fff);box-shadow:0 4px 10px -3px rgba(60,40,10,.5),0 0 0 2px rgba(255,255,255,.65);z-index:2;background:var(--surface)}
+.c i.bg:empty{display:none}
 .c i.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
-.c.h i.bg{opacity:1}
-.c.h i.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,28,.46),rgba(8,12,28,.02) 44%,rgba(8,12,28,.6))}
-.c.h b,.c.h em,.c.h .s span,.c.h .s u{color:#fff!important;text-shadow:0 1px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:relative;z-index:1}
-.c.h .ed{position:relative;z-index:1}
-.c.h{border-color:rgba(212,160,23,.55)}
-.c.r:not(.h) i.bg{opacity:.32}
-@media print{.c.h b,.c.h em,.c.h .s span,.c.h .s u{color:#b91c1c!important;text-shadow:none}.c i.bg img{display:none}}
+.c.h b{padding-right:48px;text-shadow:none}
+.c.h em{font-weight:700;letter-spacing:.01em}
+.c.h .s{border-top:1px dashed color-mix(in srgb,var(--gold,#c9a227) 42%,transparent);padding-top:3px}
+.c.h .ed{top:auto;bottom:26px;right:7px;z-index:2}
+.c.r:not(.h) i.bg{width:30px;height:30px;opacity:.9;border-width:1.5px}
+.c.r:not(.h) b{padding-right:34px}
+@media(max-width:640px){.c i.bg{width:27px;height:27px;top:4px;right:4px;border-width:1.5px}.c.h b{padding-right:29px}.c.r:not(.h) i.bg{width:22px;height:22px}.c.r:not(.h) b{padding-right:24px}.c.h .ed{bottom:20px;right:4px}}
+@media print{.c i.bg{display:none}.c.h b{padding-right:0}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
