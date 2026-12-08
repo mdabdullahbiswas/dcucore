@@ -287,7 +287,7 @@
       : (st.rz && k === "mg" ? T("ইফতারে বাকি", "Until iftar") : T(pname(k) + " শুরু হতে বাকি", "Until " + pname(k)));
     var kick = cur ? T("চলমান নামাজ", "Current prayer") : T("পরবর্তী নামাজ", "Next prayer");
     var nxLine = cur
-      ? '<div class="ht-nx">' + T("পরবর্তী", "Next") + ": <b>" + pname(k) + (c.nextH >= 24 ? " " + T("(কাল)", "(tmrw)") : "") + "</b> " + nx.t + " " + nx.p + "</div>"
+      ? '<div class="ht-nx">' + T("পরবর্তী", "Next") + ": <b>" + pname(k) + "</b> " + nx.t + " " + nx.p + "</div>"
       : '<div class="ht-nx">' + T("এখন ফরজ নামাজের ওয়াক্ত নেই", "No obligatory prayer time right now") + "</div>";
 
     var lis = KEYS.map(function (q) {
