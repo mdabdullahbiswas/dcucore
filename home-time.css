@@ -283,3 +283,28 @@ html:not([data-lang="en"]) .ht-alt i{font-size:.78rem}
   .ht-p .ht-pt{font-size:1rem}
   .ht-link{padding:0 12px}
 }
+
+/* ----- premium mini calendar in date panel ----- */
+.ht-date{justify-content:flex-start;gap:12px;padding:20px 16px}
+.ht-dtop{display:flex;align-items:center;gap:14px;width:100%}
+.ht-dtop .ht-dn b{font-size:3.6rem}
+.ht-dtop .ht-dm{align-items:flex-start;text-align:left}
+.ht-cal{display:block;width:100%;text-decoration:none;color:#e2e8f0;padding:12px 12px 10px;border-radius:18px;
+ background:linear-gradient(165deg,rgba(7,23,46,.55),rgba(255,255,255,.05));border:1px solid rgba(232,196,108,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 16px 30px -22px rgba(0,0,0,.9);transition:border-color .25s,transform .25s}
+.ht-cal:hover{border-color:rgba(232,196,108,.65);transform:translateY(-2px)}
+.ht-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:.86rem;color:#F6E3A8}
+.ht-cal-h svg{width:15px;height:15px}
+.ht-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.ht-cw{font-size:.58rem;font-weight:700;color:#8e9ab0;padding:2px 0}
+.ht-cw.is-we{color:#d8c58a}
+.ht-cd{position:relative;font-size:.72rem;font-weight:600;line-height:1;padding:6px 0 7px;border-radius:8px;color:#cbd5e1;font-variant-numeric:tabular-nums}
+.ht-cd.is-we{color:#e9d391}
+.ht-cd.is-hol::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:#f87171;transform:translateX(-50%)}
+.ht-cd.is-today{background:linear-gradient(145deg,#F9EBC0,#E8C46C 55%,#C99B2F);color:#1d1400;font-weight:800;box-shadow:0 8px 16px -8px rgba(212,175,55,.9)}
+.ht-cal-bar{display:block;height:4px;margin-top:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+.ht-cal-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b98a22,#F6E3A8)}
+.ht-alt{flex-direction:row;gap:8px}
+.ht-alt span{flex:1;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-size:.78rem}
+html:not([data-lang="en"]) .ht-cd{font-size:.82rem}
+html:not([data-lang="en"]) .ht-cw{font-size:.66rem}

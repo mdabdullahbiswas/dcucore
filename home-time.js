@@ -156,11 +156,25 @@
     if (info.r && info.t === "h") badge = '<span class="ht-badge is-hol">' + info.r[i] + "</span>";
     else if (info.r && info.t === "w") badge = '<span class="ht-badge is-wk">' + T("সাপ্তাহিক ছুটি", "Weekend") + "</span>";
     else if (info.rz) badge = '<span class="ht-badge is-rz">' + T("রমজান মাস", "Ramadan") + "</span>";
+    /* premium mini calendar: current month, today + holidays marked */
+    var first = new Date(d.getFullYear(), d.getMonth(), 1), dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    var wk = lang() === "en" ? ["Su","Mo","Tu","We","Th","Fr","Sa"] : ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+    var cells = wk.map(function (w, n) { return '<span class="ht-cw' + (n === 5 || n === 6 ? " is-we" : "") + '">' + w + "</span>"; }).join("");
+    for (var b0 = 0; b0 < first.getDay(); b0++) cells += '<span class="ht-cd is-blank"></span>';
+    for (var dn = 1; dn <= dim; dn++) {
+      var dd = new Date(d.getFullYear(), d.getMonth(), dn), hi = DT.holiday(dd);
+      var cls = "ht-cd" + (dn === d.getDate() ? " is-today" : "") + (hi.r && hi.t === "h" ? " is-hol" : "") + (dd.getDay() === 5 || dd.getDay() === 6 ? " is-we" : "");
+      cells += '<span class="' + cls + '"' + (hi.r && hi.t === "h" ? ' title="' + hi.r[i] + '"' : "") + ">" + dg(dn) + "</span>";
+    }
+    var cal = '<a class="ht-cal" href="/dcu-calendar" aria-label="' + T("ক্যালেন্ডার দেখুন", "Open calendar") + '">' +
+      '<span class="ht-cal-h"><b>' + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</b>" + ARROW + "</span>" +
+      '<span class="ht-cal-g">' + cells + "</span>" +
+      '<span class="ht-cal-bar"><i style="width:' + Math.round(d.getDate() / dim * 100) + '%"></i></span></a>';
     return (
       '<aside class="ht-date" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
-      '<div class="ht-dn"><b>' + dg(d.getDate()) + "</b></div>" +
+      '<div class="ht-dtop"><div class="ht-dn"><b>' + dg(d.getDate()) + "</b></div>" +
       '<div class="ht-dm"><span class="ht-wd">' + DT.WD[d.getDay()][i] + "</span>" +
-      '<span class="ht-my">' + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</span></div>" +
+      '<span class="ht-my">' + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</span></div></div>" + cal +
       '<div class="ht-alt"><span><i>' + T("বাংলা", "Bangla") + "</i>" + dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS") + "</span>" +
       "<span><i>" + T("হিজরি", "Hijri") + "</i>" + dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH") + "</span></div>" +
       badge + "</aside>" +
