@@ -620,6 +620,15 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
   .cd .ic{font-size:2.6rem;opacity:.3}
   .xnh .xn{width:58px;height:58px}
 }
+/* ===== ছুটির টাইলে বাস্তব ছবি (আইকন নয়) ===== */
+.c i.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.c.h i.bg{opacity:1}
+.c.h i.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,28,.46),rgba(8,12,28,.02) 44%,rgba(8,12,28,.6))}
+.c.h b,.c.h em,.c.h .s span,.c.h .s u{color:#fff!important;text-shadow:0 1px 7px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6);position:relative;z-index:1}
+.c.h .ed{position:relative;z-index:1}
+.c.h{border-color:rgba(212,160,23,.55)}
+.c.r:not(.h) i.bg{opacity:.32}
+@media print{.c.h b,.c.h em,.c.h .s span,.c.h .s u{color:#b91c1c!important;text-shadow:none}.c i.bg img{display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -911,7 +920,7 @@ function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDa
  for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x),h=f.t=='h',cls=(h?'h':f.t=='w'?'w':f.rz?'r':'')+(f.isl?' ri':'')+(td.toDateString()==x.toDateString()?' td':'');
   if(f.isl){isl=true;const q=f.r?f.r[L=='bn'?0:1]:HM[8][L=='bn'?0:1];if(!occ.includes(q))occ.push(q)}
   const bl=f.b.d==1?BM[f.b.m][L=='bn'?0:1]:nb(f.b.d),hl=f.h.d==1?HM[f.h.m][L=='bn'?0:1]:bd(f.h.d);
-  g+=`<div class="c ${cls}" data-dt="${y}-${m}-${d}" tabindex="0" style="animation-delay:${d*18}ms" title="${f.r?f.r[L=='bn'?0:1]:''}"><i class="bg">${f.t=='h'&&f.r?ico(f.r[1]):f.rz?ico('Ramadan'):''}</i><b>${d}</b>${(e=>e.length?`<span class="ed">${e.slice(0,4).map(v=>`<s style="background:${EC[v.c]}"></s>`).join('')}</span>`:'')(evs(x))}${h&&f.r?`<em>${f.r[L=='bn'?0:1]}</em>`:''}<div class="s"><span${f.b.d==1?' class="lb"':''}>${bl}</span><u${f.h.d==1?' class="lb"':''}>${hl}</u></div></div>`;
+  g+=`<div class="c ${cls}" data-dt="${y}-${m}-${d}" tabindex="0" style="animation-delay:${d*18}ms" title="${f.r?f.r[L=='bn'?0:1]:''}"><i class="bg">${f.t=='h'&&f.r?hph(f.r[1]):f.rz?hph('Ramadan'):''}</i><b>${d}</b>${(e=>e.length?`<span class="ed">${e.slice(0,4).map(v=>`<s style="background:${EC[v.c]}"></s>`).join('')}</span>`:'')(evs(x))}${h&&f.r?`<em>${f.r[L=='bn'?0:1]}</em>`:''}<div class="s"><span${f.b.d==1?' class="lb"':''}>${bl}</span><u${f.h.d==1?' class="lb"':''}>${hl}</u></div></div>`;
   if(h)list+=`<div><span class="d ${f.isl?'i':''}">${d}</span><span><b>${f.r[L=='bn'?0:1]}</b><br><small style="color:var(--mut)">${DN[(st+d-1)%7][L=='bn'?0:1]} • ${nb(f.b.d)} ${BM[f.b.m][L=='bn'?0:1]} • ${bd(f.h.d)} ${HM[f.h.m][L=='bn'?0:1]}</small></span>${f.isl&&KM[f.r[1]]?`<button class="shb" data-o="${KM[f.r[1]]}" style="margin-left:auto;padding:4px 9px">🎁</button>`:''}</div>`}
  const wk=Array.from({length:n},(_,i)=>info(new Date(y,m,i+1)).t=='w').filter(Boolean).length;
  return`<section class="m" data-m="${m}" data-i="${isl?1:0}" style="--ac:${AC[sc]}"><div class="panel"><div class="ban">${img(bi)}${isl?`<div class="sc">☪ ${occ.slice(0,3).join(' • ')}</div>`:''}<div class="tx"><div class="tm"><h2>${GM[m][L=='bn'?0:1]}</h2><span class="ty">${nb(y)}</span></div><div class="tr"><span class="tc">${rng(y,m)}</span></div></div></div><div class="g">${g}</div>
@@ -1040,6 +1049,7 @@ const HIMG={
 'Janmashtami':'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Krishna_janmashtami_5.jpg/960px-Krishna_janmashtami_5.jpg',
 'Bijoya Dashami':'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Visarjan_%28immersion%29_in_a_river_on_Bijoya_Dashami%2Cat_Dergaon%2C_Golaghat%2C_Assam.jpg/960px-Visarjan_%28immersion%29_in_a_river_on_Bijoya_Dashami%2Cat_Dergaon%2C_Golaghat%2C_Assam.jpg'};
 const dayImg=(d,f)=>((f&&f.t=='h'&&HIMG[f.r[1]])||IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
+const hph=n=>{let u=HIMG[n];if(!u){if(/Adha/.test(n))u=HIMG['Eid ul-Adha'];else if(/Ramadan & Eid|Fitr/.test(n))u=HIMG['Eid ul-Fitr'];else if(/Ramadan|Jumatul|Meraj|Chahar|Fateha|Barat|Qadr/.test(n))u=HIMG['Shab-e-Qadr'];else if(/Puja|Mahanabami|Dashami|Shivaratri/.test(n))u=HIMG['Bijoya Dashami'];else if(/Purnima/.test(n))u=HIMG['Buddha Purnima'];else if(/Good Friday|Easter|Christmas/.test(n))u=HIMG['Christmas'];else if(/Boisabi|Boishakh/.test(n))u=HIMG['Pohela Boishakh'];else if(/Winter/.test(n))u='poush.jpg';else if(/Revolution|Victory/.test(n))u=HIMG['Victory Day'];else u=HIMG['Independence Day']}return `<img src="${u.replace('/960px-','/500px-')}" alt="" loading="lazy" onerror="this.remove()">`};
 const WDN=[['শনিবার','Saturday'],['রবিবার','Sunday'],['সোমবার','Monday'],['মঙ্গলবার','Tuesday'],['বুধবার','Wednesday'],['বৃহস্পতিবার','Thursday'],['শুক্রবার','Friday']];
 let DD=null;
 const wdi=d=>(d.getDay()+1)%7,ds2=d=>L=='bn'?nb(d.getDate())+' '+GM[d.getMonth()][0]+' '+nb(d.getFullYear()):d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
