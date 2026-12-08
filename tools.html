@@ -754,7 +754,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div class="bx cg-tool"><h2 class="t">🔄 রিটেক ইমপ্যাক্ট|Retake Impact</h2><p class="hint t">রিটেকে CGPA কত বাড়বে?|How much would a retake add?</p><label class="t">কোর্স বাছুন|Pick a course</label><select id="rtc"></select><label class="t">সম্ভাব্য নতুন গ্রেড|Possible new grade</label><select id="rtg"></select><div id="rtv" class="tvb"></div></div>
 
 </div></div>
-<div class="bx cg-pick"><h2 class="t">🎓 বিষয় ও বর্ষ বাছুন|🎓 Pick subject & year</h2><p class="hint t">বাছার পর কোর্সের নামের ঘরে সাজেশন আসবে। এক ক্লিকে ওই বর্ষের কোর্সগুলো বসাতেও পারবেন, নিজে লেখাও যাবে।|Course-name suggestions will appear after you pick. You can also fill that year's courses in one tap, or type manually.</p><div class="cg-pick-grid"><div><label class="t" for="cgdept">বিষয় / বিভাগ|Subject / Department</label><select id="cgdept"></select></div><div><label class="t" for="cgyear">বর্ষ|Year</label><select id="cgyear"></select></div><button type="button" class="bt t" id="cgfill">কোর্সগুলো বসান|Fill courses</button></div><div class="hint" id="cgpickmsg" role="status"></div></div>
+<div class="bx cg-pick"><h2 class="t">বিষয় ও বর্ষ|Subject & Year</h2><div class="cg-pick-grid"><div><label class="t" for="cgdept">বিষয়|Subject</label><select id="cgdept"></select></div><div><label class="t" for="cgyear">বর্ষ|Year</label><select id="cgyear"></select></div><button type="button" class="bt t" id="cgfill">কোর্স বসান|Add Courses</button></div><div class="hint" id="cgpickmsg" role="status"></div></div>
 <div id="cgl"></div><button class="bt t" id="cga">+ ইয়ার যোগ করুন|+ Add Year</button>
 </section>
 
@@ -1072,10 +1072,10 @@ const cgCourses=(dept,year)=>window.LibData&&dept?LibData.courses(dept,year):[];
 const cgCourseName=c=>LibData.name(c,$lang());
 function cgPickR(){const d=$('#cgdept'),y=$('#cgyear');if(!d||!y)return;
  const depts=window.LibData?LibData.departments():[];
- d.innerHTML=`<option value="">${L('বিষয় বাছুন|Select subject')}</option>`+depts.map(a=>`<option value="${esc(a.slug)}"${a.slug==C.dept?' selected':''}>${esc(LibData.name(a,$lang()))}</option>`).join('');
+ d.innerHTML=`<option value="">${L('নির্বাচন করুন|Select')}</option>`+depts.map(a=>`<option value="${esc(a.slug)}"${a.slug==C.dept?' selected':''}>${esc(LibData.name(a,$lang()))}</option>`).join('');
  y.innerHTML=[1,2,3,4].map(n=>`<option value="${n}"${n==C.year?' selected':''}>${yl(n)}</option>`).join('');
  const n=cgCourses(C.dept,C.year).length;
- $('#cgpickmsg').textContent=!C.dept?L('আগে বিষয় বাছুন, তারপর কোর্সের নামে সাজেশন আসবে।|Select a subject first, then course suggestions will appear.'):n?L(`${yl(C.year)}-এর ${String(n).replace(/\d/g,ch=>'০১২৩৪৫৬৭৮৯'[ch])}টি কোর্স সাজেশনে আছে।|${n} courses for ${yl(C.year)} are available as suggestions.`):L('এই বিষয় ও বর্ষের কোর্স তালিকা এখনো নেই; নিজে লিখুন।|No course list for this subject and year yet; type manually.')}
+ $('#cgpickmsg').textContent=!C.dept?L('বিষয় নির্বাচন করুন।|Select a subject.'):n?L(`${String(n).replace(/\d/g,ch=>'০১২৩৪৫৬৭৮৯'[ch])}টি কোর্স পাওয়া গেছে।|${n} courses available.`):L('কোর্স তালিকা নেই — নিজে লিখুন।|No course list — enter manually.')}
 function cgR(){$('#cgs').value=C.sc;$('#cgr').checked=!!C.rt;cgPickR();
  $('#cgl').innerHTML=C.s.map((s,i)=>`<div class="bx cg-year"><div class="hd"><b>${yl(i+1)}</b><span class="cg-credit">${L('সব কোর্স|All courses')}<button class="bs" data-act="ac" data-s="${i}" data-c="3">৩ ${L('ক্রেডিট|cr')}</button><button class="bs" data-act="ac" data-s="${i}" data-c="4">৪ ${L('ক্রেডিট|cr')}</button></span><span class="gp" id="sg${i}"></span><button class="bs" data-act="ds" data-s="${i}">${L('মুছুন|Delete')}</button></div><div class="cg-cols"><span>${L('কোর্সের নাম (ঐচ্ছিক)|Course name (optional)')}</span><span>${L('ক্রেডিট|Credit')}</span><span>${L('নম্বর|Marks')}</span><span>${L('গ্রেড|Grade')}</span><span></span></div>`+
   `<datalist id="cgdl${i}">${cgCourses(C.dept,i+1).map(c=>`<option value="${esc(cgCourseName(c))}" label="${esc(c.code)}"></option>`).join('')}</datalist>`+
