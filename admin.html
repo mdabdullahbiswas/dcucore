@@ -519,9 +519,9 @@ html.embed .brand span{color:#e5384f}
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, orderBy, limit, updateDoc, deleteDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, orderBy, limit, updateDoc, deleteDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 // এডমিন আইডি → ভেতরে ইমেইল হিসেবে কাজ করে (Firebase Console-এ একই ইমেইলে ইউজার বানাতে হবে)
 const ADMIN_ID = "admin";                         // ← আপনার পছন্দের আইডি
 const ID_DOMAIN = "dcu-blood-bank.app";           // ← আইডির পেছনে বসা ডোমেইন (আসল ইমেইল না হলেও চলবে)
@@ -628,7 +628,7 @@ async function load() {
   animateNext = true;
   try {
     D = (await getDocs(collection(db, "donors"))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
-    try { LG = (await getDocs(query(collection(db, "activity_logs"), orderBy("timestamp", "desc"), limit(300)))).docs.map(x => ({ id: x.id, ...x.data() })); } catch (e) { LG = []; }
+    try { LG = (await getDocs(query(collection(db, "activity_logs"), orderBy("timestamp", "desc"), limit(300)))).docs.map(x => ({ id: x.id, ...x.data() })); } catch (e) { try { LG = (await getDocs(collection(db, "activity_logs"))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a,b)=>ms(b.timestamp)-ms(a.timestamp)).slice(0,300); } catch (_) { LG = []; } }
     try { RP = (await getDocs(collection(db, "reports"))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => ms(b.timestamp) - ms(a.timestamp)); } catch (e) { RP = []; }
     try { BR = (await getDocs(collection(db, "blood_requests"))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)); await Promise.all(BR.map(async r => { try { const p = await getDoc(doc(db, "blood_requests", r.id, "private", "contact")); if (p.exists()) { r.contactPhone = r.contactPhone || p.data().contactPhone; r.requesterEmail = r.requesterEmail || p.data().requesterEmail; } } catch (_) {} })); } catch (e) { BR = []; }
     try { RR = (await getDocs(collection(db, "request_reports"))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => ms(b.timestamp) - ms(a.timestamp)); } catch (e) { RR = []; }

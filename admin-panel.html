@@ -34,23 +34,24 @@ html[data-theme=dark] .tab.active{background:var(--gold);color:#08172e;border-co
 <button class="btn" id="themeBtn" type="button" aria-label="ডার্ক / লাইট মোড">🌙</button>
 <a class="btn" href="/">⌂ হোম</a></header>
 <div id="alertBanner" role="alert"><span id="alertText"></span><button id="alertClose" type="button" aria-label="বন্ধ করুন">×</button></div>
-<iframe class="frame active" id="frame-blood" title="Blood admin" src="/admin?embed=1"></iframe>
-<iframe class="frame" id="frame-visitors" title="Visitor admin" src="/visitors-admin?embed=1"></iframe>
-<iframe class="frame" id="frame-support" title="Support admin" src="/support-admin?embed=1"></iframe>
-<iframe class="frame" id="frame-library" title="Library admin" src="/library-admin?embed=1"></iframe>
+<div id="panelGate" style="max-width:420px;margin:48px auto;padding:24px;background:var(--s);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh)"><h2>এডমিন লগইন</h2><p>একবার লগইন করলেই সব ট্যাব খুলবে।</p><form id="panelLogin"><input id="panelId" placeholder="আইডি বা ইমেইল" autocomplete="username" style="width:100%;padding:12px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--s2);color:var(--ink)"><input id="panelPw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" style="width:100%;padding:12px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--s2);color:var(--ink)"><button class="btn" style="width:100%;padding:12px;background:#0b2a52;color:#fff">লগ ইন</button></form><button class="btn" id="panelGoogle" style="width:100%;padding:12px;margin-top:8px">Google দিয়ে সাইন ইন</button><p id="panelMsg" role="alert"></p></div>
+<iframe class="frame active" id="frame-blood" title="Blood admin" data-src="/admin?embed=1"></iframe>
+<iframe class="frame" id="frame-visitors" title="Visitor admin" data-src="/visitors-admin?embed=1"></iframe>
+<iframe class="frame" id="frame-support" title="Support admin" data-src="/support-admin?embed=1"></iframe>
+<iframe class="frame" id="frame-library" title="Library admin" data-src="/library-admin?embed=1"></iframe>
 <script>
 function syncThemeBtn(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}
 document.getElementById('themeBtn').onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('adminTheme',n)}catch(e){}syncThemeBtn();document.querySelectorAll('iframe').forEach(function(f){try{f.contentWindow.postMessage({type:'dcu-theme',theme:n},location.origin)}catch(e){}})};
 syncThemeBtn();
 window.addEventListener('message',function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==='dcu-theme-request'){try{e.source.postMessage({type:'dcu-theme',theme:document.documentElement.dataset.theme},e.origin)}catch(err){}}});
-function activateTab(key){document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x.dataset.tab===key)});document.querySelectorAll('.frame').forEach(function(f){f.classList.toggle('active',f.id==='frame-'+key)});try{history.replaceState(null,'','#'+key)}catch(e){}}
+let panelAuthed=false;function loadFrame(key){const f=document.getElementById('frame-'+key);if(panelAuthed&&f&&!f.src)f.src=f.dataset.src}function activateTab(key){loadFrame(key);document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x.dataset.tab===key)});document.querySelectorAll('.frame').forEach(function(f){f.classList.toggle('active',f.id==='frame-'+key)});try{history.replaceState(null,'','#'+key)}catch(e){}}
 document.querySelectorAll('.tab').forEach(function(tab){tab.onclick=function(){activateTab(tab.dataset.tab)}});
 var initialTab=(location.hash||'').replace('#','').replace('section-','');if(['blood','visitors','support','library'].indexOf(initialTab)>=0)activateTab(initialTab);
 document.getElementById('alertClose').onclick=function(){document.getElementById('alertBanner').classList.remove('on')};
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import{getFirestore,collection,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 const config={apiKey:"AIzaSyBgaBkZAAwzHI7ahGKqzbrX9MknWWIm9j0",authDomain:"dcu-blood-bank.firebaseapp.com",projectId:"dcu-blood-bank",storageBucket:"dcu-blood-bank.firebasestorage.app",messagingSenderId:"835221249900",appId:"1:835221249900:web:facf545941825a4efa5d49"};
 const app=initializeApp(config,"dcu-admin"),db=getFirestore(app),auth=getAuth(app);
@@ -68,6 +69,10 @@ function beep(){try{const C=window.AudioContext||window.webkitAudioContext,ctx=n
 function render(){let total=0;for(const k in counts)total+=counts[k];document.querySelectorAll('[data-badge]').forEach(el=>{const n=counts[el.dataset.badge]||0;el.textContent=n;el.classList.toggle('on',n>0)});const t=document.getElementById('totalBadge');t.textContent=total;t.classList.toggle('on',total>0);document.title=(total?'('+total+' pending) ':'')+'এডমিন প্যানেল · DCUCore'}
 function alertNew(s){const msg='🔔 '+s.label+' এসেছে – DCUCore Admin';document.getElementById('alertText').textContent=msg;document.getElementById('alertBanner').classList.add('on');beep();if('Notification'in window&&Notification.permission==='granted'){try{const n=new Notification('DCUCore Admin – নতুন সাবমিশন',{body:msg,icon:'/logo.webp',tag:'dcu-'+s.key});n.onclick=()=>{window.focus();activateTab(s.key);n.close()}}catch(e){}}}
 function watch(){if(started)return;started=true;let pendingLoads=0;sources.forEach(s=>s.items.forEach(([coll,fn])=>{pendingLoads++;const partKey=s.key+':'+coll;parts[partKey]=0;onSnapshot(collection(db,coll),snap=>{let n=0;const ids=new Set();snap.forEach(doc=>{try{if(fn(doc.data()||{})){n++;ids.add(doc.id)}}catch(e){}});const prev=known[partKey];counts[s.key]+=n-(parts[partKey]||0);parts[partKey]=n;render();if(ready&&prev){for(const id of ids)if(!prev.has(id)){alertNew(s);break}}known[partKey]=ids;if(pendingLoads>0){pendingLoads--;if(!pendingLoads)setTimeout(()=>ready=true,1500)}},err=>{console.warn(coll,err);if(pendingLoads>0){pendingLoads--;if(!pendingLoads)ready=true}})}))}
-onAuthStateChanged(auth,()=>watch());setTimeout(watch,3500);
+const ADMINS=['admin@dcu-blood-bank.app','mdabdullahbiswas48@gmail.com','ojanaraja3@gmail.com'];
+setPersistence(auth,browserLocalPersistence).catch(()=>{});
+document.getElementById('panelLogin').onsubmit=async e=>{e.preventDefault();const id=document.getElementById('panelId').value.trim().toLowerCase(),pw=document.getElementById('panelPw').value,msg=document.getElementById('panelMsg');try{await signInWithEmailAndPassword(auth,id.includes('@')?id:id+'@dcu-blood-bank.app',pw)}catch(err){msg.textContent='লগ ইন সম্ভব হয়নি: '+(err.code||err.message)}};
+document.getElementById('panelGoogle').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(err=>document.getElementById('panelMsg').textContent='সাইন ইন সম্ভব হয়নি: '+(err.code||err.message));
+onAuthStateChanged(auth,u=>{const ok=u&&ADMINS.includes((u.email||'').toLowerCase())&&(u.email!=='ojanaraja3@gmail.com'||u.emailVerified);panelAuthed=!!ok;document.getElementById('panelGate').style.display=ok?'none':'block';document.querySelectorAll('.frame').forEach(f=>f.style.visibility=ok?'visible':'hidden');if(u&&!ok){document.getElementById('panelMsg').textContent='এই অ্যাকাউন্টের প্রবেশাধিকার নেই।';signOut(auth)}if(ok){loadFrame(document.querySelector('.tab.active').dataset.tab);watch()}});
 </script>
 </body></html>

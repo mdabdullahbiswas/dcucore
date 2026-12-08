@@ -362,9 +362,9 @@ button.stat:hover{transform:translateY(-3px)}
 
 <script src="lib-data.js"></script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, deleteDoc, writeBatch, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, deleteDoc, writeBatch, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 /* অন্য অ্যাডমিন পেজের (admin.html) সঙ্গে হুবহু একই অনুমোদিত অ্যাকাউন্ট ও অ্যাপ নাম, তাই একবার লগইন করলে সব অ্যাডমিন পেজে চলে */
 const ID_DOMAIN = "dcu-blood-bank.app";
