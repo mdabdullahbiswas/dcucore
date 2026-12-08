@@ -1131,3 +1131,8 @@ body #hdr .dl-dd { align-self: stretch; display: flex; align-items: center; }
 body #hdr .dl-menu { top: calc(100% + 11px); top: anchor(--dl-hdr bottom, calc(100% + 11px)); }
 body #hdr.is-scrolled .dl-menu { top: calc(100% + 6px); top: anchor(--dl-hdr bottom, calc(100% + 6px)); }
 }
+
+/* minimal footer legal links */
+.dl-legal{display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.dl-legal a{color:#CBD5E1;text-decoration:none}
+.dl-legal a:hover{color:var(--dl-gold-l);text-decoration:underline}

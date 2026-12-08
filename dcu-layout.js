@@ -214,26 +214,20 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 
   /* ---------- footer markup ---------- */
   function footerHTML() {
+    /* Minimal professional footer: only key destinations here; the full
+       catalogue stays in the header menus / Tools page. Legal links live
+       in the bottom bar beside the copyright + disclaimer. */
     var toolLinks = [
       ["/cover", "কভার পেজ", "Cover Page"],
       ["/cv", "সিভি স্টুডিও", "CV Studio"],
-      ["/tools#routine", "ক্লাস রুটিন", "Class Routine"],
-      ["/dcu-calendar", "স্টুডেন্ট ক্যালেন্ডার", "Student Calendar"],
       ["/tools#cgpa", "CGPA ক্যালকুলেটর", "CGPA Calculator"],
-      ["/tools#pdf", "PDF টুলকিট", "PDF Toolkit"]
+      ["/tools", "সব টুলস", "All Tools"]
     ];
     var siteLinks = [
-      ["/", "হোম", "Home"],
-      ["/blood", "ডোনার ডিরেক্টরি", "Donor Directory"],
-      ["/library", "লাইব্রেরি", "Library"],
-      ["https://dcu-student-network.vercel.app/", "DCU Student Network", "DCU Student Network", true],
+      ["/about", "আমাদের সম্পর্কে", "About"],
       ["/faq", "প্রশ্নোত্তর", "FAQ"],
       ["/feedback", "মতামত দিন", "Give Feedback"],
-      ["/support", "সাহায্য করুন", "Support Us"],
-      ["/about", "আমাদের সম্পর্কে", "About"],
-      ["/contact", "যোগাযোগ", "Contact"],
-      ["/privacy", "গোপনীয়তা নীতি", "Privacy Policy"],
-      ["/terms", "ব্যবহারের শর্ত", "Terms of Use"]
+      ["/contact", "যোগাযোগ", "Contact"]
     ];
     function col(bn, en, list) {
       return (
@@ -248,12 +242,10 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       '<div class="dl-foot-brand"><img src="logo.webp" alt="" width="52" height="52" onerror="this.style.display=\'none\'">' +
       "<div><b>DCUCore</b>" +
       "<p>" + bi(
-        "শিক্ষার্থীদের জন্য প্রিমিয়াম ডিজিটাল টুলকিট — কভার পেজ, সিভি, ক্লাস রুটিন, CGPA ও আরও অনেক কিছু, বিনামূল্যে।",
-        "A premium digital toolkit for students — cover pages, CVs, class routines, CGPA and more, completely free."
+        "DCU শিক্ষার্থীদের জন্য বিনামূল্যের ডিজিটাল টুলকিট।",
+        "A free digital toolkit for DCU students."
       ) + "</p>" +
-      '<div class="dl-badges"><span class="dl-bdg">' + bi("ব্রাউজারে চলে", "Runs in your browser") + '</span><span class="dl-bdg">' +
-      bi("সার্ভারে আপলোড নেই", "No server uploads") + '</span><span class="dl-bdg">' + bi("বিনামূল্যে", "Free") + "</span></div>" +
-      '<div style="display:flex;gap:12px;margin-top:16px">' +
+      '<div style="display:flex;gap:10px;margin-top:12px">' +
       '<a href="https://www.facebook.com/dcucore" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1877f2,#0d4fb3);box-shadow:0 6px 16px rgba(24,119,242,.4)"><svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a>' +
       '<a href="https://www.youtube.com/@dcucore" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" style="width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff3b30,#c40000);box-shadow:0 6px 16px rgba(255,59,48,.4)"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>' +
       "</div>" +
@@ -261,7 +253,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       col("টুলস", "Tools", toolLinks) +
       col("সাইট", "Site", siteLinks) +
       "</div>" +
-      '<div class="dl-foot-bar"><span class="dl-copy">© <span data-dl-year></span> DCU Core · Developer by <a class="dl-dev-link" href="/about">Md Abdullah Biswas</a></span>' +
+      '<div class="dl-foot-bar"><span class="dl-copy">© <span data-dl-year></span> DCUCore · <a class="dl-dev-link" href="/about">Md Abdullah Biswas</a></span>' +
+      '<span class="dl-legal"><a href="/privacy">' + bi("গোপনীয়তা নীতি", "Privacy Policy") + '</a><a href="/terms">' + bi("ব্যবহারের শর্ত", "Terms of Use") + "</a></span>" +
       '<span class="dl-disc">' + bi(
         "এটি একটি শিক্ষার্থী-উদ্যোগ, কোনো সরকারি বা প্রাতিষ্ঠানিক ওয়েবসাইট নয়।",
         "A student initiative — not an official or institutional website."
