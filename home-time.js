@@ -148,37 +148,49 @@
     return DT.PN[k][lang() === "en" ? 1 : 0];
   }
 
-  /* ---------- date panel: English / Bangla / Hijri date + holiday badge ---------- */
+  /* ---------- date panel: Student Calendar "today" card, embedded directly ----------
+   * Same content as the calendar day popup (season photo, status, 3 dates, my events),
+   * compacted for the prayer card. Events read from the calendar's own storage (cev). */
+  function esc(x) { return String(x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function dateHTML(now) {
     var d = dateOf(now, 0), i = lang() === "en" ? 1 : 0;
     var info = DT.holiday(d);
-    var badge = "";
-    if (info.r && info.t === "h") badge = '<span class="ht-badge is-hol">' + info.r[i] + "</span>";
-    else if (info.r && info.t === "w") badge = '<span class="ht-badge is-wk">' + T("সাপ্তাহিক ছুটি", "Weekend") + "</span>";
-    else if (info.rz) badge = '<span class="ht-badge is-rz">' + T("রমজান মাস", "Ramadan") + "</span>";
-    /* premium mini calendar: current month, today + holidays marked */
-    var first = new Date(d.getFullYear(), d.getMonth(), 1), dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-    var wk = lang() === "en" ? ["Su","Mo","Tu","We","Th","Fr","Sa"] : ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
-    var cells = wk.map(function (w, n) { return '<span class="ht-cw' + (n === 5 || n === 6 ? " is-we" : "") + '">' + w + "</span>"; }).join("");
-    for (var b0 = 0; b0 < first.getDay(); b0++) cells += '<span class="ht-cd is-blank"></span>';
-    for (var dn = 1; dn <= dim; dn++) {
-      var dd = new Date(d.getFullYear(), d.getMonth(), dn), hi = DT.holiday(dd);
-      var cls = "ht-cd" + (dn === d.getDate() ? " is-today" : "") + (hi.r && hi.t === "h" ? " is-hol" : "") + (dd.getDay() === 5 || dd.getDay() === 6 ? " is-we" : "");
-      cells += '<span class="' + cls + '"' + (hi.r && hi.t === "h" ? ' title="' + hi.r[i] + '"' : "") + ">" + dg(dn) + "</span>";
-    }
-    var cal = '<a class="ht-cal" href="/dcu-calendar" aria-label="' + T("ক্যালেন্ডার দেখুন", "Open calendar") + '">' +
-      '<span class="ht-cal-h"><b>' + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</b>" + ARROW + "</span>" +
-      '<span class="ht-cal-g">' + cells + "</span>" +
-      '<span class="ht-cal-bar"><i style="width:' + Math.round(d.getDate() / dim * 100) + '%"></i></span></a>';
+    var kind, title, desc, bc, em, bdg;
+    if (info.t === "h") { kind = "hol"; title = info.r[i]; desc = T("আজ সরকারি/বিশ্ববিদ্যালয় ছুটি।", "Public / university holiday today."); bc = "#dc2626"; em = "🎉"; bdg = T("সরকারি ছুটি", "Public holiday"); }
+    else if (info.t === "w") { kind = "wk"; title = T("সাপ্তাহিক ছুটি", "Weekly holiday"); desc = T("শুক্র ও শনিবার বিশ্ববিদ্যালয়ের সাপ্তাহিক ছুটি।", "Friday and Saturday are the weekly holidays."); bc = "#b8860b"; em = "🌴"; bdg = T("সাপ্তাহিক ছুটি", "Weekend"); }
+    else if (info.rz) { kind = "rz"; title = T("রমজানের দিন", "A day of Ramadan"); desc = T("সংযম, ইবাদত ও দানের পবিত্র মাস রমজান চলছে।", "The blessed month of fasting, worship and charity."); bc = "#0f766e"; em = "🌙"; bdg = T("রমজান মাস", "Ramadan"); }
+    else { kind = "wd"; title = T("সাধারণ কর্মদিবস", "Regular working day"); desc = T("এদিনে কোনো সরকারি ছুটি নেই।", "No official holiday on this day."); bc = "#475569"; em = "📚"; bdg = T("কর্মদিবস", "Working day"); }
+    var badge = '<span class="ht-badge is-' + kind + '">' + bdg + "</span>";
+    var IMG = ["boishakh", "joishtho", "asharh", "srabon", "bhadro", "ashwin", "kartik", "agrahayan", "poush", "magh", "falgun", "choitro"];
+    /* my events for today, from the Student Calendar storage */
+    var EC = ["#dc2626", "#2563eb", "#16a34a", "#d97706", "#9333ea", "#0891b2"], evs = [];
+    try {
+      var all = JSON.parse(localStorage.cev || "[]"), k = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(), k2 = d.getMonth() + "-" + d.getDate();
+      evs = all.filter(function (e) { return e && (e.r ? String(e.d).slice(String(e.d).indexOf("-") + 1) === k2 : e.d === k); });
+    } catch (e) { evs = []; }
+    var ev = '<div class="ht-ev"><h5>📌 ' + T("আমার ইভেন্ট", "My events") + "</h5>" +
+      (evs.length ? evs.slice(0, 3).map(function (e) {
+        return '<span class="ht-evi"><s style="background:' + (EC[e.c] || EC[1]) + '"></s>' + esc(e.t) +
+          (e.h ? " <small>• " + T("ছুটি", "holiday") + "</small>" : "") + "</span>";
+      }).join("") : '<span class="ht-evn">' + T("আজ কোনো ইভেন্ট নেই", "No events today") + "</span>") +
+      '<a class="ht-evadd" href="/dcu-calendar">' + T("＋ ইভেন্ট যোগ করুন", "＋ Add event") + "</a></div>";
+    var row = function (ic, lab, val) {
+      return '<div class="ht-dr"><i>' + ic + '</i><span><small>' + lab + "</small>" + val + "</span></div>";
+    };
     return (
-      '<aside class="ht-date" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
-      '<div class="ht-dtop"><div class="ht-dn"><b>' + dg(d.getDate()) + "</b></div>" +
-      '<div class="ht-dm"><span class="ht-wd">' + DT.WD[d.getDay()][i] + "</span>" +
-      '<span class="ht-my">' + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</span></div></div>" + cal +
-      '<div class="ht-alt"><span><i>' + T("বাংলা", "Bangla") + "</i>" + dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS") + "</span>" +
-      "<span><i>" + T("হিজরি", "Hijri") + "</i>" + dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH") + "</span></div>" +
-      badge + "</aside>" +
-      /* one-line date header: shown instead of the big block on tablet/phone widths (css decides) */
+      '<aside class="ht-date ht-scal" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
+      '<div class="ht-sph"><img src="' + IMG[info.b.m] + '.jpg" alt="" loading="lazy">' +
+      '<div class="ht-sdn"><b>' + dg(d.getDate()) + '</b><div><strong>' + DT.WD[d.getDay()][i] + "</strong>" +
+      DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</div></div></div>" +
+      '<div class="ht-sbd"><div class="ht-sbg"><span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span><small>" + T("আজ", "Today") + "</small></div>" +
+      '<h3 class="ht-sttl">' + title + '</h3><p class="ht-sds">' + desc + "</p>" +
+      '<div class="ht-dpt">' +
+      row("🗓", T("ইংরেজি তারিখ", "Gregorian"), dg(d.getDate()) + " " + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + ", " + DT.WD[d.getDay()][i]) +
+      row("🌾", T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS")) +
+      row("☪", T("হিজরি তারিখ", "Hijri date"), dg(info.h.d) + " " + DT.HM[info.h.m][i] + " " + dg(info.h.y) + " " + T("হিজরি", "AH")) +
+      "</div>" + ev +
+      '<a class="ht-sopen" href="/dcu-calendar">' + T("স্টুডেন্ট ক্যালেন্ডার খুলুন", "Open Student Calendar") + " " + ARROW + "</a>" +
+      "</div></aside>" +
       '<div class="ht-line" aria-label="' + T("আজকের তারিখ", "Today’s date") + '">' +
       '<span class="ht-l1">' + DT.WD[d.getDay()][i] + ", " + dg(d.getDate()) + " " + DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</span>" +
       "<span>" + dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y) + " " + T("বঙ্গাব্দ", "BS") + "</span>" +
