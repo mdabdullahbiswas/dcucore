@@ -703,15 +703,11 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
 .np .xrz{gap:8px;margin-bottom:9px}
 .np .xrz div,.np .xrz div:last-child{background:color-mix(in srgb,#fff 10%,transparent);border:1px solid color-mix(in srgb,#fff 18%,transparent);border-left:3px solid var(--gold);border-radius:12px;padding:7px 11px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .np .xrz small{color:var(--gold-light);opacity:1}.np .xrz b{color:#fff;font-size:1.02rem}
-.np-hero{padding:9px 14px 10px;margin-bottom:9px;border-radius:15px;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,var(--gold-light) 30%,transparent);box-shadow:0 1px 0 color-mix(in srgb,#fff 18%,transparent) inset}
+.np-hero{padding:7px 14px 8px;margin-bottom:9px;border-radius:15px;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,var(--gold-light) 30%,transparent);box-shadow:0 1px 0 color-mix(in srgb,#fff 18%,transparent) inset}
 .np-hero>small{display:inline-block;padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--gold-light);font-size:.72rem;font-weight:700;letter-spacing:.03em}
-.np-hn{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:3px}
+.np-hn{display:flex;align-items:baseline;gap:10px;margin-top:2px;flex-wrap:wrap}
 .np-hn b{font-size:1.38rem;line-height:1.12;color:#fff}
-.np-hn span{font-size:.95rem;font-weight:700;color:var(--gold-light);white-space:nowrap}
-.np-hero p{margin:1px 0 7px;color:#ffffffd9;font-weight:600;font-size:.84rem}
-.np-nx{margin-top:6px;font-size:.74rem;font-weight:600;color:#ffffffc9}.np-nx[hidden]{display:none}
-.np-bar{height:5px;border-radius:99px;background:color-mix(in srgb,#fff 16%,transparent);overflow:hidden}
-.np-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));box-shadow:0 0 10px color-mix(in srgb,var(--gold) 70%,transparent);transition:width .8s var(--ease)}
+.np-hn .np-nx{font-size:.8rem;font-weight:600;color:#ffffffc9;white-space:nowrap}.np-hn .np-cd{margin-left:auto;font-size:.95rem;font-weight:700;color:var(--gold-light);white-space:nowrap}
 .np-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .np-g div{text-align:center;padding:6px 2px 6px;border-radius:12px;background:color-mix(in srgb,#fff 8%,transparent);border:1px solid color-mix(in srgb,#fff 14%,transparent);transition:transform .3s var(--ease),background .3s}
 .np-g i{font-style:normal;display:inline-block;font-size:.95rem;margin-right:3px;vertical-align:-1px}
@@ -752,7 +748,7 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
 @media (max-width:420px){.np .xm3 div:last-child{grid-column:1/-1}}
 @media (max-width:420px){.np{padding:11px 10px 9px}.np-g{gap:4px}.np-g b{font-size:.68rem}.np-g i{font-size:.82rem;margin-right:1px}.np-g small{font-size:.64rem}.np-hn b{font-size:1.28rem}.np-h h4 small{display:block;margin:1px 0 0}.np .xmg{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:340px){.np{padding:10px 7px 8px}.np-g{gap:3px}.np-g div{padding:5px 1px}.np-g i{display:none}.np-g small{font-size:.62rem}.np-g b{font-size:.58rem;letter-spacing:-.02em}}
-@media (prefers-reduced-motion:reduce){.np,.np:before,.np-more{animation:none}.np-bar i,.np-g div{transition:none}}
+@media (prefers-reduced-motion:reduce){.np,.np:before,.np-more{animation:none}.np-g div{transition:none}}
 @media print{#npc{display:none!important}}
 
 
@@ -1322,8 +1318,7 @@ function xfbn(S,F){if(!F)return;const fx=xex(tdy()).forbid,act=fx.find(f=>S.c>=f
 document.addEventListener('click',ev=>{const b=ev.target.closest('.np-fbn');if(b&&b.dataset.m)pqOpen(b.dataset.m,b)});
 function xtp(){const e=$('#npc');if(!e)return;if(XND!==+tdy()||!e.querySelector('#npN')){xnpc();return}
  const S=xnps(tdy()),i=L=='bn'?0:1,g=q=>e.querySelector(q);
- const H=xnh(S);g('#npN').textContent=H.n;g('#npA').textContent=H.a;g('#npR').textContent=H.r;const X=g('#npT');X.textContent=H.x;X.hidden=!H.x;
- const P=g('#npP');P.style.width=S.pct+'%';P.parentNode.setAttribute('aria-valuenow',S.pct);
+ const H=xnh(S);g('#npN').textContent=H.n;g('#npA').textContent=H.a;g('#npR').textContent=H.r;
  g('#npL').textContent=H.l;
  const ck=S.cur?S.cur.k:S.k;e.querySelectorAll('.np-g [data-k]').forEach(q=>q.classList.toggle('nx',q.dataset.k==ck));
  e.querySelectorAll('[data-s]').forEach(q=>q.classList.toggle('on',S.c>=+q.dataset.s&&S.c<+q.dataset.e));xfbn(S,g('#npF'))}
@@ -1499,14 +1494,14 @@ function xnps(d){const p=xpt(d),rz=info(d).h.m==8,n=new Date(),c=n.getHours()+n.
 /* হিরো কার্ডের লেখা: চলমান ওয়াক্ত থাকলে তার শেষ হওয়া পর্যন্ত কাউন্টডাউন, নইলে পরবর্তী ওয়াক্তের কাউন্টডাউন */
 function xnh(S){const i=L=='bn'?0:1,c=S.cur,nm=q=>q=='ic'?T('ইশরাক ও চাশত','Ishraq & Chasht'):XPN[q][i];
  const nxN=(S.k=='mg'&&S.rz)?T('ইফতার','Iftar'):XPN[S.k][i];
- if(c)return{l:c.k=='ic'?T('ইশরাক ও চাশতের সময় চলছে','Ishraq & Chasht time now'):T('এখন চলছে','Now'),n:nm(c.k),a:T('শেষ ','Ends ')+xf(c.e%24),r:S.left+T(' বাকি',' left'),x:T('পরবর্তী: ','Next: ')+nxN+' • '+xf(S.at%24)};
+ if(c)return{l:c.k=='ic'?T('ইশরাক ও চাশতের সময় চলছে','Ishraq & Chasht time now'):T('এখন চলছে','Now'),n:nm(c.k),a:T('পরবর্তী: ','Next: ')+nxN+' • '+xf(S.at%24),r:S.left+T(' বাকি',' left'),x:''};
  return{l:S.ift?T('ইফতারে বাকি','Iftar in'):T('পরবর্তী ওয়াক্ত','Next prayer'),n:XPN[S.k][i],a:xf(S.at%24),r:S.left+(S.ift?'':T(' পর',' left')),x:''}}
 function xnpcHTML(d){const i=L=='bn'?0:1,rz=info(d).h.m==8,P5=[['fj','🌌'],['dh','☀️'],['as','🌤'],['mg','🌇'],['is','🌙']],S=xnps(d),H=xnh(S),p=S.p,k=S.cur?S.cur.k:S.k,pct=S.pct;
   return`<section class="np" aria-label="${T('নামাজের সময়','Prayer times')}">
  <div class="np-h"><h4>🕌 ${T('আজকের নামাজের সময়','Today’s prayer times')}<small>${wdy(d)}, ${sdt(d)}</small></h4><select class="xds" id="xds" aria-label="${T('জেলা','District')}">${DCUTime.DIST.map((q,j)=>`<option value="${j}"${j==DCUTime.getDistrict()?' selected':''}>${q[i]}</option>`).join('')}</select></div>
  ${rz?`<div class="xrz"><div><small>🍽 ${T('সেহরির শেষ সময়','Sehri ends')}</small><b>${xf(p.fj)}</b></div><div><small>🌅 ${T('ইফতার','Iftar')}</small><b>${xf(p.mg)}</b></div></div>`:''}
  <button type="button" class="np-fbn" id="npF" hidden></button>
- <div class="np-hero"><small id="npL">${H.l}</small><div class="np-hn"><b id="npN">${H.n}</b><span id="npA">${H.a}</span></div><p id="npR">${H.r}</p><div class="np-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i id="npP" style="width:${pct}%"></i></div><div class="np-nx" id="npT"${H.x?'':' hidden'}>${H.x}</div></div>
+ <div class="np-hero"><small id="npL">${H.l}</small><div class="np-hn"><b id="npN">${H.n}</b><span class="np-nx" id="npA">${H.a}</span><span class="np-cd" id="npR">${H.r}</span></div></div>
  <div class="np-g">${P5.map(q=>`<div data-k="${q[0]}"${xcls(q[0],k)}><i>${q[1]}</i><small>${XPN[q[0]][i]}</small><b>${xf(p[q[0]])}</b></div>`).join('')}</div>
  <button type="button" class="np-mb" id="npm" aria-expanded="${XNM}" aria-controls="npx"><span>🕰 ${T('আরও সময় ও নিষিদ্ধ সময়','More times & forbidden times')}</span><i aria-hidden="true">${XNM?'▴':'▾'}</i></button>
  <div class="np-more" id="npx"${XNM?'':' hidden'}>${xmHTML(d)}</div>
