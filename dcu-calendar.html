@@ -627,6 +627,41 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
   .cd .ic{font-size:2.6rem;opacity:.3}
   .xnh .xn{width:58px;height:58px}
 }
+
+/* ===== পাশাপাশি: ইসলামিক দিবস + ছুটির রিমাইন্ডার ===== */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;margin-bottom:14px}
+.duo>*{min-width:0}
+.duo .cd{margin:0;height:100%}
+.duo .cd>div{height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.duo .cd .shb{align-self:flex-start;margin-top:auto!important}
+.duo .cd .t{margin-bottom:12px}
+.duo #xnb{display:flex;flex-direction:column;gap:14px;height:100%}
+.duo .xnh{margin:0;flex:1}
+.duo .xnh>div:last-child{min-width:0}
+@media(max-width:720px){
+ .duo{gap:9px}
+ .duo .cd>div{padding:13px 11px!important;border-radius:18px}
+ .duo .cd .ic{font-size:2rem;right:7px;top:7px;opacity:.35}
+ .duo .cd>div>small{font-size:.66rem;padding:2px 8px}
+ .duo .cd h3{font-size:.92rem;line-height:1.35;padding-right:26px;margin:7px 0 9px}
+ .duo .t{gap:4px}
+ .duo .t i{max-width:none;padding:6px 1px;font-size:1.02rem;border-radius:10px}
+ .duo .t i em{font-size:.58rem}
+ .duo .cd .shb{font-size:.74rem;padding:6px 10px}
+ .duo .xnh{gap:8px;padding:13px 11px!important;border-radius:18px;align-items:flex-start}
+ .duo .xnh .xn{width:46px;height:46px;border-radius:14px}
+ .duo .xn b{font-size:1.35rem}.duo .xn small{font-size:.58rem}
+ .duo .xnh .xrb{font-size:.68rem;min-height:30px;padding:3px 8px;gap:3px}
+ .duo .xnh h3{font-size:.9rem;line-height:1.35}
+ .duo .xnh p{font-size:.72rem;line-height:1.45}
+ .duo .xnh p.xtip{font-size:.66rem;line-height:1.4;padding:4px 7px}
+}
+@media(max-width:380px){
+ .duo{gap:7px}
+ .duo .cd>div,.duo .xnh{padding:11px 8px!important}
+ .duo .xnh .xn{display:none}
+ .duo .t i{font-size:.9rem}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -814,7 +849,7 @@ body.pqL{overflow:hidden}
  </div>
 </div>
 </section>
-<div class="cd" id="cd"></div>
+<div class="duo"><div class="cd" id="cd"></div><div id="xnb"></div></div>
 <div class="tabs" id="tb"></div>
 <div id="all"></div>
 <div class="lg" id="lgd"></div>
@@ -1505,7 +1540,7 @@ function xspanel(){const i=L=='bn'?0:1,t=tdy(),cur=Y==t.getFullYear(),runs=[];
  <h4>💡 ${T('ছুটি নিয়ে লম্বা করুন','Stretch it with leave')}</h4>${bs.map(b=>`<div class="xi b"><u>${nb(b.n)}<small>${T('দিন','days')}</small></u><p><b>${T(nb(b.k)+' দিন ছুটি নিলে টানা '+nb(b.n)+' দিন',`Take ${b.k} day(s) off → ${b.n} in a row`)}</b><small>🗓 ${T('ছুটি নিন','Leave on')}: ${wdy(b.s)} ${sdt(b.s)}${b.k>1?' – '+sdt(b.e):''}<br>${T('মোট ছুটি','Total break')}: ${sdt(b.a)} – ${sdt(b.z)}</small></p></div>`).join('')||`<small class="n">${T('কোনো সুবিধাজনক সুযোগ পাওয়া যায়নি।','No handy opportunities found.')}</small>`}
  <small class="n">${T('ইসলামিক ছুটি চাঁদ দেখার উপর নির্ভর করে; চূড়ান্ত তালিকার জন্য প্রাতিষ্ঠানিক বিজ্ঞপ্তি দেখুন।','Islamic holidays depend on moon sighting; confirm with the latest institutional notice.')}</small>`)}
 document.body.insertAdjacentHTML('beforeend','<div id="xm"><div class="xmc" id="xmc"></div></div>');
-$('#cd').insertAdjacentHTML('afterend','<div id="xnb"></div><div id="npc"></div>');
+$('.duo').insertAdjacentHTML('afterend','<div id="npc"></div>');
 $('#pr').insertAdjacentHTML('beforebegin','<button id="xbt"></button><button id="xbn" aria-label="reminders">🔔</button>');
 $('#xbt').onclick=xspanel;$('#xbn').onclick=xnpanel;
 document.addEventListener('click',ev=>{if(ev.target.id=='xm'){xclose();xbanner();return}const b=ev.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;
