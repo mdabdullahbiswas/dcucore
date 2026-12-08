@@ -909,13 +909,13 @@ function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDa
   if(h)list+=`<div><span class="d ${f.isl?'i':''}">${d}</span><span><b>${f.r[L=='bn'?0:1]}</b><br><small style="color:var(--mut)">${DN[(st+d-1)%7][L=='bn'?0:1]} • ${nb(f.b.d)} ${BM[f.b.m][L=='bn'?0:1]} • ${bd(f.h.d)} ${HM[f.h.m][L=='bn'?0:1]}</small></span>${f.isl&&KM[f.r[1]]?`<button class="shb" data-o="${KM[f.r[1]]}" style="margin-left:auto;padding:4px 9px">🎁</button>`:''}</div>`}
  const wk=Array.from({length:n},(_,i)=>info(new Date(y,m,i+1)).t=='w').filter(Boolean).length;
  return`<section class="m" data-m="${m}" data-i="${isl?1:0}" style="--ac:${AC[sc]}"><div class="panel"><div class="ban">${img(bi)}${isl?`<div class="sc">☪ ${occ.slice(0,3).join(' • ')}</div>`:''}<div class="tx"><div class="tm"><h2>${GM[m][L=='bn'?0:1]}</h2><span class="ty">${nb(y)}</span></div><div class="tr"><span class="tc">${rng(y,m)}</span></div></div></div><div class="g">${g}</div>
- <div class="ls"><h4>📌 ${T('এই মাসের ছুটি ও কারণ','Holidays & reasons')} <small style="color:var(--mut);font-weight:400">(${T('সাপ্তাহিক','weekends')}: ${nb(wk)})</small></h4>${list||`<small style="color:var(--mut)">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Only weekends (Fri–Sat)')}</small>`}</div><div class="pt">${URL_}</div></div></section>`}
+ <div class="ls"><h4>📌 ${T('এই মাসের ছুটি ও কারণ','Holidays & reasons')} <small style="color:var(--mut);font-weight:400">(${T('সাপ্তাহিক','weekends')}: ${nb(wk)})</small></h4>${list||`<small style="color:var(--mut)">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Only weekends (Fri–Sat)')}</small>`}</div></div></section>`}
 function render(){const A=$('#all');A.innerHTML=Array.from({length:12},(_,i)=>month(Y,i)).join('');A.className=YV?'yr':'';sel(M,true);document.body.classList.toggle('isl',!!info(new Date()).isl);
  $('#tb').innerHTML=GM.map((g,i)=>`<button class="${i==M?'on':''}" data-i="${i}" style="--ac2:${AC[MAPG[bn(new Date(Y,i,16)).m]]}">${g[L=='bn'?0:1]}</button>`).join('');requestAnimationFrame(()=>ctab(0));
  $('#sub').textContent=T('ঢাকা সেন্ট্রাল ইউনিভার্সিটি • স্টুডেন্ট ক্যালেন্ডার','Dhaka Central University • Student Calendar');
  $('#vw').textContent=YV?T('মাসিক','Monthly'):T('পুরো বছর','Full year');$('#pr').textContent='🖨 '+T('প্রিন্ট','Print');$('#dk').textContent=document.documentElement.dataset.th=='dark'?'☀️':'🌙';$('#lg').textContent=L=='bn'?'EN':'বাং';
  $('#lgd').innerHTML=`<span><i style="background:var(--wk)"></i>${T('শুক্র-শনি সাপ্তাহিক ছুটি','Fri–Sat weekend')}</span><span><i style="background:var(--hol)"></i>${T('সরকারি/বিশ্ববিদ্যালয় ছুটি','Public / University holiday')}</span><span><i style="background:var(--isl)"></i>${T('রমজান মাস','Ramadan')}</span><span>${T('নিচের বামে: বাংলা তারিখ • ডানে: আরবি/হিজরি','Bottom-left: Bangla • right: Hijri')}</span>`;
- $('#pf').innerHTML=`🌐 <a href="https://${URL_}">${URL_}</a><br><small>${T('ইসলামিক তারিখ চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে।','Islamic dates may shift by a day with moon sighting.')}</small><br><small>${T('হিজরি সমন্বয়','Hijri adj')}: <button id="ho" style="padding:2px 8px">${OFF>0?'+':''}${nb(OFF)}</button></small>`;
+ $('#pf').innerHTML=`<small>${T('ইসলামিক তারিখ চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে।','Islamic dates may shift by a day with moon sighting.')}</small><br><small>${T('হিজরি সমন্বয়','Hijri adj')}: <button id="ho" style="padding:2px 8px">${OFF>0?'+':''}${nb(OFF)}</button></small>`;
  $('#ho').onclick=()=>{OFF=OFF>=1?-2:OFF+1;for(const k in cache)delete cache[k];render()};cd()}
 function ctab(sm){const t=document.getElementById('tb'),b=t&&t.querySelector('button.on');if(!t||!b)return;
  const bs=t.querySelectorAll('button');
@@ -1033,8 +1033,7 @@ function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.
   x.fillStyle='#17301f';x.fillText(n,540,945)}
  else{x.fillStyle='rgba(233,199,102,.9)';[492,540,588].forEach(cx=>{x.beginPath();stp(x,cx,928,11);x.fill()})}
  // footer branding on the silhouette band
- x.fillStyle='#f7dc8f';x.font='700 34px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),540,1300);
- x.fillStyle='rgba(238,247,241,.82)';x.font='500 27px sans-serif';x.fillText(URL_,540,1336)}
+ x.fillStyle='#f7dc8f';x.font='700 34px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),540,1312)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.shb');if(!b)return;SK=b.dataset.o;$('#nm').placeholder=T('আপনার নাম (ঐচ্ছিক)','Your name (optional)');$('#go').textContent=T('শেয়ার / ডাউনলোড','Share / Download');$('#cl').textContent='✕';$('#md').classList.add('o');draw();Promise.all([document.fonts.load('90px "Tiro Bangla"'),document.fonts.load('600 40px "Noto Serif Bengali"'),document.fonts.load('700 90px "Hind Siliguri"')]).then(draw)});
 $('#nm').oninput=draw;$('#cl').onclick=()=>$('#md').classList.remove('o');
 $('#go').onclick=()=>$('#cv').toBlob(async b=>{const f=new File([b],'dcu-wishes.png',{type:'image/png'}),tx=WS[SK].w[L=='bn'?0:1]+' 🌙 https://'+URL_;
@@ -1125,7 +1124,7 @@ function buildHV(){const i=L=='bn'?0:1,H=holData(Y),e=$('#hv');
  <div class="sheet"><div class="hhd"><div><h1>📋 ${T('ছুটির তালিকা','Holiday List')} ${nb(Y)}</h1><p>DCU Core • ${T('ঢাকা সেন্ট্রাল ইউনিভার্সিটি','Dhaka Central University')} • ${T('শুক্র-শনি সাপ্তাহিক ছুটি আলাদা','Fri–Sat weekends not listed')}</p></div>
  <div class="hst"><i><b>${nb(H.tot)}</b><span>${T('মোট ছুটির দিন','Holiday days')}</span></i><i><b>${nb(H.wkd)}</b><span>${T('কর্মদিবসে','On working days')}</span></i><i><b>${nb(H.isl)}</b><span>${T('ইসলামিক','Islamic')}</span></i></div></div>
  <div class="hg">${H.out.map(card).join('')}</div>
- <div class="hft">${T('ধূসর = শুক্র/শনিবারেই পড়েছে (অতিরিক্ত ছুটি নেই) • ছুটিতে ট্যাপ/ক্লিক করলে বিস্তারিত','Grey = falls on Fri/Sat anyway • Tap a holiday for details')}<br>${T('ইসলামিক তারিখ চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে। চূড়ান্ত তালিকার জন্য প্রাতিষ্ঠানিক সর্বশেষ বিজ্ঞপ্তি দেখুন।','Islamic dates may shift by a day with moon sighting. Confirm with the latest institutional notice.')} • 🌐 ${URL_}</div></div>`}
+ <div class="hft">${T('ধূসর = শুক্র/শনিবারেই পড়েছে (অতিরিক্ত ছুটি নেই) • ছুটিতে ট্যাপ/ক্লিক করলে বিস্তারিত','Grey = falls on Fri/Sat anyway • Tap a holiday for details')}<br>${T('ইসলামিক তারিখ চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে। চূড়ান্ত তালিকার জন্য প্রাতিষ্ঠানিক সর্বশেষ বিজ্ঞপ্তি দেখুন।','Islamic dates may shift by a day with moon sighting. Confirm with the latest institutional notice.')}</div></div>`}
 function openHV(){buildHV();const e=$('#hv');e.classList.add('o');e.setAttribute('aria-hidden','false');document.body.classList.add('hp');e.scrollTop=0}
 function closeHV(){const e=$('#hv');e.classList.remove('o');e.setAttribute('aria-hidden','true');document.body.classList.remove('hp')}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
@@ -1202,7 +1201,7 @@ async function dayCanvas(d,k,o){try{await document.fonts.load('700 90px "Hind Si
  if(o.nm){x.font='700 46px '+F;const w=Math.min(940,x.measureText(o.nm).width+110);x.fillStyle=t.ln;rr(x,70,H-232,w,70,35);x.fill();x.fillStyle=t.pt;x.fillText(o.nm,125,H-183)}
  x.fillStyle=t.gd;x.font='600 30px '+F;x.fillText(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}  •  ${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,70,H-118);
  g=x.createLinearGradient(70,0,1010,0);g.addColorStop(0,t.ln);g.addColorStop(1,t.ln+'00');x.fillStyle=g;x.fillRect(70,H-92,940,3);
- x.fillStyle=t.ink;x.font='700 32px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),70,H-42);x.textAlign='right';x.fillStyle=t.gd;x.fillText(URL_,1010,H-42);
+ x.fillStyle=t.ink;x.font='700 32px '+F;x.fillText('DCU Core • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),70,H-42);
  x.strokeStyle=t.ln;x.globalAlpha=.55;x.lineWidth=2;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=1;return c}
 async function drawSH(){const tk=++SK2,c=await dayCanvas(DD,dayData(DD),SO);if(tk!=SK2)return;const v=$('#smv');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0)}
 function openSH(){const i=L=='bn'?0:1,e=$('#sm');
