@@ -287,8 +287,9 @@
       : (st.rz && k === "mg" ? T("ইফতারে বাকি", "Until iftar") : T(pname(k) + " শুরু হতে বাকি", "Until " + pname(k)));
     var kick = cur ? T("চলমান নামাজ", "Current prayer") : T("পরবর্তী নামাজ", "Next prayer");
     var nxLine = cur
-      ? '<div class="ht-nx">' + T("পরবর্তী", "Next") + ": <b>" + pname(k) + "</b> " + nx.t + " " + nx.p + "</div>"
-      : '<div class="ht-nx">' + T("এখন ফরজ নামাজের ওয়াক্ত নেই", "No obligatory prayer time right now") + "</div>";
+      ? '<span class="ht-nx">' + T("পরবর্তী", "Next") + ": <b>" + pname(k) + (c.nextH >= 24 ? " " + T("(কাল)", "(tmrw)") : "") + "</b> " + nx.t + " " + nx.p + "</span>"
+      : "";
+    var nxBelow = cur ? "" : '<div class="ht-nx">' + T("এখন ফরজ নামাজের ওয়াক্ত নেই", "No obligatory prayer time right now") + "</div>";
 
     var lis = KEYS.map(function (q) {
       var yest = q === "is" && cur === "is" && now.h < st.today.fj;   /* after midnight, before Fajr: Isha is still last night's */
@@ -308,7 +309,7 @@
       '<div class="ht-main">' +
       '<div class="ht-head">' +
       '<div><span class="ht-kick">' + MOSQUE + kick + "</span>" +
-      '<div class="ht-nm"><b>' + pname(hk) + '</b><span class="ht-nt"><i>' + nt.t + "</i><small>" + nt.p + "</small></span></div>" + nxLine + "</div>" +
+      '<div class="ht-nm"><b>' + pname(hk) + '</b><span class="ht-nt"><i>' + nt.t + "</i><small>" + nt.p + "</small></span>" + nxLine + "</div>" + nxBelow + "</div>" +
       '<div class="ht-cd" role="timer"><small>' + cdLabel + '</small><b class="ht-t">' + hms((hend - now.h) * 3600) + "</b></div>" +
       "</div>" + forbidHTML(fbw) +
       '<ul class="ht-list">' + lis + "</ul>" + moreChips(now) +
