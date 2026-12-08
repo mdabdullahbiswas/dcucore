@@ -934,10 +934,33 @@ DHAKA CENTRAL UNIVERSITY</div></div>
 <script src="home-faq.js"></script>
 <script>
 (function(){var t=document.getElementById('hpTpl');if(!t)return;
+var base=t.querySelector('.sheet');if(!base)return;
+var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+/* Actual cover templates (cover.css tpl-*) each in a different actual colour theme (cover.html swatches) */
+var T=[['classic','#0b1f3a','#d4af37'],['elegant','#0a3d33','#c9a24b'],['modern','#0b4a5a','#f08a5d'],['royal','#5a1230','#d8a47f'],['prestige','#24205a','#e3b55b'],['corporate','#063b6e','#3cc4c0'],['executive','#15181d','#c9a227'],['minimal','#7a0c1e','#e8c46c']];
+var track=document.createElement('div');track.className='hp-track';
+T.forEach(function(x){var s=document.createElement('div');s.className='hp-slide';
+ var sh=base.cloneNode(true);sh.className='sheet tpl-'+x[0];
+ sh.style.setProperty('--p',x[1]);sh.style.setProperty('--a',x[2]);
+ var dd=sh.querySelector('#hpTplDate');if(dd){dd.removeAttribute('id');dd.textContent=today}
+ s.appendChild(sh);track.appendChild(s)});
+t.innerHTML='';t.appendChild(track);
+var dots=document.createElement('div');dots.className='hp-dots';
+T.forEach(function(){dots.appendChild(document.createElement('i'))});
+t.parentNode.appendChild(dots);
 function fit(){t.style.setProperty('--k',(t.clientWidth/794).toFixed(4))}
 fit();window.addEventListener('resize',fit,{passive:true});
-var d=document.getElementById('hpTplDate');
-if(d)d.textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+var i=0,timer=null,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(n){i=(n+T.length)%T.length;track.style.transform='translateX(-'+(i*100)+'%)';
+ Array.prototype.forEach.call(dots.children,function(d,k){d.className=k===i?'on':''})}
+function play(){if(reduce||timer)return;timer=setInterval(function(){if(!document.hidden)show(i+1)},3500)}
+function stop(){clearInterval(timer);timer=null}
+show(0);play();
+t.addEventListener('pointerenter',stop);t.addEventListener('pointerleave',play);
+var x0=null;
+t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;stop()},{passive:true});
+t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;
+ if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;play()},{passive:true});
 })();
 </script>
 </body>
