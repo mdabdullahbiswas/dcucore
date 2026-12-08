@@ -60,6 +60,8 @@ button.on,.pri{background:linear-gradient(135deg,var(--pri),#047857);color:#fff;
 .ls div{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--ln);font-size:.92rem}
 .ls span.d{min-width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--hol);color:var(--red);font-weight:700}
 .ls span.d.i{background:var(--isl);color:#047857}
+.ls span.d.rg{min-width:66px;padding:0 12px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(190,18,60,.55)}
+.ls .cnt{margin-left:auto;flex:none;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:700;color:#8a6d1f;background:linear-gradient(135deg,#fdf3d7,#f3e2ac);border:1px solid #e3c878;white-space:nowrap}
 .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--mut);padding:8px 4px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
 .pf{text-align:center;padding:16px;font-size:.88rem;color:var(--mut)}.pf a{color:var(--pri);font-weight:700;text-decoration:none}
@@ -902,7 +904,7 @@ function scene(m,k){const p=P[m],u=m+''+(k?1:0),rn=m==5||m==6,R=i=>Math.abs(Math
 function rng(y,m){const a=info(new Date(y,m,1)),b=info(new Date(y,m+1,0));const u=(x,y2,n)=>x==y2?n[0]:n[0]+' – '+n[1];
  const B=[BM[a.b.m][L=='bn'?0:1],BM[b.b.m][L=='bn'?0:1]],H=[HM[a.h.m][L=='bn'?0:1],HM[b.h.m][L=='bn'?0:1]];
  return`${T('বাংলা','Bangla')}: ${u(a.b.m,b.b.m,B)} ${nb(b.b.y)} ${T('বঙ্গাব্দ','BS')} &nbsp;•&nbsp; ${T('হিজরি','Hijri')}: ${u(a.h.m,b.h.m,H)} ${bd(b.h.y)}`}
-function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDay(),td=new Date();let isl=false,list='',g='',occ=[];const bi=bn(new Date(y,m,16)).m,sc=MAPG[bi];
+function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDay(),td=new Date();let isl=false,list='',g='',occ=[],ent=[];const bi=bn(new Date(y,m,16)).m,sc=MAPG[bi];
  for(let i=0;i<7;i++)g+=`<div class="dn ${i==5||i==6?'o':''}">${DN[i][L=='bn'?0:1]}</div>`;
  g=g.replace(/<div class="dn o">/g,'<div class="dn o">');
  for(let i=0;i<st;i++)g+='<div class="c e"></div>';
@@ -910,7 +912,13 @@ function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDa
   if(f.isl){isl=true;const q=f.r?f.r[L=='bn'?0:1]:HM[8][L=='bn'?0:1];if(!occ.includes(q))occ.push(q)}
   const bl=f.b.d==1?BM[f.b.m][L=='bn'?0:1]:nb(f.b.d),hl=f.h.d==1?HM[f.h.m][L=='bn'?0:1]:bd(f.h.d);
   g+=`<div class="c ${cls}" data-dt="${y}-${m}-${d}" tabindex="0" style="animation-delay:${d*18}ms" title="${f.r?f.r[L=='bn'?0:1]:''}"><i class="bg">${f.t=='h'&&f.r?ico(f.r[1]):f.rz?ico('Ramadan'):''}</i><b>${d}</b>${(e=>e.length?`<span class="ed">${e.slice(0,4).map(v=>`<s style="background:${EC[v.c]}"></s>`).join('')}</span>`:'')(evs(x))}${h&&f.r?`<em>${f.r[L=='bn'?0:1]}</em>`:''}<div class="s"><span${f.b.d==1?' class="lb"':''}>${bl}</span><u${f.h.d==1?' class="lb"':''}>${hl}</u></div></div>`;
-  if(h)list+=`<div><span class="d ${f.isl?'i':''}">${d}</span><span><b>${f.r[L=='bn'?0:1]}</b><br><small style="color:var(--mut)">${DN[(st+d-1)%7][L=='bn'?0:1]} • ${nb(f.b.d)} ${BM[f.b.m][L=='bn'?0:1]} • ${bd(f.h.d)} ${HM[f.h.m][L=='bn'?0:1]}</small></span>${f.isl&&KM[f.r[1]]?`<button class="shb" data-o="${KM[f.r[1]]}" style="margin-left:auto;padding:4px 9px">🎁</button>`:''}</div>`}
+  if(h)ent.push({d,f})}
+ const li=L=='bn'?0:1,grp=[];
+ for(const e of ent){const p=grp[grp.length-1];if(p&&e.d==p.b.d+1&&e.f.r[0]==p.a.f.r[0]&&e.f.r[1]==p.a.f.r[1]&&!!e.f.isl==!!p.a.f.isl)p.b=e;else grp.push({a:e,b:e})}
+ const dr=(u,v,nm,fmt)=>u.m==v.m?(u.d==v.d?fmt(u.d):fmt(u.d)+'–'+fmt(v.d))+' '+nm[u.m][li]:fmt(u.d)+' '+nm[u.m][li]+' – '+fmt(v.d)+' '+nm[v.m][li];
+ for(const q of grp){const a=q.a,b=q.b,f=a.f,span=b.d-a.d+1,rg=span>1;
+  const wd=rg?DN[(st+a.d-1)%7][li]+' – '+DN[(st+b.d-1)%7][li]:DN[(st+a.d-1)%7][li];
+  list+=`<div><span class="d ${f.isl?'i':''}${rg?' rg':''}">${rg?a.d+'–'+b.d:a.d}</span><span><b>${f.r[li]}</b><br><small style="color:var(--mut)">${wd} • ${dr(f.b,b.f.b,BM,nb)} • ${dr(f.h,b.f.h,HM,bd)}</small></span>${rg?`<span class="cnt">${nb(span)} ${T('দিন','days')}</span>`:''}${f.isl&&KM[f.r[1]]?`<button class="shb" data-o="${KM[f.r[1]]}" style="margin-left:${rg?'0':'auto'};padding:4px 9px">🎁</button>`:''}</div>`}
  const wk=Array.from({length:n},(_,i)=>info(new Date(y,m,i+1)).t=='w').filter(Boolean).length;
  return`<section class="m" data-m="${m}" data-i="${isl?1:0}" style="--ac:${AC[sc]}"><div class="panel"><div class="ban">${img(bi)}${isl?`<div class="sc">☪ ${occ.slice(0,3).join(' • ')}</div>`:''}<div class="tx"><div class="tm"><h2>${GM[m][L=='bn'?0:1]}</h2><span class="ty">${nb(y)}</span></div><div class="tr"><span class="tc">${rng(y,m)}</span></div></div></div><div class="g">${g}</div>
  <div class="ls"><h4>📌 ${T('এই মাসের ছুটি ও কারণ','Holidays & reasons')} <small style="color:var(--mut);font-weight:400">(${T('সাপ্তাহিক','weekends')}: ${nb(wk)})</small></h4>${list||`<small style="color:var(--mut)">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Only weekends (Fri–Sat)')}</small>`}</div></div></section>`}
