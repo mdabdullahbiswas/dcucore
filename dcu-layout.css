@@ -1136,3 +1136,9 @@ body #hdr.is-scrolled .dl-menu { top: calc(100% + 6px); top: anchor(--dl-hdr bot
 .dl-legal{display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center}
 .dl-legal a{color:#CBD5E1;text-decoration:none}
 .dl-legal a:hover{color:var(--dl-gold-l);text-decoration:underline}
+
+/* Footer Bangla optical size match: Noto Serif Bengali glyphs render
+   visibly smaller than Inter at the same computed size, so scale the
+   Bangla footer text up to look the same size as the English footer. */
+.dl-foot .cvx-bn{font-size:1.14em;line-height:1.4}
+.dl-foot h4 .cvx-bn{letter-spacing:0.04em}
