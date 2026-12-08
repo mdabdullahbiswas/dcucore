@@ -108,6 +108,14 @@ body.dark .nt{background:#3a2d0c;border-color:#6b5320;color:#f3d48a}
 .cl li{position:relative;margin:8px 0;padding-left:32px}
 .cl li:before{content:"✓";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#12a150,#0e7a3c)}
 
+/* developed-by credit */
+.devcredit{display:flex;align-items:center;gap:16px;margin:16px 0;padding:18px 22px;border-radius:20px;background:var(--cd);border:1px solid var(--ln);box-shadow:var(--sh)}
+.devcredit .dic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--navy),var(--navy-2));box-shadow:inset 0 0 0 1px rgba(246,214,143,.35)}
+.devcredit .dlb{display:block;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--mu)}
+.devcredit .dnm{display:block;font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+.devcredit .drl{display:block;font-size:14px;line-height:1.55;color:var(--mu)}
+@media(max-width:480px){.devcredit{padding:16px;gap:13px}.devcredit .dic{width:46px;height:46px;border-radius:14px;font-size:21px}}
+
 /* cta */
 .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#fff;border:0;background:linear-gradient(120deg,#06162b,var(--navy) 50%,var(--navy-2));background-size:200% 200%;animation:bgm 12s ease-in-out infinite}
 .cta h2{color:#fff}
@@ -277,10 +285,13 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <li class="t">ফন্ট ও PDF লাইব্রেরি লোড করতে ইন্টারনেট লাগে, কিন্তু আপনার ডেটা সেই সময়েও বাইরে যায় না।|Fonts and the PDF library load from the internet, but your data does not leave your device.</li>
 </ul></div>
 
-<div class="bx rv"><h2 class="t">👨‍💻 ডেভেলপার সম্পর্কে|👨‍💻 About the Developer</h2>
-<p class="t">DCUCore তৈরি ও রক্ষণাবেক্ষণ করেন মোঃ আব্দুল্লাহ বিশ্বাস—একজন শিক্ষার্থী, যিনি সহপাঠীদের প্রতিদিনের একাডেমিক কাজ সহজ করতে এই ফ্রি টুলকিটটি গড়ে তুলেছেন।|DCUCore is built and maintained by Md Abdullah Biswas, a student who created this free toolkit to make everyday academic work easier for fellow students.</p>
-<p class="t">পরামর্শ, ভুল তথ্য জানানো বা নতুন টুলের আইডিয়ার জন্য ফিডব্যাক ফর্ম বা DCUCore ফেসবুক পেজে যোগাযোগ করুন।|For suggestions, corrections or new tool ideas, reach out through the feedback form or the DCUCore Facebook Page.</p>
-<div class="ln"><a href="/feedback"><span class="t">মতামত জানান|Send Feedback</span></a><a href="https://www.facebook.com/dcucore" target="_blank" rel="noopener"><span class="t">ফেসবুক পেজ|Facebook Page</span></a></div>
+<div class="devcredit rv">
+<span class="dic" aria-hidden="true">👨‍💻</span>
+<div>
+<span class="dlb t">তৈরি করেছেন|Developed by</span>
+<span class="dnm t">মোঃ আব্দুল্লাহ বিশ্বাস|Md Abdullah Biswas</span>
+<span class="drl t">DCU শিক্ষার্থী · DCUCore-এর নির্মাতা ও রক্ষণাবেক্ষণকারী|DCU student · Creator &amp; maintainer of DCUCore</span>
+</div>
 </div>
 
 <div class="bx cta rv">
