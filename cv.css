@@ -334,7 +334,7 @@ input:focus,textarea:focus,select:focus{
   width:10px;height:10px;border-radius:99px;border:0;padding:0;cursor:pointer;background:var(--border);
   transition:width .3s var(--ease),background .3s var(--ease);
 }
-.gal-dot.on{width:26px;background:var(--brand-grad)}
+.gal-dot.on{width:26px;background:var(--dc,var(--brand-grad))}
 .gal-dot:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .gal-th{
   background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;

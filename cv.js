@@ -26,13 +26,14 @@
     plum:     { n: 'Plum & Champagne', bn: 'প্লাম ও শ্যাম্পেন',    p: '#4a1942', a: '#e0b97a' }
   };
 
+  /* প্রতিটি টেমপ্লেটের নিজস্ব রং (কভার পেজের মতো) — গ্যালারিতে আলাদা আলাদা দেখায় */
   var TPLS = [
-    { v: 'classic',  en: 'Classic',        bn: 'ক্লাসিক',        d: 'একক কলাম, ক্লাসিক বিন্যাস|Single column, classic layout' },
-    { v: 'sidebar',  en: 'Modern sidebar', bn: 'মডার্ন সাইডবার', d: 'বাম পাশে রঙিন প্যানেল|Coloured panel on the left' },
-    { v: 'elegant',  en: 'Elegant',        bn: 'এলিগ্যান্ট',     d: 'কেন্দ্রীভূত শিরোনাম, সূক্ষ্ম রেখা|Centred header, fine rules' },
-    { v: 'minimal',  en: 'Minimal',        bn: 'মিনিমাল',        d: 'হালকা টাইপ, অনেক ফাঁকা জায়গা|Light type, generous spacing' },
-    { v: 'banner',   en: 'Bold banner',    bn: 'বোল্ড ব্যানার',  d: 'উপরে রঙিন ব্যানার|Colour banner across the top' },
-    { v: 'timeline', en: 'Timeline',       bn: 'টাইমলাইন',       d: 'তারিখ বাম পাশে, সময়রেখা|Dates on the left, timeline view' }
+    { v: 'classic',  th: 'navy',     en: 'Classic',        bn: 'ক্লাসিক',        d: 'একক কলাম, ক্লাসিক বিন্যাস|Single column, classic layout' },
+    { v: 'sidebar',  th: 'teal',     en: 'Modern sidebar', bn: 'মডার্ন সাইডবার', d: 'বাম পাশে রঙিন প্যানেল|Coloured panel on the left' },
+    { v: 'elegant',  th: 'burgundy', en: 'Elegant',        bn: 'এলিগ্যান্ট',     d: 'কেন্দ্রীভূত শিরোনাম, সূক্ষ্ম রেখা|Centred header, fine rules' },
+    { v: 'minimal',  th: 'slate',    en: 'Minimal',        bn: 'মিনিমাল',        d: 'হালকা টাইপ, অনেক ফাঁকা জায়গা|Light type, generous spacing' },
+    { v: 'banner',   th: 'emerald',  en: 'Bold banner',    bn: 'বোল্ড ব্যানার',  d: 'উপরে রঙিন ব্যানার|Colour banner across the top' },
+    { v: 'timeline', th: 'indigo',   en: 'Timeline',       bn: 'টাইমলাইন',       d: 'তারিখ বাম পাশে, সময়রেখা|Dates on the left, timeline view' }
   ];
 
   /* CV-এর ভেতরের শিরোনাম — CV-র ভাষা অনুযায়ী */
@@ -313,8 +314,8 @@
     return "'Inter','Noto Serif Bengali',system-ui,sans-serif";
   }
 
-  function paint(el, tpl) {
-    var c = colors();
+  function paint(el, tpl, col) {
+    var c = col || colors();
     el.className = 'cvs t-' + tpl;
     el.style.setProperty('--p', c.p);
     el.style.setProperty('--a', c.a);
@@ -343,27 +344,34 @@
     setPlaceholders();
   }
 
+  /* গ্যালারি খোলা থাকলে দেখানো স্লাইডের রং, নইলে বর্তমান সিভির রং */
+  function activeColor() {
+    if (GAL.open && GAL.colors[GAL.i]) return GAL.colors[GAL.i];
+    var c = colors();
+    return { p: c.p, a: c.a, th: (S.pc || S.ac) ? '' : S.th };
+  }
+  function themeLabel(c) {
+    var th = c.th && THEMES[c.th];
+    return th ? '<span class="t">' + th.bn + '|' + th.n + '</span>'
+              : '<span class="t">কাস্টম রং|Custom colours</span>';
+  }
   function syncThemeUI() {
-    var custom = !!(S.pc || S.ac);
+    var c = activeColor();
     document.querySelectorAll('[data-th]').forEach(function (b) {
-      var on = !custom && b.getAttribute('data-th') === S.th;
+      var on = !!c.th && b.getAttribute('data-th') === c.th;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var c = colors();
     $('cPri').value = c.p;
     $('cAcc').value = c.a;
+    $('thName').innerHTML = themeLabel(c);
   }
 
   /* টেমপ্লেট কার্ড (বর্তমান টেমপ্লেট + থিম) */
   function renderCard() {
-    var cur = TPLS[tplIndex(S.tpl)], th = THEMES[S.th] || THEMES.navy, c = colors();
-    var label = (S.pc || S.ac)
-      ? '<span class="t">কাস্টম রং|Custom colours</span>'
-      : '<span class="t">' + th.bn + '|' + th.n + '</span>';
+    var cur = TPLS[tplIndex(S.tpl)], c = colors();
     $('tcName').innerHTML = '<span class="t">' + cur.bn + '|' + cur.en + '</span>';
-    $('tcTheme').innerHTML = label;
-    $('thName').innerHTML = label;
+    $('tcTheme').innerHTML = themeLabel({ th: (S.pc || S.ac) ? '' : S.th });
     $('tcSw').style.background = 'linear-gradient(135deg,' + c.p + ' 50%,' + c.a + ' 50%)';
     $('tcThumb').innerHTML = '<span class="pv-box" data-fit><span class="cvs"></span></span>';
     paint($('tcThumb').querySelector('.cvs'), cur.v);
@@ -421,7 +429,28 @@
   }
 
   /* ---------- গ্যালারি ---------- */
-  var GAL = { open: false, i: 0 };
+  var GAL = { open: false, i: 0, colors: [] };
+
+  /* কভার পেজের মতো: বর্তমান টেমপ্লেটে ব্যবহারকারীর রং, বাকিগুলোতে নিজস্ব আলাদা রং */
+  function galColors() {
+    var cur = tplIndex(S.tpl), used = [], out = [];
+    function key(p, a) { return p.toLowerCase() + '|' + a.toLowerCase(); }
+    var mine = colors();
+    used.push(key(mine.p, mine.a));
+    TPLS.forEach(function (t, i) {
+      if (i === cur) { out.push({ p: mine.p, a: mine.a, th: (S.pc || S.ac) ? '' : S.th }); return; }
+      var k = t.th, th = THEMES[k];
+      if (used.indexOf(key(th.p, th.a)) >= 0) {
+        var keys = Object.keys(THEMES);
+        for (var j = 0; j < keys.length; j++) {
+          if (used.indexOf(key(THEMES[keys[j]].p, THEMES[keys[j]].a)) < 0) { k = keys[j]; th = THEMES[k]; break; }
+        }
+      }
+      used.push(key(th.p, th.a));
+      out.push({ p: th.p, a: th.a, th: k });
+    });
+    return out;
+  }
 
   function buildStage() {
     $('galStage').innerHTML = TPLS.map(function (t, i) {
@@ -434,7 +463,7 @@
   function paintStage() {
     if (!GAL.open) return;
     $('galStage').querySelectorAll('.gs').forEach(function (el, i) {
-      paint(el.querySelector('.cvs'), TPLS[i].v);
+      paint(el.querySelector('.cvs'), TPLS[i].v, GAL.colors[i]);
     });
     layoutStage();
   }
@@ -461,7 +490,9 @@
     $('galCount').textContent = bnDigits(GAL.i + 1) + ' / ' + bnDigits(TPLS.length);
     $('galInfo').innerHTML = '<b class="t">' + t.bn + '|' + t.en + '</b><span class="t">' + t.d + '</span>';
     $('galDots').innerHTML = TPLS.map(function (x, i) {
-      return '<button type="button" class="gal-dot' + (i === GAL.i ? ' on' : '') + '" data-gi="' + i + '" aria-label="' + (i + 1) + '"></button>';
+      var a = GAL.colors[i] ? GAL.colors[i].a : '';
+      return '<button type="button" class="gal-dot' + (i === GAL.i ? ' on' : '') + '" data-gi="' + i +
+             '" aria-label="' + (i + 1) + '"' + (a ? ' style="--dc:' + a + '"' : '') + '></button>';
     }).join('');
   }
   /* শেষ/প্রথম টেমপ্লেটে আটকে থাকে, ঘুরে আসে না */
@@ -469,27 +500,37 @@
     GAL.i = Math.max(0, Math.min(TPLS.length - 1, i));
     renderGalInfo();
     layoutStage();
+    syncThemeUI();
   }
   function openGal() {
     GAL.open = true;
     GAL.i = tplIndex(S.tpl);
+    GAL.colors = galColors();
     $('gal').hidden = false;
     document.body.classList.add('gal-open');
     buildStage();
     renderGalInfo();
     layoutStage();
+    syncThemeUI();
     $('galX').focus();
   }
   function closeGal() {
     GAL.open = false;
+    GAL.colors = [];
     $('gal').hidden = true;
     document.body.classList.remove('gal-open');
     renderCard();
+    syncThemeUI();
     fitAll();
     $('openGal').focus();
   }
   function pickGal() {
+    var c = GAL.colors[GAL.i];
     S.tpl = TPLS[GAL.i].v;
+    if (c) {
+      if (c.th) { S.th = c.th; S.pc = ''; S.ac = ''; }
+      else { S.pc = c.p; S.ac = c.a; }
+    }
     closeGal();
     renderAll();
   }
@@ -680,8 +721,17 @@ return new Blob(parts,{type:'application/pdf'});
       return;
     }
     if (t.hasAttribute('data-col')) {
-      S[t.getAttribute('data-col') === 'p' ? 'pc' : 'ac'] = t.value;
-      renderAll();
+      if (GAL.open && GAL.colors[GAL.i]) {
+        /* গ্যালারিতে শুধু দেখানো স্লাইডের রং বদলায়; বাছলেই সিভিতে প্রয়োগ হবে */
+        GAL.colors[GAL.i][t.getAttribute('data-col')] = t.value;
+        GAL.colors[GAL.i].th = '';
+        paintStage();
+        renderGalInfo();
+        syncThemeUI();
+      } else {
+        S[t.getAttribute('data-col') === 'p' ? 'pc' : 'ac'] = t.value;
+        renderAll();
+      }
       return;
     }
     if (t.id === 'sumPick') {
@@ -714,7 +764,16 @@ return new Blob(parts,{type:'application/pdf'});
     if (tpl) { S.tpl = tpl.getAttribute('data-tpl'); renderAll(); return; }
 
     var th = t.closest('[data-th]');
-    if (th) { S.th = th.getAttribute('data-th'); S.pc = ''; S.ac = ''; renderAll(); return; }
+    if (th) {
+      var k = th.getAttribute('data-th');
+      if (GAL.open && GAL.colors[GAL.i]) {
+        GAL.colors[GAL.i] = { p: THEMES[k].p, a: THEMES[k].a, th: k };
+        paintStage();
+        renderGalInfo();
+        syncThemeUI();
+      } else { S.th = k; S.pc = ''; S.ac = ''; renderAll(); }
+      return;
+    }
 
     var sh = t.closest('[data-shape]');
     if (sh) { S.shape = sh.getAttribute('data-shape'); syncForm(); renderAll(); return; }
