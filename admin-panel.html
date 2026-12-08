@@ -4,19 +4,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#08172e">
 <title>এডমিন প্যানেল · DCUCore</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/dcu-fonts.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/dcu-fonts.css"><script src="/admin-sync.js"></script>
 <script>(function(){var t=null;try{t=localStorage.getItem('adminTheme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 <style>
- :root{--bg:#f4f1ea;--s:#fff;--s2:#faf7f1;--ink:#0b1626;--mu:#6b7686;--ln:#e8e1d2;--gold:#c9a24a;--gold2:#e8c877;--red:#c62828;--sh:0 10px 26px -12px rgba(11,22,38,.2)}
-html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#8fa0bb;--ln:#1d3050}
+ :root{--bg:#f4f1ea;--s:#fff;--s2:#faf7f1;--ink:#0b1626;--mu:#6b7686;--ln:#e8e1d2;--gold:#c9a24a;--gold2:#e8c877;--red:#c62828;--sh:0 10px 26px -12px rgba(11,22,38,.2);--bar:linear-gradient(120deg,#fffaf0,#fdf3dd 55%,#f7ead0);--barInk:#0b2a52;--barSub:#7a6a45;--chip:rgba(11,42,82,.06);--chipLn:rgba(11,42,82,.18);--chipInk:#0b2a52;--chipHov:rgba(11,42,82,.12)}
+html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#8fa0bb;--ln:#1d3050;--bar:linear-gradient(120deg,#071a33,#0b2a52 55%,#123a68);--barInk:#fff;--barSub:#c8d6ea;--chip:rgba(255,255,255,.08);--chipLn:rgba(255,255,255,.22);--chipInk:#eef4ff;--chipHov:rgba(255,255,255,.16)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--dcu-font)}
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:linear-gradient(120deg,#071a33,#0b2a52 55%,#123a68);border-bottom:2px solid var(--gold);box-shadow:0 14px 34px -16px rgba(4,18,38,.65);color:#fff}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;background:var(--bar);border-bottom:2px solid var(--gold);box-shadow:0 14px 34px -16px rgba(4,18,38,.45);color:var(--barInk);transition:background .25s,color .25s}
 .brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-size:19px;font-weight:800;letter-spacing:.1px}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);box-shadow:0 0 0 4px rgba(201,162,74,.18)}
-.brand small{display:block;font-size:11px;font-weight:600;color:#c8d6ea;letter-spacing:.4px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--barSub);letter-spacing:.4px}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;padding:9px 9px 2px 2px}
-.tab,.btn{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#eef4ff;border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
-.tab:hover,.btn:hover{border-color:var(--gold2);background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.tab,.btn{border:1px solid var(--chipLn);background:var(--chip);color:var(--chipInk);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:.2s;backdrop-filter:blur(6px)}
+.tab:hover,.btn:hover{border-color:var(--gold);background:var(--chipHov);transform:translateY(-1px)}
 .tab.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08172e;border-color:var(--gold2);box-shadow:0 8px 20px -8px rgba(201,162,74,.9)}
 .badge{display:none}.tab{position:relative;overflow:visible}.tab .badge{position:absolute;top:-9px;right:-7px;z-index:3;min-width:22px;height:22px;padding:0 6px;border:2px solid #fff;border-radius:999px;background:#d81f26;color:#fff;font-size:12px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none}.tab .badge.on{display:block}
 #totalBadge{position:static;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#d81f26;color:#fff;font-size:12px;line-height:22px;text-align:center}#totalBadge.on{display:inline-block}
@@ -34,6 +34,7 @@ html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#
 <button class="tab" data-tab="support" type="button">🤝 সহায়তা<span class="badge" data-badge="support">0</span></button>
 <button class="tab" data-tab="library" type="button">📚 লাইব্রেরি<span class="badge" data-badge="library">0</span></button></nav>
 <button class="btn" id="notifyBtn" type="button">🔔 নোটিফিকেশন চালু করুন</button>
+<button class="btn" id="langBtn" type="button" data-no-i18n aria-label="ভাষা পরিবর্তন / Change language">🌐 English</button>
 <button class="btn" id="themeBtn" type="button" aria-label="ডার্ক / লাইট মোড">🌙</button>
 <a class="btn" href="/">⌂ হোম</a></header>
 <div id="alertBanner" role="alert"><span id="alertText"></span><button id="alertClose" type="button" aria-label="বন্ধ করুন">×</button></div>
@@ -43,10 +44,16 @@ html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#
 <iframe class="frame" id="frame-support" title="Support admin" data-src="/support-admin?embed=1"></iframe>
 <iframe class="frame" id="frame-library" title="Library admin" data-src="/library-admin?embed=1"></iframe>
 <script>
+function broadcast(){var t=document.documentElement.dataset.theme,l=document.documentElement.dataset.lang||'bn';document.querySelectorAll('iframe').forEach(function(f){try{f.contentWindow.postMessage({type:'dcu-theme',theme:t},location.origin);f.contentWindow.postMessage({type:'dcu-lang',lang:l},location.origin)}catch(e){}})}
 function syncThemeBtn(){document.getElementById('themeBtn').textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙'}
-document.getElementById('themeBtn').onclick=function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('adminTheme',n)}catch(e){}syncThemeBtn();document.querySelectorAll('iframe').forEach(function(f){try{f.contentWindow.postMessage({type:'dcu-theme',theme:n},location.origin)}catch(e){}})};
-syncThemeBtn();
-window.addEventListener('message',function(e){if(e.origin!==location.origin)return;if(e.data&&e.data.type==='dcu-theme-request'){try{e.source.postMessage({type:'dcu-theme',theme:document.documentElement.dataset.theme},e.origin)}catch(err){}}});
+function syncLangBtn(){document.getElementById('langBtn').textContent=(document.documentElement.dataset.lang==='en')?'🌐 বাংলা':'🌐 English'}
+document.getElementById('themeBtn').onclick=function(){if(window.DCUAdminSync)DCUAdminSync.toggleTheme();syncThemeBtn();broadcast()};
+document.getElementById('langBtn').onclick=function(){if(window.DCUAdminSync)DCUAdminSync.toggleLang();syncLangBtn();broadcast()};
+document.addEventListener('dcu-admin-theme',function(){syncThemeBtn()});
+document.addEventListener('dcu-admin-lang',function(){syncLangBtn()});
+syncThemeBtn();syncLangBtn();
+document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',broadcast)});
+window.addEventListener('message',function(e){if(e.origin!==location.origin)return;if(e.data&&(e.data.type==='dcu-theme-request'||e.data.type==='dcu-admin-sync-request')){try{e.source.postMessage({type:'dcu-theme',theme:document.documentElement.dataset.theme},e.origin);e.source.postMessage({type:'dcu-lang',lang:document.documentElement.dataset.lang||'bn'},e.origin)}catch(err){}}});
 let panelAuthed=false;function loadFrame(key){const f=document.getElementById('frame-'+key);if(panelAuthed&&f&&!f.src)f.src=f.dataset.src}function activateTab(key){loadFrame(key);document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('active',x.dataset.tab===key)});document.querySelectorAll('.frame').forEach(function(f){f.classList.toggle('active',f.id==='frame-'+key)});try{history.replaceState(null,'','#'+key)}catch(e){}}
 document.querySelectorAll('.tab').forEach(function(tab){tab.onclick=function(){activateTab(tab.dataset.tab)}});
 var initialTab=(location.hash||'').replace('#','').replace('section-','');if(['blood','visitors','support','library'].indexOf(initialTab)>=0)activateTab(initialTab);
