@@ -816,7 +816,7 @@ body.pqL{overflow:hidden}
 <div id="hv" aria-hidden="true"></div>
 <div id="sm" aria-hidden="true"><div class="dpc" id="smc"></div></div>
 <div id="dp" aria-hidden="true"><div class="dpc" role="dialog" aria-modal="true" id="dpc"></div></div>
-<div id="md"><div><canvas id="cv" width="1080" height="1350"></canvas>
+<div id="md"><div><canvas id="cv" width="4320" height="5400"></canvas>
 <input id="nm" maxlength="30">
 <div style="display:flex;gap:8px;margin-top:6px"><button class="pri" id="go" style="flex:1"></button><button id="cl"></button></div></div></div>
 <div id="ftr"></div><!-- dcu-layout.js এখানে শেয়ার্ড ফুটার বসায় -->
@@ -994,7 +994,9 @@ function skyline(x){const B=1350;x.fillStyle='#021511';
  x.fillStyle='rgba(253,230,138,.95)';
  for(const cx of[452,500,540,580,628]){x.beginPath();x.moveTo(cx-9,1248);x.lineTo(cx-9,1222);x.arc(cx,1222,9,Math.PI,0);x.lineTo(cx+9,1248);x.closePath();x.fill()}
  for(const cx of[262,300,338,742,780,818]){x.beginPath();x.moveTo(cx-6,1248);x.lineTo(cx-6,1230);x.arc(cx,1230,6,Math.PI,0);x.lineTo(cx+6,1248);x.closePath();x.fill()}}
-function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.trim(),cc=CC[SK]||CC.fit,F='"Noto Serif Bengali","Hind Siliguri",serif',FT='"Tiro Bangla","Noto Serif Bengali",serif';
+function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.trim(),cc=CC[SK]||CC.fit,F='"Noto Serif Bengali","Hind Siliguri",serif',FT='"Tiro Bangla","Noto Serif Bengali",serif',QS=4;
+ /* 4x supersampling: 1080x1350 design drawn as vectors on a 4320x5400 canvas, so zooming the saved/shared PNG stays sharp */
+ x.setTransform(QS,0,0,QS,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
  let g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,cc[0]);g.addColorStop(.5,cc[1]);g.addColorStop(1,'#021511');x.fillStyle=g;x.fillRect(0,0,1080,1350);
  g=x.createRadialGradient(540,300,40,540,300,720);g.addColorStop(0,'rgba(253,230,138,.20)');g.addColorStop(.55,'rgba(253,230,138,.05)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,1080,1100);
  // faint geometric watermark
@@ -1004,7 +1006,7 @@ function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.
  (ART[SK]||ART.fit)(x);
  if(BASE[SK])BASE[SK](x);else skyline(x);
  // premium arch glass panel
- x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=46;x.shadowOffsetY=18;
+ x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=46*QS;x.shadowOffsetY=18*QS;
  g=x.createLinearGradient(0,425,0,1025);g.addColorStop(0,'rgba(10,32,44,.78)');g.addColorStop(.55,'rgba(6,26,34,.72)');g.addColorStop(1,'rgba(3,20,24,.84)');
  arch(x,150,438,780,588);x.fillStyle=g;x.fill();x.restore();
  g=x.createLinearGradient(150,438,930,1026);g.addColorStop(0,'#f7dc8f');g.addColorStop(.5,'#c98a1b');g.addColorStop(1,'#f7dc8f');
@@ -1019,7 +1021,7 @@ function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.
  // title, fitted
  const o=e.w[L=='bn'?0:1];let fs=112;x.font='400 '+fs+'px '+FT;while(x.measureText(o).width>680&&fs>54){fs-=6;x.font='400 '+fs+'px '+FT}
  g=x.createLinearGradient(0,565,0,680);g.addColorStop(0,'#fff8dc');g.addColorStop(.55,'#f3c94f');g.addColorStop(1,'#c98a1b');
- x.fillStyle=g;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16;x.fillText(o,540,648);x.shadowBlur=0;
+ x.fillStyle=g;x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16*QS;x.fillText(o,540,648);x.shadowBlur=0;
  // ornament divider
  x.strokeStyle='rgba(233,199,102,.85)';x.lineWidth=2;x.beginPath();x.moveTo(300,692);x.lineTo(498,692);x.moveTo(582,692);x.lineTo(780,692);x.stroke();
  x.fillStyle='#e9c766';x.beginPath();stp(x,540,692,15);x.fill();
