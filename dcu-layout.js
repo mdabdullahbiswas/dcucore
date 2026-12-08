@@ -230,7 +230,10 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       ["/faq", "প্রশ্নোত্তর", "FAQ"],
       ["/feedback", "মতামত দিন", "Give Feedback"],
       ["/support", "সাহায্য করুন", "Support Us"],
-      ["/about", "আমাদের সম্পর্কে", "About"]
+      ["/about", "আমাদের সম্পর্কে", "About"],
+      ["/contact", "যোগাযোগ", "Contact"],
+      ["/privacy", "গোপনীয়তা নীতি", "Privacy Policy"],
+      ["/terms", "ব্যবহারের শর্ত", "Terms of Use"]
     ];
     function col(bn, en, list) {
       return (

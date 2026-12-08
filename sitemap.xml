@@ -13,4 +13,7 @@
 <url><loc>https://dcucore.vercel.app/support</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://dcucore.vercel.app/feedback</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 <url><loc>https://dcucore.vercel.app/faq</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://dcucore.vercel.app/contact</loc><priority>0.6</priority></url>
+<url><loc>https://dcucore.vercel.app/privacy</loc><priority>0.5</priority></url>
+<url><loc>https://dcucore.vercel.app/terms</loc><priority>0.5</priority></url>
 </urlset>
