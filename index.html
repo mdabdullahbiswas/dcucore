@@ -937,12 +937,25 @@ DHAKA CENTRAL UNIVERSITY</div></div>
 var base=t.querySelector('.sheet');if(!base)return;
 var today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 /* Actual cover templates (cover.css tpl-*) each in a different actual colour theme (cover.html swatches) */
-var T=[['classic','#0b1f3a','#d4af37'],['elegant','#0a3d33','#c9a24b'],['modern','#0b4a5a','#f08a5d'],['royal','#5a1230','#d8a47f'],['prestige','#24205a','#e3b55b'],['corporate','#063b6e','#3cc4c0'],['executive','#15181d','#c9a227'],['minimal','#7a0c1e','#e8c46c']];
+/* Each slide: different actual template + colour theme + document type */
+var T=[
+['classic','#0b1f3a','#d4af37','ASSIGNMENT','TOPIC','Introduction to Artificial Intelligence','CSE-101 \u2014 Programming Fundamentals',52],
+['elegant','#0a3d33','#c9a24b','LAB REPORT','EXPERIMENT','Determination of g by Simple Pendulum','PHY-102 \u2014 Physics Laboratory',46],
+['modern','#0b4a5a','#f08a5d','PRESENTATION','TOPIC','Climate Change and Bangladesh','ENV-201 \u2014 Environmental Studies',44],
+['royal','#5a1230','#d8a47f','PROJECT','PROJECT TITLE','Smart Attendance System','CSE-401 \u2014 Software Engineering',52],
+['prestige','#24205a','#e3b55b','THESIS','THESIS TITLE','Machine Learning in Healthcare','CSE-499 \u2014 Final Year Thesis',52],
+['corporate','#063b6e','#3cc4c0','QUIZ','TOPIC','Data Structures \u2014 Quiz 1','CSE-203 \u2014 Data Structures',52],
+['executive','#15181d','#c9a227','EXAM','SUBJECT','Principles of Economics','ECO-101 \u2014 Microeconomics',52],
+['minimal','#7a0c1e','#e8c46c','DECLARATION','DECLARATION OF ORIGINALITY','I hereby declare that this work is my own','Academic Integrity \u2014 Dhaka Central University',44]];
 var track=document.createElement('div');track.className='hp-ctrack';
 T.forEach(function(x){var s=document.createElement('div');s.className='hp-cslide';
  var sh=base.cloneNode(true);sh.className='sheet tpl-'+x[0];
  sh.style.setProperty('--p',x[1]);sh.style.setProperty('--a',x[2]);
  var dd=sh.querySelector('#hpTplDate');if(dd){dd.removeAttribute('id');dd.textContent=today}
+ var dt=sh.querySelector('.dt');if(dt){dt.textContent=x[3];dt.style.setProperty('--dtf',x[7]+'px')}
+ var tl=sh.querySelector('.tl');if(tl)tl.textContent=x[4];
+ var tt=sh.querySelector('.tt');if(tt)tt.textContent=x[5];
+ var cs=sh.querySelector('.cs');if(cs)cs.textContent=x[6];
  s.appendChild(sh);track.appendChild(s)});
 t.innerHTML='';t.appendChild(track);
 var dots=document.createElement('div');dots.className='hp-dots';
