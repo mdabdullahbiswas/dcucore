@@ -1,5 +1,5 @@
 /* Hero cover: the actual Classic cover template sheet (same markup + styles as cover.html/cover.css, scoped under .hp-tpl and scaled to hero width). */
-.hp-mockwrap{width:min(100%,272px)}
+.hp-mockwrap{width:min(100%,356px)}
 .hp-tilt:before{inset:-8%}
 .hp-tpl{position:relative;width:100%;aspect-ratio:794/1122;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 34px 55px -20px rgba(0,0,0,.65);animation:hpTplFloat 7s ease-in-out infinite}
 @keyframes hpTplFloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1.4deg) translateY(-8px)}}
@@ -76,4 +76,4 @@
 .hp-tpl .sheet .mid>.dt,.hp-tpl .sheet .mid>.dtb,.hp-tpl .sheet .mid>.tt,.hp-tpl .sheet .mid>.cs{width:100%}
 .hp-tpl .sheet[data-wrap] .uni,.hp-tpl .sheet[data-wrap] .campus,.hp-tpl .sheet[data-wrap] .dept,.hp-tpl .sheet[data-wrap] .dt,.hp-tpl .sheet[data-wrap] .dtb,.hp-tpl .sheet[data-wrap] .tt,.hp-tpl .sheet[data-wrap] .cs,.hp-tpl .sheet[data-wrap] .nm,.hp-tpl .sheet[data-wrap] .tn,.hp-tpl .sheet[data-wrap] .tr,.hp-tpl .sheet[data-wrap] .tm,.hp-tpl .sheet[data-wrap] .rw .v,.hp-tpl .sheet[data-wrap] .mb b,.hp-tpl .sheet[data-wrap] .mb span,.hp-tpl .sheet[data-wrap] .sg .sn{overflow-wrap:anywhere}
 
-.hp-tpl>.sheet{transform-origin:0 0;transform:scale(var(--k,.3426))!important;box-shadow:none!important;flex:none}
+.hp-tpl>.sheet{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--k,.4484))!important;box-shadow:none!important;flex:none}
