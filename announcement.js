@@ -24,10 +24,10 @@ var css=[
 ".dca-live:hover{filter:brightness(1.12)}",
 ".dca-live:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.65) 50%,transparent 66%);transform:translateX(-130%);animation:dcaBadgeShine 3.2s ease-in-out infinite;pointer-events:none}",
 "@keyframes dcaBadgeShine{0%,58%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}",
-".dca-ic{display:none;position:relative;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#2a4d80,#0a2240 68%);color:#f6dfa8;box-shadow:inset 0 0 0 1px rgba(246,223,168,.65),0 2px 6px rgba(10,34,64,.4);animation:dcaWig 2.8s ease-in-out infinite}",
-".dca-ic svg{width:11px;height:11px;display:block}",
+"",
+"",
 "@keyframes dcaWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-10deg) scale(1.08)}94%{transform:rotate(9deg)}97%{transform:rotate(-5deg)}}",
-".dca-ic:after{content:'';position:absolute;inset:-4px;border:2px solid rgba(232,196,108,.55);border-radius:50%;animation:dcaRing 2.2s ease-out infinite}",
+"",
 "@keyframes dcaRing{from{transform:scale(.75);opacity:1}to{transform:scale(1.25);opacity:0}}",
 ".dca-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #f07818,0 0 0 6px rgba(255,255,255,.25),0 0 14px rgba(240,120,24,.8);animation:dcaPulse 1.5s ease-out infinite}",
 "@keyframes dcaPulse{0%{box-shadow:0 0 0 0 rgba(216,31,38,.65)}70%,100%{box-shadow:0 0 0 8px rgba(216,31,38,0)}}",
@@ -58,11 +58,11 @@ var css=[
 ".dca-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.dca-link,.dca-share{border:0;border-radius:999px;padding:10px 16px;font:800 13.5px inherit;cursor:pointer;text-decoration:none}.dca-link{background:linear-gradient(135deg,#f2d98c,#c9971f);color:#10233f}.dca-share{background:#eaf0f8;color:#0a2240}",
 ".dca-empty{text-align:center;padding:38px 16px;color:#6b7686}.dca-foot{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px}.dca-foot button{border:0;background:none;color:#8a6d1f;font:800 13.5px inherit;cursor:pointer}",
 "@media(max-width:640px){.dca-ov{padding:8px}.dca-panel{max-height:calc(100dvh - 16px);border-radius:21px}.dca-head{padding:20px}.dca-list,.dca-tools{padding-left:13px;padding-right:13px}}",
-"@media(prefers-reduced-motion:reduce){.dca-bar,.dca-bar:before,.dca-live:before,.dca-ic,.dca-ic:after,.dca-dot,.dca-track,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
+"@media(prefers-reduced-motion:reduce){.dca-bar,.dca-bar:before,.dca-live:before,.dca-dot,.dca-track,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
 ].join("");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement("div");bar.className="dca-bar";bar.setAttribute("role","region");
-bar.innerHTML='<button type="button" class="dca-live" aria-haspopup="dialog"><span class="dca-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2zm7 11l.9 3.1L23 17l-3.1.9L19 21l-.9-3.1L15 17l3.1-.9L19 13z"/></svg></span><span class="dca-dot"></span><span class="dca-live-label"></span></button><div class="dca-viewport" title=""><div class="dca-track"></div></div><button type="button" class="dca-all" aria-haspopup="dialog"><span class="dca-all-label"></span><span aria-hidden="true">›</span></button>';
+bar.innerHTML='<button type="button" class="dca-live" aria-haspopup="dialog"><span class="dca-dot"></span><span class="dca-live-label"></span></button><div class="dca-viewport" title=""><div class="dca-track"></div></div><button type="button" class="dca-all" aria-haspopup="dialog"><span class="dca-all-label"></span><span aria-hidden="true">›</span></button>';
 var btn=bar.querySelector(".dca-live");
 function mountBtn(){if(bar.isConnected)return;var hdr=document.getElementById("hdr");if(hdr&&hdr.parentNode){hdr.parentNode.insertBefore(bar,hdr);return}var h=document.querySelector("header");if(h&&h.parentNode){h.parentNode.insertBefore(bar,h);return}document.body.insertBefore(bar,document.body.firstChild)}
 var ov=document.createElement("div");ov.className="dca-ov";
