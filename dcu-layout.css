@@ -1142,3 +1142,14 @@ body #hdr.is-scrolled .dl-menu { top: calc(100% + 6px); top: anchor(--dl-hdr bot
    Bangla footer text up to look the same size as the English footer. */
 .dl-foot .cvx-bn{font-size:1.14em;line-height:1.4}
 .dl-foot h4 .cvx-bn{letter-spacing:0.04em}
+
+/* ===== Consistent page width (all pages): same left-right container ===== */
+:root{--dcu-page-width:1180px;--dcu-page-gutter:20px}
+.dl-bar,.dl-foot-in,.dl-foot-bar,.dl-tabs,.dl-pv,
+main.w,main.fq,main.tw,main.app,main.lib-wrap,main.ls-wrap,main.nf-w,main.wrap,main:not([class]),
+body>.wrap,.hp-hero,.hp-band,body>.container{
+  width:100%!important;max-width:var(--dcu-page-width)!important;
+  margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important;
+  padding-left:var(--dcu-page-gutter)!important;padding-right:var(--dcu-page-gutter)!important;
+}
+@media(max-width:760px){:root{--dcu-page-gutter:16px}}
