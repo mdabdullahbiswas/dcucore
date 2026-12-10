@@ -1226,13 +1226,12 @@ function dayPanel(x,d,f,t,i,F,pt,temp){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=94
   x.textAlign='center';x.fillStyle=t.mut;fit(q[0],cw2-20,21,'500');x.fillText(q[0],cx,y+25);x.fillStyle=on?t.gd:t.ink;fit(q[1],cw2-20,31,'700');x.fillText(q[1],cx,y+56)})};
  x.save();x.shadowBlur=0;
  x.shadowColor='rgba(16,42,76,.18)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=gold?'rgba(255,250,240,.94)':t.ink+'14';rr(x,X0,pt,PW,PNH,28);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.globalAlpha=.65;x.lineWidth=2;rr(x,X0,pt,PW,PNH,28);x.stroke();x.globalAlpha=1;
- x.textAlign='left';x.fillStyle=t.gd;x.font='700 32px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+30,pt+50);
- x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+50);
+ x.textAlign='left';x.fillStyle=t.gd;x.font='700 32px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+36,pt+50);
+ x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-36,pt+50);
  /* ৫ ওয়াক্ত — বড় প্রিমিয়াম টাইল */
  const cw=(PW-72-64)/5;
- ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx0=X0+36+n*(cw+16),cx=cx0+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
+ ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx0=X0+36+n*(cw+16),cx=cx0+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0];let pe=L=='bn'?sp[0]:sp[1];if(L=='bn'&&k=='mg')pe='সন্ধ্যা';if(L=='bn'&&k=='is')pe='রাত';
   x.fillStyle=t.ink+'0d';rr(x,cx0,pt+72,cw,rz?158:238,20);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.55;x.lineWidth=1.5;rr(x,cx0,pt+72,cw,rz?158:238,20);x.stroke();x.globalAlpha=1;
-  x.fillStyle=t.ln;x.beginPath();x.arc(cx,pt+(rz?102:122),4,0,7);x.fill();
   x.textAlign='center';x.fillStyle=t.mut;fit(DCUTime.pname(k,d,L),cw-10,27,'600');x.fillText(DCUTime.pname(k,d,L),cx,pt+(rz?146:176));
   x.fillStyle=t.ink;fit(nu,cw-10,rz?46:52,'700');x.fillText(nu,cx,pt+(rz?196:240));
   x.fillStyle=t.mut;x.font='500 23px '+F;x.fillText(pe,cx,pt+(rz?224:274))});
@@ -1268,13 +1267,13 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 
  const im=await loadImg(dayImg(d,info(d)))||await loadImg(IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
  if(im){const r=Math.max(W/im.width,PH/im.height),w=im.width*r,h=im.height*r;if(PR){x.save();x.beginPath();x.rect(0,0,W,PH);x.clip()}x.drawImage(im,(W-w)/2,(PH-h)/2,w,h);if(PR)x.restore()}
  const gs=PR?PH*.82:PH*.55;let g=x.createLinearGradient(0,gs,0,PH);g.addColorStop(0,t.bg+'00');g.addColorStop(1,t.bg);x.fillStyle=g;x.fillRect(0,gs,W,PH-gs+1);
- g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
+ g=x.createLinearGradient(0,0,0,330);g.addColorStop(0,'rgba(4,18,38,.62)');g.addColorStop(.65,'rgba(4,18,38,.28)');g.addColorStop(1,'rgba(4,18,38,0)');x.fillStyle=g;x.fillRect(0,0,W,330);g=x.createLinearGradient(0,0,760,0);g.addColorStop(0,'rgba(4,18,38,.42)');g.addColorStop(1,'rgba(4,18,38,0)');x.fillStyle=g;x.fillRect(0,0,760,PH);
  x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=28;x.font='700 230px '+F;const dn=nb(d.getDate());x.fillText(dn,70,250);const dw=x.measureText(dn).width;
  x.shadowBlur=14;x.font='700 54px '+F;x.fillText(WDN[wdi(d)][i],70+dw+28,168);x.font='500 40px '+F;x.fillText(GM[d.getMonth()][i]+' '+nb(d.getFullYear()),70+dw+28,222);x.shadowBlur=0;
  const y0=PH+(PR?24:36),dup=k.kind=='wk'||k.bdg==k.title; /* ব্যাজ ও শিরোনাম একই হলে একবারই — শুধু শিরোনাম, উপরে ছোট সোনালি রেখা */
- if(dup){x.fillStyle=t.ln;rr(x,70,y0+22,72,7,4);x.fill()}
+ if(dup){}
  else{x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.kind=='wd'?'#102a4c':k.bc;rr(x,70,y0,bw,64,32);x.fill();x.strokeStyle=t.ln;x.lineWidth=2;rr(x,70,y0,bw,64,32);x.stroke();x.fillStyle='#fff8e7';x.fillText(k.bdg,100,y0+44)}
- const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,dup?(PR?y0+112:y0+150):(PR?y0+130:y0+175),470,PR?(tl<30?74:64):(tl<18?104:88),2);
+ const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,dup?(PR?y0+104:y0+142):(PR?y0+130:y0+175),470,PR?(tl<30?74:64):(tl<18?104:88),2);
  /* নিচের তারিখগুলো: শিরোনামের ডানদিকের ফাঁকা জায়গায় প্রিমিয়াম প্যানেল */
  const fitD=(s,mw,px,wt,ff)=>{let z=px;x.font=wt+' '+z+'px '+ff;while(z>18&&x.measureText(s).width>mw){z-=2;x.font=wt+' '+z+'px '+ff}return z};
  x.save();x.shadowColor='rgba(16,42,76,.22)';x.shadowBlur=22;x.shadowOffsetY=8;g=x.createLinearGradient(565,y0+46,1010,y0+170);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,565,y0+46,445,124,26);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.lineWidth=2.5;rr(x,565,y0+46,445,124,26);x.stroke();x.globalAlpha=.4;x.lineWidth=1.2;rr(x,575,y0+56,425,104,20);x.stroke();x.globalAlpha=1;
@@ -1286,12 +1285,11 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 
  if(PR)dayPanel(x,d,f,t,i,F,o.fmt=='s'?y+20:Math.max(y-50,H-250-PNH),await dayTemp(d));
  g=x.createLinearGradient(36,H-158,W-36,H-36);g.addColorStop(0,'#163a68');g.addColorStop(.55,'#0b2447');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,36,H-158,W-72,122,28);x.fill();
  x.strokeStyle=t.ln;x.globalAlpha=.9;x.lineWidth=2;rr(x,36,H-158,W-72,122,28);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,46,H-148,W-92,102,22);x.stroke();x.globalAlpha=1;
- x.fillStyle=t.ln;x.beginPath();x.arc(84,H-97,7,0,7);x.fill();
- x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 38px '+F;x.fillText(T('আজই ভিজিট করুন','Visit today'),108,H-94);
- x.fillStyle='#c9d6ea';x.font='400 25px '+F;x.fillText(T('সব টুল সম্পূর্ণ ফ্রি','All tools are free'),108,H-58);
+ x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 38px '+F;x.fillText(T('আজই ভিজিট করুন','Visit today'),72,H-92);
+ x.fillStyle='#c9d6ea';x.font='400 25px '+F;x.fillText(T('সব টুল সম্পূর্ণ ফ্রি','All tools are free'),72,H-60);
  x.font='700 34px '+F;const uw=x.measureText('dcucore.vercel.app').width+64;
- g=x.createLinearGradient(W-70-uw,0,W-70,0);g.addColorStop(0,'#f3d27a');g.addColorStop(1,'#c9a227');x.fillStyle=g;rr(x,W-70-uw,H-128,uw,62,31);x.fill();
- x.textAlign='center';x.fillStyle='#102a4c';x.fillText('dcucore.vercel.app',W-70-uw/2,H-87);x.textAlign='left';
+ g=x.createLinearGradient(W-70-uw,0,W-70,0);g.addColorStop(0,'#f3d27a');g.addColorStop(1,'#c9a227');x.fillStyle=g;rr(x,W-72-uw,H-128,uw,62,31);x.fill();
+ x.textAlign='center';x.fillStyle='#102a4c';x.fillText('dcucore.vercel.app',W-72-uw/2,H-87);x.textAlign='left';
  x.strokeStyle=t.ln;x.globalAlpha=.85;x.lineWidth=3;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,28,28,W-56,H-56,28);x.stroke();x.globalAlpha=1;return c}
 /* প্রিভিউ: আউটপুট (4x) অপরিবর্তিত; প্রিভিউ ক্যানভাস ডিসপ্লে সাইজ × devicePixelRatio-তে
    ধাপে ধাপে হাই-কোয়ালিটি ডাউনস্কেল করে বসানো হয়, যাতে বাংলা লেখা ঘোলা না লাগে */
