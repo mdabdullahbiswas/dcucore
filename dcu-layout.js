@@ -801,3 +801,14 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* ---------- premium feedback + rating widget (all public pages) ---------- */
+(function () {
+  "use strict";
+  if (window.__dcuFeedback || document.getElementById("dcuFeedbackJs")) return;
+  var s = document.createElement("script");
+  s.id = "dcuFeedbackJs";
+  s.src = "/feedback-widget.js";
+  s.async = true;
+  (document.head || document.documentElement).appendChild(s);
+})();

@@ -165,7 +165,12 @@ $('#seg').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;$(
 ['#fm','#fc'].forEach(q=>$(q).addEventListener('input',()=>{meter();saveDraft()}));
 document.addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(!b)return;toast(await copy(b.dataset.c)?L('কপি হয়েছে|Copied'):L('কপি করা যায়নি|Could not copy'))});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){const b=$('#fb2 button');if(b)b.click()}});
-loadDraft();chips();meter();
+loadDraft();
+/* rating widget handoff: /feedback?rating=5&tool=CGPA%20Calculator&msg=... */
+try{const q=new URLSearchParams(location.search),r=parseInt(q.get('rating'),10),tl=(q.get('tool')||'').slice(0,60),ms=(q.get('msg')||'').slice(0,600);
+if((r>=1&&r<=5)||ms){const head=(tl?tl+' — ':'')+(r>=1&&r<=5?'★'.repeat(r)+'☆'.repeat(5-r)+' ('+r+'/5)':'');
+$('#fm').value=(head+(ms?'\n'+ms:'')).slice(0,1000);$('#ft').value='0';saveDraft()}}catch(x){}
+chips();meter();
 window.onLang=()=>{render();chips()};render();
 </script>
 <script src="premium.js"></script>
