@@ -90,6 +90,8 @@
   function fmtTime(h,L){var nb=function(n){return digits(n,L)};h=((h%24)+24)%24;var m=Math.round(h*60),H=Math.floor(m/60)%24,mi=m%60,ts=nb(H%12||12)+':'+nb(String(mi).padStart(2,'0'));
  if(L!='en')return(H<4?'রাত':H<6?'ভোর':H<11?'সকাল':H<15?'দুপুর':H<17?'বিকাল':H<19?'সন্ধ্যা':'রাত')+' '+ts;return ts+' '+(H<12?'AM':'PM')}
   var XPN={fj:['ফজর','Fajr'],sr:['সূর্যোদয়','Sunrise'],dh:['জোহর','Dhuhr'],as:['আসর','Asr'],mg:['মাগরিব','Maghrib'],is:['ইশা','Isha']};
+  /* শুক্রবারে জোহরের বদলে জুম্মা (সাইটজুড়ে একই নিয়ম) */
+  function pname(k,d,L){if(k=='dh'&&d&&d.getDay()==5)return L=='en'?'Jummah':'জুম্মা';return XPN[k][L=='en'?1:0]}
 
   /* ---------- districts (approximate centre points; prayer times shift a few minutes with longitude) ---------- */
   var DIST = [
@@ -159,6 +161,6 @@
     extras: extras, EX: EX,
     DIST: DIST, getDistrict: getDistrict, setDistrict: setDistrict, districtName: districtName,
     digits: digits, bangla: bangla, hijri: hijri, holiday: holiday, prayer: xpt, fmtTime: fmtTime,
-    PL: PL, PN: XPN, FX: FX, RL: RL, GM: GM, BM: BM, HM: HM, DN: DN, WD: WD
+    PL: PL, PN: XPN, pname: pname, FX: FX, RL: RL, GM: GM, BM: BM, HM: HM, DN: DN, WD: WD
   };
 })(window);

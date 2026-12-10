@@ -81,7 +81,7 @@
   var azanOn = store("dcu-azan") === "1" && "Notification" in window && Notification.permission === "granted";
   function notify(k) {
     if (!azanOn) return;
-    var i = lang() === "en" ? 1 : 0, nm = (k === "dh" && st.jumu) ? T("জুমা", "Jumu‘ah") : DT.PN[k][i];
+    var i = lang() === "en" ? 1 : 0, nm = DT.pname(k, dateOf(dhakaNow(), 0), lang());
     var title = T(nm + (/া$/.test(nm) ? "র" : "ের") + " সময় হয়েছে", "It is time for " + nm);
     var body = DIST[distIdx][i] + " • " + clock(st.today[k]).t + " " + clock(st.today[k]).p;
     var o = { body: body, icon: "icon-192.png", tag: "dcu-azan" };
@@ -143,10 +143,7 @@
     return { next: next, prevH: prevH, nextH: nextH, cur: cur, curStart: curStart, curEnd: curEnd };
   }
 
-  function pname(k) {
-    if (k === "dh" && st.jumu) return T("জুমা", "Jumu‘ah");
-    return DT.PN[k][lang() === "en" ? 1 : 0];
-  }
+  function pname(k) { return DT.pname(k, dateOf(dhakaNow(), 0), lang()); }
 
   /* ---------- date panel: Student Calendar "today" card, embedded directly ----------
    * Season photo, status and Bangla/Hijri dates, compacted for the prayer card. */

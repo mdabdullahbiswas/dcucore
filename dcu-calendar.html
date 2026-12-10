@@ -1230,7 +1230,7 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
  x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+44);
  const cw=(PW-60)/5;
  ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx=X0+30+cw*n+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
-  x.textAlign='center';x.fillStyle=t.mut;fit(PN[k][i],cw-8,25,'500');x.fillText(PN[k][i],cx,pt+86);tm(nu,pe,cx,pt+136,cw-8,44)});
+  x.textAlign='center';x.fillStyle=t.mut;fit(DCUTime.pname(k,d,L),cw-8,25,'500');x.fillText(DCUTime.pname(k,d,L),cx,pt+86);tm(nu,pe,cx,pt+136,cw-8,44)});
  x.fillStyle=t.ln+'55';x.fillRect(X0+30,pt+156,PW-60,2);
  /* ক্যাটাগরি ১: সেহরি ও ইফতার */
  x.fillStyle=t.gd;cat(T('সেহরি ও ইফতার','Sehri & Iftar'),pt+192,t.gd);
@@ -1312,7 +1312,7 @@ function xsHTML(d){const r=xrun(d);if(!r||r.n<3)return'';return`<div class="xsk"
 /* --- নামাজ ও সেহরি-ইফতার (বাছাই করা জেলা, ডিফল্ট ঢাকা; অফলাইন গণনা) --- */
 const PL=DCUTime.PL,xpt=DCUTime.prayer;
 const xf=h=>DCUTime.fmtTime(h,L);
-const XPN=DCUTime.PN;
+const XPN=DCUTime.PN,xpn=(k,d)=>DCUTime.pname(k,d,L);
 /* আরও সময়: ক্যাটাগরি — সেহরি ও ইফতার • নফল নামাজ (ইশরাক, চাশত, তাহাজ্জুদ) • নামাজের নিষিদ্ধ সময় (সূর্যোদয়, ঠিক দুপুর, সূর্যাস্ত) (DCUTime.extras) */
 const xt1=h=>{const a=xf(h).split(' ');return L=='bn'?a[1]:a[0]},xr=(a,b)=>{const pe=t=>{const s=xf(t).split(' ');return L=='bn'?s[0]:s[1]};return(pe(a)==pe(b)?xt1(a):xf(a))+' – '+xf(b)};
 function xmHTML(d){const x=xex(d),
@@ -1322,7 +1322,7 @@ function xmHTML(d){const x=xex(d),
  fb={sr:[T('সূর্যোদয়ের সময়','At sunrise'),'🌄'],zw:[T('ঠিক দুপুর','High noon'),'☀️'],ss:[T('সূর্যাস্তের সময়','At sunset'),'🌇']};
  return`<div class="xcat xc-sf"><h5><i aria-hidden="true">🍽</i>${T('সেহরি ও ইফতার','Sehri & Iftar')}</h5><div class="xmg xm2">${sf.map(card).join('')}</div></div><div class="xcat xc-nf"><h5><i aria-hidden="true">🤲</i>${T('নফল নামাজ','Nafl prayers')}</h5><div class="xmg xm3">${nf.map(card).join('')}</div></div><div class="xcat xc-fb"><h5><i aria-hidden="true">⛔</i>${T('নামাজের নিষিদ্ধ সময়','Forbidden prayer times')}</h5><div class="xfb">${x.forbid.map(f=>`<div data-s="${f.s}" data-e="${f.e}" class="ms" data-k="f${f.k}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${fb[f.k][0]} — ${T('মাসায়েল','Rulings')}"><span><i aria-hidden="true">${fb[f.k][1]}</i>${fb[f.k][0]}</span><b>${xt1(f.s)} – ${xf(f.e)}</b></div>`).join('')}</div></div>`}
 function xpHTML(d){const p=xpt(d),i=L=='bn'?0:1,rz=info(d).h.m==8,P5=[['fj','🌌'],['dh','☀️'],['as','🌤'],['mg','🌇'],['is','🌙']];
- const td=+d==+tdy();return`<div class="xp">${rz?`<div class="xrz"><div><small>🍽 ${T('সেহরির শেষ সময়','Sehri ends')}</small><b>${xf(p.fj)}</b></div><div><small>🌅 ${T('ইফতার','Iftar')}</small><b>${xf(p.mg)}</b></div></div>`:''}<h5>🕌 ${td?T('আজকের নামাজের সময়','Today’s prayer times'):T('নামাজের সময়','Prayer times')} • <select class="xds" aria-label="${T('জেলা','District')}">${DCUTime.DIST.map((q,n)=>`<option value="${n}"${n==DCUTime.getDistrict()?' selected':''}>${q[i]}</option>`).join('')}</select></h5><div class="xpg">${P5.map(q=>`<div data-k="${q[0]}"><i>${q[1]}</i><small>${XPN[q[0]][i]}</small><b>${xf(p[q[0]])}</b></div>`).join('')}</div><p class="xpn" id="xpn"></p>${xmHTML(d)}<small class="xpf">${T('সূর্যোদয়','Sunrise')} ${xf(p.sr)} • ${T('আনুমানিক সময়।','Approximate.')}</small></div>`}
+ const td=+d==+tdy();return`<div class="xp">${rz?`<div class="xrz"><div><small>🍽 ${T('সেহরির শেষ সময়','Sehri ends')}</small><b>${xf(p.fj)}</b></div><div><small>🌅 ${T('ইফতার','Iftar')}</small><b>${xf(p.mg)}</b></div></div>`:''}<h5>🕌 ${td?T('আজকের নামাজের সময়','Today’s prayer times'):T('নামাজের সময়','Prayer times')} • <select class="xds" aria-label="${T('জেলা','District')}">${DCUTime.DIST.map((q,n)=>`<option value="${n}"${n==DCUTime.getDistrict()?' selected':''}>${q[i]}</option>`).join('')}</select></h5><div class="xpg">${P5.map(q=>`<div data-k="${q[0]}"><i>${q[1]}</i><small>${xpn(q[0],d)}</small><b>${xf(p[q[0]])}</b></div>`).join('')}</div><p class="xpn" id="xpn"></p>${xmHTML(d)}<small class="xpf">${T('সূর্যোদয়','Sunrise')} ${xf(p.sr)} • ${T('আনুমানিক সময়।','Approximate.')}</small></div>`}
 /* লাইভ টাইমার (ধাপ ৬): আজকের দিনের উপর নির্ভর করে, নির্বাচিত তারিখের উপর নয়। কার্ড নতুন করে না এঁকে জায়গায় জায়গায় আপডেট করে (ড্রপডাউন/"আরও সময়" খোলা থাকলে বন্ধ হয় না)। */
 /* "এখন নিষিদ্ধ সময়" ব্যানার: চলমান নিষিদ্ধ সময়ে লাল (শেষ হতে কাউন্টডাউন), শুরুর ৩০ মিনিট আগে হলুদ সতর্কতা; ক্লিকে মাসায়েল শিট */
 function xfbn(S,F){if(!F)return;const fx=xex(tdy()).forbid,act=fx.find(f=>S.c>=f.s&&S.c<f.e),nx=act?null:fx.filter(f=>f.s>S.c&&f.s-S.c<=0.5).sort((a,b)=>a.s-b.s)[0],f=act||nx;
@@ -1410,7 +1410,7 @@ tahajjud:{ic:'🌌',nm:['তাহাজ্জুদ নামাজ (রাত�
  rf:'সহিহ বুখারি ও মুসলিম; তাফসীরে ইবনে কাসির (সূরা বনী ইসরাইল: ৭৯)।',
  fz:[['সর্বোত্তম নফল নামাজ — রাসূলুল্লাহ (সা.) বলেছেন','ফরজ নামাজের পর সবচেয়ে উত্তম নামাজ হলো রাতের নামাজ (তাহাজ্জুদ)।','সহিহ মুসলিম: ১১৬৩'],
      ['মাকামে মাহমুদ — আল্লাহ তাআলা কুরআনে ইরশাদ করেছেন','আর রাতের কিছু অংশে তাহাজ্জুদ আদায় করুন, এটি আপনার জন্য একটি অতিরিক্ত নফল দায়িত্ব। আশা করা যায় আপনার রব আপনাকে ‘মাকামে মাহমুদে’ (প্রশংসিত স্থানে) উন্নীত করবেন।','সূরা বনী ইসরাইল: ৭৯']]}};
-function xcls(q,k){const m=MS[q],i=L=='bn'?0:1;return' class="'+(q==k?'nx':'')+(m?' ms':'')+'"'+(m?' role="button" tabindex="0" aria-haspopup="dialog" aria-label="'+XPN[q][i]+' — '+T('মাসায়েল ও ফজিলত','Rulings & virtues')+'"':'')}
+function xcls(q,k){const m=MS[q],i=L=='bn'?0:1;return' class="'+(q==k?'nx':'')+(m?' ms':'')+'"'+(m?' role="button" tabindex="0" aria-haspopup="dialog" aria-label="'+xpn(q,tdy())+' — '+T('মাসায়েল ও ফজিলত','Rulings & virtues')+'"':'')}
 /* --- নামাজের নিষিদ্ধ ৩ সময়: ক্লিক করলে মাসায়েল ও সতর্কতা --- */
 const FBW=[['✅','যা করা জায়েজ','এই তিনটি নিষিদ্ধ সময়ে কোরআন তেলাওয়াত, দোয়া-দরুদ ও জিকির-আজকার করা জায়েজ আছে।'],['🚫','যা নিষেধ','কেবল রুকু-সিজদা বিশিষ্ট সালাত বা নামাজ আদায় করা নিষেধ।']];
 MS.fsr={fb:'sr',ic:'🌄',nm:['সূর্যোদয়ের সময়','At sunrise'],
@@ -1457,7 +1457,7 @@ function pqSF(k){const m=MS[k],i=L=='bn'?0:1,x=xex(tdy())[m.sf],t=m.sf=='sehri'?
 document.body.insertAdjacentHTML('beforeend','<div class="pq" id="pq" aria-hidden="true"><div class="pq-s" id="pqs" role="dialog" aria-modal="true" aria-labelledby="pqT"></div></div>');
 let PQF=null;
 function pqHTML(k){if(MS[k]&&MS[k].fb)return pqFB(k);if(MS[k]&&MS[k].sf)return pqSF(k);const m=MS[k],i=L=='bn'?0:1,p=xpt(tdy()),W=m.x?xex(tdy())[m.x]:null,S0=W?W.s%24:p[m.a],E0=W?W.e%24:p[m.z];
- return`<div class="pq-h"><div class="pq-t"><span class="pq-b" aria-hidden="true">${m.ic}</span><div><h3 id="pqT">${m.nm[i]}</h3><small>${T('শুরু ','Starts ')}${xf(S0)} • ${T('শেষ ','Ends ')}${xf(E0)}</small></div><button type="button" class="pq-x" data-pq="x" aria-label="${T('বন্ধ করুন','Close')}">✕</button></div>
+ return`<div class="pq-h"><div class="pq-t"><span class="pq-b" aria-hidden="true">${m.ic}</span><div><h3 id="pqT">${k=='dh'&&tdy().getDay()==5?T('জুম্মা নামাজ','Jummah prayer'):m.nm[i]}</h3><small>${T('শুরু ','Starts ')}${xf(S0)} • ${T('শেষ ','Ends ')}${xf(E0)}</small></div><button type="button" class="pq-x" data-pq="x" aria-label="${T('বন্ধ করুন','Close')}">✕</button></div>
  <div class="pq-tb" role="tablist"><button type="button" role="tab" id="pqt1" aria-selected="true" aria-controls="pqp1" data-pq="t1">${T('মাসায়েল','Rulings')}</button><button type="button" role="tab" id="pqt2" aria-selected="false" aria-controls="pqp2" data-pq="t2">${T('ফজিলত','Virtues')}</button></div></div>
  <div class="pq-p" id="pqp1" role="tabpanel" aria-labelledby="pqt1">
   <div class="pq-sec">${T('ওয়াক্ত বা সময়সীমা','Prayer time')}</div>
@@ -1510,17 +1510,17 @@ function xnps(d){const p=xpt(d),rz=info(d).h.m==8,n=new Date(),c=n.getHours()+n.
  const S=cur?{a:cur.s,b:cur.e}:{a:pv,b:c+h},sec=Math.floor((cur?cur.e-c:h)*3600);
  return{p,k,at,c,cur,rz,ift:!cur&&k=='mg'&&rz,pct:Math.round(Math.min(100,Math.max(0,(c-S.a)/(S.b-S.a)*100))),left:xcd(sec)}}
 /* হিরো কার্ডের লেখা: চলমান ওয়াক্ত থাকলে তার শেষ হওয়া পর্যন্ত কাউন্টডাউন, নইলে পরবর্তী ওয়াক্তের কাউন্টডাউন */
-function xnh(S){const i=L=='bn'?0:1,c=S.cur,nm=q=>q=='ic'?T('ইশরাক ও চাশত','Ishraq & Chasht'):XPN[q][i];
- const nxN=(S.k=='mg'&&S.rz)?T('ইফতার','Iftar'):XPN[S.k][i];
+function xnh(S){const i=L=='bn'?0:1,c=S.cur,nm=q=>q=='ic'?T('ইশরাক ও চাশত','Ishraq & Chasht'):xpn(q,tdy());
+ const nxN=(S.k=='mg'&&S.rz)?T('ইফতার','Iftar'):xpn(S.k,tdy());
  if(c)return{l:c.k=='ic'?T('ইশরাক ও চাশতের সময় চলছে','Ishraq & Chasht time now'):T('এখন চলছে','Now'),n:nm(c.k),a:T('পরবর্তী: ','Next: ')+nxN+' • '+xf(S.at%24),r:S.left+T(' বাকি',' left'),x:''};
- return{l:S.ift?T('ইফতারে বাকি','Iftar in'):T('পরবর্তী ওয়াক্ত','Next prayer'),n:XPN[S.k][i],a:xf(S.at%24),r:S.left+(S.ift?'':T(' পর',' left')),x:''}}
+ return{l:S.ift?T('ইফতারে বাকি','Iftar in'):T('পরবর্তী ওয়াক্ত','Next prayer'),n:xpn(S.k,tdy()),a:xf(S.at%24),r:S.left+(S.ift?'':T(' পর',' left')),x:''}}
 function xnpcHTML(d){const i=L=='bn'?0:1,rz=info(d).h.m==8,P5=[['fj','🌌'],['dh','☀️'],['as','🌤'],['mg','🌇'],['is','🌙']],S=xnps(d),H=xnh(S),p=S.p,k=S.cur?S.cur.k:S.k,pct=S.pct;
   return`<section class="np" aria-label="${T('নামাজের সময়','Prayer times')}">
  <div class="np-h"><h4>🕌 ${T('আজকের নামাজের সময়','Today’s prayer times')}<small>${wdy(d)}, ${sdt(d)}</small></h4><select class="xds" id="xds" aria-label="${T('জেলা','District')}">${DCUTime.DIST.map((q,j)=>`<option value="${j}"${j==DCUTime.getDistrict()?' selected':''}>${q[i]}</option>`).join('')}</select></div>
  ${rz?`<div class="xrz"><div><small>🍽 ${T('সেহরির শেষ সময়','Sehri ends')}</small><b>${xf(p.fj)}</b></div><div><small>🌅 ${T('ইফতার','Iftar')}</small><b>${xf(p.mg)}</b></div></div>`:''}
  <button type="button" class="np-fbn" id="npF" hidden></button>
  <div class="np-hero"><small id="npL">${H.l}</small><div class="np-hn"><b id="npN">${H.n}</b><span class="np-nx" id="npA">${H.a}</span><span class="np-cd" id="npR">${H.r}</span></div></div>
- <div class="np-g">${P5.map(q=>`<div data-k="${q[0]}"${xcls(q[0],k)}><i>${q[1]}</i><small>${XPN[q[0]][i]}</small><b>${xf(p[q[0]])}</b></div>`).join('')}</div>
+ <div class="np-g">${P5.map(q=>`<div data-k="${q[0]}"${xcls(q[0],k)}><i>${q[1]}</i><small>${xpn(q[0],d)}</small><b>${xf(p[q[0]])}</b></div>`).join('')}</div>
  <button type="button" class="np-mb" id="npm" aria-expanded="${XNM}" aria-controls="npx"><span>🕰 ${T('আরও সময় ও নিষিদ্ধ সময়','More times & forbidden times')}</span><i aria-hidden="true">${XNM?'▴':'▾'}</i></button>
  <div class="np-more" id="npx"${XNM?'':' hidden'}>${xmHTML(d)}</div>
  <small class="xpf">${T('সূর্যোদয়','Sunrise')} ${xf(p.sr)} • ${T('আনুমানিক সময়।','Approximate.')}</small>
