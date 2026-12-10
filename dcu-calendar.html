@@ -1208,10 +1208,10 @@ function dlICS(y){const p2=n=>String(n).padStart(2,'0'),f8=d=>d.getFullYear()+p2
  o.push('END:VCALENDAR');const b=new Blob([o.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dcu-calendar-'+y+'.ics';document.body.appendChild(a);a.click();a.remove()}
 /* শেয়ার স্টুডিও */
 const TH={night:{n:['রাত','Night'],bg:'#0b1418',ink:'#ffffff',mut:'#b9c9c2',gd:'#fde68a',ln:'#fbbf24',pt:'#052e2b'},
-gold:{n:['সোনালি','Gold'],bg:'#fbf5e4',ink:'#1f2937',mut:'#6b5b3a',gd:'#8a6508',ln:'#b8860b',pt:'#ffffff'},
+gold:{n:['প্রিমিয়াম','Premium'],bg:'#f7ecd2',ink:'#102a4c',mut:'#6d5a33',gd:'#9a6b0f',ln:'#c9971c',pt:'#102a4c'},
 emer:{n:['পান্না','Emerald'],bg:'#06281f',ink:'#f5f0d8',mut:'#b6d3c3',gd:'#fbbf24',ln:'#d4a017',pt:'#052e2b'},
 indi:{n:['নীলা','Indigo'],bg:'#1b1747',ink:'#ffffff',mut:'#c7c3ee',gd:'#fcd34d',ln:'#fcd34d',pt:'#1b1747'}};
-let SO={th:'night',fmt:'p',nm:'',pr:'0'},SK2=0;try{SO.nm=localStorage.sn||'';SO.pr=localStorage.spr=='1'?'1':'0'}catch(e){}
+let SO={th:'gold',fmt:'p',nm:'',pr:'1'},SK2=0;try{SO.pr=localStorage.spr=='0'?'0':'1'}catch(e){}
 const dn=()=>DCUTime.districtName(L=="bn"?"bn":"en");
 /* শেয়ার ছবির নামাজ প্যানেল: ৫ ওয়াক্ত + ক্যাটাগরি (সেহরি ও ইফতার • নফল নামাজ • নামাজের নিষিদ্ধ সময়) (DCUTime.extras) */
 const PNH=544;
@@ -1224,7 +1224,7 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
   x.fillStyle=on?t.ln+'33':fill;rr(x,cx0,y,cw2,68,16);x.fill();x.strokeStyle=on?t.ln:stroke;x.globalAlpha=on?.9:.55;x.lineWidth=1.5;rr(x,cx0,y,cw2,68,16);x.stroke();x.globalAlpha=1;
   x.textAlign='center';x.fillStyle=t.mut;fit(q[0],cw2-20,21,'500');x.fillText(q[0],cx,y+25);x.fillStyle=on?t.gd:t.ink;fit(q[1],cw2-20,31,'700');x.fillText(q[1],cx,y+56)})};
  x.save();x.shadowBlur=0;
- x.fillStyle=t.ink+'14';rr(x,X0,pt,PW,PNH,28);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.4;x.lineWidth=2;rr(x,X0,pt,PW,PNH,28);x.stroke();x.globalAlpha=1;
+ x.shadowColor='rgba(16,42,76,.18)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=gold?'rgba(255,250,240,.94)':t.ink+'14';rr(x,X0,pt,PW,PNH,28);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.globalAlpha=.65;x.lineWidth=2;rr(x,X0,pt,PW,PNH,28);x.stroke();x.globalAlpha=1;
  x.textAlign='left';x.fillStyle=t.gd;x.font='700 30px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+30,pt+44);
  x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+44);
  const cw=(PW-60)/5;
@@ -1242,8 +1242,8 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
  const fb={sr:T('সূর্যোদয়ের সময়','At sunrise'),zw:T('ঠিক দুপুর','High noon'),ss:T('সূর্যাস্তের সময়','At sunset')};
  row(X.forbid.map(q=>[fb[q.k],xr(q.s,q.e)]),pt+450,'#ef444418','#ef4444',null);
  x.restore()}
-async function dayCanvas(d,k,o){try{await document.fonts.load('700 90px "Hind Siliguri"')}catch(e){}
- const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('700 90px "Hind Siliguri"'),document.fonts.load('700 90px "Noto Serif Bengali"'),document.fonts.load('400 90px "Tiro Bangla"')])}catch(e){}
+ const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'; /* 2x export: 2160x2700 post, sharp when zoomed */
  x.fillStyle=t.bg;x.fillRect(0,0,W,H);
  const im=await loadImg(dayImg(d,info(d)))||await loadImg(IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
  if(im){const r=Math.max(W/im.width,PH/im.height),w=im.width*r,h=im.height*r;if(PR){x.save();x.beginPath();x.rect(0,0,W,PH);x.clip()}x.drawImage(im,(W-w)/2,(PH-h)/2,w,h);if(PR)x.restore()}
@@ -1251,22 +1251,27 @@ async function dayCanvas(d,k,o){try{await document.fonts.load('700 90px "Hind Si
  g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
  x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=28;x.font='700 230px '+F;const dn=nb(d.getDate());x.fillText(dn,70,250);const dw=x.measureText(dn).width;
  x.shadowBlur=14;x.font='700 54px '+F;x.fillText(WDN[wdi(d)][i],70+dw+28,168);x.font='500 40px '+F;x.fillText(GM[d.getMonth()][i]+' '+nb(d.getFullYear()),70+dw+28,222);x.shadowBlur=0;
- const y0=PH+(PR?24:36);x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.bc;rr(x,70,y0,bw,64,32);x.fill();x.fillStyle='#fff';x.fillText(k.bdg,100,y0+44);
- const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,PR?y0+130:y0+175,940,PR?(tl<30?74:64):(tl<18?104:88),2);
+ const y0=PH+(PR?24:36);x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.kind=='wd'?'#102a4c':k.bc;rr(x,70,y0,bw,64,32);x.fill();x.strokeStyle=t.ln;x.lineWidth=2;rr(x,70,y0,bw,64,32);x.stroke();x.fillStyle='#fff8e7';x.fillText(k.bdg,100,y0+44);
+ const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px "Noto Serif Bengali",'+F;let y=wl(x,k.title,70,PR?y0+130:y0+175,470,PR?(tl<30?74:64):(tl<18?104:88),2);
+ /* নিচের তারিখগুলো: শিরোনামের ডানদিকের ফাঁকা জায়গায় প্রিমিয়াম প্যানেল */
+ const fitD=(s,mw,px,wt,ff)=>{let z=px;x.font=wt+' '+z+'px '+ff;while(z>18&&x.measureText(s).width>mw){z-=2;x.font=wt+' '+z+'px '+ff}return z};
+ x.save();x.shadowColor='rgba(16,42,76,.22)';x.shadowBlur=22;x.shadowOffsetY=8;g=x.createLinearGradient(565,y0+46,1010,y0+170);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,565,y0+46,445,124,26);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.lineWidth=2.5;rr(x,565,y0+46,445,124,26);x.stroke();x.globalAlpha=.4;x.lineWidth=1.2;rr(x,575,y0+56,425,104,20);x.stroke();x.globalAlpha=1;
+ x.textAlign='center';x.fillStyle='#fff8e7';fitD(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}`,395,40,'700','"Noto Serif Bengali",'+F);x.fillText(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}`,787,y0+98);
+ x.fillStyle=t.ln;x.fillRect(727,y0+114,120,3);
+ x.fillStyle='#f7ecd2';fitD(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,395,29,'500',F);x.fillText(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,787,y0+150);
+ x.restore();x.textAlign='left';
  if(!PR||o.fmt=='s'){x.fillStyle=t.mut;x.font='400 34px '+F;y=wl(x,k.desc,70,y+4,940,50,o.fmt=='s'?3:2)}
  if(PR)dayPanel(x,d,f,t,i,F,o.fmt=='s'?y+20:Math.max(y-50,H-250-PNH));
- if(o.nm){x.font='700 46px '+F;const w=Math.min(940,x.measureText(o.nm).width+110);x.fillStyle=t.ln;rr(x,70,H-232,w,70,35);x.fill();x.fillStyle=t.pt;x.fillText(o.nm,125,H-183)}
- x.fillStyle=t.gd;x.font='600 30px '+F;x.fillText(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}  •  ${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,70,H-118);
- g=x.createLinearGradient(70,0,1010,0);g.addColorStop(0,t.ln);g.addColorStop(1,t.ln+'00');x.fillStyle=g;x.fillRect(70,H-92,940,3);
- x.fillStyle=t.ink;x.font='700 32px '+F;x.fillText('DCUCore • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),70,H-42);
- x.strokeStyle=t.ln;x.globalAlpha=.55;x.lineWidth=2;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=1;return c}
+ g=x.createLinearGradient(0,H-160,0,H);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,36,H-158,W-72,122,26);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.8;x.lineWidth=2;rr(x,36,H-158,W-72,122,26);x.stroke();x.globalAlpha=1;
+ x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 34px '+F;x.fillText('DCUCore • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),70,H-82);
+ x.textAlign='right';x.fillStyle='#f3d27a';x.font='700 38px '+F;x.fillText('🌐 dcucore.vercel.app',W-70,H-80);x.textAlign='left';
+ x.strokeStyle=t.ln;x.globalAlpha=.85;x.lineWidth=3;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,28,28,W-56,H-56,28);x.stroke();x.globalAlpha=1;return c}
 async function drawSH(){const tk=++SK2,c=await dayCanvas(DD,dayData(DD),SO);if(tk!=SK2)return;const v=$('#smv');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0)}
 function openSH(){const i=L=='bn'?0:1,e=$('#sm');
- $('#smc').innerHTML=`<div class="smh"><canvas id="smv" width="1080" height="1350"></canvas><button class="dpx" id="smx" aria-label="close">✕</button></div><div class="smb"><small>🎨 ${T('থিম','Theme')}</small><div class="chs">${Object.keys(TH).map(q=>`<button data-th="${q}" class="${q==SO.th?'on':''}"><i style="background:${TH[q].bg};border-color:${TH[q].ln}"></i>${TH[q].n[i]}</button>`).join('')}</div><small>📐 ${T('সাইজ','Size')}</small><div class="chs"><button data-fm="p" class="${SO.fmt=='p'?'on':''}">${T('পোস্ট ৪:৫','Post 4:5')}</button><button data-fm="s" class="${SO.fmt=='s'?'on':''}">${T('স্টোরি ৯:১৬','Story 9:16')}</button></div><small>🕌 ${T('নামাজের সময়','Prayer times')}</small><div class="chs"><button data-pr="0" class="${SO.pr=='0'?'on':''}">${T('বন্ধ','Off')}</button><button data-pr="1" class="${SO.pr=='1'?'on':''}">${T('চালু','On')}</button></div><input type="text" id="smn" maxlength="30" placeholder="${T('কার্ডে আপনার নাম (ঐচ্ছিক)','Your name on the card (optional)')}" value="${SO.nm}"><div class="dpa"><button id="smd" style="padding:13px 16px;border-radius:15px">⬇ ${T('সেভ','Save')}</button><button class="gold" id="smg">📤 ${T('শেয়ার','Share')}</button></div><div id="smt"></div></div>`;
+ $('#smc').innerHTML=`<div class="smh"><canvas id="smv" width="1080" height="1350"></canvas><button class="dpx" id="smx" aria-label="close">✕</button></div><div class="smb"><small>🎨 ${T('থিম','Theme')}</small><div class="chs">${Object.keys(TH).map(q=>`<button data-th="${q}" class="${q==SO.th?'on':''}"><i style="background:${TH[q].bg};border-color:${TH[q].ln}"></i>${TH[q].n[i]}</button>`).join('')}</div><small>📐 ${T('সাইজ','Size')}</small><div class="chs"><button data-fm="p" class="${SO.fmt=='p'?'on':''}">${T('পোস্ট ৪:৫','Post 4:5')}</button><button data-fm="s" class="${SO.fmt=='s'?'on':''}">${T('স্টোরি ৯:১৬','Story 9:16')}</button></div><small>🕌 ${T('নামাজের সময়','Prayer times')}</small><div class="chs"><button data-pr="0" class="${SO.pr=='0'?'on':''}">${T('বন্ধ','Off')}</button><button data-pr="1" class="${SO.pr=='1'?'on':''}">${T('চালু','On')}</button></div><div class="dpa"><button id="smd" style="padding:13px 16px;border-radius:15px">⬇ ${T('সেভ','Save')}</button><button class="gold" id="smg">📤 ${T('শেয়ার','Share')}</button></div><div id="smt"></div></div>`;
  e.classList.add('o');e.setAttribute('aria-hidden','false');
  const sc=(sel,ky,v)=>$('#smc').querySelectorAll(sel).forEach(b=>b.onclick=()=>{SO[ky]=b.dataset[v];$('#smc').querySelectorAll(sel).forEach(x=>x.classList.toggle('on',x==b));drawSH()});
  sc('[data-th]','th','th');sc('[data-fm]','fmt','fm');sc('[data-pr]','pr','pr');$('#smc').querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.spr=SO.pr}catch(e){}}));
- $('#smn').oninput=e=>{SO.nm=e.target.value.replace(/[<>]/g,'');try{localStorage.sn=SO.nm}catch(x){}drawSH()};
  $('#smx').onclick=closeSH;$('#smg').onclick=()=>outSH(false);$('#smd').onclick=()=>outSH(true);drawSH()}
 function closeSH(){$('#sm').classList.remove('o');$('#sm').setAttribute('aria-hidden','true')}
 async function outSH(dl){const d=DD,k=dayData(d),c=await dayCanvas(d,k,SO),t=$('#smt');
