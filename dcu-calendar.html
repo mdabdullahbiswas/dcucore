@@ -1269,17 +1269,21 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 
  const gs=PR?PH*.82:PH*.55;let g=x.createLinearGradient(0,gs,0,PH);g.addColorStop(0,t.bg+'00');g.addColorStop(1,t.bg);x.fillStyle=g;x.fillRect(0,gs,W,PH-gs+1);
  g=x.createLinearGradient(0,0,0,330);g.addColorStop(0,'rgba(4,18,38,.62)');g.addColorStop(.65,'rgba(4,18,38,.28)');g.addColorStop(1,'rgba(4,18,38,0)');x.fillStyle=g;x.fillRect(0,0,W,330);g=x.createLinearGradient(0,0,760,0);g.addColorStop(0,'rgba(4,18,38,.42)');g.addColorStop(1,'rgba(4,18,38,0)');x.fillStyle=g;x.fillRect(0,0,760,PH);
  x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=28;x.font='700 230px '+F;const dn=nb(d.getDate());x.fillText(dn,70,250);const dw=x.measureText(dn).width;
- x.shadowBlur=14;x.font='700 54px '+F;x.fillText(WDN[wdi(d)][i],70+dw+28,168);x.font='500 40px '+F;x.fillText(GM[d.getMonth()][i]+' '+nb(d.getFullYear()),70+dw+28,222);x.shadowBlur=0;
+ x.shadowBlur=14;x.font='700 54px '+F;const wdn=WDN[wdi(d)][i];x.fillText(wdn,70+dw+28,168);const ww=x.measureText(wdn).width;
+ if(d.toDateString()==new Date().toDateString()){const aj=T('আজ','Today');x.font='700 30px '+F;const aw=x.measureText(aj).width+44,ax=70+dw+28+ww+22;if(ax+aw<1010){x.shadowBlur=0;g=x.createLinearGradient(ax,0,ax+aw,0);g.addColorStop(0,'#f3d27a');g.addColorStop(1,'#c9a227');x.fillStyle=g;rr(x,ax,122,aw,52,26);x.fill();x.strokeStyle='rgba(255,248,231,.85)';x.lineWidth=2;rr(x,ax,122,aw,52,26);x.stroke();x.fillStyle='#102a4c';x.textAlign='center';x.fillText(aj,ax+aw/2,159);x.textAlign='left';x.fillStyle='#fff'}}
+ x.font='500 40px '+F;x.fillText(GM[d.getMonth()][i]+' '+nb(d.getFullYear()),70+dw+28,222);x.shadowBlur=0;
  const y0=PH+(PR?24:36),dup=k.kind=='wk'||k.bdg==k.title; /* ব্যাজ ও শিরোনাম একই হলে একবারই — শুধু শিরোনাম, উপরে ছোট সোনালি রেখা */
  if(dup){}
  else{x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.kind=='wd'?'#102a4c':k.bc;rr(x,70,y0,bw,64,32);x.fill();x.strokeStyle=t.ln;x.lineWidth=2;rr(x,70,y0,bw,64,32);x.stroke();x.fillStyle='#fff8e7';x.fillText(k.bdg,100,y0+44)}
  const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,dup?(PR?y0+104:y0+142):(PR?y0+130:y0+175),470,PR?(tl<30?74:64):(tl<18?104:88),2);
- /* নিচের তারিখগুলো: শিরোনামের ডানদিকের ফাঁকা জায়গায় প্রিমিয়াম প্যানেল */
+ /* নিচের তারিখগুলো: শিরোনামের ডানদিকের ফাঁকা জায়গায় */
  const fitD=(s,mw,px,wt,ff)=>{let z=px;x.font=wt+' '+z+'px '+ff;while(z>18&&x.measureText(s).width>mw){z-=2;x.font=wt+' '+z+'px '+ff}return z};
- x.save();x.shadowColor='rgba(16,42,76,.22)';x.shadowBlur=22;x.shadowOffsetY=8;g=x.createLinearGradient(565,y0+46,1010,y0+170);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,565,y0+46,445,124,26);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.lineWidth=2.5;rr(x,565,y0+46,445,124,26);x.stroke();x.globalAlpha=.4;x.lineWidth=1.2;rr(x,575,y0+56,425,104,20);x.stroke();x.globalAlpha=1;
- x.textAlign='center';x.fillStyle='#fff8e7';fitD(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}`,395,40,'700',F);x.fillText(`${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}`,787,y0+98);
- x.fillStyle=t.ln;x.fillRect(727,y0+114,120,3);
- x.fillStyle='#f7ecd2';fitD(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,395,29,'500',F);x.fillText(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,787,y0+150);
+ /* বাংলা ও হিজরি তারিখ: বক্স ছাড়া পরিষ্কার টাইপোগ্রাফিক ব্লক, বামে সূক্ষ্ম অ্যাকসেন্ট বর্ডার */
+ x.save();x.fillStyle=t.ln;rr(x,592,y0+50,5,118,3);x.fill();
+ const bd1=`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)} ${T('বঙ্গাব্দ','BS')}`,bd2=`${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)} ${T('হিজরি','AH')}`;
+ x.textAlign='left';x.fillStyle=t.ink;fitD(bd1,388,42,'700',F);x.fillText(bd1,622,y0+96);
+ x.globalAlpha=.45;x.strokeStyle=t.ln;x.lineWidth=2;x.beginPath();x.moveTo(622,y0+114);x.lineTo(1010,y0+114);x.stroke();x.globalAlpha=1;x.fillStyle=t.ln;x.beginPath();x.arc(816,y0+114,4,0,7);x.fill();
+ x.fillStyle=t.ink;fitD(bd2,388,42,'700',F);x.fillText(bd2,622,y0+160);
  x.restore();x.textAlign='left';
  if(!PR||o.fmt=='s'){x.fillStyle=t.mut;x.font='400 34px '+F;y=wl(x,k.desc,70,y+4,940,50,o.fmt=='s'?3:2)}
  if(PR)dayPanel(x,d,f,t,i,F,o.fmt=='s'?y+20:Math.max(y-50,H-250-PNH),await dayTemp(d));
