@@ -59,10 +59,12 @@ function show(){
  ov.querySelector(".dcw-btn").addEventListener("click",close);
  setTimeout(function(){var b=ov.querySelector(".dcw-btn");if(b)b.focus({preventScroll:true})},600);
 }
-/* ---------- Assalamu Alaikum greeting + party-popper confetti (once per session) ---------- */
+/* ---------- Assalamu Alaikum greeting + party-popper confetti ---------- */
+/* TEMPORARY TESTING: show the greeting on every reload. Set this to false to restore once-per-session. */
+var GREETING_TESTING_EVERY_RELOAD=true;
 var GKEY="dcuGreetingSeenV1";
-function greetSeen(){try{return !!sessionStorage.getItem(GKEY)}catch(e){return false}}
-function markGreet(){try{sessionStorage.setItem(GKEY,"1")}catch(e){}}
+function greetSeen(){if(GREETING_TESTING_EVERY_RELOAD)return false;try{return !!sessionStorage.getItem(GKEY)}catch(e){return false}}
+function markGreet(){if(GREETING_TESTING_EVERY_RELOAD)return;try{sessionStorage.setItem(GKEY,"1")}catch(e){}}
 function showGreeting(done){
  markGreet();
  var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
