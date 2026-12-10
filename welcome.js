@@ -2,7 +2,7 @@
 (function(){"use strict";
 if(window.__dcuWelcome)return;window.__dcuWelcome=1;
 if(/admin/i.test(location.pathname))return;
-var KEY="dcuWelcomeSeenV3";
+var KEY="dcuWelcomeSeenV4";
 function seen(){try{if(localStorage.getItem(KEY))return true}catch(e){}
  return document.cookie.split(";").some(function(c){return c.trim().indexOf(KEY+"=")===0})}
 function markSeen(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
@@ -44,9 +44,9 @@ function show(){
   '<h2>'+t("স্বাগতম ","Welcome to ")+'<span>DCUCore</span>'+t("-এ","")+'</h2>'+
   '<p class="dcw-sub">'+t("আনঅফিশিয়াল সাইট — শুধু শিক্ষার্থীদের জন্য।","Unofficial site — for students only.")+'</p>'+
   '<div class="dcw-row">'+
-  '<div><i>🔒</i><span>'+t("তথ্য ব্রাউজারেই থাকে","Data stays in browser")+'</span></div>'+
-  '<div><i>🛡️</i><span>'+t("পাসওয়ার্ড / OTP নয়","No password / OTP")+'</span></div>'+
-  '<div><i>✅</i><span>'+t("অফিসিয়াল সূত্রে যাচাই","Verify officially")+'</span></div>'+
+  '<div><i>✨</i><span>'+t("সম্পূর্ণ ফ্রি","Completely free")+'</span></div>'+
+  '<div><i>🧰</i><span>'+t("সব টুল এক জায়গায়","All tools in one place")+'</span></div>'+
+  '<div><i>🔒</i><span>'+t("গোপনীয়তা সুরক্ষিত","Privacy protected")+'</span></div>'+
   '</div>'+
   '<button class="dcw-btn">'+t("শুরু করুন →","Get started →")+'</button></div>';
  document.body.appendChild(ov);
