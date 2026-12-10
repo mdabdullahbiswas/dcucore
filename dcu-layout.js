@@ -819,5 +819,5 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 
 /* ---------- premium first-visit welcome (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuWelcome||document.getElementById("dcuWelcomeJs"))return;
- var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=2";s.async=true;
+ var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=3";s.async=true;
  (document.head||document.documentElement).appendChild(s);})();
