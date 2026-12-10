@@ -166,7 +166,7 @@
       '<div class="ht-sph"><img src="' + IMG[info.b.m] + '.jpg" alt="" loading="lazy">' +
       '<div class="ht-sdn"><b>' + dg(d.getDate()) + '</b><div><strong>' + DT.WD[d.getDay()][i] + "</strong>" +
       DT.GM[d.getMonth()][i] + " " + dg(d.getFullYear()) + "</div></div></div>" +
-      '<div class="ht-sbd"><div class="ht-sbg"><span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span><small>" + T("আজ", "Today") + "</small></div>" +
+      '<div class="ht-sbd"><div class="ht-sbg">' + (kind === "wk" ? "" : '<span class="ht-sbadge" style="--bc:' + bc + '">' + em + " " + bdg + "</span>") + "<small>" + T("আজ", "Today") + "</small></div>" +
       (title ? '<h3 class="ht-sttl">' + title + "</h3>" : "") + (desc ? '<p class="ht-sds">' + desc + "</p>" : "") +
       '<div class="ht-dpt">' +
       row(T("বাংলা তারিখ", "Bangla date"), dg(info.b.d) + " " + DT.BM[info.b.m][i] + " " + dg(info.b.y)) +
