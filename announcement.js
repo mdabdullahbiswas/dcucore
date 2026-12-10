@@ -15,16 +15,25 @@ function saveRead(a){try{localStorage.setItem("dcuAnnounceRead",JSON.stringify(a
 function unread(){var r=readIds();return items.filter(function(x){return r.indexOf(x.id)<0}).length}
 function ago(ts){var d=Math.max(0,Date.now()-(+ts||Date.now())),m=Math.floor(d/6e4),h=Math.floor(m/60),dd=Math.floor(h/24);if(dd)return t(dd+" দিন আগে",dd+"d ago");if(h)return t(h+" ঘণ্টা আগে",h+"h ago");if(m)return t(m+" মিনিট আগে",m+"m ago");return t("এইমাত্র","Just now")}
 var css=[
-".dca-btn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 15px 6px 7px;border:1px solid rgba(232,196,108,.8);border-radius:999px;color:#fff3cf;background:linear-gradient(135deg,#06142a,#0a2240 55%,#173d73);font:800 14px/1 'Noto Serif Bengali','Inter',sans-serif;cursor:pointer;box-shadow:0 10px 26px rgba(6,20,42,.35),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;transition:transform .25s,box-shadow .25s}",
-".dca-btn:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 48%,transparent 68%);transform:translateX(-120%);animation:dcaShine 3.8s ease-in-out infinite}",
-"@keyframes dcaShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}",
-".dca-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 34px rgba(6,20,42,.45)}",
-".dca-ic{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#f6dfa8,#c9971f);color:#10233f;animation:dcaWig 2.8s ease-in-out infinite}",
-"@keyframes dcaWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-10deg) scale(1.08)}94%{transform:rotate(9deg)}97%{transform:rotate(-5deg)}}",
-".dca-ic:after{content:'';position:absolute;inset:-5px;border:2px solid rgba(232,196,108,.55);border-radius:50%;animation:dcaRing 2.2s ease-out infinite}",
-"@keyframes dcaRing{from{transform:scale(.75);opacity:1}to{transform:scale(1.25);opacity:0}}",
-".dca-badge{position:absolute;top:-6px;right:-4px;z-index:2;min-width:21px;height:21px;padding:0 5px;border:2px solid #fff;border-radius:999px;background:#d81f26;color:#fff;font:800 11px/17px Inter,sans-serif;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.3)}",
-".dca-float{position:fixed;top:14px;right:14px;z-index:65}",
+".dca-bar{position:relative;display:flex;align-items:stretch;gap:0;min-height:44px;color:#fff3cf;background:radial-gradient(circle at 12% 50%,rgba(232,196,108,.35),transparent 32%),linear-gradient(90deg,#04101f,#0a2240 45%,#12325e 75%,#04101f);border-top:1px solid rgba(232,196,108,.45);border-bottom:2px solid #d4af37;box-shadow:0 14px 30px -18px rgba(4,16,31,.75);font-family:'Noto Serif Bengali','Inter',sans-serif;overflow:hidden;animation:dcaBarIn .55s cubic-bezier(.2,.9,.25,1.1) both}",
+"@keyframes dcaBarIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}",
+".dca-bar:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 64%);transform:translateX(-120%);animation:dcaShine 5s ease-in-out infinite;pointer-events:none}",
+"@keyframes dcaShine{0%,55%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}",
+".dca-live{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;margin:6px 0 6px 14px;padding:5px 14px 5px 10px;border:1px solid rgba(232,196,108,.85);border-radius:999px;background:linear-gradient(135deg,#8f1116,#d81f26 55%,#ff4d4d);color:#fff;font:900 13px/1 'Noto Serif Bengali','Inter',sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 20px rgba(216,31,38,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s}",
+".dca-live:hover{transform:scale(1.05)}",
+".dca-dot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:dcaPulse 1.5s ease-out infinite}",
+"@keyframes dcaPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}",
+".dca-viewport{position:relative;flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;margin:0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);cursor:pointer}",
+".dca-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:dcaScroll var(--dca-dur,32s) linear infinite}",
+".dca-bar:hover .dca-track,.dca-bar:focus-within .dca-track{animation-play-state:paused}",
+"@keyframes dcaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
+".dca-item{display:inline-flex;align-items:center;gap:9px;padding:0 26px;font-size:14.5px;color:#eaf1fb}",
+".dca-item b{color:#f6dfa8;font-weight:900}",
+".dca-item .dca-sep{color:#d4af37;font-size:11px}",
+".dca-all{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:8px;margin:6px 14px 6px 0;padding:5px 15px;border:1px solid rgba(232,196,108,.8);border-radius:999px;background:linear-gradient(135deg,#f6dfa8,#c9971f);color:#10233f;font:900 13px/1 'Noto Serif Bengali','Inter',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(201,151,31,.4);transition:transform .25s}",
+".dca-all:hover{transform:translateY(-1px) scale(1.03)}",
+".dca-badge{min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d81f26;color:#fff;font:800 11px/20px Inter,sans-serif;text-align:center}",
+"@media(max-width:640px){.dca-bar{min-height:40px}.dca-live{margin-left:8px;padding:5px 10px;font-size:12px}.dca-all{margin-right:8px;padding:5px 11px;font-size:12px}.dca-all .dca-all-label{display:none}.dca-item{font-size:13.5px;padding:0 18px}}",
 ".dca-ov{position:fixed;inset:0;z-index:90;display:none;background:rgba(3,10,24,.58);backdrop-filter:blur(7px);padding:18px}",
 ".dca-ov.on{display:flex;align-items:flex-start;justify-content:center}",
 ".dca-panel{width:min(680px,100%);max-height:calc(100dvh - 36px);overflow:auto;border:1px solid rgba(232,196,108,.65);border-radius:26px;background:linear-gradient(180deg,#fffdf7,#f7f1df);color:#10233f;box-shadow:0 34px 90px rgba(0,0,0,.5);animation:dcaIn .45s cubic-bezier(.2,.9,.25,1.15) both;font-family:'Noto Serif Bengali','Inter',sans-serif}",
@@ -41,18 +50,25 @@ var css=[
 ".dca-card h3{margin:8px 0 5px;font-size:20px;color:#0a2240}.dca-card p{margin:0;color:#4b5b73;line-height:1.7}",
 ".dca-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.dca-link,.dca-share{border:0;border-radius:999px;padding:10px 16px;font:800 13.5px inherit;cursor:pointer;text-decoration:none}.dca-link{background:linear-gradient(135deg,#f2d98c,#c9971f);color:#10233f}.dca-share{background:#eaf0f8;color:#0a2240}",
 ".dca-empty{text-align:center;padding:38px 16px;color:#6b7686}.dca-foot{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px}.dca-foot button{border:0;background:none;color:#8a6d1f;font:800 13.5px inherit;cursor:pointer}",
-"@media(max-width:640px){.dca-btn{padding-right:12px}.dca-btn .dca-label{display:none}.dca-ov{padding:8px}.dca-panel{max-height:calc(100dvh - 16px);border-radius:21px}.dca-head{padding:20px}.dca-list,.dca-tools{padding-left:13px;padding-right:13px}}",
-"@media(prefers-reduced-motion:reduce){.dca-btn:before,.dca-ic,.dca-ic:after,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
+"@media(max-width:640px){.dca-ov{padding:8px}.dca-panel{max-height:calc(100dvh - 16px);border-radius:21px}.dca-head{padding:20px}.dca-list,.dca-tools{padding-left:13px;padding-right:13px}}",
+"@media(prefers-reduced-motion:reduce){.dca-bar,.dca-bar:before,.dca-dot,.dca-track,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
 ].join("");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
-var btn=document.createElement("button");btn.type="button";btn.className="dca-btn";btn.setAttribute("aria-haspopup","dialog");
-btn.innerHTML='<span class="dca-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7-4 16-5-5-5 4v-5z"/><path d="M12 15l9-11"/></svg></span><span class="dca-label"></span>';
-function mountBtn(){if(btn.isConnected)return;var actions=document.querySelector(".dl-actions");if(actions){actions.insertBefore(btn,actions.firstChild);return}var hdr=document.querySelector("header");if(hdr){hdr.appendChild(btn);return}btn.classList.add("dca-float");document.body.appendChild(btn)}
+var bar=document.createElement("div");bar.className="dca-bar";bar.setAttribute("role","region");
+bar.innerHTML='<button type="button" class="dca-live" aria-haspopup="dialog"><span class="dca-dot"></span><span class="dca-live-label"></span></button><div class="dca-viewport" title=""><div class="dca-track"></div></div><button type="button" class="dca-all" aria-haspopup="dialog"><span class="dca-all-label"></span><span aria-hidden="true">›</span></button>';
+var btn=bar.querySelector(".dca-live");
+function mountBtn(){if(bar.isConnected)return;var hdr=document.getElementById("hdr");if(hdr){hdr.appendChild(bar);return}var h=document.querySelector("header");if(h&&h.parentNode){h.parentNode.insertBefore(bar,h.nextSibling);return}document.body.insertBefore(bar,document.body.firstChild)}
 var ov=document.createElement("div");ov.className="dca-ov";
 ov.innerHTML='<section class="dca-panel" role="dialog" aria-modal="true"><div class="dca-head"><button class="dca-x" aria-label="Close">✕</button><h2></h2><p></p></div><div class="dca-tools"><input class="dca-search" type="search"><div class="dca-chips"></div></div><div class="dca-list"></div><div class="dca-foot"><button class="dca-readall"></button><button class="dca-close"></button></div></section>';
 document.body.appendChild(ov);
 var cats=[["all","সব","All"],["important","গুরুত্বপূর্ণ","Important"],["update","আপডেট","Updates"],["feature","নতুন ফিচার","New features"],["notice","নোটিশ","Notices"]];
-function paintBtn(){btn.querySelector(".dca-label").textContent=t("ঘোষণা","Announcements");btn.setAttribute("aria-label",t("ঘোষণা দেখুন","View announcements"));var b=btn.querySelector(".dca-badge"),n=unread();if(n){if(!b){b=document.createElement("span");b.className="dca-badge";btn.appendChild(b)}b.textContent=n>9?"9+":n}else if(b)b.remove()}
+var barSig="";
+function liveItems(){var now=Date.now();return items.filter(function(x){return x.enabled!==false&&(!x.expires||+x.expires>now)}).sort(function(a,b){return (b.pinned-a.pinned)||((b.ts||0)-(a.ts||0))})}
+function paintBtn(){bar.querySelector(".dca-live-label").textContent=t("লাইভ ঘোষণা","LIVE");bar.setAttribute("aria-label",t("লাইভ ঘোষণা","Live announcements"));bar.querySelector(".dca-viewport").title=t("সব ঘোষণা দেখতে ক্লিক করুন","Click to see all announcements");var all=bar.querySelector(".dca-all");all.querySelector(".dca-all-label").textContent=t("সব দেখুন","View all");all.setAttribute("aria-label",t("সব ঘোষণা দেখুন","View all announcements"));var b=all.querySelector(".dca-badge"),n=unread();if(n){if(!b){b=document.createElement("span");b.className="dca-badge";all.insertBefore(b,all.lastChild)}b.textContent=n>9?"9+":n}else if(b)b.remove();
+var list=liveItems();bar.style.display=list.length?"":"none";var sig=lang()+"|"+list.map(function(x){return x.id+":"+(x.title||"")+(x.body||"")}).join("|");if(sig===barSig)return;barSig=sig;
+var html=list.map(function(x){var title=lang()==="en"&&x.titleEn?x.titleEn:x.title,body=lang()==="en"&&x.bodyEn?x.bodyEn:x.body;return '<span class="dca-item"><span class="dca-sep">◆</span><b>'+esc(title)+'</b><span>'+esc(body)+'</span></span>'}).join("");
+var track=bar.querySelector(".dca-track");track.innerHTML='<span class="dca-half" style="display:inline-flex;align-items:center">'+html+'</span><span class="dca-half" aria-hidden="true" style="display:inline-flex;align-items:center">'+html+'</span>';
+requestAnimationFrame(function(){var half=track.querySelector(".dca-half");if(half){var w=half.scrollWidth;track.style.setProperty("--dca-dur",Math.max(16,w/55)+"s")}})}
 function visible(){var now=Date.now();return items.filter(function(x){return x.enabled!==false&&(!x.expires||+x.expires>now)}).filter(function(x){if(filter==="important")return x.priority==="important"||x.pinned;if(filter!=="all")return x.cat===filter;return true}).filter(function(x){var q=query.toLowerCase();return !q||((x.title||"")+" "+(x.body||"")+" "+(x.titleEn||"")+" "+(x.bodyEn||"")).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (b.pinned-a.pinned)||((b.ts||0)-(a.ts||0))})}
 function paint(){paintBtn();ov.querySelector("h2").textContent=t("📣 ঘোষণা কেন্দ্র","📣 Announcement Centre");ov.querySelector(".dca-head p").textContent=t("DCUCore-এর সর্বশেষ আপডেট, নোটিশ ও নতুন ফিচার এক জায়গায়।","Latest DCUCore updates, notices and new features in one place.");ov.querySelector(".dca-search").placeholder=t("ঘোষণা খুঁজুন…","Search announcements…");ov.querySelector(".dca-readall").textContent=t("সব পঠিত হিসেবে চিহ্নিত করুন","Mark all as read");ov.querySelector(".dca-close").textContent=t("বন্ধ করুন","Close");
 ov.querySelector(".dca-chips").innerHTML=cats.map(function(c){return '<button class="dca-chip'+(filter===c[0]?" on":"")+'" data-f="'+c[0]+'">'+esc(t(c[1],c[2]))+"</button>"}).join("");
@@ -60,7 +76,7 @@ var r=readIds(),list=visible();
 ov.querySelector(".dca-list").innerHTML=list.length?list.map(function(x,i){var title=lang()==="en"&&x.titleEn?x.titleEn:x.title,body=lang()==="en"&&x.bodyEn?x.bodyEn:x.body;return '<article class="dca-card'+(r.indexOf(x.id)<0?" unread":"")+'" style="--i:'+i+'"><div class="dca-meta"><span class="dca-tag'+(x.priority==="important"?" imp":"")+'">'+esc(x.pinned?t("📌 পিন করা","📌 Pinned"):x.priority==="important"?t("গুরুত্বপূর্ণ","Important"):t("ঘোষণা","Announcement"))+'</span><span>'+ago(x.ts)+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><div class="dca-actions">'+(x.link?'<a class="dca-link" href="'+esc(x.link)+'">'+t("বিস্তারিত দেখুন →","View details →")+'</a>':"")+'<button class="dca-share" data-share="'+esc(x.id)+'">'+t("শেয়ার করুন","Share")+'</button></div></article>'}).join(""):'<div class="dca-empty">'+t("কোনো ঘোষণা পাওয়া যায়নি।","No announcements found.")+"</div>"}
 function open(){paint();ov.classList.add("on");ov.querySelector(".dca-x").focus()}
 function close(){ov.classList.remove("on");btn.focus()}
-btn.addEventListener("click",open);ov.querySelector(".dca-x").addEventListener("click",close);ov.querySelector(".dca-close").addEventListener("click",close);
+btn.addEventListener("click",open);bar.querySelector(".dca-all").addEventListener("click",open);bar.querySelector(".dca-viewport").addEventListener("click",open);ov.querySelector(".dca-x").addEventListener("click",close);ov.querySelector(".dca-close").addEventListener("click",close);
 ov.addEventListener("click",function(e){if(e.target===ov)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
 ov.querySelector(".dca-search").addEventListener("input",function(e){query=e.target.value;paint()});
