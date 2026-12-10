@@ -30,7 +30,6 @@ var css=[
 "@keyframes dcaPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}",
 ".dca-viewport{position:relative;flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;margin:0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);cursor:pointer}",
 ".dca-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:dcaScroll var(--dca-dur,44s) linear infinite;animation-play-state:running}",
-".dca-bar:hover .dca-track{animation-play-state:paused}",
 "@keyframes dcaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
 ".dca-item{display:inline-flex;align-items:center;gap:7px;padding:0 20px;font-size:.92rem;color:#eaf1fb}",
 ".dca-item b{color:#f6dfa8;font-weight:900}",
@@ -79,9 +78,11 @@ function paint(){paintBtn();ov.querySelector("h2").textContent=t("📣 ঘোষ
 ov.querySelector(".dca-chips").innerHTML=cats.map(function(c){return '<button class="dca-chip'+(filter===c[0]?" on":"")+'" data-f="'+c[0]+'">'+esc(t(c[1],c[2]))+"</button>"}).join("");
 var r=readIds(),list=visible();
 ov.querySelector(".dca-list").innerHTML=list.length?list.map(function(x,i){var title=lang()==="en"&&x.titleEn?x.titleEn:x.title,body=lang()==="en"&&x.bodyEn?x.bodyEn:x.body;return '<article class="dca-card'+(r.indexOf(x.id)<0?" unread":"")+'" style="--i:'+i+'"><div class="dca-meta"><span class="dca-tag'+(x.priority==="important"?" imp":"")+'">'+esc(x.pinned?t("📌 পিন করা","📌 Pinned"):x.priority==="important"?t("গুরুত্বপূর্ণ","Important"):t("ঘোষণা","Announcement"))+'</span><span>'+ago(x.ts)+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><div class="dca-actions">'+(x.link?'<a class="dca-link" href="'+esc(x.link)+'">'+t("বিস্তারিত দেখুন →","View details →")+'</a>':"")+'<button class="dca-share" data-share="'+esc(x.id)+'">'+t("শেয়ার করুন","Share")+'</button></div></article>'}).join(""):'<div class="dca-empty">'+t("কোনো ঘোষণা পাওয়া যায়নি।","No announcements found.")+"</div>"}
-function open(){paint();ov.classList.add("on");ov.querySelector(".dca-x").focus()}
-function close(){ov.classList.remove("on");btn.focus()}
-var trackEl=bar.querySelector(".dca-track");bar.addEventListener("mouseenter",function(){trackEl.style.animationPlayState="paused"});bar.addEventListener("mouseleave",function(){trackEl.style.animationPlayState="running"});
+var trackEl=bar.querySelector(".dca-track"),keepRunning=false;
+function resumeTicker(){trackEl.style.animationPlayState="running"}
+function open(){paint();keepRunning=true;resumeTicker();ov.classList.add("on");ov.querySelector(".dca-x").focus()}
+function close(){ov.classList.remove("on");keepRunning=bar.matches(":hover");resumeTicker();btn.focus();requestAnimationFrame(resumeTicker)}
+bar.addEventListener("mouseenter",function(){if(!keepRunning)trackEl.style.animationPlayState="paused"});bar.addEventListener("mouseleave",function(){keepRunning=false;resumeTicker()});
 btn.addEventListener("click",open);bar.querySelector(".dca-all").addEventListener("click",open);bar.querySelector(".dca-viewport").addEventListener("click",open);ov.querySelector(".dca-x").addEventListener("click",close);ov.querySelector(".dca-close").addEventListener("click",close);
 ov.addEventListener("click",function(e){if(e.target===ov)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.classList.contains("on"))close()});
