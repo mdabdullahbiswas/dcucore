@@ -1214,7 +1214,7 @@ emer:{n:['পান্না','Emerald'],bg:'#06281f',ink:'#f5f0d8',mut:'#b6d3c3
 indi:{n:['নীলা','Indigo'],bg:'#1b1747',ink:'#ffffff',mut:'#c7c3ee',gd:'#fcd34d',ln:'#fcd34d',pt:'#1b1747'}};
 let SO={th:'gold',fmt:'p',nm:'',pr:'1'},SK2=0;try{SO.pr=localStorage.spr=='0'?'0':'1'}catch(e){}
 const dn=()=>DCUTime.districtName(L=="bn"?"bn":"en");
-/* শেয়ার ছবির নামাজ প্যানেল: ৫ ওয়াক্ত + ক্যাটাগরি (সেহরি ও ইফতার • নফল নামাজ • নামাজের নিষিদ্ধ সময়) (DCUTime.extras) */
+/* শেয়ার ছবির নামাজ প্যানেল: ৫ ওয়াক্ত + সেহরি ও ইফতার + সূর্যোদয় (নফল/নিষিদ্ধ সময় কার্ডে নেই) */
 const PNH=544;
 function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=70,PN=DCUTime.PN,gold=t==TH.gold,red=gold?'#b91c1c':'#fca5a5',
  fit=(s,mw,px,wt)=>{let z=px;x.font=wt+' '+z+'px '+F;while(z>16&&x.measureText(s).width>mw){z--;x.font=wt+' '+z+'px '+F}return z},
@@ -1226,22 +1226,28 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
   x.textAlign='center';x.fillStyle=t.mut;fit(q[0],cw2-20,21,'500');x.fillText(q[0],cx,y+25);x.fillStyle=on?t.gd:t.ink;fit(q[1],cw2-20,31,'700');x.fillText(q[1],cx,y+56)})};
  x.save();x.shadowBlur=0;
  x.shadowColor='rgba(16,42,76,.18)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=gold?'rgba(255,250,240,.94)':t.ink+'14';rr(x,X0,pt,PW,PNH,28);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.globalAlpha=.65;x.lineWidth=2;rr(x,X0,pt,PW,PNH,28);x.stroke();x.globalAlpha=1;
- x.textAlign='left';x.fillStyle=t.gd;x.font='700 30px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+30,pt+44);
- x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+44);
- const cw=(PW-60)/5;
- ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx=X0+30+cw*n+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
-  x.textAlign='center';x.fillStyle=t.mut;fit(DCUTime.pname(k,d,L),cw-8,25,'500');x.fillText(DCUTime.pname(k,d,L),cx,pt+86);tm(nu,pe,cx,pt+136,cw-8,44)});
- x.fillStyle=t.ln+'55';x.fillRect(X0+30,pt+156,PW-60,2);
- /* ক্যাটাগরি ১: সেহরি ও ইফতার */
- x.fillStyle=t.gd;cat(T('সেহরি ও ইফতার','Sehri & Iftar'),pt+192,t.gd);
- row([[T('সেহরি শেষ','Sehri ends'),xf(X.sehri.e)],[T('ইফতার','Iftar'),xf(X.iftar.s)]],pt+206,rz?t.ln+'30':t.ink+'0d',t.ln,[rz,rz]);
- /* ক্যাটাগরি ২: নফল নামাজ */
- x.fillStyle=t.gd;cat(T('নফল নামাজ','Nafl prayers'),pt+314,t.gd);
- row([[T('ইশরাক','Ishraq'),xr(X.ishraq.s,X.ishraq.e)],[T('চাশত','Chasht'),xr(X.chasht.s,X.chasht.e)],[T('তাহাজ্জুদ (রাত)','Tahajjud (night)'),xr(X.tahajjud.s,X.tahajjud.e)]],pt+328,t.ink+'0d',t.ln,null);
- /* ক্যাটাগরি ৩: নামাজের নিষিদ্ধ সময় */
- x.fillStyle=red;cat(T('নামাজের নিষিদ্ধ সময়','Forbidden prayer times'),pt+436,red);
- const fb={sr:T('সূর্যোদয়ের সময়','At sunrise'),zw:T('ঠিক দুপুর','High noon'),ss:T('সূর্যাস্তের সময়','At sunset')};
- row(X.forbid.map(q=>[fb[q.k],xr(q.s,q.e)]),pt+450,'#ef444418','#ef4444',null);
+ x.textAlign='left';x.fillStyle=t.gd;x.font='700 32px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+30,pt+50);
+ x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+50);
+ /* ৫ ওয়াক্ত — বড় প্রিমিয়াম টাইল */
+ const cw=(PW-60-56)/5;
+ ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx0=X0+30+n*(cw+14),cx=cx0+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
+  x.fillStyle=t.ink+'0d';rr(x,cx0,pt+72,cw,158,20);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.55;x.lineWidth=1.5;rr(x,cx0,pt+72,cw,158,20);x.stroke();x.globalAlpha=1;
+  x.fillStyle=t.ln;x.beginPath();x.arc(cx,pt+102,4,0,7);x.fill();
+  x.textAlign='center';x.fillStyle=t.mut;fit(DCUTime.pname(k,d,L),cw-10,27,'600');x.fillText(DCUTime.pname(k,d,L),cx,pt+146);
+  x.fillStyle=t.ink;fit(nu,cw-10,46,'700');x.fillText(nu,cx,pt+196);
+  x.fillStyle=t.mut;x.font='500 23px '+F;x.fillText(pe,cx,pt+224)});
+ x.fillStyle=t.ln+'55';x.fillRect(X0+30,pt+256,PW-60,2);
+ /* সেহরি ও ইফতার — দুটি বড় কার্ড */
+ x.fillStyle=t.gd;cat(T('সেহরি ও ইফতার','Sehri & Iftar'),pt+296,t.gd);
+ const sw=(PW-60-14)/2;
+ [[T('সেহরি শেষ','Sehri ends'),xf(X.sehri.e)],[T('ইফতার','Iftar'),xf(X.iftar.s)]].forEach((q,n)=>{const cx0=X0+30+n*(sw+14),cx=cx0+sw/2;
+  x.fillStyle=rz?t.ln+'30':t.ink+'0d';rr(x,cx0,pt+314,sw,104,20);x.fill();x.strokeStyle=t.ln;x.globalAlpha=rz?.9:.55;x.lineWidth=1.5;rr(x,cx0,pt+314,sw,104,20);x.stroke();x.globalAlpha=1;
+  x.textAlign='center';x.fillStyle=t.mut;x.font='500 25px '+F;x.fillText(q[0],cx,pt+352);
+  x.fillStyle=rz?t.gd:t.ink;x.font='700 40px '+F;x.fillText(q[1],cx,pt+400)});
+ /* সূর্যোদয় স্ট্রিপ */
+ x.fillStyle=t.ink+'0d';rr(x,X0+30,pt+438,PW-60,68,18);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.45;x.lineWidth=1.5;rr(x,X0+30,pt+438,PW-60,68,18);x.stroke();x.globalAlpha=1;
+ x.textAlign='center';x.fillStyle=t.mut;x.font='500 26px '+F;
+ x.fillText(T('সূর্যোদয়','Sunrise')+'  •  '+xf(p.sr),X0+PW/2,pt+481);
  x.restore()}
 async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('700 90px "Hind Siliguri"'),document.fonts.load('700 90px "Noto Serif Bengali"'),document.fonts.load('400 90px "Tiro Bangla"')])}catch(e){}
  const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W*4;c.height=H*4;const x=c.getContext('2d');x.scale(4,4);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'; /* 4x export: 4320x5400 post, sharp when zoomed */
