@@ -1151,7 +1151,7 @@ function rel(d){const t=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getM
 function showDay(d){DD=d;const k=dayData(d),f=k.f,bi=bn(new Date(d.getFullYear(),d.getMonth(),16)).m,i=L=='bn'?0:1,sc=MAPG[bi],el=$('#dp');
  el.style.setProperty('--ac',AC[sc]);
  $('#dpc').innerHTML=`<div class="dph"><img src="${dayImg(d,f)}" alt="${k.title}" onerror="this.onerror=null;this.src='${IMG[BNE[bi]]}'"><button class="dpx" id="dpx" aria-label="close">✕</button><div class="dpn"><b>${nb(d.getDate())}</b><div><strong>${WDN[wdi(d)][i]}</strong>${GM[d.getMonth()][i]} ${nb(d.getFullYear())}</div></div></div>
- <div class="dpb"><span class="dpbd" style="--bc:${k.bc}">${k.em} ${k.bdg}</span> <small style="color:var(--mut);margin-left:6px">${rel(d)}</small>
+ <div class="dpb">${k.kind=='wk'?'':`<span class="dpbd" style="--bc:${k.bc}">${k.em} ${k.bdg}</span> `}<small style="color:var(--mut)">${rel(d)}</small>
  <h3>${k.title}</h3><p class="ds">${k.desc}</p><div class="gl"></div>
  <div class="dpt"><div><i>🗓</i><span><small>${T('ইংরেজি তারিখ','Gregorian')}</small>${nb(d.getDate())} ${GM[d.getMonth()][i]} ${nb(d.getFullYear())}, ${WDN[wdi(d)][i]}</span></div>
  <div><i>🌾</i><span><small>${T('বাংলা তারিখ','Bangla date')}</small>${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)} ${T('বঙ্গাব্দ','BS')}</span></div>
@@ -1271,8 +1271,10 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 
  g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,260);
  x.textAlign='left';x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=28;x.font='700 230px '+F;const dn=nb(d.getDate());x.fillText(dn,70,250);const dw=x.measureText(dn).width;
  x.shadowBlur=14;x.font='700 54px '+F;x.fillText(WDN[wdi(d)][i],70+dw+28,168);x.font='500 40px '+F;x.fillText(GM[d.getMonth()][i]+' '+nb(d.getFullYear()),70+dw+28,222);x.shadowBlur=0;
- const y0=PH+(PR?24:36);x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.kind=='wd'?'#102a4c':k.bc;rr(x,70,y0,bw,64,32);x.fill();x.strokeStyle=t.ln;x.lineWidth=2;rr(x,70,y0,bw,64,32);x.stroke();x.fillStyle='#fff8e7';x.fillText(k.bdg,100,y0+44);
- const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,PR?y0+130:y0+175,470,PR?(tl<30?74:64):(tl<18?104:88),2);
+ const y0=PH+(PR?24:36),dup=k.kind=='wk'||k.bdg==k.title; /* ব্যাজ ও শিরোনাম একই হলে একবারই — শুধু শিরোনাম, উপরে ছোট সোনালি রেখা */
+ if(dup){x.fillStyle=t.ln;rr(x,70,y0+22,72,7,4);x.fill()}
+ else{x.font='700 34px '+F;const bw=x.measureText(k.bdg).width+60;x.fillStyle=k.kind=='wd'?'#102a4c':k.bc;rr(x,70,y0,bw,64,32);x.fill();x.strokeStyle=t.ln;x.lineWidth=2;rr(x,70,y0,bw,64,32);x.stroke();x.fillStyle='#fff8e7';x.fillText(k.bdg,100,y0+44)}
+ const tl=k.title.length;x.fillStyle=t.ink;x.font='700 '+(PR?(tl<30?64:54):(tl<18?92:tl<30?76:62))+'px '+F;let y=wl(x,k.title,70,dup?(PR?y0+112:y0+150):(PR?y0+130:y0+175),470,PR?(tl<30?74:64):(tl<18?104:88),2);
  /* নিচের তারিখগুলো: শিরোনামের ডানদিকের ফাঁকা জায়গায় প্রিমিয়াম প্যানেল */
  const fitD=(s,mw,px,wt,ff)=>{let z=px;x.font=wt+' '+z+'px '+ff;while(z>18&&x.measureText(s).width>mw){z-=2;x.font=wt+' '+z+'px '+ff}return z};
  x.save();x.shadowColor='rgba(16,42,76,.22)';x.shadowBlur=22;x.shadowOffsetY=8;g=x.createLinearGradient(565,y0+46,1010,y0+170);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,565,y0+46,445,124,26);x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.strokeStyle=t.ln;x.lineWidth=2.5;rr(x,565,y0+46,445,124,26);x.stroke();x.globalAlpha=.4;x.lineWidth=1.2;rr(x,575,y0+56,425,104,20);x.stroke();x.globalAlpha=1;
