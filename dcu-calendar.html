@@ -1243,7 +1243,7 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
  row(X.forbid.map(q=>[fb[q.k],xr(q.s,q.e)]),pt+450,'#ef444418','#ef4444',null);
  x.restore()}
 async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('700 90px "Hind Siliguri"'),document.fonts.load('700 90px "Noto Serif Bengali"'),document.fonts.load('400 90px "Tiro Bangla"')])}catch(e){}
- const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W*2;c.height=H*2;const x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'; /* 2x export: 2160x2700 post, sharp when zoomed */
+ const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='"Hind Siliguri",sans-serif',c=document.createElement('canvas');c.width=W*4;c.height=H*4;const x=c.getContext('2d');x.scale(4,4);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'; /* 4x export: 4320x5400 post, sharp when zoomed */
  x.fillStyle=t.bg;x.fillRect(0,0,W,H);
  const im=await loadImg(dayImg(d,info(d)))||await loadImg(IMG[BNE[bn(new Date(d.getFullYear(),d.getMonth(),16)).m]]);
  if(im){const r=Math.max(W/im.width,PH/im.height),w=im.width*r,h=im.height*r;if(PR){x.save();x.beginPath();x.rect(0,0,W,PH);x.clip()}x.drawImage(im,(W-w)/2,(PH-h)/2,w,h);if(PR)x.restore()}
