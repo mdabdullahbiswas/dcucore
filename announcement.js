@@ -18,14 +18,18 @@ var css=[
 ".dca-bar{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;gap:0;min-height:34px;color:#fff3cf;background:radial-gradient(circle at 12% 50%,rgba(232,196,108,.35),transparent 32%),linear-gradient(90deg,#04101f,#0a2240 45%,#12325e 75%,#04101f);border-top:1px solid rgba(232,196,108,.45);border-bottom:1px solid #d4af37;box-shadow:0 8px 18px -14px rgba(4,16,31,.75);font-family:'Noto Serif Bengali','Inter',sans-serif;overflow:hidden;animation:dcaBarIn .55s cubic-bezier(.2,.9,.25,1.1) both}",
 "html.dca-on body #hdr{top:34px}",
 "@keyframes dcaBarIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}",
-".dca-bar:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 64%);transform:translateX(-120%);animation:dcaShine 5s ease-in-out infinite;pointer-events:none}",
+".dca-bar:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 64%);transform:translateX(-120%);animation:dcaShine 3.8s ease-in-out infinite;pointer-events:none}",
 "@keyframes dcaShine{0%,55%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}",
 ".dca-live{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;margin:4px 0 4px 10px;padding:3px 11px 3px 8px;border:1px solid rgba(232,196,108,.85);border-radius:999px;background:linear-gradient(135deg,#8f1116,#d81f26 55%,#ff4d4d);color:#fff;font:900 12px/1 'Noto Serif Bengali','Inter',sans-serif;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 20px rgba(216,31,38,.45),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s}",
 ".dca-live:hover{transform:scale(1.05)}",
+".dca-ic{position:relative;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#f6dfa8,#c9971f);font-size:11px;line-height:1;animation:dcaWig 2.8s ease-in-out infinite}",
+"@keyframes dcaWig{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-10deg) scale(1.08)}94%{transform:rotate(9deg)}97%{transform:rotate(-5deg)}}",
+".dca-ic:after{content:'';position:absolute;inset:-4px;border:2px solid rgba(232,196,108,.55);border-radius:50%;animation:dcaRing 2.2s ease-out infinite}",
+"@keyframes dcaRing{from{transform:scale(.75);opacity:1}to{transform:scale(1.25);opacity:0}}",
 ".dca-dot{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:dcaPulse 1.5s ease-out infinite}",
 "@keyframes dcaPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}",
 ".dca-viewport{position:relative;flex:1;min-width:0;display:flex;align-items:center;overflow:hidden;margin:0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);cursor:pointer}",
-".dca-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:dcaScroll var(--dca-dur,60s) linear infinite}",
+".dca-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:dcaScroll var(--dca-dur,44s) linear infinite}",
 ".dca-bar:hover .dca-track,.dca-bar:focus-within .dca-track{animation-play-state:paused}",
 "@keyframes dcaScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}",
 ".dca-item{display:inline-flex;align-items:center;gap:7px;padding:0 20px;font-size:.92rem;color:#eaf1fb}",
@@ -52,11 +56,11 @@ var css=[
 ".dca-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.dca-link,.dca-share{border:0;border-radius:999px;padding:10px 16px;font:800 13.5px inherit;cursor:pointer;text-decoration:none}.dca-link{background:linear-gradient(135deg,#f2d98c,#c9971f);color:#10233f}.dca-share{background:#eaf0f8;color:#0a2240}",
 ".dca-empty{text-align:center;padding:38px 16px;color:#6b7686}.dca-foot{display:flex;justify-content:space-between;gap:10px;padding:0 20px 20px}.dca-foot button{border:0;background:none;color:#8a6d1f;font:800 13.5px inherit;cursor:pointer}",
 "@media(max-width:640px){.dca-ov{padding:8px}.dca-panel{max-height:calc(100dvh - 16px);border-radius:21px}.dca-head{padding:20px}.dca-list,.dca-tools{padding-left:13px;padding-right:13px}}",
-"@media(prefers-reduced-motion:reduce){.dca-bar,.dca-bar:before,.dca-dot,.dca-track,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
+"@media(prefers-reduced-motion:reduce){.dca-bar,.dca-bar:before,.dca-ic,.dca-ic:after,.dca-dot,.dca-track,.dca-panel,.dca-card{animation:none!important;transition:none!important}}"
 ].join("");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var bar=document.createElement("div");bar.className="dca-bar";bar.setAttribute("role","region");
-bar.innerHTML='<button type="button" class="dca-live" aria-haspopup="dialog"><span class="dca-dot"></span><span class="dca-live-label"></span></button><div class="dca-viewport" title=""><div class="dca-track"></div></div><button type="button" class="dca-all" aria-haspopup="dialog"><span class="dca-all-label"></span><span aria-hidden="true">›</span></button>';
+bar.innerHTML='<button type="button" class="dca-live" aria-haspopup="dialog"><span class="dca-ic" aria-hidden="true">📣</span><span class="dca-dot"></span><span class="dca-live-label"></span></button><div class="dca-viewport" title=""><div class="dca-track"></div></div><button type="button" class="dca-all" aria-haspopup="dialog"><span class="dca-all-label"></span><span aria-hidden="true">›</span></button>';
 var btn=bar.querySelector(".dca-live");
 function mountBtn(){if(bar.isConnected)return;var hdr=document.getElementById("hdr");if(hdr&&hdr.parentNode){hdr.parentNode.insertBefore(bar,hdr);return}var h=document.querySelector("header");if(h&&h.parentNode){h.parentNode.insertBefore(bar,h);return}document.body.insertBefore(bar,document.body.firstChild)}
 var ov=document.createElement("div");ov.className="dca-ov";
@@ -69,7 +73,7 @@ function paintBtn(){bar.querySelector(".dca-live-label").textContent=t("লা�
 var list=liveItems();bar.style.display=list.length?"":"none";document.documentElement.classList.toggle("dca-on",!!list.length);var sig=lang()+"|"+list.map(function(x){return x.id+":"+(x.title||"")+(x.body||"")}).join("|");if(sig===barSig)return;barSig=sig;
 var html=list.map(function(x){var title=lang()==="en"&&x.titleEn?x.titleEn:x.title,body=lang()==="en"&&x.bodyEn?x.bodyEn:x.body;return '<span class="dca-item"><span class="dca-sep">◆</span><b>'+esc(title)+'</b><span>'+esc(body)+'</span></span>'}).join("");
 var track=bar.querySelector(".dca-track");track.innerHTML='<span class="dca-half" style="display:inline-flex;align-items:center">'+html+'</span><span class="dca-half" aria-hidden="true" style="display:inline-flex;align-items:center">'+html+'</span>';
-requestAnimationFrame(function(){var half=track.querySelector(".dca-half");if(half){var w=half.scrollWidth;track.style.setProperty("--dca-dur",Math.max(30,w/28)+"s")}})}
+requestAnimationFrame(function(){var half=track.querySelector(".dca-half");if(half){var w=half.scrollWidth;track.style.setProperty("--dca-dur",Math.max(22,w/38)+"s")}})}
 function visible(){var now=Date.now();return items.filter(function(x){return x.enabled!==false&&(!x.expires||+x.expires>now)}).filter(function(x){if(filter==="important")return x.priority==="important"||x.pinned;if(filter!=="all")return x.cat===filter;return true}).filter(function(x){var q=query.toLowerCase();return !q||((x.title||"")+" "+(x.body||"")+" "+(x.titleEn||"")+" "+(x.bodyEn||"")).toLowerCase().indexOf(q)>=0}).sort(function(a,b){return (b.pinned-a.pinned)||((b.ts||0)-(a.ts||0))})}
 function paint(){paintBtn();ov.querySelector("h2").textContent=t("📣 ঘোষণা কেন্দ্র","📣 Announcement Centre");ov.querySelector(".dca-head p").textContent=t("DCUCore-এর সর্বশেষ আপডেট, নোটিশ ও নতুন ফিচার এক জায়গায়।","Latest DCUCore updates, notices and new features in one place.");ov.querySelector(".dca-search").placeholder=t("ঘোষণা খুঁজুন…","Search announcements…");ov.querySelector(".dca-readall").textContent=t("সব পঠিত হিসেবে চিহ্নিত করুন","Mark all as read");ov.querySelector(".dca-close").textContent=t("বন্ধ করুন","Close");
 ov.querySelector(".dca-chips").innerHTML=cats.map(function(c){return '<button class="dca-chip'+(filter===c[0]?" on":"")+'" data-f="'+c[0]+'">'+esc(t(c[1],c[2]))+"</button>"}).join("");
