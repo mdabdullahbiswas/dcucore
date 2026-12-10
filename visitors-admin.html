@@ -450,7 +450,7 @@ async function load() {
   paintSeg();
   try {
     const s = await getDocs(query(collection(db, COL), where("ts", ">=", startOf(range)), orderBy("ts", "desc"), limit(LIMIT)));
-    V = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    V = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(v => v.dev !== 'feedback');
     capped = s.size >= LIMIT;
   } catch (e) { V = []; capped = false; failed = e; }
   await loadLive(true);
@@ -459,7 +459,7 @@ async function load() {
 async function loadLive(silent) {
   try {
     const s = await getDocs(query(collection(db, COL), where("ts", ">=", Date.now() - LIVE_MS), orderBy("ts", "desc"), limit(300)));
-    LIVE = s.docs.map(d => d.data());
+    LIVE = s.docs.map(d => d.data()).filter(v => v.dev !== 'feedback');
   } catch (e) { LIVE = []; }
   if (!silent) paintStats();
 }

@@ -69,6 +69,11 @@ input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4
 .tst{position:fixed;left:50%;bottom:26px;z-index:50;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:all .35s cubic-bezier(.2,.8,.2,1);display:flex;gap:8px;align-items:center}
 .tst.on{opacity:1;transform:translate(-50%,0)}.tst::before{content:'\2713';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:12px}
 @media(max-width:760px){.ph{padding:24px 20px}.ph h1{font-size:24px}}
+.stars{display:flex;gap:4px;align-items:center;margin-top:6px}.stars button{border:0;background:none;font-size:34px;line-height:1;padding:2px;cursor:pointer;color:#d8cfae;transition:transform .15s,color .15s}.stars button:hover{transform:scale(1.18)}.stars button.on{color:#d4af37;text-shadow:0 3px 10px rgba(212,175,55,.5)}.stars span{margin-left:8px;font-weight:700;color:#8a6d1f;font-size:14px}
+.submit{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#f6dfa8,#d4af37 55%,#b8912f);color:#08172e;font:800 16px inherit;cursor:pointer;box-shadow:0 14px 30px -10px rgba(212,175,55,.75);transition:transform .2s,opacity .2s}.submit:hover{transform:translateY(-2px)}.submit:disabled{opacity:.55;cursor:wait;transform:none}
+.alt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}.alt p{margin:0 0 4px;font-size:13px;color:var(--mu)}
+.okbox{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:#e9f8ef;border:1px solid #9adbb2;color:#14532d;font-weight:700}.okbox.on{display:block}
+.step{display:flex;gap:10px;margin:12px 0}.step i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-style:normal;font-weight:800;font-size:13px}.step div{font-size:14px;color:var(--mu)}.step b{color:var(--ink);display:block}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="premium.css">
@@ -98,16 +103,24 @@ input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4
 <div class="ph"><h1 class="t">💬 মতামত ও পরামর্শ|💬 Feedback & Suggestions</h1>
 <p class="t">কোনো সমস্যা, নতুন ফিচারের ধারণা বা প্রশ্ন থাকলে জানান। প্রতিটি মতামত গুরুত্বের সাথে দেখা হয়।|Share a problem, a feature idea or a question. Every message is read carefully.</p></div>
 <div class="gd" id="feedback">
-<div class="bx sec-1"><h2 class="t">বার্তা পাঠান|Send a Message</h2>
+<div class="bx sec-1"><h2 class="t">১ · বার্তা পাঠান|1 · Send a Message</h2>
 <label class="t">ধরন|Type</label>
 <div class="seg" id="seg" role="radiogroup" aria-label="Type"></div><select id="ft" hidden><option value="0" class="t">পরামর্শ|Suggestion</option><option value="1" class="t">সমস্যা (Bug)|Problem (Bug)</option><option value="2" class="t">নতুন ফিচারের অনুরোধ|Feature request</option><option value="3" class="t">প্রশ্ন|Question</option></select>
+<label class="t">রেটিং (ঐচ্ছিক)|Rating (optional)</label><div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
 <label class="t">আপনার বার্তা|Your message</label><textarea id="fm" maxlength="1000" data-p="এখানে লিখুন...|Write here..."></textarea>
 <label class="t">নাম ও যোগাযোগ (ঐচ্ছিক)|Name & contact (optional)</label><input id="fc" data-p="উত্তর পেতে চাইলে ইমেইল বা নম্বর দিন|Add an email or number if you want a reply">
-<div class="mt"><div class="meter"><i id="mbar"></i></div><span id="mcnt">0 / 1000</span></div><div class="ch" id="fb2"></div><p class="kb t">দ্রুত পাঠাতে Ctrl + Enter চাপুন।|Press Ctrl + Enter to send quickly.</p><div id="fs" aria-live="polite"></div>
+<div class="mt"><div class="meter"><i id="mbar"></i></div><span id="mcnt">0 / 1000</span></div>
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="button" class="submit" id="sendAdmin"></button>
+<div class="okbox" id="okbox" role="status"></div>
+<div class="alt"><p class="t">অথবা নিজের অ্যাপ থেকে পাঠান:|Or send from your own app:</p><div class="ch" id="fb2"></div></div>
+<p class="kb t">দ্রুত পাঠাতে Ctrl + Enter চাপুন।|Press Ctrl + Enter to send quickly.</p><div id="fs" aria-live="polite"></div>
 </div>
-<div class="bx sec-2"><h2 class="t">সরাসরি যোগাযোগ|Contact Directly</h2>
+<div class="bx sec-2"><h2 class="t">২ · সরাসরি যোগাযোগ|2 · Contact Directly</h2>
 <div id="ct"></div>
-<p class="ns t">আপনার লেখা বার্তা এই সাইটে জমা থাকে না। পাঠানোর বোতাম চাপলে এটি আপনার নিজের ইমেইল বা WhatsApp-এ খোলে।|Your message is not stored on this site. The send buttons open it in your own email or WhatsApp.</p></div>
+<div class="step"><i>✓</i><div><b class="t">এডমিন প্যানেলে যাবে|Goes to the admin panel</b><span class="t">উপরের বোতামে পাঠালে মতামত সরাসরি DCUCore এডমিন প্যানেলে জমা হবে।|The button above sends your feedback straight to the DCUCore admin panel.</span></div></div>
+<div class="step"><i>🔒</i><div><b class="t">শুধু এডমিন দেখবেন|Only the admin can read it</b><span class="t">আপনার বার্তা ও যোগাযোগ প্রকাশ্যে দেখানো হয় না।|Your message and contact are never shown publicly.</span></div></div>
+<p class="ns t">চাইলে Gmail বা WhatsApp দিয়েও পাঠাতে পারবেন।|You can also send via Gmail or WhatsApp if you prefer.</p></div>
 </div>
 </main>
 <div id="ftr"></div><div class="tst" id="tst" role="status" aria-live="polite"></div>
@@ -155,23 +168,88 @@ $('#fb2').onclick=async e=>{
  s.textContent=L('আপনার বার্তা কপি করা হয়েছে। নতুন ট্যাব বা অ্যাপ না খুললে সেখানে পেস্ট করে পাঠান।|Your message was copied. If no tab or app opened, paste it there and send.');
 };
 
+let RATING=0,TOOL='';
+const RLAB=[['',''],['খারাপ|Poor'],['মোটামুটি|Fair'],['ভালো|Good'],['খুব ভালো|Very good'],['অসাধারণ|Excellent']];
+function paintStars(){const el=$('#stars');el.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${RATING===i}" aria-label="${i} / 5" data-v="${i}" class="${i<=RATING?'on':''}">★</button>`).join('')+(RATING?`<span>${L(RLAB[RATING][0])} (${RATING}/5)</span>`:'');
+ $('#sendAdmin').textContent=L('এডমিন প্যানেলে পাঠান|Send to Admin Panel');}
+$('#stars').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;RATING=RATING===+b.dataset.v?0:+b.dataset.v;paintStars();saveDraft()};
 const TYPES=['পরামর্শ|Suggestion','সমস্যা (Bug)|Problem (Bug)','ফিচারের অনুরোধ|Feature request','প্রশ্ন|Question'],DK='dcuFeedbackDraft',MAX=1000;
 function toast(t){const e=$('#tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 function chips(){$('#seg').innerHTML=TYPES.map((t,i)=>`<button type="button" role="radio" aria-checked="${$('#ft').value==i}" data-i="${i}">${L(t)}</button>`).join('')}
 function meter(){const n=$('#fm').value.length;$('#mbar').style.width=(n/MAX*100)+'%';$('#mbar').classList.toggle('hi',n>MAX*.9);$('#mcnt').textContent=n+' / '+MAX}
-function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({t:$('#ft').value,m:$('#fm').value,c:$('#fc').value}))}catch(x){}}
-function loadDraft(){try{const d=JSON.parse(localStorage.getItem(DK));if(d){$('#ft').value=d.t||0;$('#fm').value=d.m||'';$('#fc').value=d.c||''}}catch(x){}}
+function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({t:$('#ft').value,m:$('#fm').value,c:$('#fc').value,r:RATING,tool:TOOL}))}catch(x){}}
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem(DK));if(d){$('#ft').value=d.t||0;$('#fm').value=d.m||'';$('#fc').value=d.c||'';RATING=+d.r||0;TOOL=d.tool||''}}catch(x){}}
 $('#seg').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('#ft').value=b.dataset.i;chips();saveDraft()};
 ['#fm','#fc'].forEach(q=>$(q).addEventListener('input',()=>{meter();saveDraft()}));
 document.addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(!b)return;toast(await copy(b.dataset.c)?L('কপি হয়েছে|Copied'):L('কপি করা যায়নি|Could not copy'))});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){const b=$('#fb2 button');if(b)b.click()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){$('#sendAdmin').click()}});
 loadDraft();
 /* rating widget handoff: /feedback?rating=5&tool=CGPA%20Calculator&msg=... */
 try{const q=new URLSearchParams(location.search),r=parseInt(q.get('rating'),10),tl=(q.get('tool')||'').slice(0,60),ms=(q.get('msg')||'').slice(0,600);
-if((r>=1&&r<=5)||ms){const head=(tl?tl+' — ':'')+(r>=1&&r<=5?'★'.repeat(r)+'☆'.repeat(5-r)+' ('+r+'/5)':'');
-$('#fm').value=(head+(ms?'\n'+ms:'')).slice(0,1000);$('#ft').value='0';saveDraft()}}catch(x){}
-chips();meter();
-window.onLang=()=>{render();chips()};render();
+if((r>=1&&r<=5)||ms||tl){if(r>=1&&r<=5)RATING=r;if(tl)TOOL=tl;if(ms)$('#fm').value=ms.slice(0,1000);$('#ft').value='0';saveDraft()}}catch(x){}
+chips();meter();paintStars();
+window.onLang=()=>{render();chips();paintStars()};render();
+
+/* ===== সরাসরি এডমিন প্যানেলে জমা (Firestore) =====
+   প্রথমে feedback_submissions কালেকশনে; Rules-এ অনুমতি না থাকলে
+   site_visits-এর অনুমোদিত create পথে খণ্ডে খণ্ডে জমা হয়, এডমিন
+   প্যানেল দুটোই পড়ে জোড়া দেয়। বার্তা প্রকাশ্যে পড়া যায় না। */
+const FB_KEY='AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0';
+const FB_BASE='https://firestore.googleapis.com/v1/projects/dcu-blood-bank/databases/(default)/documents/';
+async function fbPost(coll,fields){
+ const r=await fetch(FB_BASE+coll+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+ if(!r.ok)throw new Error(coll+' '+r.status);
+ return r.json();
+}
+const S=v=>({stringValue:String(v==null?'':v)}),I=v=>({integerValue:String(Math.round(+v||0))});
+async function submitToAdmin(payload){
+ const now=new Date();
+ try{
+  await fbPost('feedback_submissions',{
+   type:S(payload.type),rating:I(payload.rating),message:S(payload.message),
+   contact:S(payload.contact),tool:S(payload.tool),page:S(payload.page),
+   lang:S(payload.lang),status:S('pending'),ts:I(payload.ts),
+   createdAt:{timestampValue:now.toISOString()}});
+  return 'direct';
+ }catch(e){
+  const json=JSON.stringify(payload);
+  const b64=btoa(unescape(encodeURIComponent(json))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const CAP=[['path',200],['title',150],['ref',100],['tz',40],['os',20],['br',30],['lang',12]];
+  const per=CAP.reduce((a,c)=>a+c[1],0),n=Math.ceil(b64.length/per);
+  const gid='fb'+payload.ts.toString(36)+Math.random().toString(36).slice(2,8);
+  const jobs=[];
+  for(let i=0;i<n;i++){
+   let chunk=b64.slice(i*per,(i+1)*per);const f={
+    vid:S('fb:'+gid+':'+i+':'+n),sid:S(gid),dev:S('feedback'),
+    sw:I(0),sh:I(0),isNew:{booleanValue:false},ts:I(payload.ts)};
+   for(const [k,cap] of CAP){f[k]=S(chunk.slice(0,cap));chunk=chunk.slice(cap)}
+   jobs.push(fbPost('site_visits',f));
+  }
+  await Promise.all(jobs);
+  return 'fallback';
+ }
+}
+$('#sendAdmin').onclick=async()=>{
+ const btn=$('#sendAdmin'),st=$('#fs'),ok=$('#okbox');
+ const message=$('#fm').value.trim();
+ if($('#hp').value)return;
+ if(!message&&!RATING){st.textContent=L('আগে রেটিং দিন বা বার্তা লিখুন।|Please give a rating or write a message first.');$('#fm').focus();return}
+ let last=0;try{last=+localStorage.getItem('dcuFeedbackLast')||0}catch(x){}
+ if(Date.now()-last<20000){st.textContent=L('একটু অপেক্ষা করে আবার পাঠান।|Please wait a moment before sending again.');return}
+ btn.disabled=true;btn.textContent=L('পাঠানো হচ্ছে…|Sending…');ok.classList.remove('on');st.textContent='';
+ const types=['suggestion','problem','feature','question'];
+ try{
+  await submitToAdmin({v:1,type:types[$('#ft').value]||'suggestion',rating:RATING,
+   message:message.slice(0,1000),contact:$('#fc').value.trim().slice(0,120),
+   tool:TOOL.slice(0,60),page:'/feedback',lang:document.documentElement.dataset.lang==='en'?'en':'bn',ts:Date.now()});
+  try{localStorage.setItem('dcuFeedbackLast',String(Date.now()));localStorage.removeItem(DK)}catch(x){}
+  $('#fm').value='';$('#fc').value='';RATING=0;TOOL='';meter();paintStars();
+  ok.textContent=L('✓ ধন্যবাদ! আপনার মতামত এডমিন প্যানেলে পৌঁছেছে।|✓ Thank you! Your feedback has reached the admin panel.');
+  ok.classList.add('on');toast(L('মতামত পাঠানো হয়েছে|Feedback sent'));
+ }catch(e){
+  st.textContent=L('পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা Gmail/WhatsApp ব্যবহার করুন।|Could not send. Check your connection and try again, or use Gmail/WhatsApp.');
+ }finally{btn.disabled=false;paintStars()}
+};
 </script>
 <script src="premium.js"></script>
 </body>

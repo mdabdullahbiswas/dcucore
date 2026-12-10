@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<link rel="icon" type="image/webp" href="/logo.webp"><link rel="apple-touch-icon" href="/logo.webp">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#08172e">
+<title>মতামত অ্যাডমিন · DCUCore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/admin-sync.js"></script>
+<script>(function(){var t=null;try{t=localStorage.getItem('adminTheme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(new URLSearchParams(location.search).get('embed'))document.documentElement.classList.add('embed')})();</script>
+<style>
+:root{--bg:#f4f1ea;--s:#fff;--s2:#faf7f1;--ink:#0b1626;--mu:#6b7686;--ln:#e8e1d2;--gold:#c9a24a;--gold2:#e8c877;--red:#c62828;--green:#12805c;--sh:0 10px 26px -12px rgba(11,22,38,.2)}
+html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#8fa0bb;--ln:#1d3050}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Inter',sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 70px}
+.hero{padding:26px 24px;border-radius:22px;color:#fff;background:radial-gradient(520px 260px at 95% -40%,rgba(201,165,78,.45),transparent 62%),linear-gradient(135deg,#040a18,#0a2145 62%,#0f2c58);box-shadow:var(--sh);margin-bottom:18px}
+.hero h1{margin:0;font-family:'Noto Serif Bengali',serif;font-size:28px;color:#f6dfa8}.hero p{margin:4px 0 0;color:#c4d3e8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:28px;line-height:1}.stat span{color:var(--mu);font-size:13px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bar select,.bar input{padding:10px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--s);color:var(--ink);font:inherit}
+.bar input{flex:1;min-width:160px}
+.btn{border:1px solid var(--ln);background:var(--s);color:var(--ink);border-radius:999px;padding:9px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--gold)}.btn.dng{color:var(--red)}.btn.ok{color:var(--green)}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:var(--sh)}
+.card.unread{border-left:5px solid var(--gold)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mu)}
+.chip{padding:3px 10px;border-radius:999px;background:var(--s2);border:1px solid var(--ln);font-weight:700;color:var(--ink)}
+.stars{color:#d4af37;font-size:17px;letter-spacing:2px}
+.msg{white-space:pre-wrap;word-break:break-word;margin:10px 0;font-size:16px;line-height:1.7}
+.contact{color:var(--mu);font-size:14px;word-break:break-all}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mu);padding:44px 18px}
+.gate{max-width:420px;margin:48px auto;padding:24px;background:var(--s);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh)}
+.gate input{width:100%;padding:12px;margin:6px 0;border:1px solid var(--ln);border-radius:10px;background:var(--s2);color:var(--ink);font:inherit}
+.gate .btn{width:100%;padding:12px;margin-top:8px}
+</style></head><body>
+<div class="wrap">
+<div id="gate" class="gate" style="display:none"><h2>এডমিন লগইন</h2>
+<form id="loginForm"><input id="lid" placeholder="আইডি বা ইমেইল" autocomplete="username"><input id="lpw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password"><button class="btn">লগ ইন</button></form>
+<button class="btn" id="glogin" type="button">Google দিয়ে সাইন ইন</button><p id="gmsg" role="alert"></p></div>
+<section id="app" style="display:none">
+<div class="hero"><h1>💬 মতামত ও পরামর্শ</h1><p>ওয়েবসাইট থেকে পাঠানো সব মতামত এখানে আসবে — রেটিং, ধরন, বার্তা ও যোগাযোগসহ।</p></div>
+<div class="stats">
+<div class="stat"><b id="stTotal">০</b><span>মোট মতামত</span></div>
+<div class="stat"><b id="stUnread">০</b><span>নতুন (পড়া হয়নি)</span></div>
+<div class="stat"><b id="stAvg">—</b><span>গড় রেটিং</span></div>
+<div class="stat"><b id="stToday">০</b><span>আজ এসেছে</span></div></div>
+<div class="bar">
+<select id="fType"><option value="">সব ধরন</option><option value="suggestion">পরামর্শ</option><option value="problem">সমস্যা (Bug)</option><option value="feature">ফিচারের অনুরোধ</option><option value="question">প্রশ্ন</option></select>
+<select id="fStatus"><option value="">সব অবস্থা</option><option value="pending">নতুন</option><option value="read">পড়া হয়েছে</option></select>
+<input id="fSearch" placeholder="বার্তা, টুল বা যোগাযোগ খুঁজুন…">
+<button class="btn" id="refresh" type="button">↻ রিফ্রেশ</button></div>
+<div id="list"><div class="card empty">লোড হচ্ছে…</div></div>
+</section></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,setPersistence,browserLocalPersistence}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getFirestore,collection,getDocs,query,where,orderBy,limit,doc,updateDoc,deleteDoc,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0",authDomain:"dcu-blood-bank.firebaseapp.com",projectId:"dcu-blood-bank",storageBucket:"dcu-blood-bank.firebasestorage.app",messagingSenderId:"835221249900",appId:"1:835221249900:web:facf545941825a4efa5d49"};
+const app=initializeApp(config,"dcu-admin"),db=getFirestore(app),auth=getAuth(app);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nb=n=>Number(n||0).toLocaleString("bn-BD");
+const TYPES={suggestion:"পরামর্শ",problem:"সমস্যা (Bug)",feature:"ফিচারের অনুরোধ",question:"প্রশ্ন"};
+const ADMINS=['admin@dcu-blood-bank.app','mdabdullahbiswas48@gmail.com','ojanaraja3@gmail.com'];
+let ITEMS=[];
+const readSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('dcuFeedbackRead')||'[]'))}catch(e){return new Set()}};
+const saveRead=s=>{try{localStorage.setItem('dcuFeedbackRead',JSON.stringify([...s]))}catch(e){}};
+setPersistence(auth,browserLocalPersistence).catch(()=>{});
+$('loginForm').onsubmit=async e=>{e.preventDefault();const id=$('lid').value.trim().toLowerCase();try{await signInWithEmailAndPassword(auth,id.includes('@')?id:id+'@dcu-blood-bank.app',$('lpw').value)}catch(err){$('gmsg').textContent='লগ ইন সম্ভব হয়নি: '+(err.code||err.message)}};
+$('glogin').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(err=>$('gmsg').textContent='সাইন ইন সম্ভব হয়নি: '+(err.code||err.message));
+onAuthStateChanged(auth,u=>{
+ const ok=u&&ADMINS.includes((u.email||'').toLowerCase())&&(u.email!=='ojanaraja3@gmail.com'||u.emailVerified);
+ $('gate').style.display=ok?'none':'block';$('app').style.display=ok?'block':'none';
+ if(u&&!ok){$('gmsg').textContent='এই অ্যাকাউন্টের প্রবেশাধিকার নেই।';signOut(auth)}
+ if(ok)load();
+});
+async function load(){
+ $('list').innerHTML='<div class="card empty">লোড হচ্ছে…</div>';
+ const items=[];
+ try{
+  const s=await getDocs(query(collection(db,'feedback_submissions'),orderBy('createdAt','desc'),limit(500)));
+  s.forEach(d=>{const v=d.data();items.push({id:d.id,src:'direct',type:v.type||'suggestion',rating:+v.rating||0,message:v.message||'',contact:v.contact||'',tool:v.tool||'',status:v.status||'pending',ts:+v.ts||(v.createdAt?.toMillis?v.createdAt.toMillis():0)})});
+ }catch(e){console.warn('feedback_submissions',e)}
+ try{
+  const s=await getDocs(query(collection(db,'site_visits'),where('dev','==','feedback'),limit(2000)));
+  const groups=new Map();
+  s.forEach(d=>{const v=d.data();const m=String(v.vid||'').match(/^fb:(.+):(\d+):(\d+)$/);if(!m)return;
+   const chunk=(v.path||'')+(v.title||'')+(v.ref||'')+(v.tz||'')+(v.os||'')+(v.br||'')+(v.lang||'');
+   if(!groups.has(m[1]))groups.set(m[1],{n:+m[3],parts:{},ids:[],ts:+v.ts||0});
+   const g=groups.get(m[1]);g.parts[+m[2]]=chunk;g.ids.push(d.id);g.ts=Math.max(g.ts,+v.ts||0)});
+  const rs=readSet();
+  for(const [gid,g] of groups){
+   if(Object.keys(g.parts).length<g.n)continue;
+   try{
+    let b64='';for(let i=0;i<g.n;i++)b64+=g.parts[i]||'';
+    b64=b64.replace(/-/g,'+').replace(/_/g,'/');while(b64.length%4)b64+='=';
+    const p=JSON.parse(decodeURIComponent(escape(atob(b64))));
+    items.push({id:gid,src:'fallback',ids:g.ids,type:p.type||'suggestion',rating:+p.rating||0,message:p.message||'',contact:p.contact||'',tool:p.tool||'',status:rs.has(gid)?'read':'pending',ts:+p.ts||g.ts});
+   }catch(e){console.warn('feedback chunk',gid,e)}
+  }
+ }catch(e){console.warn('site_visits feedback',e)}
+ ITEMS=items.sort((a,b)=>b.ts-a.ts);
+ render();
+}
+function render(){
+ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'});
+ const rated=ITEMS.filter(x=>x.rating>0);
+ $('stTotal').textContent=nb(ITEMS.length);
+ $('stUnread').textContent=nb(ITEMS.filter(x=>x.status!=='read').length);
+ $('stAvg').textContent=rated.length?(rated.reduce((a,x)=>a+x.rating,0)/rated.length).toFixed(1)+' ★':'—';
+ $('stToday').textContent=nb(ITEMS.filter(x=>x.ts&&new Date(x.ts).toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})===today).length);
+ const ft=$('fType').value,fs=$('fStatus').value,q=$('fSearch').value.trim().toLowerCase();
+ const rows=ITEMS.filter(x=>(!ft||x.type===ft)&&(!fs||(fs==='read'?x.status==='read':x.status!=='read'))&&(!q||(x.message+' '+x.contact+' '+x.tool).toLowerCase().includes(q)));
+ if(!rows.length){$('list').innerHTML='<div class="card empty">এখনো কোনো মতামত আসেনি।</div>';return}
+ const fmt=new Intl.DateTimeFormat('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
+ $('list').innerHTML=rows.map(x=>`<article class="card ${x.status!=='read'?'unread':''}">
+  <div class="meta"><span class="chip">${esc(TYPES[x.type]||x.type)}</span>
+  ${x.rating?`<span class="stars">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</span><span>${nb(x.rating)}/৫</span>`:''}
+  ${x.tool?`<span class="chip">${esc(x.tool)}</span>`:''}
+  <span>${x.ts?esc(fmt.format(x.ts)):''}</span>
+  <span class="chip">${x.status==='read'?'পড়া হয়েছে':'নতুন'}</span></div>
+  ${x.message?`<div class="msg">${esc(x.message)}</div>`:'<div class="msg">(শুধু রেটিং)</div>'}
+  ${x.contact?`<div class="contact">যোগাযোগ: ${esc(x.contact)}</div>`:''}
+  <div class="acts">
+   <button class="btn ok" data-act="toggle" data-id="${esc(x.id)}" type="button">${x.status==='read'?'নতুন হিসেবে রাখুন':'পড়া হয়েছে'}</button>
+   <button class="btn dng" data-act="del" data-id="${esc(x.id)}" type="button">মুছুন</button>
+  </div></article>`).join('');
+}
+$('list').onclick=async e=>{
+ const b=e.target.closest('button[data-act]');if(!b)return;
+ const x=ITEMS.find(i=>i.id===b.dataset.id);if(!x)return;
+ b.disabled=true;
+ try{
+  if(b.dataset.act==='toggle'){
+   const next=x.status==='read'?'pending':'read';
+   if(x.src==='direct')await updateDoc(doc(db,'feedback_submissions',x.id),{status:next});
+   else{const rs=readSet();next==='read'?rs.add(x.id):rs.delete(x.id);saveRead(rs)}
+   x.status=next;render();
+  }else{
+   if(!confirm('এই মতামতটি মুছে ফেলবেন?')){b.disabled=false;return}
+   if(x.src==='direct')await deleteDoc(doc(db,'feedback_submissions',x.id));
+   else{const batch=writeBatch(db);(x.ids||[]).forEach(id=>batch.delete(doc(db,'site_visits',id)));await batch.commit()}
+   ITEMS=ITEMS.filter(i=>i.id!==x.id);render();
+  }
+ }catch(err){alert('কাজটি সম্পন্ন হয়নি: '+(err.code||err.message));b.disabled=false}
+};
+['fType','fStatus'].forEach(id=>$(id).onchange=render);
+$('fSearch').oninput=render;
+$('refresh').onclick=load;
+</script></body></html>

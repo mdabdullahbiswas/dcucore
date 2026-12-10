@@ -1,0 +1,27 @@
+// DCUCore মতামত (feedback) — Firestore Rules-এ যোগ করার অংশ
+// Firebase Console > Firestore Database > Rules-এ গিয়ে
+// match /databases/{database}/documents { ... } -এর ভেতরে
+// অন্য match গুলোর পাশে এই অংশটি বসিয়ে Publish করুন।
+// সতর্কতা: শুধু এই অংশ দিয়ে পুরো Rules বদলে দেবেন না।
+// Publish না করা পর্যন্ত মতামত site_visits পথে এডমিন প্যানেলেই যাবে।
+
+    match /feedback_submissions/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','rating','message','contact','tool','page','lang','status','ts','createdAt'])
+        && request.resource.data.type in ['suggestion','problem','feature','question']
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 0 && request.resource.data.rating <= 5
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() <= 120
+        && request.resource.data.tool is string
+        && request.resource.data.tool.size() <= 60
+        && request.resource.data.page is string
+        && request.resource.data.page.size() <= 60
+        && request.resource.data.lang in ['bn','en']
+        && request.resource.data.status == 'pending'
+        && request.resource.data.ts is int
+        && math.abs(request.resource.data.ts - request.time.toMillis()) < 600000
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
