@@ -36,13 +36,9 @@
   function t(bn, en) { return lang() === "en" ? en : bn; }
 
   var css = [
-    ".dcufb-btn{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 17px 7px 8px;border:1px solid rgba(232,196,108,.75);border-radius:999px;background:linear-gradient(135deg,#06142a,#0a2240 55%,#173d73);color:#fff3cf;font:700 14.5px/1 'Hind Siliguri','Inter',sans-serif;letter-spacing:.1px;cursor:pointer;box-shadow:0 14px 34px rgba(6,20,42,.42),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .25s,box-shadow .25s,border-color .25s}",
-    ".dcufb-ic{position:relative;display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff0bd,#e8c46c 46%,#b98a2c);color:#10233f;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 5px rgba(122,82,0,.35),0 3px 9px rgba(185,138,44,.45)}",
-    ".dcufb-ic:after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(232,196,108,.55)}",
-    ".dcufb-ic svg{width:19px;height:19px;display:block}",
-    ".dcufb-btn:focus-visible{outline:3px solid rgba(212,175,55,.45);outline-offset:3px}",
+    ".dcufb-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(212,175,55,.65);border-radius:999px;background:linear-gradient(135deg,#06142a,#0a2240 55%,#15396b);color:#f6dfa8;font:700 14px/1 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,34,64,.38);transition:transform .25s,box-shadow .25s}",
     ".dcufb-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(10,34,64,.45)}",
-    ".dcufb-ov{position:fixed;inset:0;z-index:70;background:rgba(4,12,26,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:16px}",
+    ".dcufb-btn svg{width:18px;height:18px;flex:none}",
     ".dcufb-ov.on{display:flex}",
     ".dcufb-card{width:min(440px,100%);background:#fffdf7;color:#10233f;border:1px solid rgba(212,175,55,.55);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(4,12,26,.45);animation:dcufbUp .35s cubic-bezier(.2,.8,.2,1) both;font-family:'Hind Siliguri','Inter',sans-serif}",
     "@keyframes dcufbUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
@@ -59,7 +55,7 @@
     ".dcufb-send{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,#0a2240,#15396b);color:#f6dfa8;font:700 15px 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(10,34,64,.3)}",
     ".dcufb-send:disabled{opacity:.45;cursor:not-allowed}",
     ".dcufb-note{margin-top:10px!important;text-align:center;font-size:12.5px!important}",
-    "@media(max-width:560px){.dcufb-btn{right:14px;bottom:calc(74px + env(safe-area-inset-bottom));min-height:46px;padding:6px 15px 6px 7px;font-size:14px}.dcufb-ov{padding:10px}}",
+    "@media(max-width:560px){.dcufb-btn .dcufb-txt{display:none}.dcufb-btn{padding:13px;border-radius:50%}.dcufb-ov{padding:10px}}",
     "@media(prefers-reduced-motion:reduce){.dcufb-card{animation:none}.dcufb-btn,.dcufb-stars button{transition:none}}"
   ].join("");
   var st = document.createElement("style");
@@ -70,7 +66,7 @@
   btn.type = "button";
   btn.className = "dcufb-btn";
   btn.setAttribute("aria-haspopup", "dialog");
-  btn.innerHTML = '<span class="dcufb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a7.8 7.8 0 0 1-11.3 6.9L4 20.2l1.7-4.9A7.8 7.8 0 1 1 20.5 11.8z"/><path d="M8.2 10.2h.01M12 10.2h.01M15.8 10.2h.01" stroke-width="2.6"/><path d="M17.9 3.4l.55 1.45 1.45.55-1.45.55L17.9 7.4l-.55-1.45-1.45-.55 1.45-.55z" fill="currentColor" stroke="none"/></svg></span><span class="dcufb-txt"></span>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg><span class="dcufb-txt"></span>';
   document.body.appendChild(btn);
 
   var ov = document.createElement("div");
