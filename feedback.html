@@ -113,8 +113,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="button" class="submit" id="sendAdmin"></button>
 <div class="okbox" id="okbox" role="status"></div>
-<div class="alt"><p class="t">অথবা নিজের অ্যাপ থেকে পাঠান:|Or send from your own app:</p><div class="ch" id="fb2"></div></div>
-<p class="kb t">দ্রুত পাঠাতে Ctrl + Enter চাপুন।|Press Ctrl + Enter to send quickly.</p><div id="fs" aria-live="polite"></div>
+<div id="fs" aria-live="polite"></div>
 </div>
 <div class="bx sec-2"><h2 class="t">২ · সরাসরি যোগাযোগ|2 · Contact Directly</h2>
 <div id="ct"></div>
@@ -132,41 +131,11 @@ function render(){
  if(D.email)c.push(`<div class="ct">${$SOC('email','mailto:'+D.email,L('ইমেইল|Email'),false)}<div><b>${L('ইমেইল|Email')}</b><span>${D.email}</span></div><button type="button" class="cpy" data-c="${D.email}">${L('কপি|Copy')}</button></div>`);
  if(D.whatsapp)c.push(`<div class="ct"><a class="si" style="--c:#25d366" href="https://wa.me/${D.whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8c-.8-.3-1.7-1.2-2-2l.8-.8-1-2L9 9.5z" fill="currentColor" stroke="none"/></svg></a><div><b>WhatsApp</b><span>+${D.whatsapp}</span></div><button type="button" class="cpy" data-c="+${D.whatsapp}">${L('কপি|Copy')}</button></div>`);
  $('#ct').outerHTML='<div id="ct">'+c.join('')+'</div>';
- buttons();
-}
-function msg(){const t=['পরামর্শ|Suggestion','সমস্যা|Problem','ফিচারের অনুরোধ|Feature request','প্রশ্ন|Question'][$('#ft').value];
- return `[${L(t)}] ${$('#fm').value.trim()}`+($('#fc').value.trim()?`\n— ${$('#fc').value.trim()}`:'')}
-function buttons(){
- const b=[];if(D.email)b.push(['gm',L('Gmail-এ পাঠান|Send via Gmail')],['em',L('ইমেইল অ্যাপে পাঠান|Send via Email App')]);if(D.whatsapp)b.push(['wa',L('WhatsApp-এ পাঠান|Send on WhatsApp')]);
- b.push(['cp',L('বার্তা কপি করুন|Copy message')]);
- $('#fb2').innerHTML=b.map(([k,t],i)=>`<button type="button" class="bt${i>0?' o':''}" data-k="${k}">${t}</button>`).join('');
-}
-function go(url,same){
- const a=document.createElement('a');a.href=url;
- if(!same){a.target='_blank';a.rel='noopener noreferrer'}
- document.body.appendChild(a);a.click();a.remove();
 }
 async function copy(t){
  try{await navigator.clipboard.writeText(t);return true}catch(x){}
  try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(x){return false}
 }
-const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-$('#fb2').onclick=async e=>{
- const btn=e.target.closest('button[data-k]');if(!btn)return;
- const k=btn.dataset.k,m=msg(),s=$('#fs'),SUB='DCU Site Feedback';
- if(!$('#fm').value.trim()){s.textContent=L('আগে আপনার বার্তা লিখুন।|Please write your message first.');$('#fm').focus();return}
- const copied=k=='cp'?await copy(m):false;
- if(k=='cp'){s.textContent=copied?L('বার্তা কপি হয়েছে।|Message copied.'):L('কপি করা যায়নি; লেখাটি নিজে সিলেক্ট করে কপি করুন।|Could not copy; please select and copy the text manually.');return}
- copy(m);
- if(k=='gm'){
-  if(MOBILE)go(`mailto:${D.email}?subject=${encodeURIComponent(SUB)}&body=${encodeURIComponent(m)}`,true);
-  else go(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(D.email)}&su=${encodeURIComponent(SUB)}&body=${encodeURIComponent(m)}`);
- }
- else if(k=='em')go(`mailto:${D.email}?subject=${encodeURIComponent(SUB)}&body=${encodeURIComponent(m)}`,true);
- else if(k=='wa')go(`https://wa.me/${D.whatsapp}?text=${encodeURIComponent(m)}`);
- toast(L('বার্তা প্রস্তুত, কপি করা হয়েছে|Message ready and copied'));
- s.textContent=L('আপনার বার্তা কপি করা হয়েছে। নতুন ট্যাব বা অ্যাপ না খুললে সেখানে পেস্ট করে পাঠান।|Your message was copied. If no tab or app opened, paste it there and send.');
-};
 
 let RATING=0,TOOL='';
 const RLAB=[['',''],['খারাপ|Poor'],['মোটামুটি|Fair'],['ভালো|Good'],['খুব ভালো|Very good'],['অসাধারণ|Excellent']];
