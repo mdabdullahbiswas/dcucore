@@ -70,7 +70,16 @@ input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4
 .tst.on{opacity:1;transform:translate(-50%,0)}.tst::before{content:'\2713';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:12px}
 @media(max-width:760px){.ph{padding:24px 20px}.ph h1{font-size:24px}}
 .stars{display:flex;gap:4px;align-items:center;margin-top:6px}.stars button{border:0;background:none;font-size:34px;line-height:1;padding:2px;cursor:pointer;color:#d8cfae;transition:transform .15s,color .15s}.stars button:hover{transform:scale(1.18)}.stars button.on{color:#d4af37;text-shadow:0 3px 10px rgba(212,175,55,.5)}.stars span{margin-left:8px;font-weight:700;color:#8a6d1f;font-size:14px}
-.submit{width:100%;margin-top:16px;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#f6dfa8,#d4af37 55%,#b8912f);color:#08172e;font:800 16px inherit;cursor:pointer;box-shadow:0 14px 30px -10px rgba(212,175,55,.75);transition:transform .2s,opacity .2s}.submit:hover{transform:translateY(-2px)}.submit:disabled{opacity:.55;cursor:wait;transform:none}
+.submit{position:relative;overflow:hidden;isolation:isolate;width:100%;min-height:58px;margin-top:18px;padding:15px 22px;border:1px solid rgba(255,235,180,.85);border-radius:16px;background:linear-gradient(135deg,#f7e3a1 0%,#e3c15c 34%,#c9a227 68%,#a97e16 100%);color:#07182f;font:800 17px/1.35 inherit;letter-spacing:.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(92,64,0,.28),0 16px 34px -12px rgba(169,126,22,.78),0 4px 12px rgba(10,34,64,.14);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,filter .22s}
+.submit::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.34),transparent 48%)}
+.submit::after{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-140%) skewX(-20deg);pointer-events:none}
+.submit:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(92,64,0,.28),0 20px 40px -12px rgba(169,126,22,.85),0 6px 16px rgba(10,34,64,.16)}
+.submit:hover::after{animation:shine .85s ease}
+.submit:active{transform:translateY(0) scale(.995)}
+.submit:focus-visible{outline:3px solid rgba(212,175,55,.55);outline-offset:3px}
+.submit svg{width:19px;height:19px;flex:none;transition:transform .22s}
+.submit:hover svg{transform:translateX(3px) translateY(-1px)}
+.submit:disabled{opacity:.62;cursor:wait;transform:none;filter:saturate(.75)}
 .alt{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ln)}.alt p{margin:0 0 4px;font-size:13px;color:var(--mu)}
 .okbox{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:#e9f8ef;border:1px solid #9adbb2;color:#14532d;font-weight:700}.okbox.on{display:block}
 .step{display:flex;gap:10px;margin:12px 0}.step i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold);font-style:normal;font-weight:800;font-size:13px}.step div{font-size:14px;color:var(--mu)}.step b{color:var(--ink);display:block}
@@ -111,7 +120,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4
 <label class="t">নাম ও যোগাযোগ (ঐচ্ছিক)|Name & contact (optional)</label><input id="fc" data-p="উত্তর পেতে চাইলে ইমেইল বা নম্বর দিন|Add an email or number if you want a reply">
 <div class="mt"><div class="meter"><i id="mbar"></i></div><span id="mcnt">0 / 1000</span></div>
 <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-<button type="button" class="submit" id="sendAdmin"></button>
+<button type="button" class="submit" id="sendAdmin"><span>মতামত জমা দিন</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
 <div class="okbox" id="okbox" role="status"></div>
 <div id="fs" aria-live="polite"></div>
 </div>
@@ -140,7 +149,7 @@ async function copy(t){
 let RATING=0,TOOL='';
 const RLAB=[['',''],['খারাপ|Poor'],['মোটামুটি|Fair'],['ভালো|Good'],['খুব ভালো|Very good'],['অসাধারণ|Excellent']];
 function paintStars(){const el=$('#stars');el.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${RATING===i}" aria-label="${i} / 5" data-v="${i}" class="${i<=RATING?'on':''}">★</button>`).join('')+(RATING?`<span>${L(RLAB[RATING][0])} (${RATING}/5)</span>`:'');
- $('#sendAdmin').textContent=L('এডমিন প্যানেলে পাঠান|Send to Admin Panel');}
+ $('#sendAdmin').innerHTML='<span>'+L('মতামত জমা দিন|Submit Feedback')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';}
 $('#stars').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;RATING=RATING===+b.dataset.v?0:+b.dataset.v;paintStars();saveDraft()};
 const TYPES=['পরামর্শ|Suggestion','সমস্যা (Bug)|Problem (Bug)','ফিচারের অনুরোধ|Feature request','প্রশ্ন|Question'],DK='dcuFeedbackDraft',MAX=1000;
 function toast(t){const e=$('#tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
@@ -205,7 +214,7 @@ $('#sendAdmin').onclick=async()=>{
  if(!message&&!RATING){st.textContent=L('আগে রেটিং দিন বা বার্তা লিখুন।|Please give a rating or write a message first.');$('#fm').focus();return}
  let last=0;try{last=+localStorage.getItem('dcuFeedbackLast')||0}catch(x){}
  if(Date.now()-last<20000){st.textContent=L('একটু অপেক্ষা করে আবার পাঠান।|Please wait a moment before sending again.');return}
- btn.disabled=true;btn.textContent=L('পাঠানো হচ্ছে…|Sending…');ok.classList.remove('on');st.textContent='';
+ btn.disabled=true;btn.textContent=L('জমা দেওয়া হচ্ছে…|Submitting…');ok.classList.remove('on');st.textContent='';
  const types=['suggestion','problem','feature','question'];
  try{
   await submitToAdmin({v:1,type:types[$('#ft').value]||'suggestion',rating:RATING,
