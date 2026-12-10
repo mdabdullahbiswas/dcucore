@@ -41,8 +41,7 @@
   var GROUPS = [
     { id: "campus", bn: "ক্যাম্পাস", en: "Campus", items: [
       { href: "/blood", bn: "ডোনার ডিরেক্টরি", en: "Donor Directory" },
-      { href: "/library", bn: "লাইব্রেরি", en: "Library" },
-      { href: "https://dcu-student-network.vercel.app/", bn: "DCU Student Network", en: "DCU Student Network", ext: true }
+      { href: "/library", bn: "লাইব্রেরি", en: "Library" }
     ] },
     { id: "more", bn: "আরও", en: "More", right: true, items: [
       { href: "/faq", bn: "প্রশ্নোত্তর", en: "FAQ" },
