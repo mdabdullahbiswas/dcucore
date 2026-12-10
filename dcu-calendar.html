@@ -193,7 +193,7 @@ body.hp #hv{display:block!important;position:static!important;opacity:1!importan
 .c .ed{position:absolute;top:5px;right:6px;display:flex;gap:2px;z-index:2}.ed s{width:7px;height:7px}
 #sm{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:14px;background:rgba(6,12,16,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 #sm.o{opacity:1;visibility:visible}#sm.o .dpc{transform:none}
-.smh{position:relative;display:grid;place-items:center;background:#0b1418;padding:12px}.smh canvas{width:auto;height:auto;max-width:100%;max-height:48vh;border-radius:14px;box-shadow:0 10px 30px #0008}
+.smh{position:relative;display:grid;place-items:center;background:#0b1418;padding:12px}.smh canvas{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;border-radius:14px;box-shadow:0 10px 30px #0008;image-rendering:auto}
 .smb{padding:14px 18px 18px;display:grid;gap:8px}.smb small{color:var(--mut);font-size:.75rem}
 .chs{display:flex;gap:6px;flex-wrap:wrap}.chs button{padding:6px 12px;display:flex;gap:6px;align-items:center;font-size:.85rem}.chs button.on{border-color:#c9a227;box-shadow:0 0 0 2px #c9a22766}.chs i{width:14px;height:14px;border-radius:50%;border:2px solid;display:inline-block}
 #smt{text-align:center;font-size:.82rem;color:var(--pri);min-height:18px}
@@ -1267,7 +1267,15 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('700 
  x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 34px '+F;x.fillText('DCUCore • '+T('স্টুডেন্ট ক্যালেন্ডার','Student Calendar'),70,H-82);
  x.textAlign='right';x.fillStyle='#f3d27a';x.font='700 38px '+F;x.fillText('🌐 dcucore.vercel.app',W-70,H-80);x.textAlign='left';
  x.strokeStyle=t.ln;x.globalAlpha=.85;x.lineWidth=3;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,28,28,W-56,H-56,28);x.stroke();x.globalAlpha=1;return c}
-async function drawSH(){const tk=++SK2,c=await dayCanvas(DD,dayData(DD),SO);if(tk!=SK2)return;const v=$('#smv');v.width=c.width;v.height=c.height;v.getContext('2d').drawImage(c,0,0)}
+/* প্রিভিউ: আউটপুট (4x) অপরিবর্তিত; প্রিভিউ ক্যানভাস ডিসপ্লে সাইজ × devicePixelRatio-তে
+   ধাপে ধাপে হাই-কোয়ালিটি ডাউনস্কেল করে বসানো হয়, যাতে বাংলা লেখা ঘোলা না লাগে */
+async function drawSH(){const tk=++SK2,c=await dayCanvas(DD,dayData(DD),SO);if(tk!=SK2)return;const v=$('#smv');if(!v)return;
+ const box=v.parentElement,availW=Math.max(200,(box?box.clientWidth:470)-24),maxH=Math.floor(innerHeight*.56),ar=c.width/c.height;
+ const cssW=Math.max(200,Math.floor(Math.min(availW,maxH*ar))),cssH=Math.floor(cssW/ar),dpr=Math.min(devicePixelRatio||1,3);
+ v.style.width=cssW+'px';v.style.height=cssH+'px';v.width=Math.round(cssW*dpr);v.height=Math.round(cssH*dpr);
+ let src=c;while(src.width>v.width*2){const t=document.createElement('canvas');t.width=Math.max(v.width,Math.floor(src.width/2));t.height=Math.max(v.height,Math.floor(src.height/2));const tx=t.getContext('2d');tx.imageSmoothingEnabled=true;tx.imageSmoothingQuality='high';tx.drawImage(src,0,0,t.width,t.height);src=t}
+ const x=v.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,v.width,v.height)}
+let smRz;addEventListener('resize',()=>{if(!$('#sm').classList.contains('o'))return;clearTimeout(smRz);smRz=setTimeout(drawSH,200)});
 function openSH(){const i=L=='bn'?0:1,e=$('#sm');
  $('#smc').innerHTML=`<div class="smh"><canvas id="smv" width="1080" height="1350"></canvas><button class="dpx" id="smx" aria-label="close">✕</button></div><div class="smb"><small>🎨 ${T('থিম','Theme')}</small><div class="chs">${Object.keys(TH).map(q=>`<button data-th="${q}" class="${q==SO.th?'on':''}"><i style="background:${TH[q].bg};border-color:${TH[q].ln}"></i>${TH[q].n[i]}</button>`).join('')}</div><small>📐 ${T('সাইজ','Size')}</small><div class="chs"><button data-fm="p" class="${SO.fmt=='p'?'on':''}">${T('পোস্ট ৪:৫','Post 4:5')}</button><button data-fm="s" class="${SO.fmt=='s'?'on':''}">${T('স্টোরি ৯:১৬','Story 9:16')}</button></div><small>🕌 ${T('নামাজের সময়','Prayer times')}</small><div class="chs"><button data-pr="0" class="${SO.pr=='0'?'on':''}">${T('বন্ধ','Off')}</button><button data-pr="1" class="${SO.pr=='1'?'on':''}">${T('চালু','On')}</button></div><div class="dpa"><button id="smd" style="padding:13px 16px;border-radius:15px">⬇ ${T('সেভ','Save')}</button><button class="gold" id="smg">📤 ${T('শেয়ার','Share')}</button></div><div id="smt"></div></div>`;
  e.classList.add('o');e.setAttribute('aria-hidden','false');
