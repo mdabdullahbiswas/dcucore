@@ -1216,7 +1216,7 @@ let SO={th:'gold',fmt:'p',nm:'',pr:'1'},SK2=0;try{SO.pr=localStorage.spr=='0'?'0
 const dn=()=>DCUTime.districtName(L=="bn"?"bn":"en");
 /* শেয়ার ছবির নামাজ প্যানেল: ৫ ওয়াক্ত + সূর্যোদয়; সেহরি ও ইফতার শুধু রমজান মাসে */
 const PNH=544;
-function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=70,PN=DCUTime.PN,gold=t==TH.gold,red=gold?'#b91c1c':'#fca5a5',
+function dayPanel(x,d,f,t,i,F,pt,temp){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=70,PN=DCUTime.PN,gold=t==TH.gold,red=gold?'#b91c1c':'#fca5a5',
  fit=(s,mw,px,wt)=>{let z=px;x.font=wt+' '+z+'px '+F;while(z>16&&x.measureText(s).width>mw){z--;x.font=wt+' '+z+'px '+F}return z},
  tm=(nu,pe,cx,by,mw,px)=>{let z=px,wn=0,wp=0;const ms=()=>{x.font='700 '+z+'px '+F;wn=x.measureText(nu).width;x.font='500 '+Math.round(z*.52)+'px '+F;wp=x.measureText(pe).width};ms();while(wn+wp+8>mw&&z>20){z-=2;ms()}
   const sx=cx-(wn+8+wp)/2,bn1=L=='bn',nx=bn1?sx+wp+8:sx,px2=bn1?sx:sx+wn+8;x.textAlign='left';x.font='700 '+z+'px '+F;x.fillStyle=t.ink;x.fillText(nu,nx,by);x.font='500 '+Math.round(z*.52)+'px '+F;x.fillStyle=t.mut;x.fillText(pe,px2,by)},
@@ -1229,8 +1229,8 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
  x.textAlign='left';x.fillStyle=t.gd;x.font='700 32px '+F;x.fillText(T('নামাজের সময় • '+dn(),'Prayer times • '+dn()),X0+30,pt+50);
  x.textAlign='right';x.fillStyle=t.mut;x.font='400 24px '+F;x.fillText(T('আনুমানিক সময়','Approximate'),X0+PW-30,pt+50);
  /* ৫ ওয়াক্ত — বড় প্রিমিয়াম টাইল */
- const cw=(PW-60-56)/5;
- ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx0=X0+30+n*(cw+14),cx=cx0+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
+ const cw=(PW-72-64)/5;
+ ['fj','dh','as','mg','is'].forEach((k,n)=>{const cx0=X0+36+n*(cw+16),cx=cx0+cw/2,sp=xf(p[k]).split(' '),nu=L=='bn'?sp[1]:sp[0],pe=L=='bn'?sp[0]:sp[1];
   x.fillStyle=t.ink+'0d';rr(x,cx0,pt+72,cw,rz?158:238,20);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.55;x.lineWidth=1.5;rr(x,cx0,pt+72,cw,rz?158:238,20);x.stroke();x.globalAlpha=1;
   x.fillStyle=t.ln;x.beginPath();x.arc(cx,pt+(rz?102:122),4,0,7);x.fill();
   x.textAlign='center';x.fillStyle=t.mut;fit(DCUTime.pname(k,d,L),cw-10,27,'600');x.fillText(DCUTime.pname(k,d,L),cx,pt+(rz?146:176));
@@ -1244,11 +1244,24 @@ function dayPanel(x,d,f,t,i,F,pt){const X=xex(d),p=xpt(d),rz=f.h.m==8,PW=940,X0=
   x.fillStyle=rz?t.ln+'30':t.ink+'0d';rr(x,cx0,pt+314,sw,104,20);x.fill();x.strokeStyle=t.ln;x.globalAlpha=rz?.9:.55;x.lineWidth=1.5;rr(x,cx0,pt+314,sw,104,20);x.stroke();x.globalAlpha=1;
   x.textAlign='center';x.fillStyle=t.mut;x.font='500 25px '+F;x.fillText(q[0],cx,pt+352);
   x.fillStyle=rz?t.gd:t.ink;x.font='700 40px '+F;x.fillText(q[1],cx,pt+400)})}
- /* সূর্যোদয় স্ট্রিপ */
- x.fillStyle=t.ink+'0d';rr(x,X0+30,pt+(rz?438:364),PW-60,rz?68:142,18);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.45;x.lineWidth=1.5;rr(x,X0+30,pt+(rz?438:364),PW-60,rz?68:142,18);x.stroke();x.globalAlpha=1;
- x.textAlign='center';x.fillStyle=t.mut;x.font='500 '+(rz?26:30)+'px '+F;
- x.fillText(T('সূর্যোদয়','Sunrise')+'  •  '+xf(p.sr),X0+PW/2,pt+(rz?481:448));
+ /* সূর্যোদয় • সূর্যাস্ত • তাপমাত্রা (তাপমাত্রা ডেটা পেলেই) */
+ const sy=pt+(rz?438:364),sh=rz?68:142,items=[[T('সূর্যোদয়','Sunrise'),xf(p.sr)],[T('সূর্যাস্ত','Sunset'),xf(p.mg)]];
+ if(temp)items.push([T('তাপমাত্রা','Temperature'),nb(Math.round(temp[1]))+'°–'+nb(Math.round(temp[0]))+'°C']);
+ x.fillStyle=t.ink+'0d';rr(x,X0+36,sy,PW-72,sh,18);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.45;x.lineWidth=1.5;rr(x,X0+36,sy,PW-72,sh,18);x.stroke();x.globalAlpha=1;
+ items.forEach((q,n)=>{const cx=X0+36+(PW-72)*(n+.5)/items.length;
+  if(n){x.fillStyle=t.ln+'44';x.fillRect(X0+36+(PW-72)*n/items.length,sy+16,2,sh-32)}
+  x.textAlign='center';
+  if(rz){x.fillStyle=t.mut;x.font='500 21px '+F;x.fillText(q[0],cx,sy+28);x.fillStyle=t.ink;x.font='700 26px '+F;x.fillText(q[1],cx,sy+58)}
+  else{x.fillStyle=t.mut;x.font='500 26px '+F;x.fillText(q[0],cx,sy+56);x.fillStyle=t.ink;x.font='700 36px '+F;x.fillText(q[1],cx,sy+106)}});
  x.restore()}
+const tempCache={};
+async function dayTemp(d){const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),key=DCUTime.getDistrict()+'|'+ds;
+ if(key in tempCache)return tempCache[key];
+ try{const past=(new Date(ds)-new Date(new Date().toDateString()))/864e5<-2,host=past?'archive-api.open-meteo.com/v1/archive':'api.open-meteo.com/v1/forecast',
+  u='https://'+host+'?latitude='+DCUTime.PL.lat+'&longitude='+DCUTime.PL.lon+'&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FDhaka&start_date='+ds+'&end_date='+ds,
+  r=await Promise.race([fetch(u),new Promise((_,rj)=>setTimeout(rj,3500))]),j=await r.json(),
+  mx=j.daily&&j.daily.temperature_2m_max[0],mn=j.daily&&j.daily.temperature_2m_min[0];
+  return tempCache[key]=(mx==null||mn==null)?null:[mx,mn]}catch(e){return tempCache[key]=null}}
 async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 90px Inter'),document.fonts.load('500 90px Inter'),document.fonts.load('600 90px Inter'),document.fonts.load('700 90px Inter'),document.fonts.load('400 90px "Noto Serif Bengali"'),document.fonts.load('500 90px "Noto Serif Bengali"'),document.fonts.load('600 90px "Noto Serif Bengali"'),document.fonts.load('700 90px "Noto Serif Bengali"')])}catch(e){}
  const t=TH[o.th],W=1080,H=o.fmt=='s'?1920:1350,PR=o.pr=='1',PH=PR?(o.fmt=='s'?760:330):(o.fmt=='s'?1120:640),i=L=='bn'?0:1,f=k.f,F='Inter,"Noto Serif Bengali",system-ui,sans-serif' /* সাইটের একই ফন্ট স্ট্যাক (dcu-fonts.css) */,c=document.createElement('canvas');c.width=W*4;c.height=H*4;const x=c.getContext('2d');x.scale(4,4);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high'; /* 4x export: 4320x5400 post, sharp when zoomed */
  x.fillStyle=t.bg;x.fillRect(0,0,W,H);
@@ -1268,10 +1281,15 @@ async function dayCanvas(d,k,o){try{await Promise.all([document.fonts.load('400 
  x.fillStyle='#f7ecd2';fitD(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,395,29,'500',F);x.fillText(`${nb(f.b.d)} ${BM[f.b.m][i]} ${nb(f.b.y)}  •  ${bd(f.h.d)} ${HM[f.h.m][i]} ${bd(f.h.y)}`,787,y0+150);
  x.restore();x.textAlign='left';
  if(!PR||o.fmt=='s'){x.fillStyle=t.mut;x.font='400 34px '+F;y=wl(x,k.desc,70,y+4,940,50,o.fmt=='s'?3:2)}
- if(PR)dayPanel(x,d,f,t,i,F,o.fmt=='s'?y+20:Math.max(y-50,H-250-PNH));
- g=x.createLinearGradient(0,H-160,0,H);g.addColorStop(0,'#14335c');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,36,H-158,W-72,122,26);x.fill();x.strokeStyle=t.ln;x.globalAlpha=.8;x.lineWidth=2;rr(x,36,H-158,W-72,122,26);x.stroke();x.globalAlpha=1;
- x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 34px '+F;x.fillText(T('আজই ভিজিট করুন','Visit today'),70,H-82);
- x.textAlign='right';x.fillStyle='#f3d27a';x.font='700 38px '+F;x.fillText('🌐 dcucore.vercel.app',W-70,H-80);x.textAlign='left';
+ if(PR)dayPanel(x,d,f,t,i,F,o.fmt=='s'?y+20:Math.max(y-50,H-250-PNH),await dayTemp(d));
+ g=x.createLinearGradient(36,H-158,W-36,H-36);g.addColorStop(0,'#163a68');g.addColorStop(.55,'#0b2447');g.addColorStop(1,'#071a33');x.fillStyle=g;rr(x,36,H-158,W-72,122,28);x.fill();
+ x.strokeStyle=t.ln;x.globalAlpha=.9;x.lineWidth=2;rr(x,36,H-158,W-72,122,28);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,46,H-148,W-92,102,22);x.stroke();x.globalAlpha=1;
+ x.fillStyle=t.ln;x.beginPath();x.arc(84,H-97,7,0,7);x.fill();
+ x.textAlign='left';x.fillStyle='#fff8e7';x.font='700 38px '+F;x.fillText(T('আজই ভিজিট করুন','Visit today'),108,H-94);
+ x.fillStyle='#c9d6ea';x.font='400 25px '+F;x.fillText(T('সব টুল সম্পূর্ণ ফ্রি','All tools are free'),108,H-58);
+ x.font='700 34px '+F;const uw=x.measureText('dcucore.vercel.app').width+64;
+ g=x.createLinearGradient(W-70-uw,0,W-70,0);g.addColorStop(0,'#f3d27a');g.addColorStop(1,'#c9a227');x.fillStyle=g;rr(x,W-70-uw,H-128,uw,62,31);x.fill();
+ x.textAlign='center';x.fillStyle='#102a4c';x.fillText('dcucore.vercel.app',W-70-uw/2,H-87);x.textAlign='left';
  x.strokeStyle=t.ln;x.globalAlpha=.85;x.lineWidth=3;rr(x,18,18,W-36,H-36,34);x.stroke();x.globalAlpha=.35;x.lineWidth=1.2;rr(x,28,28,W-56,H-56,28);x.stroke();x.globalAlpha=1;return c}
 /* প্রিভিউ: আউটপুট (4x) অপরিবর্তিত; প্রিভিউ ক্যানভাস ডিসপ্লে সাইজ × devicePixelRatio-তে
    ধাপে ধাপে হাই-কোয়ালিটি ডাউনস্কেল করে বসানো হয়, যাতে বাংলা লেখা ঘোলা না লাগে */
