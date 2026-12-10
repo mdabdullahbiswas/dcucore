@@ -812,3 +812,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* ---------- premium announcement centre (all public pages) ---------- */
+(function(){ "use strict"; if(window.__dcuAnnounce||document.getElementById("dcuAnnounceJs"))return;
+ var s=document.createElement("script");s.id="dcuAnnounceJs";s.src="/announcement.js";s.async=true;
+ (document.head||document.documentElement).appendChild(s);})();
