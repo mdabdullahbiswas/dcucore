@@ -816,3 +816,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 (function(){ "use strict"; if(window.__dcuAnnounce||document.getElementById("dcuAnnounceJs"))return;
  var s=document.createElement("script");s.id="dcuAnnounceJs";s.src="/announcement.js";s.async=true;
  (document.head||document.documentElement).appendChild(s);})();
+
+/* ---------- premium first-visit welcome (all public pages) ---------- */
+(function(){ "use strict"; if(window.__dcuWelcome||document.getElementById("dcuWelcomeJs"))return;
+ var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js";s.async=true;
+ (document.head||document.documentElement).appendChild(s);})();
