@@ -39,39 +39,37 @@
     ".dcufb-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(212,175,55,.65);border-radius:999px;background:linear-gradient(135deg,#06142a,#0a2240 55%,#15396b);color:#f6dfa8;font:700 14px/1 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,34,64,.38);transition:transform .25s,box-shadow .25s}",
     ".dcufb-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(10,34,64,.45)}",
     ".dcufb-btn svg{width:17px;height:17px;flex:none}",
-    ".dcufb-ov{position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:61;display:none;width:min(350px,calc(100vw - 16px));max-width:350px;max-height:calc(100dvh - 84px)}",
+    ".dcufb-ov{position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:61;display:none;width:min(312px,calc(100vw - 16px));max-width:312px;max-height:calc(100dvh - 84px)}",
     ".dcufb-ov.on{display:block}",
-    ".dcufb-card{position:relative;box-sizing:border-box;width:100%;overflow:hidden;background:linear-gradient(160deg,#fffef9,#fff8e6 58%,#fdf1d3);color:#10233f;border:1px solid rgba(212,175,55,.6);border-radius:16px;padding:11px 12px 10px;max-height:calc(100dvh - 84px);overflow-y:auto;overflow-x:hidden;transform-origin:bottom right;will-change:transform,opacity;box-shadow:0 24px 60px rgba(4,12,26,.45),inset 0 1px 0 #fff;animation:dcufbUp .32s cubic-bezier(.2,.9,.25,1.15) both;font-family:'Hind Siliguri','Inter',sans-serif}",
+    ".dcufb-card{position:relative;box-sizing:border-box;width:100%;overflow:hidden;background:linear-gradient(160deg,#fffef9,#fff8e6 58%,#fdf1d3);color:#10233f;border:1px solid rgba(212,175,55,.6);border-radius:18px;padding:10px 10px 9px;max-height:calc(100dvh - 84px);overflow-y:auto;overflow-x:hidden;transform-origin:bottom right;will-change:transform,opacity;box-shadow:0 24px 60px rgba(4,12,26,.45),inset 0 1px 0 #fff;animation:dcufbUp .42s cubic-bezier(.22,1,.36,1) both;font-family:'Hind Siliguri','Inter',sans-serif}",
     ".dcufb-card::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0a2240,#d4af37 55%,#f3c76b)}",
-    "@keyframes dcufbUp{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}",
-    ".dcufb-ov.closing .dcufb-card{animation:dcufbDown .24s cubic-bezier(.4,0,.7,.2) both}",
-    "@keyframes dcufbDown{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(16px) scale(.92)}}",
-    ".dcufb-card h3{margin:0 34px 2px 0;font-size:16px;line-height:1.35;color:#0a2240}",
-    ".dcufb-card p{margin:0 0 5px;color:#5b6b82;font-size:11.5px;line-height:1.4}",
+    "@keyframes dcufbUp{0%{opacity:.35;border-radius:999px;transform:translate(14px,54px) scale(.24,.14)}55%{opacity:1}100%{opacity:1;border-radius:18px;transform:translate(0,0) scale(1)}}",
+    ".dcufb-ov.closing .dcufb-card{animation:dcufbDown .36s cubic-bezier(.55,0,.85,.35) both}",
+    "@keyframes dcufbDown{0%{opacity:1;border-radius:18px;transform:translate(0,0) scale(1)}70%{opacity:.9}100%{opacity:.25;border-radius:999px;transform:translate(14px,54px) scale(.24,.14)}}",
+    ".dcufb-card h3{margin:0 34px 2px 0;font-size:15px;line-height:1.35;color:#0a2240}",
     ".dcufb-x{position:absolute;top:8px;right:8px;border:1px solid rgba(212,175,55,.45);background:rgba(255,255,255,.75);color:#0a2240;width:26px;height:26px;border-radius:50%;font-size:15px;cursor:pointer;transition:transform .2s,background .2s}",
     ".dcufb-x:hover{transform:rotate(90deg);background:#f1e8cf}",
-    ".dcufb-sec{display:flex;align-items:center;gap:6px;margin:6px 0 4px;font-size:12px;font-weight:700;color:#0a2240}",
+    ".dcufb-sec{display:flex;align-items:center;gap:5px;margin:5px 0 3px;font-size:11.5px;font-weight:700;color:#0a2240}",
     ".dcufb-sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.55),transparent)}",
-    ".dcufb-sec i{display:grid;place-items:center;width:18px;height:18px;flex:none;border-radius:50%;background:#0a2240;color:#f6dfa8;font-style:normal;font-size:11px}",
-    ".dcufb-stars{display:flex;gap:4px;justify-content:center;padding:5px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.68);box-shadow:inset 0 1px 0 #fff}",
-    ".dcufb-stars button{display:grid;place-items:center;width:36px;height:34px;border:1.5px solid #eadfbc;border-radius:10px;background:#fffdf7;font-size:21px;line-height:1;padding:0;cursor:pointer;color:#d8cfae;transition:transform .18s,color .18s,border-color .18s,background .18s,box-shadow .18s}",
+    ".dcufb-sec i{display:grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:#0a2240;color:#f6dfa8;font-style:normal;font-size:11px}",
+    ".dcufb-stars{display:flex;gap:3px;justify-content:center;padding:4px;border:1px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.68);box-shadow:inset 0 1px 0 #fff}",
+    ".dcufb-stars button{display:grid;place-items:center;width:33px;height:31px;border:1.5px solid #eadfbc;border-radius:10px;background:#fffdf7;font-size:19px;line-height:1;padding:0;cursor:pointer;color:#d8cfae;transition:transform .18s,color .18s,border-color .18s,background .18s,box-shadow .18s}",
     ".dcufb-stars button:hover{transform:translateY(-3px) scale(1.05);border-color:#d4af37}",
     ".dcufb-stars button.on{color:#c99612;border-color:#d4af37;background:linear-gradient(160deg,#fff6d8,#f7df9a);box-shadow:0 8px 18px rgba(212,175,55,.35);text-shadow:0 2px 8px rgba(212,175,55,.45)}",
-    ".dcufb-lab{text-align:center;min-height:14px;font-weight:700;color:#8a6d1f;font-size:12px;margin:2px 0 0}",
-    ".dcufb-types{display:grid;grid-template-columns:1fr 1fr;gap:5px}",
-    ".dcufb-types button{display:flex;align-items:center;gap:6px;min-height:36px;padding:5px 7px;border:1.5px solid #e3d9bd;border-radius:11px;background:rgba(255,255,255,.78);color:#24344d;font:600 13px/1.25 'Hind Siliguri','Inter',sans-serif;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}",
+    ".dcufb-lab{text-align:center;min-height:12px;font-weight:700;color:#8a6d1f;font-size:11px;margin:1px 0 0}",
+    ".dcufb-types{display:grid;grid-template-columns:1fr 1fr;gap:4px}",
+    ".dcufb-types button{display:flex;align-items:center;gap:6px;min-height:32px;padding:4px 6px;border:1.5px solid #e3d9bd;border-radius:11px;background:rgba(255,255,255,.78);color:#24344d;font:600 12.5px/1.25 'Hind Siliguri','Inter',sans-serif;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}",
     ".dcufb-types button:hover{transform:translateY(-2px);border-color:#d4af37;box-shadow:0 8px 18px rgba(10,34,64,.1)}",
-    ".dcufb-types button span{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:8px;background:#f4ead0;font-size:14px}",
+    ".dcufb-types button span{display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:8px;background:#f4ead0;font-size:14px}",
     ".dcufb-types button.on{border-color:#0a2240;background:linear-gradient(135deg,#0a2240,#15396b);color:#f6dfa8;box-shadow:0 10px 22px rgba(10,34,64,.28)}",
     ".dcufb-types button.on span{background:rgba(212,175,55,.25)}",
-    ".dcufb-card textarea{width:100%;box-sizing:border-box;min-height:42px;resize:vertical;padding:7px 9px;border:1.5px solid #e3d9bd;border-radius:11px;font:inherit;font-size:13px;line-height:1.35;background:rgba(255,255,255,.9);color:#10233f;transition:border-color .2s,box-shadow .2s}",
+    ".dcufb-card textarea{width:100%;box-sizing:border-box;min-height:36px;resize:vertical;padding:6px 8px;border:1.5px solid #e3d9bd;border-radius:11px;font:inherit;font-size:13px;line-height:1.35;background:rgba(255,255,255,.9);color:#10233f;transition:border-color .2s,box-shadow .2s}",
     ".dcufb-card textarea:focus{outline:0;border-color:#d4af37;box-shadow:0 0 0 4px rgba(212,175,55,.25)}",
     ".dcufb-count{margin-top:2px;text-align:right;font-size:10.5px;color:#8a94a6}",
-    ".dcufb-send{width:100%;margin-top:6px;padding:9px;border:1px solid rgba(255,235,180,.85);border-radius:11px;background:linear-gradient(135deg,#f7e3a1,#e3c15c 38%,#c9a227 72%,#a97e16);color:#07182f;font:800 14px 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 28px -10px rgba(169,126,22,.8);transition:transform .2s,filter .2s,opacity .2s}",
+    ".dcufb-send{width:100%;margin-top:5px;padding:8px;border:1px solid rgba(255,235,180,.85);border-radius:11px;background:linear-gradient(135deg,#f7e3a1,#e3c15c 38%,#c9a227 72%,#a97e16);color:#07182f;font:800 14px 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 28px -10px rgba(169,126,22,.8);transition:transform .2s,filter .2s,opacity .2s}",
     ".dcufb-send:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.04)}",
     ".dcufb-send:disabled{opacity:.45;cursor:not-allowed}",
-    ".dcufb-note{margin:5px 0 0!important;text-align:center;font-size:10.5px!important}",
-    "@media(max-width:560px){.dcufb-btn .dcufb-txt{display:none}.dcufb-btn{padding:13px;border-radius:50%}.dcufb-ov{right:8px;bottom:calc(68px + env(safe-area-inset-bottom));width:min(350px,calc(100vw - 16px))}.dcufb-card{padding:11px 11px 10px}.dcufb-stars button{width:35px;height:33px;font-size:20px}.dcufb-types button{padding:5px 6px;font-size:12.5px}}",
+    "@media(max-width:560px){.dcufb-btn .dcufb-txt{display:none}.dcufb-btn{padding:13px;border-radius:50%}.dcufb-ov{right:8px;bottom:calc(68px + env(safe-area-inset-bottom));width:min(312px,calc(100vw - 16px))}.dcufb-card{padding:10px 10px 9px}.dcufb-stars button{width:32px;height:30px;font-size:18px}.dcufb-types button{padding:5px 6px;font-size:12.5px}}",
     "@media(prefers-reduced-motion:reduce){.dcufb-card{animation:none}.dcufb-btn,.dcufb-stars button,.dcufb-types button,.dcufb-x{transition:none}}"
   ].join("");
   var st = document.createElement("style");
@@ -90,7 +88,7 @@
   ov.innerHTML =
     '<div class="dcufb-card" role="dialog" aria-modal="true" aria-labelledby="dcufbTitle">' +
     '<button type="button" class="dcufb-x" aria-label="Close">✕</button>' +
-    '<h3 id="dcufbTitle"></h3><p class="dcufb-sub"></p>' +
+    '<h3 id="dcufbTitle"></h3>' +
     '<div class="dcufb-sec"><i>১</i><span class="dcufb-sec1"></span></div>' +
     '<div class="dcufb-stars" role="radiogroup"></div><div class="dcufb-lab"></div>' +
     '<div class="dcufb-sec"><i>২</i><span class="dcufb-sec2"></span></div>' +
@@ -98,7 +96,7 @@
     '<div class="dcufb-sec"><i>৩</i><span class="dcufb-sec3"></span></div>' +
     '<textarea maxlength="600"></textarea><div class="dcufb-count"></div>' +
     '<button type="button" class="dcufb-send" disabled></button>' +
-    '<p class="dcufb-note"></p></div>';
+    '</div>';
   document.body.appendChild(ov);
 
   var rating = 0, currentTool = null, fbType = 0;
@@ -131,9 +129,6 @@
     ov.querySelector("#dcufbTitle").textContent = currentTool
       ? t(name + " কেমন লাগল?", "How was " + name + "?")
       : t("আপনার মতামত দিন", "Share your feedback");
-    ov.querySelector(".dcufb-sub").textContent = t(
-      "রেটিং দিন, চাইলে ছোট করে লিখুন। আপনার মতামতেই DCUCore আরও ভালো হবে।",
-      "Give a rating and, if you like, a short note. Your feedback makes DCUCore better.");
     ov.querySelector(".dcufb-sec1").textContent = t("রেটিং দিন", "Give a rating");
     ov.querySelector(".dcufb-sec2").textContent = t("মতামতের ধরন বাছুন", "Choose feedback type");
     ov.querySelector(".dcufb-sec3").textContent = t("ছোট করে লিখুন (ঐচ্ছিক)", "Write briefly (optional)");
@@ -146,9 +141,6 @@
     ov.querySelector("textarea").placeholder = t("আপনার মতামত লিখুন (ঐচ্ছিক)…", "Write your feedback (optional)…");
     ov.querySelector(".dcufb-count").textContent = ov.querySelector("textarea").value.length + " / 600";
     ov.querySelector(".dcufb-send").textContent = t("মতামত পাঠান  ➤", "Send feedback  ➤");
-    ov.querySelector(".dcufb-note").textContent = t(
-      "পাঠাতে চাপলে মতামতের পেজে রেটিংসহ তৈরি থাকবে।",
-      "This opens the feedback page with your rating ready to send.");
     ov.querySelector(".dcufb-lab").textContent = rating ? t(LABELS[rating][0], LABELS[rating][1]) : "";
     starsEl.querySelectorAll("button").forEach(function (b) {
       var on = +b.dataset.v <= rating;
@@ -171,7 +163,7 @@
   function close(snooze) {
     if (!ov.classList.contains("on") || ov.classList.contains("closing")) return;
     ov.classList.add("closing");
-    var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240;
+    var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 360;
     setTimeout(function () { ov.classList.remove("on", "closing"); }, delay);
     if (snooze && currentTool) {
       try { localStorage.setItem("dcufbSnooze_" + currentTool.id, String(Date.now() + 7 * 864e5)); } catch (e) {}
