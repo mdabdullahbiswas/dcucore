@@ -132,8 +132,53 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
 @media(max-width:640px){.hero2{padding:28px 20px;text-align:center;justify-content:center}.ln{justify-content:center}.st{grid-template-columns:1fr 1fr}.bx{padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h2:after{width:56px}}
+
 </style>
 <link rel="stylesheet" href="premium.css">
+<style>
+/* ===== About clean redesign ===== */
+.w{max-width:1080px;padding:26px 20px 18px}
+.bx:not(.cta){background:transparent;border:0;border-radius:0;box-shadow:none;padding:34px 4px;margin:0;overflow:visible}
+.bx:not(.cta):hover{transform:none;border-color:transparent}
+.bx:before{display:none}
+.bx>h2::before{content:none!important;display:none!important}
+.bx h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.2px;margin-bottom:16px}
+.bx h2:after{width:44px;height:3px;background:linear-gradient(90deg,var(--gd),var(--gd2))}
+.bx p{max-width:820px;color:var(--mu)}
+.sec-1,.sec-2{--accent:var(--gd)}
+.ft,.skc,.qa{background:var(--cd);border:1px solid var(--ln);box-shadow:0 10px 28px -24px rgba(10,34,64,.5)}
+.ft:hover,.skc:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.6)}
+.ft i,.skc i{color:var(--gd2)}
+.ft i svg,.skc i svg,.pvh em svg,.devcredit .dic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.skc i svg{width:21px;height:21px}
+.pvh{background:var(--cd);border:1px solid var(--ln)}
+.pvh em{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--gd2)}
+.pvh em:after{border-color:rgba(212,175,55,.55)}
+.cl li:before{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:var(--gd2)}
+.pf h3{display:flex;align-items:center;gap:9px}
+.pf h3 svg{width:20px;height:20px;color:var(--gold-deep);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pf p{border-left:2px solid rgba(212,175,55,.65)}
+/* FAQ accordion */
+.qa{padding:0;margin:10px 0;overflow:hidden;border-radius:16px}
+.qa summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:700;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(212,175,55,.16);color:var(--gold-deep);font-size:20px;line-height:1;transition:transform .3s,background .3s}
+.qa[open] summary:after{content:"−";transform:translateY(-50%) rotate(180deg)}
+.qa .qa-a{padding:0 18px 16px;color:var(--mu);font-size:14.5px;animation:up .35s ease both}
+/* creator */
+.devcredit{border-radius:22px;padding:24px;gap:20px;background:linear-gradient(135deg,var(--cd),rgba(212,175,55,.08))}
+.devcredit .dic{width:72px;height:72px;border-radius:50%;font:800 25px 'Cinzel',serif;color:var(--gd2);letter-spacing:1px}
+.devlinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.devlinks a{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;border:1px solid rgba(212,175,55,.55);color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;background:var(--bg);transition:.25s}
+.devlinks a:hover{background:linear-gradient(135deg,var(--gd),var(--gd2));color:var(--navy);transform:translateY(-2px)}
+.devlinks svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* CTA */
+.bx.cta{border-radius:24px;padding:30px;margin:22px 0 8px;box-shadow:0 24px 48px -28px rgba(10,34,64,.75)}
+.cta h2{display:flex;align-items:center;gap:11px}
+.cta h2 svg{width:26px;height:26px;color:var(--gd2);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:640px){.w{padding:18px 14px}.bx:not(.cta){padding:26px 2px}.fg,.sk,.steps{grid-template-columns:1fr}.devcredit{align-items:flex-start;padding:20px}.devcredit .dic{width:60px;height:60px}.bx.cta{padding:24px 20px}}
+.bx::after{display:none!important}.bx>h2{color:var(--ink)}.cta h2{color:#fff}
+</style>
 <link rel="stylesheet" href="dcu-layout.css">
 <link rel="stylesheet" href="dcu-lang.css">
 <script src="dcu-layout.js" defer></script>
@@ -240,25 +285,24 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 <div class="bx sec-2 rv"><h2 class="t">আমাদের সেবা|What We Offer</h2>
 <div class="fg">
- <div class="ft rv"><i>📄</i><b class="t">কভার পেজ জেনারেটর|Cover Page Generator</b><span class="t">অ্যাসাইনমেন্ট, ল্যাব, প্রেজেন্টেশন, প্রজেক্ট, থিসিসসহ ১১ ধরনের কভার—PDF, PNG ও Word-এ ডাউনলোড।|11 cover types including assignment, lab, presentation, project and thesis—download as PDF, PNG or Word.</span></div>
- <div class="ft rv"><i>🧾</i><b class="t">সিভি স্টুডিও|CV Studio</b><span class="t">প্রফেশনাল ডিজাইনে সহজে সিভি তৈরি।|Build a professional CV with polished designs.</span></div>
- <div class="ft rv"><i>🎓</i><b class="t">CGPA ও রেজাল্ট|CGPA & Results</b><span class="t">সেমিস্টার ধরে CGPA হিসাব ও রেজাল্ট টুল।|Semester-wise CGPA calculation and result tools.</span></div>
- <div class="ft rv"><i>🗓️</i><b class="t">ক্লাস ও পরীক্ষার রুটিন|Class & Exam Routines</b><span class="t">ক্লাস রুটিন, পরীক্ষার রুটিন ও স্টুডেন্ট ক্যালেন্ডার।|Class routines, exam routines and a student calendar.</span></div>
- <div class="ft rv"><i>📚</i><b class="t">লাইব্রেরি|Library</b><span class="t">বিষয়ভিত্তিক প্রশ্ন ও পড়ার উপকরণ এক জায়গায়।|Subject-wise questions and study materials in one place.</span></div>
- <div class="ft rv"><i>🚌</i><b class="t">বাস ভাড়া ও রুট|Bus Fare & Routes</b><span class="t">ক্যাম্পাস বাসসহ রুট ও ভাড়ার তথ্য।|Route and fare information, including campus buses.</span></div>
- <div class="ft rv"><i>🩸</i><b class="t">রক্তদাতা ডিরেক্টরি|Blood Donor Directory</b><span class="t">প্রয়োজনে দ্রুত রক্তদাতা খুঁজুন।|Find blood donors quickly when it matters.</span></div>
- <div class="ft rv"><i>🧰</i><b class="t">আরও টুলস|More Tools</b><span class="t">PDF টুলকিট, ক্যালকুলেটর, শেয়ার কার্ড ও প্রোফাইল ফ্রেম।|PDF toolkit, calculator, share cards and profile frames.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></i><b class="t">কভার পেজ জেনারেটর|Cover Page Generator</b><span class="t">অ্যাসাইনমেন্ট, ল্যাব, প্রেজেন্টেশন, প্রজেক্ট, থিসিসসহ ১১ ধরনের কভার—PDF, PNG ও Word-এ ডাউনলোড।|11 cover types including assignment, lab, presentation, project and thesis—download as PDF, PNG or Word.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.4-3.2 4-4.5 7-4.5s5.6 1.3 7 4.5"/></svg></i><b class="t">সিভি স্টুডিও|CV Studio</b><span class="t">প্রফেশনাল ডিজাইনে সহজে সিভি তৈরি।|Build a professional CV with polished designs.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5M21 9v6"/></svg></i><b class="t">CGPA ও রেজাল্ট|CGPA & Results</b><span class="t">সেমিস্টার ধরে CGPA হিসাব ও রেজাল্ট টুল।|Semester-wise CGPA calculation and result tools.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></i><b class="t">ক্লাস ও পরীক্ষার রুটিন|Class & Exam Routines</b><span class="t">ক্লাস রুটিন, পরীক্ষার রুটিন ও স্টুডেন্ট ক্যালেন্ডার।|Class routines, exam routines and a student calendar.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5z"/><path d="M5 4v16M9 8h6M9 12h6"/></svg></i><b class="t">লাইব্রেরি|Library</b><span class="t">বিষয়ভিত্তিক প্রশ্ন ও পড়ার উপকরণ এক জায়গায়।|Subject-wise questions and study materials in one place.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21l1-3M16 21l-1-3"/><circle cx="9" cy="14.5" r=".6"/><circle cx="15" cy="14.5" r=".6"/></svg></i><b class="t">বাস ভাড়া ও রুট|Bus Fare & Routes</b><span class="t">ক্যাম্পাস বাসসহ রুট ও ভাড়ার তথ্য।|Route and fare information, including campus buses.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></i><b class="t">রক্তদাতা ডিরেক্টরি|Blood Donor Directory</b><span class="t">প্রয়োজনে দ্রুত রক্তদাতা খুঁজুন।|Find blood donors quickly when it matters.</span></div>
+ <div class="ft rv"><i><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg></i><b class="t">আরও টুলস|More Tools</b><span class="t">PDF টুলকিট, ক্যালকুলেটর, শেয়ার কার্ড ও প্রোফাইল ফ্রেম।|PDF toolkit, calculator, share cards and profile frames.</span></div>
 </div>
-<div class="nt"><b class="t">অনানুষ্ঠানিক উদ্যোগ|Unofficial Initiative</b><br><span class="t">DCUCore একটি অনানুষ্ঠানিক শিক্ষার্থী-উদ্যোগ; এটি Dhaka Central University-এর অফিসিয়াল ওয়েবসাইট নয় এবং বিশ্ববিদ্যালয়ের সঙ্গে এর কোনো সরকারি সম্পর্ক বা অনুমোদন নেই। গুরুত্বপূর্ণ নোটিশ সবসময় বিশ্ববিদ্যালয়ের অফিসিয়াল সূত্রে যাচাই করুন।|DCUCore is an unofficial student initiative; it is not the official website of Dhaka Central University and has no official affiliation with or endorsement from the university. Always verify important notices through official university sources.</span></div>
 </div>
 
 <div class="bx rv"><h2 class="t">কেন DCUCore তৈরি?|Why DCUCore Exists</h2>
 <p class="t">শিক্ষার্থীদের অনেক ছোট ছোট কাজের জন্য আলাদা আলাদা জায়গায় খুঁজতে হয়—কভার পেজ, রুটিন, CGPA, লাইব্রেরির প্রশ্ন বা বাসের তথ্য। DCUCore সেই প্রয়োজনীয় টুলগুলো এক জায়গায়, সহজ ভাষায় ও মোবাইলেই ব্যবহারযোগ্য করে এনেছে, যাতে পড়াশোনার বাইরের ঝামেলা কমে।|Students often have to search in many different places for small everyday tasks—cover pages, routines, CGPA, library questions or bus information. DCUCore brings those essential tools together in one place, in simple language and usable on a phone, so there is less hassle outside studying.</p>
 <div class="sk" id="ds"></div>
 <div class="steps">
-<div class="ft"><i>1️⃣</i><b class="t">টুল বেছে নিন|Choose a tool</b><span class="t">প্রয়োজন অনুযায়ী কভার, সিভি, রুটিন বা অন্য টুল খুলুন।|Open the cover, CV, routine or other tool you need.</span></div>
-<div class="ft"><i>2️⃣</i><b class="t">তথ্য দিন|Enter your details</b><span class="t">সহজ ফর্মে তথ্য দিন; বেশিরভাগ কাজ ব্রাউজারেই হয়।|Fill a simple form; most work happens in your browser.</span></div>
-<div class="ft"><i>3️⃣</i><b class="t">ডাউনলোড বা ব্যবহার করুন|Download or use it</b><span class="t">ফলাফল ডাউনলোড করুন বা সরাসরি ব্যবহার করুন—সম্পূর্ণ বিনামূল্যে।|Download the result or use it directly—completely free.</span></div>
+<div class="ft"><i style="font:800 19px Cinzel,serif;color:var(--gd2)">1</i><b class="t">টুল বেছে নিন|Choose a tool</b><span class="t">প্রয়োজন অনুযায়ী কভার, সিভি, রুটিন বা অন্য টুল খুলুন।|Open the cover, CV, routine or other tool you need.</span></div>
+<div class="ft"><i style="font:800 19px Cinzel,serif;color:var(--gd2)">2</i><b class="t">তথ্য দিন|Enter your details</b><span class="t">সহজ ফর্মে তথ্য দিন; বেশিরভাগ কাজ ব্রাউজারেই হয়।|Fill a simple form; most work happens in your browser.</span></div>
+<div class="ft"><i style="font:800 19px Cinzel,serif;color:var(--gd2)">3</i><b class="t">ডাউনলোড বা ব্যবহার করুন|Download or use it</b><span class="t">ফলাফল ডাউনলোড করুন বা সরাসরি ব্যবহার করুন—সম্পূর্ণ বিনামূল্যে।|Download the result or use it directly—completely free.</span></div>
 </div></div>
 
 <div class="bx rv"><h2 class="t">আমাদের প্রতিশ্রুতি|Our Principles</h2>
@@ -271,14 +315,14 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </ul></div>
 
 <div class="bx rv"><h2 class="t">সাধারণ প্রশ্ন|Frequently Asked Questions</h2>
-<div class="qa"><b class="t">DCUCore কি অফিসিয়াল ওয়েবসাইট?|Is DCUCore an official website?</b><span class="t">না। এটি শিক্ষার্থীদের অনানুষ্ঠানিক উদ্যোগ; বিশ্ববিদ্যালয়ের অফিসিয়াল নোটিশের জন্য অফিসিয়াল সূত্র দেখুন।|No. It is an unofficial student initiative; check official sources for university notices.</span></div>
-<div class="qa"><b class="t">ব্যবহার করতে কি টাকা লাগে?|Does it cost anything?</b><span class="t">না, DCUCore সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়।|No, DCUCore is completely free to use.</span></div>
-<div class="qa"><b class="t">কারা ব্যবহার করতে পারবে?|Who can use it?</b><span class="t">মূলত Dhaka Central University-এর সাত কলেজের শিক্ষার্থীদের জন্য তৈরি, তবে টুলগুলো যে কেউ ব্যবহার করতে পারে।|It is built mainly for students of the seven colleges of Dhaka Central University, but anyone can use the tools.</span></div>
-<div class="qa"><b class="t">ভুল তথ্য দেখলে কী করব?|What if I find wrong information?</b><span class="t">ফিডব্যাক পেজে জানান; যাচাই করে ঠিক করা হবে।|Tell us through the feedback page; we will verify and correct it.</span></div>
+<details class="qa"><summary class="t">DCUCore কি অফিসিয়াল ওয়েবসাইট?|Is DCUCore an official website?</summary><div class="qa-a t">না। এটি শিক্ষার্থীদের অনানুষ্ঠানিক উদ্যোগ; বিশ্ববিদ্যালয়ের অফিসিয়াল নোটিশের জন্য অফিসিয়াল সূত্র দেখুন।|No. It is an unofficial student initiative; check official sources for university notices.</div></details>
+<details class="qa"><summary class="t">ব্যবহার করতে কি টাকা লাগে?|Does it cost anything?</summary><div class="qa-a t">না, DCUCore সম্পূর্ণ বিনামূল্যে ব্যবহার করা যায়।|No, DCUCore is completely free to use.</div></details>
+<details class="qa"><summary class="t">কারা ব্যবহার করতে পারবে?|Who can use it?</summary><div class="qa-a t">মূলত Dhaka Central University-এর সাত কলেজের শিক্ষার্থীদের জন্য তৈরি, তবে টুলগুলো যে কেউ ব্যবহার করতে পারে।|It is built mainly for students of the seven colleges of Dhaka Central University, but anyone can use the tools.</div></details>
+<details class="qa"><summary class="t">ভুল তথ্য দেখলে কী করব?|What if I find wrong information?</summary><div class="qa-a t">ফিডব্যাক পেজে জানান; যাচাই করে ঠিক করা হবে।|Tell us through the feedback page; we will verify and correct it.</div></details>
 </div>
 
-<div class="bx sec-3 rv" id="privacy"><h2 class="t">🔒 আপনার গোপনীয়তা|🔒 Your Privacy</h2>
-<div class="pvh"><em>🛡️</em><div class="pv"><b class="t">আপনার তথ্য শুধু আপনার কাছেই থাকে।|Your information stays with you.</b><br><span class="t">আপনার দেওয়া সব তথ্য ও ফাইল শুধু আপনার ডিভাইসের ব্রাউজারেই প্রসেস ও সংরক্ষিত হয়। এগুলো কোনো সার্ভারে পাঠানো হয় না, তাই আমরা বা অন্য কেউ চাইলেও তা দেখতে পারি না।|All the information and files you enter are processed and stored only in your device's browser. They are never sent to a server, so neither we nor anyone else can see them.</span></div></div>
+<div class="bx sec-3 rv" id="privacy"><h2><svg viewBox="0 0 24 24" style="width:23px;height:23px;vertical-align:-4px;color:var(--gold-deep);stroke:currentColor;fill:none;stroke-width:1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> <span class="t">আপনার গোপনীয়তা|Your Privacy</span></h2>
+<div class="pvh"><em><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></em><div class="pv"><b class="t">আপনার তথ্য শুধু আপনার কাছেই থাকে।|Your information stays with you.</b><br><span class="t">আপনার দেওয়া সব তথ্য ও ফাইল শুধু আপনার ডিভাইসের ব্রাউজারেই প্রসেস ও সংরক্ষিত হয়। এগুলো কোনো সার্ভারে পাঠানো হয় না, তাই আমরা বা অন্য কেউ চাইলেও তা দেখতে পারি না।|All the information and files you enter are processed and stored only in your device's browser. They are never sent to a server, so neither we nor anyone else can see them.</span></div></div>
 <ul class="cl">
 <li class="t">ব্রাউজারের ডেটা মুছে ফেললে বা অন্য ডিভাইসে গেলে সংরক্ষিত তথ্য পাওয়া যাবে না।|Clearing your browser data, or switching devices, will remove saved information.</li>
 <li class="t">সাইটে শুধু নামহীন ভিজিটর সংখ্যা (analytics) গণনা করা হয়; আপনার নাম, ছবি বা ফাইল এতে যুক্ত হয় না।|Only anonymous visit counts (analytics) are collected; your name, photos and files are never included.</li>
@@ -286,16 +330,16 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </ul></div>
 
 <div class="devcredit rv">
-<span class="dic" aria-hidden="true">👨‍💻</span>
+<span class="dic" aria-hidden="true">AB</span>
 <div>
 <span class="dlb t">তৈরি করেছেন|Developed by</span>
 <span class="dnm t">মোঃ আব্দুল্লাহ বিশ্বাস|Md Abdullah Biswas</span>
-<span class="drl t">DCU শিক্ষার্থী · DCUCore-এর নির্মাতা ও রক্ষণাবেক্ষণকারী|DCU student · Creator &amp; maintainer of DCUCore</span>
+<span class="drl t">DCU শিক্ষার্থী · DCUCore-এর নির্মাতা ও রক্ষণাবেক্ষণকারী|DCU student · Creator &amp; maintainer of DCUCore</span><div class="devlinks"><a href="https://www.facebook.com/dcucore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M15 4h-2a4 4 0 0 0-4 4v3H6v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h2z"/></svg><span class="t">ফেসবুক পেজ|Facebook Page</span></a><a href="https://www.youtube.com/@dcucore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>YouTube</span></a><a href="/feedback"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="t">যোগাযোগ|Contact</span></a></div>
 </div>
 </div>
 
 <div class="bx cta rv">
-<div><h2 class="t" style="margin-bottom:2px">💬 মতামত বা পরামর্শ আছে?|💬 Have feedback or a suggestion?</h2><span class="t s">সাইটটি আরও ভালো করতে আপনার কথা জানান।|Tell us how we can make this site better.</span></div>
+<div><h2 style="margin-bottom:2px"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="t">মতামত বা পরামর্শ আছে?|Have feedback or a suggestion?</span></h2><span class="t s">সাইটটি আরও ভালো করতে আপনার কথা জানান।|Tell us how we can make this site better.</span></div>
 <a class="bt" href="/feedback"><span class="t">মতামত জানান|Send Feedback</span></a></div>
 
 </main>
@@ -307,8 +351,8 @@ const PHOTO='logo.webp';
 const ROLE='Dhaka Central University শিক্ষার্থীদের ফ্রি ডিজিটাল টুলকিট|Free digital toolkit for Dhaka Central University students';
 const HIDE=/github/i;
 const PROFILE=[
- ['🎯 আমাদের লক্ষ্য|🎯 Our Mission','শিক্ষার্থীদের প্রতিদিনের একাডেমিক কাজ সহজ, দ্রুত ও গোছানো করা—সম্পূর্ণ বিনামূল্যে।|To make students\' everyday academic work easier, faster and more organised—completely free.'],
- ['🤝 আমাদের নীতি|🤝 Our Principles','সঠিক তথ্য, সহজ ব্যবহার, গোপনীয়তার সম্মান এবং শিক্ষার্থীদের মতামতের ভিত্তিতে নিয়মিত উন্নয়ন।|Accurate information, ease of use, respect for privacy, and continuous improvement based on student feedback.']
+ ['আমাদের লক্ষ্য|Our Mission','শিক্ষার্থীদের প্রতিদিনের একাডেমিক কাজ সহজ, দ্রুত ও গোছানো করা—সম্পূর্ণ বিনামূল্যে।|To make students\' everyday academic work easier, faster and more organised—completely free.'],
+ ['আমাদের নীতি|Our Principles','সঠিক তথ্য, সহজ ব্যবহার, গোপনীয়তার সম্মান এবং শিক্ষার্থীদের মতামতের ভিত্তিতে নিয়মিত উন্নয়ন।|Accurate information, ease of use, respect for privacy, and continuous improvement based on student feedback.']
 ];
 const SKILLS=[
  'সম্পূর্ণ বিনামূল্যে—কোনো লুকানো খরচ নেই|Completely free—no hidden costs',
@@ -316,17 +360,17 @@ const SKILLS=[
  'মোবাইল-বান্ধব ও দ্রুত|Mobile-friendly and fast',
  'শিক্ষার্থীদের মতামতে নিয়মিত আপডেট|Regularly updated with student feedback'
 ];
-const SKI=['📊','🎨','📈','🌐'];
+const SKI=["<svg viewBox='0 0 24 24'><path d='M12 3v18M7 7c0-2 10-2 10 1s-10 2-10 5 10 3 10 1'/></svg>", "<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/></svg>", "<svg viewBox='0 0 24 24'><rect x='7' y='3' width='10' height='18' rx='2'/><path d='M11 18h2'/></svg>", "<svg viewBox='0 0 24 24'><path d='M4 19V5M4 15c3-2 6 2 9 0s5-2 7 0V5c-2-2-4 0-7 0S7 3 4 5'/></svg>"];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 function render(){
  const av=$('#av');av.textContent=[...D.name][0]||'D';
  const im=new Image();im.alt='DCUCore logo';im.onload=()=>{av.textContent='';av.appendChild(im)};im.src=PHOTO;
- $('#dn').textContent='DCUCore';$('#dr').textContent=L(ROLE);$('#db').innerHTML=PROFILE.map(([h,t])=>`<h3>${esc(L(h))}</h3><p>${esc(L(t))}</p>`).join('');
+ $('#dn').textContent='DCUCore';$('#dr').textContent=L(ROLE);const PI=["<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='4'/><circle cx='12' cy='12' r='1'/></svg>","<svg viewBox='0 0 24 24'><path d='M8 12l-3 3a2.5 2.5 0 0 0 4 3l3-3M16 12l3 3a2.5 2.5 0 0 1-4 3l-3-3M9 5l3 3 3-3'/></svg>"];$('#db').innerHTML=PROFILE.map(([h,t],i)=>`<h3>${PI[i]}${esc(L(h))}</h3><p>${esc(L(t))}</p>`).join('');
  const ls=D.links.filter(l=>l[1]&&!HIDE.test(l[0])&&!HIDE.test(l[1])).map(l=>$SOC(l[0],l[1]));
  if(D.email)ls.push($SOC('email','mailto:'+D.email,L('ইমেইল|Email'),false));
  $('#dl').innerHTML=ls.join('');
  [...$('#dl').children].forEach((c,i)=>c.style.setProperty('--i',i));
- $('#ds').innerHTML=SKILLS.map((x,i)=>`<div class="skc" style="--i:${i}"><i>${SKI[i]||'✨'}</i><span>${esc(L(x))}</span></div>`).join('');
+ $('#ds').innerHTML=SKILLS.map((x,i)=>`<div class="skc" style="--i:${i}"><i>${SKI[i]||''}</i><span>${esc(L(x))}</span></div>`).join('');
  $('#ds').classList.add('stg');
 }
 
