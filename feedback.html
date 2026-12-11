@@ -48,10 +48,13 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .gd .bx:hover{box-shadow:0 18px 42px rgba(15,27,45,.12)}
 input,select,textarea{transition:border-color .2s,box-shadow .2s}
 input:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 4px rgba(212,175,55,.28)}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.seg button{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ln);background:var(--cd);color:var(--ink);cursor:pointer;transition:all .2s}
-.seg button:hover{border-color:var(--gold);transform:translateY(-1px)}
-.seg button[aria-checked=true]{background:var(--navy);color:var(--gold);border-color:var(--navy);animation:pop .35s both}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:8px}
+.seg button{display:flex;align-items:center;gap:9px;min-height:50px;font:inherit;font-size:13.5px;font-weight:700;padding:9px 12px;border-radius:14px;border:1.5px solid var(--ln);background:linear-gradient(160deg,var(--cd),color-mix(in srgb,var(--gold) 7%,var(--cd)));color:var(--ink);cursor:pointer;text-align:left;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}
+.seg button span{display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:10px;background:color-mix(in srgb,var(--gold) 18%,transparent);font-size:16px}
+.seg button:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,34,64,.1)}
+.seg button[aria-checked=true]{background:linear-gradient(135deg,var(--navy),#15396b);color:#f6dfa8;border-color:var(--navy);box-shadow:0 10px 22px rgba(10,34,64,.25);animation:pop .35s both}
+.seg button[aria-checked=true] span{background:rgba(212,175,55,.25)}
+@media(max-width:430px){.seg{gap:7px}.seg button{padding:8px 9px;font-size:12.5px}.seg button span{width:28px;height:28px}}
 .mt{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12.5px;color:var(--mu)}
 .meter{flex:1;height:6px;border-radius:6px;background:var(--ln);overflow:hidden}
 .meter i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),#f3c76b);transition:width .25s,background .25s}
@@ -151,9 +154,9 @@ const RLAB=[['',''],['খারাপ|Poor'],['মোটামুটি|Fair'],[
 function paintStars(){const el=$('#stars');el.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${RATING===i}" aria-label="${i} / 5" data-v="${i}" class="${i<=RATING?'on':''}">★</button>`).join('')+(RATING?`<span>${L(RLAB[RATING][0])} (${RATING}/5)</span>`:'');
  $('#sendAdmin').innerHTML='<span>'+L('মতামত জমা দিন|Submit Feedback')+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';}
 $('#stars').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;RATING=RATING===+b.dataset.v?0:+b.dataset.v;paintStars();saveDraft()};
-const TYPES=['পরামর্শ|Suggestion','সমস্যা (Bug)|Problem (Bug)','ফিচারের অনুরোধ|Feature request','প্রশ্ন|Question'],DK='dcuFeedbackDraft',MAX=1000;
+const TYPES=['পরামর্শ|Suggestion','সমস্যা (Bug)|Problem (Bug)','ফিচারের অনুরোধ|Feature request','প্রশ্ন|Question'],TICONS=['💡','🛠️','✨','❓'],DK='dcuFeedbackDraft',MAX=1000;
 function toast(t){const e=$('#tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
-function chips(){$('#seg').innerHTML=TYPES.map((t,i)=>`<button type="button" role="radio" aria-checked="${$('#ft').value==i}" data-i="${i}">${L(t)}</button>`).join('')}
+function chips(){$('#seg').innerHTML=TYPES.map((t,i)=>`<button type="button" role="radio" aria-checked="${$('#ft').value==i}" data-i="${i}"><span aria-hidden="true">${TICONS[i]}</span>${L(t)}</button>`).join('')}
 function meter(){const n=$('#fm').value.length;$('#mbar').style.width=(n/MAX*100)+'%';$('#mbar').classList.toggle('hi',n>MAX*.9);$('#mcnt').textContent=n+' / '+MAX}
 function saveDraft(){try{localStorage.setItem(DK,JSON.stringify({t:$('#ft').value,m:$('#fm').value,c:$('#fc').value,r:RATING,tool:TOOL}))}catch(x){}}
 function loadDraft(){try{const d=JSON.parse(localStorage.getItem(DK));if(d){$('#ft').value=d.t||0;$('#fm').value=d.m||'';$('#fc').value=d.c||'';RATING=+d.r||0;TOOL=d.tool||''}}catch(x){}}
@@ -163,8 +166,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){$('#sendAdmin').click()}});
 loadDraft();
 /* rating widget handoff: /feedback?rating=5&tool=CGPA%20Calculator&msg=... */
-try{const q=new URLSearchParams(location.search),r=parseInt(q.get('rating'),10),tl=(q.get('tool')||'').slice(0,60),ms=(q.get('msg')||'').slice(0,600);
-if((r>=1&&r<=5)||ms||tl){if(r>=1&&r<=5)RATING=r;if(tl)TOOL=tl;if(ms)$('#fm').value=ms.slice(0,1000);$('#ft').value='0';saveDraft()}}catch(x){}
+try{const q=new URLSearchParams(location.search),r=parseInt(q.get('rating'),10),tp=parseInt(q.get('type'),10),tl=(q.get('tool')||'').slice(0,60),ms=(q.get('msg')||'').slice(0,600);
+if((r>=1&&r<=5)||(tp>=0&&tp<=3)||ms||tl){if(r>=1&&r<=5)RATING=r;if(tp>=0&&tp<=3)$('#ft').value=String(tp);if(tl)TOOL=tl;if(ms)$('#fm').value=ms.slice(0,1000);saveDraft()}}catch(x){}
 chips();meter();paintStars();
 window.onLang=()=>{render();chips();paintStars()};render();
 
