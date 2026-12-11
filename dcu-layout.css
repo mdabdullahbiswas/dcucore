@@ -1153,3 +1153,14 @@ body>.wrap,.hp-hero,.hp-band,body>.container{
   padding-left:var(--dcu-page-gutter)!important;padding-right:var(--dcu-page-gutter)!important;
 }
 @media(max-width:760px){:root{--dcu-page-gutter:16px}}
+
+/* Footer hit-area fix: hover/selection only on the actual text, not the
+   full column width. Links were display:block, so the whole row reacted. */
+.dl-foot::before{pointer-events:none}
+.dl-foot-in>div>a,.dl-foot-in>div>div>a,.dl-foot-col a{
+  display:block;width:fit-content;max-width:100%;padding:2px 0;
+}
+.dl-foot h4,.dl-foot-brand b,.dl-foot-brand p{width:fit-content;max-width:100%}
+.dl-foot-bar>span{width:fit-content;max-width:100%}
+.dl-legal a{display:inline-block;padding:1px 0}
+.dl-dev-link{display:inline-block;padding:0}
