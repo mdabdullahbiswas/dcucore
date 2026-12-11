@@ -153,7 +153,7 @@
   font-family:var(--ff,'Inter','Noto Serif Bengali',sans-serif);font-size:13.5px;line-height:1.55;text-align:left;
   transform-origin:0 0;
 }
-.hp-tpl .cvs h1{margin:0;font-size:34px;line-height:1.15;color:var(--p);font-weight:700}
+.hp-tpl .cvs h1,.cvs .cv-name{margin:0;font-size:34px;line-height:1.15;color:var(--p);font-weight:700}
 .hp-tpl .cvs h3{
   margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--p);
   padding-bottom:4px;border-bottom:1.5px solid var(--a);
@@ -195,7 +195,7 @@
 .hp-tpl .cvs.t-elegant .pad{padding:52px 60px}
 .hp-tpl .cvs.t-elegant .hd{flex-direction:column;justify-content:center;text-align:center}
 .hp-tpl .cvs.t-elegant .hl{width:100%}
-.hp-tpl .cvs.t-elegant h1{font-family:'Inter','Noto Serif Bengali',sans-serif;letter-spacing:.04em;font-size:36px}
+.hp-tpl .cvs.t-elegant h1,.cvs.t-elegant .cv-name{font-family:'Inter','Noto Serif Bengali',sans-serif;letter-spacing:.04em;font-size:36px}
 .hp-tpl .cvs.t-elegant .ct{text-align:center}
 .hp-tpl .cvs.t-elegant h3{text-align:center;border-bottom:none;padding-bottom:0}
 .hp-tpl .cvs.t-elegant h3::after{content:"";display:block;width:56px;height:2px;background:var(--a);margin:6px auto 0}
@@ -203,7 +203,7 @@
 
 /* 4. Minimal */
 .hp-tpl .cvs.t-minimal .pad{padding:60px 64px}
-.hp-tpl .cvs.t-minimal h1{font-weight:300;font-size:40px;letter-spacing:.02em}
+.hp-tpl .cvs.t-minimal h1,.cvs.t-minimal .cv-name{font-weight:300;font-size:40px;letter-spacing:.02em}
 .hp-tpl .cvs.t-minimal h3{border-bottom:none;padding:0;color:#6b7280;letter-spacing:.2em;font-size:11px;font-weight:600}
 .hp-tpl .cvs.t-minimal .jt{color:#6b7280;font-weight:500}
 .hp-tpl .cvs.t-minimal .ph{width:92px;height:92px;border-color:#e5e7eb}
@@ -211,7 +211,7 @@
 
 /* 5. Bold banner */
 .hp-tpl .cvs.t-banner .band{background:var(--p);color:#fff;padding:40px 56px 34px}
-.hp-tpl .cvs.t-banner .band h1{color:#fff}
+.hp-tpl .cvs.t-banner .band h1,.cvs.t-banner .band .cv-name{color:#fff}
 .hp-tpl .cvs.t-banner .band .jt{color:var(--a)}
 .hp-tpl .cvs.t-banner .band .ph{border-color:#fff}
 .hp-tpl .cvs.t-banner .pad{padding-top:24px}

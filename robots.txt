@@ -5,5 +5,7 @@ Disallow: /admin-panel
 Disallow: /library-admin
 Disallow: /support-admin
 Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
 
 Sitemap: https://dcucore.vercel.app/sitemap.xml

@@ -296,11 +296,11 @@
     if (side) {
       return '<div class="grid"><aside>' + ph +
         sec(L.ct, contact.map(function (x) { return '<div class="ci">' + esc(x) + '</div>'; }).join('')) +
-        skills + langs + '</aside><main><h1>' + nm + '</h1>' +
+        skills + langs + '</aside><main><div class="cv-name">' + nm + '</div>' +
         (jt ? '<div class="jt">' + jt + '</div>' : '') + main + '</main></div>';
     }
 
-    var head = '<header class="hd"><div class="hl"><h1>' + nm + '</h1>' +
+    var head = '<header class="hd"><div class="hl"><div class="cv-name">' + nm + '</div>' +
                (jt ? '<div class="jt">' + jt + '</div>' : '') + '</div>' + ph + '</header>';
     var ct = contact.length ? '<div class="ct">' + contact.map(esc).join('<span class="dot">•</span>') + '</div>' : '';
 
