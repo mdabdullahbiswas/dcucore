@@ -5,7 +5,28 @@
 //   SMS first, form later  -> verify-donation approves on submit
 //   form first, SMS later  -> sms-webhook approves when the SMS arrives
 
+import { createHash } from "node:crypto";
 import { sha256Hex } from "./sms.js";
+
+const hashOf = s => createHash("sha256").update(String(s), "utf8").digest("hex");
+
+// O and 0 look identical in many fonts; a donor typing the TrxID by hand
+// often swaps them (2026-12-12 test: DLC7Q1OSRL). Try every O<->0 variant
+// of the typed TrxID when looking for the SMS / form record. Amount and
+// method must still match exactly, so this cannot approve a wrong payment.
+export function trxVariants(trxId) {
+  const s = String(trxId || "").trim().toUpperCase();
+  if (!s) return [];
+  const pos = [...s].map((c, i) => (c === "O" || c === "0") ? i : -1).filter(i => i >= 0);
+  if (pos.length > 6) return [s];
+  const out = new Set([s]);
+  for (let mask = 1; mask < (1 << pos.length); mask++) {
+    const a = [...s];
+    pos.forEach((p, j) => { if (mask & (1 << j)) a[p] = a[p] === "O" ? "0" : "O"; });
+    out.add(a.join(""));
+  }
+  return [...out];
+}
 
 // Same leaderboard key as support-admin.js so totals merge into one row.
 export function boardKey(name, anonymous, code) {
@@ -35,7 +56,18 @@ export async function tryApprove(db, code) {
       return { status: request.status, action: request.status === "approved" ? "already_approved" : "cancelled" };
     }
     const priv = await tx.get("support_private/" + code);
-    const sms = priv && priv.trxHash ? await tx.get("verified_sms/" + priv.trxHash) : null;
+    let sms = null, smsHash = priv && priv.trxHash;
+    if (priv && priv.trxHash) {
+      sms = await tx.get("verified_sms/" + priv.trxHash);
+      if (!sms && priv.trxId) {
+        for (const v of trxVariants(priv.trxId)) {
+          const h = hashOf(v);
+          if (h === priv.trxHash) continue;
+          sms = await tx.get("verified_sms/" + h);
+          if (sms) { smsHash = h; break; }
+        }
+      }
+    }
     const d = decide({ ...request, code }, priv, sms);
     if (d.action !== "approve") return { status: "pending", action: d.action };
 
@@ -45,7 +77,7 @@ export async function tryApprove(db, code) {
       verifiedBy: "sms",
       decidedAt: now,
     });
-    tx.set("verified_sms/" + priv.trxHash, { matchedCode: code, matchedAt: now });
+    tx.set("verified_sms/" + smsHash, { matchedCode: code, matchedAt: now });
 
     const anonymous = priv.anonymous === true;
     const name = anonymous ? null : (String(priv.name || "").trim() || null);
@@ -85,7 +117,16 @@ export async function recordSms(db, parsed) {
       await db.set("verified_sms/" + trxHash, { amount: parsed.amount, method: parsed.method, sender: parsed.sender });
     }
   }
-  const index = await db.get("trx_index/" + trxHash);
+  let index = await db.get("trx_index/" + trxHash);
+  if (!index || !index.code) {
+    // Donor may have typed O for 0 (or vice versa) in the form.
+    for (const v of trxVariants(parsed.trxId)) {
+      const h = hashOf(v);
+      if (h === trxHash) continue;
+      index = await db.get("trx_index/" + h);
+      if (index && index.code) break;
+    }
+  }
   let result = { status: "waiting_form", action: "waiting_form" };
   if (index && index.code) {
     result = await tryApprove(db, index.code);

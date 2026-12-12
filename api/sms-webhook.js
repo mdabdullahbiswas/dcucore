@@ -114,10 +114,31 @@ async function debugLog(db, data) {
 export default async function handler(req, res) {
   res.setHeader("cache-control", "no-store");
   if (req.method === "GET") {
+    // Sanitised last-attempt info so a stuck setup can be diagnosed without
+    // admin access. Never includes the secret, TrxID, sender number or SMS.
+    let lastAttempt = null;
+    if (isConfigured()) {
+      try {
+        const d = await new Firestore().get("sms_webhook_debug/latest");
+        if (d) lastAttempt = {
+          result: d.result || null, reason: d.reason || null,
+          method: d.method || null, amount: d.amount ?? null,
+          action: d.action || null, status: d.status || null,
+          hasMessage: d.hasMessage ?? null,
+          messageLength: d.messageLength ?? null,
+          senderKind: /bkash/i.test(d.sender || "") ? "bkash"
+            : /nagad/i.test(d.sender || "") ? "nagad"
+            : /16216|rocket/i.test(d.sender || "") ? "rocket"
+            : d.sender ? "other" : null,
+          at: d.at ? new Date(d.at).toISOString() : null,
+        };
+      } catch (_) {}
+    }
     return res.status(200).json({
       ok: true,
       service: "dcucore-sms-webhook",
       configured: isConfigured() && Boolean(process.env.SMS_WEBHOOK_SECRET),
+      lastAttempt,
     });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "method_not_allowed" });

@@ -1,7 +1,7 @@
 // Run: node tests/sms-verify.test.mjs
 import assert from "node:assert";
 import { parseSms, sha256Hex } from "../api/_lib/sms.js";
-import { decide, tryApprove, recordSms, boardKey } from "../api/_lib/verify.js";
+import { decide, tryApprove, recordSms, boardKey, trxVariants } from "../api/_lib/verify.js";
 import { extractFields } from "../api/sms-webhook.js";
 import { encodeValue, decodeValue } from "../api/_lib/firestore.js";
 
@@ -201,6 +201,12 @@ t("value codec roundtrip", () => {
   }
   const d = new Date("2026-12-12T00:00:00Z");
   assert.equal(decodeValue(encodeValue(d)).getTime(), d.getTime());
+});
+
+t("trx O/0 variants", () => {
+  const v = trxVariants("DLC7Q1OSRL");
+  assert.ok(v.includes("DLC7Q1OSRL") && v.includes("DLC7Q10SRL"));
+  assert.deepEqual(trxVariants("ABC123"), ["ABC123"]);
 });
 
 console.log(`\n${passed} tests passed`);
