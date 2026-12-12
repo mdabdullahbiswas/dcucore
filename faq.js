@@ -11,6 +11,7 @@
   var chipsEl = document.getElementById("fqChips");
   var statusEl = document.getElementById("fqStatus");
   var askEl = document.getElementById("fqAsk");
+  var metaEl = document.getElementById("fqMeta");
   if (!data || !host || !input || !chipsEl) return;
 
   var ICONS = {
@@ -88,13 +89,14 @@
   }
 
   /* ---------- pieces ---------- */
-  function itemHTML(it, l, toks) {
+  function itemHTML(it, l, toks, idx) {
     var link = it.link
       ? '<a class="fq-go" href="' + esc(it.link.href) + '">' + esc(it.link[l]) + ARROW + "</a>"
       : "";
     return (
       '<article class="fq-item" id="' + esc(it.id) + '">' +
         '<h3><button type="button" class="fq-q" aria-expanded="false" aria-controls="a-' + esc(it.id) + '">' +
+          '<span class="fq-num" aria-hidden="true">' + num(idx + 1, l) + "</span>" +
           "<span>" + hl(it.q[l], toks) + "</span>" +
           '<span class="fq-chev">' + CHEV + "</span>" +
         "</button></h3>" +
@@ -140,6 +142,10 @@
     var inQuery = byQuery();
     var shown = state.cat === "all" ? inQuery : inQuery.filter(function (i) { return i.cat === state.cat; });
 
+    if (metaEl) metaEl.innerHTML =
+      "<span><i></i><b>" + num(data.items.length, l) + "</b>" + (l === "bn" ? "টি প্রশ্ন" : " questions") + "</span>" +
+      "<span><i></i><b>" + num(data.cats.length, l) + "</b>" + (l === "bn" ? "টি বিষয়" : " topics") + "</span>" +
+      "<span><i></i>" + (l === "bn" ? "বাংলা ও English" : "Bangla & English") + "</span>";
     input.placeholder = T.placeholder[l];
     input.setAttribute("aria-label", T.placeholder[l]);
     clearBtn.setAttribute("aria-label", T.clear[l]);
@@ -162,7 +168,7 @@
               '<h2 id="h-' + esc(c.id) + '">' + esc(c[l]) + "</h2>" +
               '<span class="fq-count">' + num(list.length, l) + "</span>" +
             "</div>" +
-            '<div class="fq-list">' + list.map(function (i) { return itemHTML(i, l, toks); }).join("") + "</div>" +
+            '<div class="fq-list">' + list.map(function (i, idx) { return itemHTML(i, l, toks, idx); }).join("") + "</div>" +
           "</section>"
         );
       }).join("");

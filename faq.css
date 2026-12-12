@@ -168,3 +168,78 @@ body.dark mark.fq-hit{background:rgba(232,196,108,.35)}
   .fq-ask-acts{flex-direction:column}
   .fq-ask .fq-go{width:100%}
 }
+
+/* ================= professional compact refresh ================= */
+.fq{max-width:920px;padding:14px 16px 48px}
+.fq-hero{padding:30px 34px 28px;margin:4px 0 18px;border-radius:24px}
+.fq-hero h1{margin:12px 0 6px;font-size:clamp(28px,4.4vw,38px)}
+.fq-hero p{font-size:15.5px;line-height:1.6}
+.fq-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fq-meta span{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:99px;font-size:13.5px;font-weight:600;
+  color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(246,214,143,.32)}
+.fq-meta b{color:var(--gold-light);font-weight:700}
+.fq-meta i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+
+.fq-bar{margin:0 0 20px;padding:12px;border:1px solid var(--border);border-radius:18px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  box-shadow:0 18px 36px -26px rgba(10,34,64,.55)}
+.fq-search input{height:48px;border-radius:13px;border-width:1px;background:var(--surface-2);font-size:16px;box-shadow:none}
+.fq-search input:focus{background:var(--surface)}
+.fq-chips{margin-top:10px;padding:1px 1px 3px}
+.fq-chip{padding:6px 13px;font-size:14px}
+.fq-chip small{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:99px;
+  background:var(--surface-2);font-size:11.5px;opacity:1}
+.fq-chip[aria-pressed="true"] small{background:rgba(246,214,143,.22);color:var(--gold-light)}
+.fq-status{min-height:19px;margin:5px 3px 0;font-size:13.5px}
+
+.fq-body{gap:22px}
+.fq-cat-head{margin:0 2px 10px}
+.fq-ico{width:36px;height:36px;border-radius:11px}
+.fq-ico svg{width:19px;height:19px}
+.fq-cat-head h2{font-size:19px}
+.fq-count{color:var(--accent-deep);background:var(--accent-soft)}
+
+.fq-list{gap:0;border-radius:16px;box-shadow:0 14px 30px -26px rgba(10,34,64,.5)}
+.fq-item{border-radius:0;box-shadow:none}
+.fq-item:first-child{border-radius:16px 16px 0 0}
+.fq-item:last-child{border-radius:0 0 16px 16px}
+.fq-item:only-child{border-radius:16px}
+.fq-item + .fq-item{border-top:0}
+.fq-item:hover{background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.fq-item.open{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 65%,var(--surface)),var(--surface) 72%);
+  box-shadow:inset 3px 0 0 var(--gold)}
+.fq-q{padding:13px 16px;font-size:16px;gap:12px}
+.fq-num{flex:none;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;
+  color:var(--accent-deep);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--border));
+  transition:background .25s,color .25s}
+.fq-item.open .fq-num{background:var(--brand-grad);color:#3b2a05;border-color:transparent}
+.fq-chev{width:28px;height:28px}
+.fq-a-txt{padding:1px 18px 16px 55px;font-size:15.5px;line-height:1.72}
+.fq-a-txt p{margin-bottom:7px}
+.fq-go{margin-top:11px;padding:7px 15px;font-size:14px}
+
+.fq-empty{padding:34px 20px;border-radius:18px}
+.fq-ask{margin-top:28px;padding:24px 28px;border-radius:22px}
+.fq-ask-ico{width:54px;height:54px;border-radius:16px}
+.fq-ask h2{font-size:clamp(20px,2.8vw,24px)}
+
+body.dark .fq-bar{box-shadow:0 18px 36px -26px #000}
+body.dark .fq-item:hover{background:color-mix(in srgb,var(--surface-2) 55%,var(--surface))}
+body.dark .fq-item.open{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 70%,var(--surface)),var(--surface) 72%)}
+body.dark .fq-num{color:var(--gold-light)}
+body.dark .fq-chip[aria-pressed="true"] small{background:rgba(59,42,5,.22);color:#3b2a05}
+
+@media (max-width:560px){
+  .fq{padding:10px 12px 40px}
+  .fq-hero{padding:24px 20px 22px;border-radius:20px}
+  .fq-meta{margin-top:13px}
+  .fq-bar{padding:10px;border-radius:16px;margin-bottom:16px}
+  .fq-search input{height:46px}
+  .fq-q{padding:12px 13px;font-size:15.5px;gap:10px}
+  .fq-num{width:24px;height:24px;font-size:12px}
+  .fq-a-txt{padding:1px 14px 14px 47px;font-size:15px}
+  .fq-cat-head h2{font-size:17.5px}
+  .fq-ask{padding:22px 18px}
+}
+.fq-q>span:first-child{flex:none}
+.fq-q>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
