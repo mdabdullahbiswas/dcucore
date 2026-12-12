@@ -541,6 +541,16 @@
     return out;
   }
 
+  function legStops(r, from, to) {
+    var i = r[2].indexOf(from), j = r[2].indexOf(to);
+    if (i < 0 || j < 0 || i === j) return "";
+    var seg = i < j ? r[2].slice(i, j + 1) : r[2].slice(j, i + 1).reverse();
+    return '<details class="bus-stops"><summary>' + L("সব স্টপ দেখুন", "Show all stops") + " (" + num(seg.length) + ')</summary><ol class="bus-stops-list">' +
+      seg.map(function (id, k) {
+        var tag = k === 0 ? "<em>" + L("উঠুন", "Board") + "</em>" : k === seg.length - 1 ? "<em>" + L("নামুন", "Get off") + "</em>" : "";
+        return '<li class="' + (k === 0 ? "board" : k === seg.length - 1 ? "alight" : "") + '">' + esc(name(BY[id])) + tag + "</li>";
+      }).join("") + "</ol></details>";
+  }
   function journeyCard(j, idx, fastest, cheapest) {
     var steps = j.legs.map(function (l) {
       if (l.type === "walk") {
@@ -556,7 +566,7 @@
                   : "<span>" + fareTxt(b) + (b.ac ? "" : " · 🎓 ৳" + num(b.stu)) + "</span>") +
         "<small>" + esc(name(BY[l.from])) + " → " + esc(name(BY[l.to])) + " · " +
         num(l.stops) + " " + L("স্টপ", "stops") + " · " + num(b.km.toFixed(1)) + " " + L("কিমি", "km") + "</small>" +
-        (b.campus && campusSched(r) ? "<small>🕘 " + esc(campusSched(r)) + "</small>" : "") + fullRouteBtn(r, l.from, l.to) + "</div></div>";
+        (b.campus && campusSched(r) ? "<small>🕘 " + esc(campusSched(r)) + "</small>" : "") + legStops(r, l.from, l.to) + fullRouteBtn(r, l.from, l.to) + "</div></div>";
     }).join('<div class="bus-step-arrow">↓</div>');
     var tLo = j.time * 0.85, tHi = j.time * 1.4;
     return '<div class="bus-journey' + (fastest ? " fastest" : "") + '" style="animation-delay:' + (idx * 70) + 'ms">' +
@@ -754,7 +764,18 @@
       if (!oc.length) h += '<p class="hint">' + L("এই রুটে বাসের তথ্য নেই। কাছের বড় স্টপ থেকে চেষ্টা করুন।", "No bus info for this route. Try a nearby major stop.") + "</p>";
     }
     h += '<p class="hint">' + L("ভাড়া আনুমানিক (BRTA হার)। ওঠার আগে যাচাই করুন।", "Fare is estimated (BRTA rate). Confirm before boarding.") + "</p>";
+    var bj = journeys[0], bf = bj && bj.fareLo ? bj.fareLo : f, bst = bj && bj.fareLo ? bj.stu : sf;
+    h = '<div class="bus-sum" role="status"><div><small>' + L("ভাড়া", "Fare") + "</small><b>৳" + num(bf) + "</b></div>" +
+      "<div><small>" + L("সময়", "Time") + "</small><b>" + (bj ? fmtMin(bj.time * 0.85) + " – " + fmtMin(bj.time * 1.4) : fmtMin(tOff) + " – " + fmtMin(tPeak)) + "</b></div>" +
+      "<div><small>🎓 " + L("শিক্ষার্থী", "Student") + "</small><b>৳" + num(bst) + "</b></div></div>" + h;
     box.innerHTML = h;
+    var jc = box.querySelectorAll(".bus-journey");
+    jc.forEach(function (c, i) {
+      c.tabIndex = 0; if (!i) c.classList.add("sel");
+      function pick() { jc.forEach(function (x) { x.classList.remove("sel"); }); c.classList.add("sel"); }
+      c.addEventListener("click", function (e) { if (!e.target.closest("button,summary,a,details")) pick(); });
+      c.addEventListener("keydown", function (e) { if (e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(); } });
+    });
     box.querySelectorAll("[data-fullroute]").forEach(function (btn) { btn.addEventListener("click", function () { openFullRoute(+btn.getAttribute("data-fullroute"), btn.getAttribute("data-fr-from"), btn.getAttribute("data-fr-to")); }); });
     var fb = $("busFavBtn"), sb = $("busShareBtn");
     if (fb) fb.addEventListener("click", function () {
@@ -894,7 +915,7 @@
     STOPS.forEach(function (s) { var d = distKm({ 3: lat, 4: lng }, s); if (d < bd) { bd = d; best = s; } });
     return { stop: best, km: bd };
   }
-  function locMsg(t) { var m = $("busLocMsg"); if (m) m.textContent = t; }
+  function locMsg(t) { var m = $("busLocMsg"); if (m) m.textContent = t; var o = $("busOut"); if (o) o.classList.toggle("is-loading", /…$/.test(t)); }
   function initLocSearch() {
     var dl = $("busSearchList");
     if (dl) dl.innerHTML = STOPS.map(function (s) { return '<option value="' + esc(s[1]) + '"></option><option value="' + esc(s[2]) + '"></option>'; }).join("");

@@ -1,0 +1,255 @@
+/* bus-premium.css — DCUCore bus tool, Maps-style directions UI.
+   Scoped to #bus (+ .bus-modal, which bus.js appends to <body>). Load AFTER every other stylesheet.
+   Replaces the old inline "premium v2 / v3" bus CSS in tools.html (delete that block, see bus-patches.md). */
+
+/* ---------- tokens (light) ---------- */
+#bus,.bus-modal{
+--b-bg:#f4f6fa;--b-s:#fff;--b-s2:#eef2f7;--b-ink:#16202e;--b-mu:#556275;--b-ln:#dbe2ec;
+--b-rt:#1865d6;--b-rt2:#e6f0fd;--b-ok:#076a46;--b-ok2:#e3f6ee;--b-rd:#c62828;--b-gold:#e8c46c;--b-nv:#0b1f3a;--b-on:#fff;
+--b-sh:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.22);
+--b-sh2:0 2px 4px rgba(16,24,40,.08),0 18px 40px -16px rgba(16,24,40,.34);
+--b-ease:cubic-bezier(.22,1,.36,1)}
+/* ---------- tokens (dark: body.dark and :root[data-theme=dark] both supported) ---------- */
+body.dark #bus,body.dark .bus-modal,:root[data-theme="dark"] #bus,:root[data-theme="dark"] .bus-modal{
+--b-bg:#0f141c;--b-s:#18202b;--b-s2:#222c3a;--b-ink:#edf1f7;--b-mu:#a8b3c5;--b-ln:#2e394a;
+--b-rt:#6aa6ff;--b-rt2:#172e4d;--b-ok:#4fd1a1;--b-ok2:#123a2d;--b-rd:#ff8a80;--b-nv:#26344a;--b-on:#08111f;
+--b-sh:0 1px 2px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.7);
+--b-sh2:0 2px 4px rgba(0,0,0,.45),0 20px 44px -16px rgba(0,0,0,.85)}
+
+/* ---------- base ---------- */
+#bus{scroll-margin-top:84px;color:var(--b-ink);-webkit-tap-highlight-color:transparent}
+#bus *,#bus ::before,#bus ::after{box-sizing:border-box}
+#bus button{font-family:inherit;touch-action:manipulation}
+#bus [hidden]{display:none!important}
+#bus :focus-visible,.bus-modal :focus-visible{outline:3px solid var(--b-rt);outline-offset:2px;border-radius:8px}
+#bus .bus-bx{margin:0;padding:14px;border-radius:24px;background:var(--b-bg);border:1px solid var(--b-ln);box-shadow:none}
+
+/* ---------- header ---------- */
+.bus-hero{display:flex;align-items:center;gap:12px;padding:4px 2px 12px}
+.bus-hero-ic{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:22px;border-radius:14px;background:var(--b-rt);box-shadow:var(--b-sh)}
+.bus-hero-tx{min-width:0}
+.bus-hero h2{margin:0;font-size:clamp(18px,4.6vw,24px);line-height:1.3;font-weight:800;color:var(--b-ink);overflow-wrap:anywhere}
+.bus-hero p{margin:2px 0 0;font-size:13.5px;line-height:1.5;color:var(--b-mu)}
+.bus-hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bus-hero-tags span{padding:3px 10px;border-radius:999px;background:var(--b-s);border:1px solid var(--b-ln);color:var(--b-mu);font-size:12px;font-weight:700;line-height:1.5}
+
+/* ---------- mode switch (segmented control) ---------- */
+.bus-mode{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:14px;background:var(--b-s2)}
+.bus-mode button{flex:1;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--b-mu);font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.bus-mode button.on{background:var(--b-s);color:var(--b-rt);box-shadow:var(--b-sh)}
+
+/* ---------- directions panel ---------- */
+#busFarePanel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.bus-panel{margin:0;padding:14px;border-radius:20px;background:var(--b-s);border:1px solid var(--b-ln);box-shadow:var(--b-sh)}
+.bus-form{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:auto auto;gap:10px 8px;align-items:center}
+.bus-form>div{position:relative;min-width:0;grid-column:1;padding-left:28px}
+.bus-form>div:first-child{grid-row:1}
+.bus-form>div:last-child{grid-row:2}
+.bus-form label{display:flex;align-items:center;height:20px;margin:0;font-size:12px;font-weight:700;color:var(--b-mu)}
+.bus-dot{display:none}
+/* dot-and-line rail */
+.bus-form>div::before{content:"";position:absolute;left:5px;top:48px;width:12px;height:12px;border-radius:50%;border:3px solid var(--b-rt);background:var(--b-s)}
+.bus-form>div:last-child::before{border:0;background:var(--b-rd);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.bus-form>div:first-child::after{content:"";position:absolute;left:10px;top:64px;bottom:-54px;border-left:2px dotted var(--b-mu)}
+#bus select{display:block;width:100%;height:52px;margin:8px 0 0;padding:0 40px 0 14px;border:1.5px solid var(--b-ln);border-radius:14px;color:var(--b-ink);font-family:inherit;font-size:15.5px;font-weight:600;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:var(--b-s2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23808ea3' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center;transition:border-color .2s,box-shadow .2s}
+#bus select:focus{outline:none;border-color:var(--b-rt);box-shadow:0 0 0 4px color-mix(in srgb,var(--b-rt) 20%,transparent)}
+.bus-swap{grid-column:2;grid-row:1/3;justify-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--b-ln);background:var(--b-s);color:var(--b-rt);font-size:20px;font-weight:800;cursor:pointer;box-shadow:var(--b-sh);transition:transform .25s var(--b-ease),background .2s}
+.bus-swap:active{transform:rotate(180deg) scale(.94)}
+.bus-locrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#bus .bus-locrow input{flex:1 1 150px;min-width:0;min-height:44px;margin:0;padding:0 14px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s2);color:var(--b-ink)}
+#bus .bus-locrow input:focus{outline:none;border-color:var(--b-rt)}
+#bus .bus-locrow button{min-height:44px;margin:0;padding:0 16px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s);color:var(--b-ink);font-size:14px;font-weight:700;cursor:pointer}
+#bus #busSearchBtn{background:var(--b-rt);border-color:var(--b-rt);color:var(--b-on)}
+#busLocMsg{margin:8px 2px 0;font-size:13px;line-height:1.5;color:var(--b-mu)}
+#bus .bus-college-label{display:block;margin:14px 0 0;font-size:12.5px;font-weight:800;color:var(--b-mu)}
+.bus-colleges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#bus .bus-colleges .dchip{max-width:100%;min-height:44px;padding:8px 14px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s);color:var(--b-ink);font-size:13.5px;font-weight:600;line-height:1.4;text-align:left;overflow-wrap:anywhere;transition:background .2s,border-color .2s}
+.bus-saved{margin-top:14px}
+.bus-saved-label{margin-bottom:6px;font-size:12.5px;font-weight:800;color:var(--b-mu)}
+.bus-saved-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bus-saved-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:44px;padding:6px 8px 6px 14px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s);color:var(--b-ink);font-size:13px;font-weight:600;line-height:1.4;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.bus-x{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--b-s2);color:var(--b-mu);font-size:12px;font-weight:800}
+
+/* ---------- results ---------- */
+#busOut{position:relative;min-width:0}
+.bus-sum{position:sticky;top:72px;z-index:5;display:flex;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:16px;background:var(--b-nv);color:#fff;box-shadow:var(--b-sh2)}
+.bus-sum div{flex:1;min-width:0;text-align:center}
+.bus-sum div:nth-child(2){flex:2}
+.bus-sum small{display:block;font-size:11px;line-height:1.3;opacity:.82}
+.bus-sum b{display:block;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--b-gold);overflow-wrap:anywhere}
+.bus-trip{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--b-s);border:1px solid var(--b-ln);box-shadow:var(--b-sh);font-size:15px;font-weight:800;line-height:1.4}
+.bus-place{flex:0 1 auto;min-width:0;max-width:42%;overflow-wrap:anywhere}
+.bus-place:last-child{text-align:right}
+.bus-line{position:relative;flex:1;min-width:36px;height:5px;border-radius:5px;background:var(--b-rt);transform-origin:left;animation:busDrawX .5s var(--b-ease) backwards}
+.bus-line::before,.bus-line::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--b-s);border:3px solid var(--b-rt)}
+.bus-line::before{left:-4px}
+.bus-line::after{right:-4px;border-color:var(--b-rd)}
+.bus-line i{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);padding:0 4px;border-radius:8px;background:var(--b-s);font-size:15px;font-style:normal;line-height:1.3}
+.bus-walk{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--b-ok2);border:1px solid color-mix(in srgb,var(--b-ok) 30%,transparent);color:var(--b-ink);animation:busUp .3s var(--b-ease) backwards}
+#busOut .bus-walk[style]{background:var(--b-s)!important;color:var(--b-ink)!important;border:1px solid var(--b-ln)!important}
+.bus-walk-ic{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:24px;border-radius:50%;background:var(--b-s)}
+.bus-walk-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.bus-walk-tx b{font-size:16px;line-height:1.4;color:var(--b-ok);overflow-wrap:anywhere}
+.bus-walk-tx span{font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.bus-walk-tx small{font-size:12.5px;line-height:1.55;color:var(--b-mu);overflow-wrap:anywhere}
+.bus-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.bus-card{position:relative;min-width:0;padding:12px 10px;border-radius:16px;background:var(--b-s);border:1px solid var(--b-ln);box-shadow:var(--b-sh);text-align:center;animation:busUp .3s var(--b-ease) backwards;transition:transform .2s,box-shadow .2s}
+.bus-card small{display:block;font-size:12px;font-weight:700;line-height:1.4;color:var(--b-mu);overflow-wrap:anywhere}
+.bus-card b{display:block;margin-top:2px;font-size:clamp(20px,5.5vw,26px);line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bus-card.gold{background:linear-gradient(160deg,#f6e3a6,var(--b-gold));border-color:transparent;color:#2a1d00}
+.bus-card.gold small{color:#5b4300}
+.bus-card.student{padding-top:26px;background:var(--b-rt2);border-color:transparent}
+.bus-card.student b{color:var(--b-rt)}
+.bus-badge{position:absolute;top:6px;right:6px;padding:1px 8px;border-radius:999px;background:var(--b-rt);color:var(--b-on);font-size:10px;font-weight:800;line-height:1.5}
+.bus-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.bus-mini-card{min-width:0;padding:10px 12px;border-radius:14px;background:var(--b-s);border:1px solid var(--b-ln);animation:busUp .3s var(--b-ease) backwards;transition:transform .2s,box-shadow .2s}
+.bus-mini-card small{display:block;font-size:12px;font-weight:700;line-height:1.45;color:var(--b-mu)}
+.bus-mini-card b{display:block;margin-top:2px;font-size:clamp(16px,4.4vw,19px);line-height:1.35;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bus-mini-card span{display:block;margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--b-mu)}
+.bus-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bus-act{flex:1 1 140px;min-height:44px;padding:8px 14px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s);color:var(--b-ink);font-size:14px;font-weight:700;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s}
+.bus-act.on{background:var(--b-rt2);border-color:var(--b-rt);color:var(--b-rt)}
+.bus-act.gold{background:var(--b-rt);border-color:var(--b-rt);color:var(--b-on)}
+
+/* ---------- map canvas (Google attribution untouched; shimmer shows only while the iframe loads) ---------- */
+.bus-map{position:relative;margin:0 0 12px;overflow:hidden;border-radius:20px;border:1px solid var(--b-ln);box-shadow:var(--b-sh);background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;animation:busShim 1.4s linear 6}
+.bus-map iframe{position:relative;display:block;width:100%;height:clamp(240px,52vw,340px);border:0}
+.bus-map a{display:block;min-height:44px;padding:10px 14px;background:var(--b-s);color:var(--b-rt);font-size:13px;font-weight:700;line-height:24px;text-align:right}
+.bus-h{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:16px;font-weight:800;line-height:1.4}
+
+/* ---------- journey cards + itinerary timeline ---------- */
+.bus-journey{position:relative;margin:0 0 10px;padding:14px 14px 4px;border-radius:20px;background:var(--b-s);border:1.5px solid var(--b-ln);box-shadow:var(--b-sh);cursor:pointer;animation:busUp .3s var(--b-ease) backwards;transition:border-color .2s,box-shadow .2s,transform .2s}
+.bus-journey.sel{border-color:var(--b-rt);box-shadow:0 0 0 3px color-mix(in srgb,var(--b-rt) 18%,transparent),var(--b-sh2)}
+.bus-journey-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px;margin-bottom:12px}
+.bus-journey-badges{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.bus-jbadge{padding:3px 10px;border-radius:999px;background:var(--b-s2);color:var(--b-mu);font-size:11.5px;font-weight:800;line-height:1.5}
+.bus-jbadge.fast{background:var(--b-ok2);color:var(--b-ok)}
+.bus-jbadge.cheap{background:var(--b-gold);color:#2a1d00}
+.bus-jbadge.campus{background:var(--b-rt2);color:var(--b-rt)}
+.bus-journey-total{max-width:100%;text-align:right}
+.bus-journey-total b{display:block;font-size:clamp(20px,5.4vw,26px);line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bus-journey.sel .bus-journey-total b{color:var(--b-rt)}
+.bus-journey-total small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--b-mu)}
+.bus-step-arrow{display:none}
+.bus-step{position:relative;display:block;min-height:56px;padding:0 0 16px 52px;border:0;border-radius:0;background:none}
+.bus-step:last-child{padding-bottom:12px}
+.bus-step::before{content:"";position:absolute;left:18px;top:42px;bottom:2px;border-left:3px dotted var(--b-mu);opacity:.75}
+.bus-step.bus::before{left:16px;border-left:7px solid var(--b-rt);border-radius:4px;opacity:1;transform-origin:top;animation:busDrawY .5s var(--b-ease) backwards}
+.bus-step:last-child::before{display:none}
+.bus-step-ic{position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;font-size:18px;border-radius:50%;background:var(--b-s2);border:2px solid var(--b-ln)}
+.bus-step.bus .bus-step-ic{background:var(--b-rt);border-color:var(--b-rt)}
+.bus-step b{font-size:15px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.bus-step span{font-size:13px;font-weight:700;color:var(--b-rt)}
+.bus-step.walk span{color:var(--b-mu)}
+.bus-step small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;line-height:1.55;color:var(--b-mu);overflow-wrap:anywhere}
+.bus-step .bus-type.campus{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--b-rt2);color:var(--b-rt);font-size:11px;font-weight:800}
+.bus-stops{margin-top:8px}
+.bus-stops summary{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--b-s2);color:var(--b-rt);font-size:13px;font-weight:700;list-style:none;cursor:pointer}
+.bus-stops summary::-webkit-details-marker{display:none}
+.bus-stops summary::after{content:"▾";margin-left:6px;transition:transform .2s}
+.bus-stops[open] summary::after{transform:rotate(180deg)}
+.bus-stops-list{margin:8px 0 4px 8px;padding:0;list-style:none;border-left:3px solid var(--b-rt)}
+.bus-stops-list li{position:relative;padding:5px 0 5px 16px;font-size:13.5px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.bus-stops-list li::before{content:"";position:absolute;left:-7px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--b-s);border:2px solid var(--b-rt)}
+.bus-stops-list li.board,.bus-stops-list li.alight{font-weight:800}
+.bus-stops-list li.board::before{background:var(--b-ok);border-color:var(--b-ok);box-shadow:0 0 0 4px var(--b-ok2)}
+.bus-stops-list li.alight::before{background:var(--b-rd);border-color:var(--b-rd);box-shadow:0 0 0 4px color-mix(in srgb,var(--b-rd) 18%,transparent)}
+.bus-stops-list em{margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--b-s2);font-size:11px;font-style:normal;font-weight:800}
+.bus-full-btn{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0 6px;padding:4px 14px;border:1.5px solid var(--b-ln);border-radius:999px;background:var(--b-s);color:var(--b-ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+
+/* ---------- empty / loading / hints ---------- */
+#busOut>.hint:only-child{margin:0;padding:22px 16px;border:1.5px dashed var(--b-ln);border-radius:20px;background:var(--b-s);color:var(--b-mu);font-size:14px;line-height:1.7;text-align:center}
+#busOut>.hint:only-child::before{content:"🧭";display:block;margin-bottom:4px;font-size:28px}
+#busOut>.hint:not(:only-child){margin:12px 2px 0;font-size:12.5px;line-height:1.6;color:var(--b-mu)}
+#busOut.is-loading{min-height:360px}
+#busOut.is-loading>*{visibility:hidden}
+#busOut.is-loading::before,#busOut.is-loading::after{content:"";position:absolute;left:0;right:0;border-radius:20px;background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;animation:busShim 1.2s linear infinite}
+#busOut.is-loading::before{top:0;height:150px}
+#busOut.is-loading::after{top:166px;height:190px}
+
+/* ---------- full-route modal = Maps-style place sheet (lives on <body>) ---------- */
+.bus-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,14,24,.55);animation:busFade .2s ease backwards}
+.bus-modal-card{position:relative;width:min(560px,100%);max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:22px 18px 26px;border-radius:24px 24px 0 0;background:var(--b-s);color:var(--b-ink);box-shadow:0 -12px 40px rgba(0,0,0,.3);animation:busSheet .3s var(--b-ease) backwards}
+.bus-modal-card::before{content:"";position:absolute;top:8px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:var(--b-ln)}
+.bus-modal-card h3{margin:0 52px 4px 0;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.bus-modal-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid var(--b-ln);border-radius:50%;background:var(--b-s2);color:inherit;font-size:16px;cursor:pointer}
+.bus-fr-meta{margin:0 0 12px;font-weight:700;line-height:1.55;color:var(--b-mu)}
+.bus-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bus-gallery figure{margin:0;min-width:0}
+.bus-gallery-main{grid-column:1/-1}
+.bus-gallery img{display:block;width:100%;height:190px;object-fit:cover;border-radius:16px;border:1px solid var(--b-ln)}
+.bus-photo-note{margin:8px 0 14px;font-size:11.5px;line-height:1.6;color:var(--b-mu)}
+.bus-plate{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:150px;padding:6px;border-radius:16px;color:#fff;text-align:center;background:linear-gradient(135deg,hsl(var(--ph,160) 65% 30%),hsl(calc(var(--ph,160) + 40) 70% 42%))}
+.bus-plate-ic{font-size:44px;line-height:1}
+.bus-plate-name{max-width:100%;font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.bus-plate-route{padding:0 8px;font-size:13px;opacity:.92;overflow-wrap:anywhere}
+.bus-fr-list{position:relative;margin:0;padding:0;list-style:none}
+.bus-fr-list::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--b-rt)}
+.bus-fr-stop{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:8px 0;font-weight:600;line-height:1.5}
+.bus-fr-stop>span:nth-child(2){flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.bus-fr-dot{z-index:1;flex:none;width:14px;height:14px;border-radius:50%;background:var(--b-s);border:3px solid var(--b-rt)}
+.bus-fr-stop.board,.bus-fr-stop.alight{font-weight:800}
+.bus-fr-stop.board .bus-fr-dot{background:var(--b-ok);border-color:var(--b-ok);box-shadow:0 0 0 5px var(--b-ok2)}
+.bus-fr-stop.alight .bus-fr-dot{background:var(--b-rd);border-color:var(--b-rd);box-shadow:0 0 0 5px color-mix(in srgb,var(--b-rd) 18%,transparent)}
+.bus-fr-tag{flex:none;padding:2px 10px;border-radius:999px;background:var(--b-ok2);color:var(--b-ok);font-size:11px;font-weight:800;line-height:1.4}
+.bus-fr-tag.alt{background:color-mix(in srgb,var(--b-rd) 16%,transparent);color:var(--b-rd)}
+
+/* ---------- campus bus cards ---------- */
+.bus-campus-h{margin:20px 2px 6px;font-size:18px;line-height:1.4}
+.bus-campus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin-top:10px}
+.bus-campus-card{min-width:0;padding:6px 16px 14px;border-radius:18px;background:var(--b-s);border:1px solid var(--b-ln);box-shadow:var(--b-sh)}
+.bus-campus-card summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:800;list-style:none;cursor:pointer;overflow-wrap:anywhere}
+.bus-campus-card summary::-webkit-details-marker{display:none}
+.bus-campus-more{margin-left:auto;font-size:12px;font-weight:700;color:var(--b-rt);white-space:nowrap}
+.bus-campus-card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.75;overflow-wrap:anywhere}
+
+/* ---------- live tracker (bus-live.js injects its own <style>; #bus #blRoot out-ranks it) ---------- */
+#bus #blRoot .bl-bx{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#bus #blRoot .bl-hero{padding:16px;border:1px solid var(--b-ln);border-radius:20px;background:var(--b-s);color:var(--b-ink);box-shadow:var(--b-sh)}
+#bus #blRoot .bl-hero h2{font-size:clamp(18px,4.6vw,22px);color:var(--b-ink)}
+#bus #blRoot .bl-hero p{font-size:13.5px;color:var(--b-mu)}
+#bus #blRoot .bl-live{background:var(--b-ok2);border-color:color-mix(in srgb,var(--b-ok) 40%,transparent);color:var(--b-ok)}
+#bus #blRoot .bl-dot{background:var(--b-ok)}
+#bus #blRoot .bl-chips button{border-color:var(--b-ln);background:var(--b-s);color:var(--b-ink)}
+#bus #blRoot .bl-chips button.on{border-color:var(--b-rt);background:var(--b-rt);color:var(--b-on)}
+#bus #blRoot .bl-panel,#bus #blRoot .bl-card{border-color:var(--b-ln);border-radius:18px;background:var(--b-s)}
+#bus #blRoot .bl-ic{background:var(--b-rt2)}
+#bus #blRoot select,#bus #blRoot input[type=text]{border-color:var(--b-ln);background:var(--b-s2);color:var(--b-ink)}
+
+/* ---------- motion ---------- */
+@keyframes busUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes busFade{from{opacity:0}}
+@keyframes busSheet{from{opacity:0;transform:translateY(24px)}}
+@keyframes busDrawX{from{transform:scaleX(0)}}
+@keyframes busDrawY{from{transform:scaleY(0)}}
+@keyframes busShim{to{background-position:-200% 0}}
+
+/* ---------- responsive ---------- */
+@media(max-width:640px){
+.bus-mini{grid-template-columns:1fr}
+.bus-mini-card{display:flex;align-items:center;gap:10px}
+.bus-mini-card small{flex:1 1 0}
+.bus-mini-card b{flex:0 1 52%;margin:0 0 0 auto;text-align:right}
+.bus-mini-card span{display:none}}
+@media(max-width:480px){
+.bus-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bus-cards .bus-card:first-child{grid-column:1/-1}
+.bus-trip{font-size:13.5px}}
+@media(min-width:640px){
+.bus-modal{align-items:center;padding:20px}
+.bus-modal-card{border-radius:24px}
+.bus-modal-card::before{display:none}}
+@media(min-width:960px){
+#busFarePanel{grid-template-columns:minmax(320px,380px) minmax(0,1fr);gap:18px}
+.bus-panel{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain}
+.bus-sum{display:none}
+#busOut{display:grid;grid-template-columns:minmax(0,1fr)}
+#busOut>*{order:5}
+#busOut>.bus-map{order:1;margin:0}
+#busOut>.bus-map iframe{height:clamp(300px,42vh,420px)}
+#busOut>.bus-trip{order:2;position:relative;z-index:2;width:min(58%,440px);margin:-44px 0 14px 14px}}
+@media(hover:hover) and (min-width:960px){
+.bus-journey:hover,.bus-card:hover,.bus-mini-card:hover{transform:translateY(-2px);box-shadow:var(--b-sh2)}
+#bus .bus-colleges .dchip:hover,.bus-saved-chip:hover,.bus-act:hover,.bus-full-btn:hover{border-color:var(--b-rt)}}
+@media(prefers-reduced-motion:reduce){
+#bus *,#bus ::before,#bus ::after,.bus-modal,.bus-modal *{animation:none!important;transition:none!important}}
