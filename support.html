@@ -107,9 +107,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px;background-ima
 .chip.on{border-color:var(--gold);background:var(--soft);color:var(--ink);font-weight:700;box-shadow:0 6px 14px -8px rgba(185,138,44,.9)}
 .chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600;font-size:14.5px;cursor:pointer}
 .chk input{width:20px;height:20px;min-height:0;accent-color:var(--goldd);cursor:pointer}
-.secure{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--cd2);border:1px dashed var(--ln);font-size:13px;color:var(--mu);line-height:1.6}
-.secure svg.i{width:18px;height:18px;margin-top:2px;color:var(--goldd)}
-:root[data-theme="dark"] .secure svg.i{color:var(--gold2)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 fieldset:disabled{opacity:.55}
 
@@ -288,11 +285,6 @@ fieldset:disabled{opacity:.55}
 
           <label class="chk" for="fAnon"><input id="fAnon" type="checkbox"> <span data-i18n="fAnon">নাম গোপন রাখুন</span></label>
 
-          <div class="secure">
-            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="secureNote">TrxID শুধু অ্যাডমিন দেখেন।</span>
-          </div>
-
           <div style="margin-top:20px">
             <button type="submit" class="btn" id="donBtn"><span data-i18n="fSubmit">অনুদান জমা দিন</span></button>
           </div>
@@ -389,7 +381,6 @@ const D = {
   fTrx: ["TrxID", "TrxID"],
   fTrxHint: ["পেমেন্টের পর পাওয়া TrxID লিখুন।", "Enter the TrxID you received after payment."],
   fAnon: ["নাম গোপন রাখুন", "Keep my name private"],
-  secureNote: ["TrxID শুধু অ্যাডমিন দেখেন।", "Only admins see your TrxID."],
   fSubmit: ["অনুদান জমা দিন", "Submit donation"],
   fSubmitting: ["জমা হচ্ছে…", "Submitting…"],
   successTitle: ["জমা সম্পন্ন হয়েছে", "Donation submitted"],
