@@ -4,7 +4,7 @@
 import {
   collection, getDocs, getDoc, doc, updateDoc, deleteDoc, setDoc,
   writeBatch, serverTimestamp, deleteField
-} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const STATUS = { pending: ["অপেক্ষায়", "warn"], approved: ["অনুমোদিত", "ok"], cancelled: ["বাতিল", "mu"] };
 const METHOD = { bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
