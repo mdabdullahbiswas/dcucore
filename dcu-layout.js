@@ -622,7 +622,25 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
         bi(t.bn, t.en) + "</a>";
     }).join("");
     hdr.parentNode.insertBefore(nav, note.nextSibling);
+    enhanceToolStrip(nav);
     keepActiveVisible(nav);
+  }
+
+  /* edge fade only on the side that can still scroll */
+  function enhanceToolStrip(strip) {
+    if (!strip || strip.dataset.fadeReady) return;
+    strip.dataset.fadeReady = "1";
+    var update = function () {
+      var max = strip.scrollWidth - strip.clientWidth;
+      strip.classList.toggle("can-left", strip.scrollLeft > 4);
+      strip.classList.toggle("can-right", strip.scrollLeft < max - 4);
+    };
+    strip.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("load", update);
+    if (document.fonts) document.fonts.ready.then(update);
+    requestAnimationFrame(update);
+    setTimeout(update, 200);
   }
 
   /* on a narrow screen the strip scrolls sideways: bring the current tab into view */
@@ -761,6 +779,9 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     }
     hdr.innerHTML = headerHTML();
     mountToolTabs(hdr);
+    if (document.body && document.body.getAttribute("data-page") === "tools") {
+      enhanceToolStrip(document.querySelector(".tabs"));
+    }
 
     var ftr = document.getElementById("ftr");
     if (!ftr) {
