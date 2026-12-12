@@ -186,3 +186,40 @@ export async function donorRank(db, code, knownApproved = false) {
   if (i < 0) return null;
   return { rank: i + 1, total: Number(rows[i].total) };
 }
+
+// One-round-trip tracking lookup: request + private record (batchGet)
+// and the leaderboard list are fetched in parallel. Only a pending
+// donation falls back to the transactional tryApprove path.
+export async function verifyDonation(db, code) {
+  if (db.batchGet) {
+    const [docs, rowsAll] = await Promise.all([
+      db.batchGet(["support_requests/" + code, "support_private/" + code]),
+      db.list("support_leaderboard").catch(() => []),
+    ]);
+    const request = docs["support_requests/" + code];
+    if (!request) return { status: "not_found", action: "not_found", rank: null, total: null };
+    if (request.status === "approved") {
+      const priv = docs["support_private/" + code];
+      let rank = null, total = null;
+      if (priv) {
+        const anonymous = priv.anonymous === true;
+        const name = anonymous ? null : (String(priv.name || "").trim() || null);
+        const key = boardKey(name, anonymous, code, priv.donorMobileHash || null);
+        const rows = rowsAll.filter(r => r.hidden !== true && Number(r.total) > 0)
+          .sort((a, b) => Number(b.total) - Number(a.total));
+        const i = rows.findIndex(r => r.id === key);
+        if (i >= 0) { rank = i + 1; total = Number(rows[i].total); }
+      }
+      return { status: "approved", action: "already_approved", rank, total };
+    }
+    if (request.status !== "pending") {
+      return { status: request.status, action: "cancelled", rank: null, total: null };
+    }
+  }
+  const r = await tryApprove(db, code);
+  let rank = null, total = null;
+  if (r.status === "approved") {
+    try { const d = await donorRank(db, code, true); if (d) { rank = d.rank; total = d.total; } } catch (_) {}
+  }
+  return { ...r, rank, total };
+}
