@@ -1165,7 +1165,13 @@ body>.wrap,.hp-hero,.hp-band,body>.container{
 .dl-legal a{display:inline-block;padding:1px 0}
 .dl-dev-link{display:inline-block;padding:0}
 
-/* Footer social: real brand icons, equal size/alignment */
-.dl-foot .dl-soc{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;padding:0!important;border-radius:50%;background:#fff;border:1px solid rgba(246,214,143,.45);box-shadow:0 8px 18px -10px rgba(0,0,0,.65);transition:transform .25s,box-shadow .25s}
-.dl-foot .dl-soc svg{width:20px;height:20px;flex:none;display:block}
-.dl-foot .dl-soc:hover{transform:translateY(-2px);box-shadow:0 12px 22px -10px rgba(212,175,55,.75)}
+/* Cover/tools dropdown: compact aligned rows, selected item same height */
+.dl-menu-cvx,.dl-menu-mega{width:430px;padding:8px;gap:3px 6px}
+.dl-menu-cvx a,.dl-menu-mega a{flex-direction:row;align-items:center;gap:10px;min-height:44px;padding:6px 9px;border-radius:11px;box-sizing:border-box}
+.dl-menu-cvx a:hover,.dl-menu-mega a:hover{transform:none}
+.dl-menu .cvx-ic{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#0B1F3A;color:#E8C46C}
+.dl-menu .cvx-ic svg{width:17px;height:17px;display:block}
+.dl-menu-cvx a b,.dl-menu-mega a b{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.25;white-space:nowrap}
+.dl-menu a.on .cvx-ic{background:linear-gradient(135deg,#E8C46C,#D4AF37);color:#0B1F3A}
+.dl-menu a.on b::after{margin-left:2px;font-size:.9em;line-height:1}
+@media(max-width:960px){.dl-menu-cvx,.dl-menu-mega{width:auto}.dl-menu-cvx a,.dl-menu-mega a{min-height:42px}}
