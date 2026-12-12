@@ -27,23 +27,23 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:50px 42px 42px;background:linear-gradient(135deg,#050F20 0%,var(--navy) 48%,#173D73 100%);color:#C9D6EA;box-shadow:var(--sh2)}
+.hero{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:38px 40px;background:linear-gradient(135deg,#050F20 0%,var(--navy) 48%,#173D73 100%);color:#C9D6EA;box-shadow:var(--sh2)}
 .hero::before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 80% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 90% at 80% 0%,#000,transparent 75%)}
 .hero::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 25%,var(--gold2) 50%,var(--gold) 75%,transparent)}
 .orb{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;filter:blur(6px)}
 .o1{right:-90px;top:-110px;width:340px;height:340px;background:radial-gradient(circle,rgba(212,175,55,.55),transparent 68%);animation:drift 14s ease-in-out infinite alternate}
 .o2{left:-120px;bottom:-160px;width:360px;height:360px;background:radial-gradient(circle,rgba(70,120,210,.45),transparent 68%);animation:drift 18s ease-in-out infinite alternate-reverse}
-.hero-in{position:relative}
-.hero-in>*{animation:rise .85s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
-.mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;color:var(--gold2);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(232,196,108,.45);box-shadow:0 14px 30px -12px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:center}
+.hero-l>*{animation:rise .85s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+.mark{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;color:var(--gold2);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(232,196,108,.45);box-shadow:0 14px 30px -12px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .mark svg{width:28px;height:28px;fill:rgba(232,196,108,.22);stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:beat 2.8s ease-in-out infinite}
-.hero h1{margin:0 0 10px;color:#F8E3AE;font-size:clamp(28px,4.6vw,42px);line-height:1.25;font-weight:700;font-family:'Hind Siliguri',sans-serif;letter-spacing:-.2px}
-.hero p{margin:0;max-width:600px;font-size:17px;color:#C9D6EA}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero h1{margin:0 0 8px;color:#F8E3AE;font-size:clamp(27px,4vw,38px);line-height:1.25;font-weight:700;font-family:'Hind Siliguri',sans-serif;letter-spacing:-.2px}
+.hero p{margin:0;max-width:480px;font-size:16.5px;color:#C9D6EA}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.cta-row .btn{min-height:48px;padding:0 22px;border-radius:13px}
 .hero .btn.o{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
 .hero .btn.o:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
-.thanks{margin-top:26px;padding:16px 18px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.08);border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);border-radius:6px 14px 14px 6px;color:#E8EEF8;font-size:15px;max-width:640px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.thanks b{display:block;color:#F8E3AE;margin-bottom:2px;font-size:16px}
+.thanks{padding:26px 26px 22px;text-align:center;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(232,196,108,.32);border-radius:20px;color:#E8EEF8;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -28px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rise .85s var(--ease) both;animation-delay:440ms}.thanks-ico{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;color:var(--gold2);background:rgba(212,175,55,.14);border:1px solid rgba(232,196,108,.45)}.thanks-ico svg{width:25px;height:25px;fill:rgba(232,196,108,.25);stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pay-pills{display:flex;justify-content:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}.pay-pills span{padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;color:#fff;background:var(--b)}
+.thanks b{display:block;color:#F8E3AE;margin-bottom:4px;font-size:19px}
 
 /* ---------- headings & cards ---------- */
 h2{margin:0 0 4px;font-size:21px;line-height:1.35;color:var(--ink)}
@@ -181,7 +181,7 @@ fieldset:disabled{opacity:.55}
 @keyframes rowin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
-@media(max-width:560px){.hero{padding:34px 22px 28px;border-radius:22px}.card{padding:20px}.code{font-size:20px}.hero p{font-size:16px}}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr;gap:24px}.thanks{max-width:460px}}@media(max-width:560px){.hero{padding:28px 20px 24px;border-radius:22px}.cta-row .btn{flex:1;justify-content:center}.card{padding:20px}.code{font-size:20px}.hero p{font-size:16px}}
 </style>
 
 <link rel="canonical" href="https://dcucore.vercel.app/support">
@@ -203,16 +203,20 @@ fieldset:disabled{opacity:.55}
     <span class="orb o1" aria-hidden="true"></span>
     <span class="orb o2" aria-hidden="true"></span>
     <div class="hero-in">
+     <div class="hero-l">
       <div class="mark" style="--i:0" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
       <h1 id="heroTitle" style="--i:1" data-i18n="heroTitle">DCUCore-কে সহায়তা করুন</h1>
-      <p style="--i:2" data-i18n="heroSub">শিক্ষার্থীদের জন্য তৈরি এই টুলকিট বিনামূল্যে থাকে আপনার মতো মানুষের সহায়তায়। ছোট একটি অনুদানও একে চালু রাখতে ও আরও উন্নত করতে সাহায্য করে।</p>
+      <p style="--i:2" data-i18n="heroSub">আপনার ছোট্ট অনুদানেই DCUCore সবার জন্য বিনামূল্যে থাকে।</p>
       <div class="cta-row" style="--i:3">
         <a class="btn" href="#pay"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span data-i18n="heroCta">অনুদান দিন</span></a>
-        <a class="btn o" href="#track"><span data-i18n="heroCta2">অনুরোধের অবস্থা দেখুন</span></a>
+        <a class="btn o" href="#track"><span data-i18n="heroCta2">অবস্থা দেখুন</span></a>
       </div>
+     </div>
       <div class="thanks" style="--i:4">
+        <span class="thanks-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
         <b data-i18n="thanksTitle">আপনাকে ধন্যবাদ</b>
-        <span data-i18n="thanksBody">প্রতিটি অনুদান DCUCore-কে বিনামূল্যে রাখতে সাহায্য করে। এই যাত্রায় আপনি আমাদের সঙ্গে আছেন, সেজন্য আমরা কৃতজ্ঞ।</span>
+        <span data-i18n="thanksBody">প্রতিটি অনুদানের জন্য আমরা কৃতজ্ঞ।</span>
+        <div class="pay-pills" aria-hidden="true"><span style="--b:#D12053">bKash</span><span style="--b:#F6921E">Nagad</span><span style="--b:#8C3494">Rocket</span></div>
       </div>
     </div>
   </section>
@@ -359,11 +363,11 @@ import { getFirestore, doc, getDoc, collection, query, where, orderBy, limit, ge
 /* ---------- i18n ---------- */
 const D = {
   heroTitle: ["DCUCore-কে সহায়তা করুন", "Support DCUCore"],
-  heroSub: ["শিক্ষার্থীদের জন্য তৈরি এই টুলকিট বিনামূল্যে থাকে আপনার মতো মানুষের সহায়তায়। ছোট একটি অনুদানও একে চালু রাখতে ও আরও উন্নত করতে সাহায্য করে।", "This toolkit is built for students and stays free thanks to people like you. Even a small contribution helps keep it running and getting better."],
+  heroSub: ["আপনার ছোট্ট অনুদানেই DCUCore সবার জন্য বিনামূল্যে থাকে।", "Your small contribution keeps DCUCore free for every student."],
   heroCta: ["অনুদান দিন", "Donate now"],
-  heroCta2: ["অনুরোধের অবস্থা দেখুন", "Check request status"],
+  heroCta2: ["অবস্থা দেখুন", "Check status"],
   thanksTitle: ["আপনাকে ধন্যবাদ", "Thank you"],
-  thanksBody: ["প্রতিটি অনুদান DCUCore-কে বিনামূল্যে রাখতে সাহায্য করে। এই যাত্রায় আপনি আমাদের সঙ্গে আছেন, সেজন্য আমরা কৃতজ্ঞ।", "Every contribution helps keep DCUCore free. We are grateful to have you with us on this journey."],
+  thanksBody: ["প্রতিটি অনুদানের জন্য আমরা কৃতজ্ঞ।", "We are grateful for every contribution."],
   stepsTitle: ["তিনটি ধাপে সম্পন্ন", "Three simple steps"],
   s1t: ["টাকা পাঠান", "Send money"],
   s1d: ["bKash, Nagad বা Rocket-এ নিচের নম্বরে Send Money করুন।", "Use Send Money on bKash, Nagad or Rocket to the number below."],
