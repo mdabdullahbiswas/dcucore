@@ -626,14 +626,67 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     keepActiveVisible(nav);
   }
 
-  /* edge fade only on the side that can still scroll */
+  /* white rounded bar + icon pills + gold selected + right arrow (screenshot style) */
+  var STRIP_ICONS = {
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.7-1.5 4.7-1.5 5.4 0M14 9.5h4M14 13h4"/>',
+    frame: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.4-3.2 4-4.5 7-4.5s5.6 1.3 7 4.5"/>',
+    cv: '<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    routine: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h4M7 17h7"/>',
+    cgpa: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    exam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    pdf: '<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 15h6M12 12v6"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>',
+    result: '<path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21z"/><path d="M9 8h6M9 12h6"/>',
+    bus: '<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 10h16M7 21v-4M17 21v-4"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
+    examroutine: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/>'
+  };
+  function stripIcon(el) {
+    var key = el.getAttribute("data-t") || "";
+    if (!key) {
+      var href = el.getAttribute("href") || "";
+      if (href.indexOf("#") > -1) key = href.split("#")[1];
+      else if (href.indexOf("/cv") > -1) key = "cv";
+      else if (href.indexOf("calendar") > -1) key = "calendar";
+    }
+    var path = STRIP_ICONS[key] || STRIP_ICONS.card;
+    return '<span class="dl-strip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + path + "</svg></span>";
+  }
   function enhanceToolStrip(strip) {
     if (!strip || strip.dataset.fadeReady) return;
     strip.dataset.fadeReady = "1";
+    strip.querySelectorAll("a,button").forEach(function (el) {
+      if (el.querySelector(".dl-strip-ic")) return;
+      el.innerHTML = el.innerHTML.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\s*/gu, "");
+      el.insertAdjacentHTML("afterbegin", stripIcon(el));
+    });
+    var wrap = document.createElement("div");
+    wrap.className = "dl-strip-wrap";
+    strip.parentNode.insertBefore(wrap, strip);
+    wrap.appendChild(strip);
+    var arrow = document.createElement("button");
+    arrow.type = "button";
+    arrow.className = "dl-strip-arrow";
+    arrow.setAttribute("aria-label", "আরও টুল দেখুন");
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    wrap.appendChild(arrow);
+    var prog = document.createElement("span");
+    prog.className = "dl-strip-prog";
+    prog.innerHTML = "<i></i>";
+    wrap.appendChild(prog);
+    arrow.addEventListener("click", function () {
+      var max = strip.scrollWidth - strip.clientWidth;
+      var target = strip.scrollLeft >= max - 4 ? 0 : Math.min(max, strip.scrollLeft + strip.clientWidth * 0.72);
+      strip.scrollTo({ left: target, behavior: "smooth" });
+    });
     var update = function () {
       var max = strip.scrollWidth - strip.clientWidth;
       strip.classList.toggle("can-left", strip.scrollLeft > 4);
       strip.classList.toggle("can-right", strip.scrollLeft < max - 4);
+      wrap.classList.toggle("no-scroll", max <= 4);
+      wrap.classList.toggle("at-end", max > 4 && strip.scrollLeft >= max - 4);
+      var ratio = max > 0 ? (strip.clientWidth + strip.scrollLeft) / strip.scrollWidth : 1;
+      prog.firstChild.style.width = Math.max(12, Math.min(100, ratio * 100)) + "%";
     };
     strip.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
