@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const r = await tryApprove(db, code);
     let rank = null, total = null;
     if (r.status === "approved") {
-      try { const d = await donorRank(db, code); if (d) { rank = d.rank; total = d.total; } } catch (_) {}
+      try { const d = await donorRank(db, code, true); if (d) { rank = d.rank; total = d.total; } } catch (_) {}
     }
     return res.status(200).json({ ok: true, status: r.status, action: r.action, rank, total });
   } catch (e) {

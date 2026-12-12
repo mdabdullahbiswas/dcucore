@@ -140,6 +140,24 @@ export class Firestore {
     return decodeFields(r.json.fields);
   }
 
+  // Read several documents in ONE round-trip: { path: fields|null }
+  async batchGet(paths) {
+    const r = await this.req("POST", ":batchGet", {
+      documents: paths.map(p => this.docPrefix + p),
+    });
+    if (!r.ok) throw new Error("firestore_batchget_" + r.status);
+    const out = {};
+    for (const item of (Array.isArray(r.json) ? r.json : [])) {
+      const doc = item.found || item.missing;
+      if (!doc) continue;
+      const name = typeof doc === "string" ? doc : doc.name;
+      const path = String(name || "").slice(this.docPrefix.length);
+      out[path] = item.found ? decodeFields(item.found.fields) : null;
+    }
+    for (const p of paths) if (!(p in out)) out[p] = null;
+    return out;
+  }
+
   // List a collection: [{ id, ...fields }]
   async list(collection, pageSize = 300) {
     const r = await this.req("GET", "/" + collection + "?pageSize=" + pageSize);

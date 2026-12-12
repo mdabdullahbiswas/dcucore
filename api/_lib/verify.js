@@ -57,6 +57,15 @@ export function decide(request, priv, sms) {
 
 // Try to approve one donation by tracking code. Returns { status, action }.
 export async function tryApprove(db, code) {
+  // Fast path (tracking lookups): one plain read, no transaction
+  // begin/rollback round-trips when nothing can change.
+  if (db.get) {
+    const existing = await db.get("support_requests/" + code);
+    if (!existing) return { status: "not_found", action: "not_found" };
+    if (existing.status !== "pending") {
+      return { status: existing.status, action: existing.status === "approved" ? "already_approved" : "cancelled" };
+    }
+  }
   return db.transact(async tx => {
     const request = await tx.get("support_requests/" + code);
     if (!request) return { status: "not_found", action: "not_found" };
@@ -157,15 +166,20 @@ export async function recordSms(db, parsed) {
 
 // Leaderboard rank for one donation's donor (same name+mobile row).
 // Returns { rank, total } or null when not approved / hidden / unknown.
-export async function donorRank(db, code) {
-  const request = await db.get("support_requests/" + code);
+export async function donorRank(db, code, knownApproved = false) {
+  // Private record + leaderboard in parallel; skip re-reading the
+  // request when the caller already knows it is approved.
+  const [request, priv, rowsAll] = await Promise.all([
+    knownApproved ? Promise.resolve({ status: "approved" }) : db.get("support_requests/" + code),
+    db.get("support_private/" + code),
+    db.list("support_leaderboard"),
+  ]);
   if (!request || request.status !== "approved") return null;
-  const priv = await db.get("support_private/" + code);
   if (!priv) return null;
   const anonymous = priv.anonymous === true;
   const name = anonymous ? null : (String(priv.name || "").trim() || null);
   const key = boardKey(name, anonymous, code, priv.donorMobileHash || null);
-  const rows = (await db.list("support_leaderboard"))
+  const rows = rowsAll
     .filter(r => r.hidden !== true && Number(r.total) > 0)
     .sort((a, b) => Number(b.total) - Number(a.total));
   const i = rows.findIndex(r => r.id === key);
