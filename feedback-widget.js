@@ -162,7 +162,7 @@
     var first = starsEl.querySelector("button");
     if (first) first.focus();
   }
-  function close(snooze) {
+  function close(snooze, refocus) {
     if (!ov.classList.contains("on") || ov.classList.contains("closing")) return;
     ov.classList.add("closing");
     var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260;
@@ -170,11 +170,17 @@
     if (snooze && currentTool) {
       try { localStorage.setItem("dcufbSnooze_" + currentTool.id, String(Date.now() + 7 * 864e5)); } catch (e) {}
     }
-    btn.focus();
+    if (refocus !== false) btn.focus();
   }
   btn.addEventListener("click", function () { if (ov.classList.contains("on") && !ov.classList.contains("closing")) close(false); else open(toolInfo()); });
   ov.querySelector(".dcufb-x").addEventListener("click", function () { close(true); });
-  ov.addEventListener("click", function (e) { if (e.target === ov) close(true); });
+  /* Clicking/tapping anywhere outside the popup closes it (the toggle
+     button is excluded so its own click still opens/closes normally). */
+  document.addEventListener("pointerdown", function (e) {
+    if (!ov.classList.contains("on") || ov.classList.contains("closing")) return;
+    if (ov.contains(e.target) || btn.contains(e.target)) return;
+    close(true, false);
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && ov.classList.contains("on")) close(true);
   });
