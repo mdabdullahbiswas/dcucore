@@ -105,8 +105,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:40px;background-ima
 .chip{padding:6px 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--cd);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;min-height:38px;transition:transform .2s var(--ease),border-color .2s,background-color .2s,box-shadow .2s}
 .chip:hover{border-color:var(--gold);transform:translateY(-1px)}
 .chip.on{border-color:var(--gold);background:var(--soft);color:var(--ink);font-weight:700;box-shadow:0 6px 14px -8px rgba(185,138,44,.9)}
-.chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600;font-size:14.5px;cursor:pointer}
-.chk input{width:20px;height:20px;min-height:0;accent-color:var(--goldd);cursor:pointer}
+.name-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:5px}
+.name-row>label{margin:0}
+.chk{display:flex;gap:7px;align-items:center;margin:0;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--goldd);cursor:pointer;flex:none}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 fieldset:disabled{opacity:.55}
 
@@ -268,7 +270,10 @@ fieldset:disabled{opacity:.55}
 
       <form id="donForm" novalidate>
         <fieldset id="donFs">
-          <label for="fName" style="margin-top:0"><span data-i18n="fName">নাম</span><span class="req" aria-hidden="true">*</span></label>
+          <div class="name-row">
+            <label for="fName"><span data-i18n="fName">নাম</span><span class="req" aria-hidden="true">*</span></label>
+            <label class="chk" for="fAnon"><input id="fAnon" type="checkbox"> <span data-i18n="fAnon">নাম গোপন রাখুন</span></label>
+          </div>
           <input id="fName" aria-required="true" name="name" maxlength="80" autocomplete="name" data-i18n-ph="fNamePh" placeholder="যেমন: মোঃ আব্দুল্লাহ" required>
 
           <label for="fAmount"><span data-i18n="fAmount">টাকার পরিমাণ</span><span class="req" aria-hidden="true">*</span></label>
@@ -291,8 +296,6 @@ fieldset:disabled{opacity:.55}
 
           <label for="fTrx"><span data-i18n="fTrx">TrxID</span><span class="req" aria-hidden="true">*</span></label>
           <input id="fTrx" aria-required="true" name="trx" maxlength="30" autocomplete="off" autocapitalize="characters" data-i18n-ph="fTrxPh" placeholder="যেমন: ABC123XYZ9" required>
-
-          <label class="chk" for="fAnon"><input id="fAnon" type="checkbox"> <span data-i18n="fAnon">নাম গোপন রাখুন</span></label>
 
           <div style="margin-top:20px">
             <button type="submit" class="btn" id="donBtn"><span data-i18n="fSubmit">অনুদান জমা দিন</span></button>
