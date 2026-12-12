@@ -36,11 +36,11 @@
   function t(bn, en) { return lang() === "en" ? en : bn; }
 
   var css = [
-    ".dcufb-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(212,175,55,.65);border-radius:999px;background:linear-gradient(135deg,#06142a,#0a2240 55%,#15396b);color:#f6dfa8;font:700 14px/1 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,34,64,.38);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1)}",
+    ".dcufb-btn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:11px 16px;border:1px solid rgba(212,175,55,.65);border-radius:999px;background:linear-gradient(135deg,#06142a,#0a2240 55%,#15396b);color:#f6dfa8;font:700 14px/1 'Hind Siliguri','Inter',sans-serif;cursor:pointer;box-shadow:0 12px 30px rgba(10,34,64,.38);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1)}",
     ".dcufb-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(10,34,64,.45)}",
     ".dcufb-btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}",
     ".dcufb-btn svg{width:17px;height:17px;flex:none}",
-    ".dcufb-ov{position:fixed;right:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:61;display:none;width:min(312px,calc(100vw - 16px));max-width:312px;max-height:calc(100dvh - 84px)}",
+    ".dcufb-ov{position:fixed;right:20px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:61;display:none;width:min(312px,calc(100vw - 16px));max-width:312px;max-height:calc(100dvh - 84px)}",
     ".dcufb-ov.on{display:block}",
     ".dcufb-card{position:relative;box-sizing:border-box;width:100%;overflow:hidden;background:linear-gradient(160deg,#fffef9,#fff8e6 58%,#fdf1d3);color:#10233f;border:1px solid rgba(212,175,55,.6);border-radius:18px;padding:10px 10px 9px;max-height:calc(100dvh - 84px);overflow-y:auto;overflow-x:hidden;transform-origin:bottom right;will-change:transform,opacity;box-shadow:0 24px 60px rgba(4,12,26,.45),inset 0 1px 0 #fff;animation:dcufbIn .38s cubic-bezier(.22,1.18,.36,1) both;font-family:'Hind Siliguri','Inter',sans-serif}",
     ".dcufb-card::before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#0a2240,#d4af37 55%,#f3c76b)}",

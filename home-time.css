@@ -429,3 +429,11 @@ html:not([data-lang="en"]) .ht-qb{font-size:1rem}
   box-shadow:0 14px 26px -14px rgba(212,175,55,.95),inset 0 1px 0 rgba(255,255,255,.85)}
 .ht-qnote{margin:12px 0 0;text-align:center;color:#8e9ab0;font-size:.8rem;line-height:1.55}
 @media(prefers-reduced-motion:reduce){.ht-qb{transition:none}}
+
+/* Dhaka selector contrast + balanced calendar/prayer alignment */
+.ht-card{align-items:stretch}
+.ht-date,.ht-main{padding-top:22px;padding-bottom:22px}
+.ht-main{display:flex;flex-direction:column;justify-content:center}
+.ht-ds select{background:rgba(255,255,255,.16)!important;border:1.5px solid rgba(232,196,108,.85)!important;color:#fff!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px -12px rgba(0,0,0,.8)}
+.ht-ds select:hover{background:rgba(255,255,255,.22)!important;border-color:#e8c46c!important}
+@media(max-width:960px){.ht-main{padding-top:4px;padding-bottom:4px}}

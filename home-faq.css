@@ -7,7 +7,7 @@
 #faq .hp-kicker{color:#f2cf6b;font-size:11px;letter-spacing:.18em}
 #faq .hp-title{color:#fff;font-size:clamp(26px,3.4vw,38px);line-height:1.14;letter-spacing:-.015em;margin:2px 0 4px;text-shadow:0 3px 18px rgba(0,0,0,.28)}
 #faq .hp-sub{color:rgba(255,255,255,.74);font-size:13.5px;line-height:1.55;max-width:660px}
-.hf-list{counter-reset:hf;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;margin-top:20px}
+.hf-list{counter-reset:hf;display:grid;grid-template-columns:1fr;gap:10px;align-items:start;margin-top:20px}
 .hf-item{counter-increment:hf;position:relative;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 14px 28px -24px #000;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
 .hf-item::before{content:counter(hf,bengali);position:absolute;left:13px;top:12px;width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#f6d87c,#c9972f);color:#2a1d03;font-size:13px;font-weight:850;box-shadow:0 8px 18px -9px rgba(212,175,55,1);pointer-events:none}
 .hf-item:hover{border-color:rgba(242,207,107,.72);transform:translateY(-2px);background:linear-gradient(150deg,rgba(255,255,255,.17),rgba(255,255,255,.075));box-shadow:0 20px 34px -24px #000}
