@@ -98,6 +98,7 @@ label{display:block;font-weight:600;font-size:14px;margin:16px 0 5px}
 input,select{width:100%;padding:11px 14px;border:1.5px solid var(--ln);border-radius:11px;background:var(--cd2);color:var(--ink);font:inherit;font-size:15px;min-height:46px;transition:border-color .2s,box-shadow .2s,background-color .2s}
 input:hover,select:hover{border-color:#C9D3E2}
 :root[data-theme="dark"] input:hover,:root[data-theme="dark"] select:hover{border-color:#34446A}
+input::placeholder{color:var(--mu);opacity:.65}
 input:focus,select:focus{outline:0;border-color:var(--gold);background:var(--cd);box-shadow:0 0 0 4px rgba(212,175,55,.2)}
 select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -262,10 +263,10 @@ fieldset:disabled{opacity:.55}
       <form id="donForm" novalidate>
         <fieldset id="donFs">
           <label for="fName" data-i18n="fName" style="margin-top:0">নাম</label>
-          <input id="fName" name="name" maxlength="80" autocomplete="name" required>
+          <input id="fName" name="name" maxlength="80" autocomplete="name" data-i18n-ph="fNamePh" placeholder="যেমন: মোঃ আব্দুল্লাহ" required>
 
           <label for="fAmount" data-i18n="fAmount">অঙ্ক (টাকা)</label>
-          <input id="fAmount" name="amount" type="number" inputmode="numeric" min="10" step="1" required>
+          <input id="fAmount" name="amount" type="number" inputmode="numeric" min="10" step="1" data-i18n-ph="fAmountPh" placeholder="যেমন: 100" required>
           <div class="chips" id="chips">
             <button type="button" class="chip" data-amt="50">৫০</button>
             <button type="button" class="chip" data-amt="100">১০০</button>
@@ -283,7 +284,7 @@ fieldset:disabled{opacity:.55}
           </select>
 
           <label for="fTrx" data-i18n="fTrx">TrxID</label>
-          <input id="fTrx" name="trx" maxlength="30" autocomplete="off" autocapitalize="characters" required>
+          <input id="fTrx" name="trx" maxlength="30" autocomplete="off" autocapitalize="characters" data-i18n-ph="fTrxPh" placeholder="যেমন: ABC123XYZ9" required>
 
           <label class="chk" for="fAnon"><input id="fAnon" type="checkbox"> <span data-i18n="fAnon">নাম গোপন রাখুন</span></label>
 
@@ -381,7 +382,10 @@ const D = {
   fAmount: ["অঙ্ক (টাকা)", "Amount (BDT)"],
   fAmountHint: ["সর্বনিম্ন {min} টাকা", "Minimum {min} BDT"],
   fMethod: ["মাধ্যম", "Method"],
-  chooseOpt: ["বাছাই করুন", "Choose"],
+  chooseOpt: ["মাধ্যম বাছাই করুন (যেমন: bKash)", "Choose a method (e.g. bKash)"],
+  fNamePh: ["যেমন: মোঃ আব্দুল্লাহ", "e.g. Md. Abdullah"],
+  fAmountPh: ["যেমন: 100", "e.g. 100"],
+  fTrxPh: ["যেমন: ABC123XYZ9", "e.g. ABC123XYZ9"],
   fTrx: ["TrxID", "TrxID"],
   fTrxHint: ["পেমেন্টের পর পাওয়া TrxID লিখুন।", "Enter the TrxID you received after payment."],
   fAnon: ["নাম গোপন রাখুন", "Keep my name private"],
