@@ -88,7 +88,7 @@
     ["bashundhara", "বসুন্ধরা / যমুনা ফিউচার পার্ক", "Bashundhara / Jamuna Future Park", 23.8140, 90.4240],
     ["notunbazar", "নতুন বাজার / নর্দা", "Notun Bazar / Nadda", 23.7990, 90.4260],
     ["shahjadpur", "শাহজাদপুর", "Shahjadpur", 23.7920, 90.4270],
-    ["gulshan2", "গুলশান ২", "Gulshan 2", 23.7920, 90.4150],
+    ["gulshan2", "গুলশান ২", "Gulshan 2", 23.7920, 90.4150], ["baridhara", "বারিধারা / শুটিং ক্লাব", "Baridhara / Shooting Club", 23.7869, 90.4205],
     ["khilkhet", "খিলক্ষেত", "Khilkhet", 23.8310, 90.4120],
     ["jasimuddin", "জসিমউদ্দিন (উত্তরা)", "Jasimuddin (Uttara)", 23.8580, 90.3980],
     ["housebuilding", "হাউস বিল্ডিং (উত্তরা)", "House Building (Uttara)", 23.8680, 90.3980],
@@ -218,7 +218,7 @@
     ["প্রজাপতি পরিবহন", "Projapoti Transport", ["bosila", "mohammadpur", "asadgate", "collegegate", "shyamoli", "kalyanpur", "darussalam", "technical", "banglacollege", "ansarcamp", "mirpur1", "mirpur2", "mirpur10", "mirpur11", "purabi", "kalshi", "ecb", "mes", "dhakacantt", "shewra", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "abdullahpur"]],
     ["বিকাশ পরিবহন", "Bkash Paribahan", ["azimpur", "nilkhet", "newmarket", "sciencelab", "kalabagan", "farmgate", "bijoy", "jahangirgate", "mohakhali", "chairmanbari", "banani", "kakoli", "mes", "dhakacantt", "shewra", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "abdullahpur"]],
     ["বেস্ট শতাব্দী এসি", "Best Satabdi AC", ["azimpur", "nilkhet", "newmarket", "kalabagan", "dhanmondi32", "dhanmondi27", "farmgate", "mohakhali", "chairmanbari", "banani", "kakoli", "mes", "shewra", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "diabari"], { ac: 1 }],
-    ["রাইদা", "Raida", ["postagola", "dholaipar", "jatrabari", "sayedabad", "mugda", "basabo", "khilgaon", "malibaghraigate", "rampura", "rampurabridge", "merul", "madhyabadda", "badda", "uttarbadda", "bashtola", "notunbazar", "nadda", "bashundhara", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "diabari"]],
+    ["রাইদা", "Raida", ["postagola", "dholaipar", "jatrabari", "sayedabad", "mugda", "basabo", "khilgaon", "malibaghraigate", "rampura", "rampurabridge", "merul", "madhyabadda", "baddalink", "badda", "uttarbadda", "bashtola", "notunbazar", "nadda", "bashundhara", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "diabari"]],
     ["গ্রেট তুরাগ", "Great Turag", ["jatrabari", "sayedabad", "mugda", "basabo", "khilgaon", "malibagh", "malibaghraigate", "tvcenter", "rampura", "rampurabridge", "merul", "madhyabadda", "uttarbadda", "badda", "shahjadpur", "bashtola", "nadda", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "uttara", "tongi"]],
     ["ভিক্টর ক্লাসিক", "Victor Classic", ["sadarghat", "bangshal", "nayabazar", "gulistan", "motijheel", "malibagh", "malibaghraigate", "tvcenter", "rampura", "rampurabridge", "merul", "madhyabadda", "uttarbadda", "badda", "shahjadpur", "bashtola", "nadda", "notunbazar", "bashundhara", "kuril", "khilkhet", "airport", "uttara", "diabari"]],
     ["ভিক্টর পরিবহন", "Victor Paribahan", ["sadarghat", "bangshal", "nayabazar", "gulistan", "malibagh", "malibaghraigate", "tvcenter", "rampura", "rampurabridge", "merul", "madhyabadda", "baddalink", "badda", "uttarbadda", "kuril"]],
@@ -235,7 +235,7 @@
     ["৬ নং", "6 No", ["kamalapur", "motijheel", "gulistan", "gpo", "paltan", "kakrail", "shantinagar", "malibagh", "moghbazar", "satrasta", "fdc", "karwan", "farmgate", "bijoy", "jahangirgate", "mohakhali", "gulshan1", "gulshan2", "notunbazar"]],
     ["শিখর", "Shikhor", ["mirpur12", "mirpur11", "mirpur10", "kazipara", "shewrapara", "agargaon", "bijoy", "farmgate", "karwan", "banglamotor", "shahbagh", "matsyabhaban", "pressclub", "paltan", "gpo", "gulistan", "sayedabad", "jatrabari"]],
     ["বেস্ট ট্রান্সপোর্ট (১৫ নং)", "Best Transport (15 No)", ["mirpur10", "kazipara", "shewrapara", "agargaon", "farmgate", "karwan", "banglamotor", "shahbagh", "matsyabhaban", "pressclub", "paltan", "gpo", "gulistan", "motijheel", "dainikbangla", "notredame", "tikatuli", "sayedabad", "jatrabari"]],
-    ["আলিফ", "Alif", ["mirpur1", "sonyhall", "mirpur2", "mirpur10", "senpara", "kazipara", "shewrapara", "taltala", "agargaon", "bijoy", "jahangirgate", "mohakhali", "wireless", "gulshan1", "baddalink", "uttarbadda", "madhyabadda", "merul", "rampurabridge", "rampura", "banasree"]],
+    ["গুলশান চাকা", "Gulshan Chaka", ["banani", "gulshan2", "gulshan1", "baridhara", "baddalink", "notunbazar"], {ac: 1}], ["আলিফ", "Alif", ["mirpur1", "sonyhall", "mirpur2", "mirpur10", "senpara", "kazipara", "shewrapara", "taltala", "agargaon", "bijoy", "jahangirgate", "mohakhali", "wireless", "gulshan1", "baddalink", "uttarbadda", "madhyabadda", "merul", "rampurabridge", "rampura", "banasree"]],
     ["বিহঙ্গ", "Bihongo", ["mirpur12", "mirpur11", "mirpur10", "kazipara", "shewrapara", "agargaon", "bijoy", "jahangirgate", "mohakhali", "gulshan1", "badda", "notunbazar"]],
     ["অ্যাকটিভ", "Active", ["mohammadpur", "adabor", "shyamoli", "technical", "ansarcamp", "mirpur1", "sonyhall", "mirpur2", "mirpur10", "mirpur11", "purabi", "kalshi", "ecb", "kuril", "khilkhet", "airport", "jasimuddin", "rajlakshmi", "uttara", "housebuilding", "abdullahpur"]],
     ["আছিম", "Achim", ["gabtoli", "technical", "ansarcamp", "commercecollege", "mirpur1", "sonyhall", "mirpur2", "mirpur10", "mirpur11", "purabi", "kalshi", "ecb", "kuril", "bashundhara", "nadda", "notunbazar", "shahjadpur", "bashtola", "uttarbadda", "badda", "baddalink", "madhyabadda", "merul", "rampurabridge", "rampura", "banasree", "demra"]],
@@ -537,7 +537,7 @@
       });
     }
     out = out.filter(function (j) { return !(j.hasCampus && j.buses.length > 1); });
-    out.sort(function (a, b) { return a.time - b.time; });
+    out.sort(function (a, b) { function s(j) { var w = 0; j.legs.forEach(function (l) { if (l.type === "walk") w += l.km; }); return j.time + Math.max(0, j.buses.length - 1) * 15 + w * 8; } return s(a) - s(b); });
     return out;
   }
 
