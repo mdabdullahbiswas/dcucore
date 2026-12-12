@@ -66,36 +66,38 @@
     { href: "/tools#examroutine", bn: "পরীক্ষার রুটিন", en: "Exam Routine" }
   ];
 
-  /* tools mega menu: groups + per-tool icon / one-line description.  nw:true shows a small NEW badge */
+  /* tools mega menu: groups + per-tool icon / one-line description.
+     NEW badge rule: give a new tool added:"YYYY-MM-DD" (the day it was added);
+     the badge shows automatically for 10 days, then disappears on its own. */
   var TOOL_GROUPS = [
     { id: "study", bn: "পড়াশোনা", en: "Study" },
     { id: "career", bn: "ক্যারিয়ার", en: "Career" },
     { id: "util", bn: "ইউটিলিটি", en: "Utilities" }
   ];
   var TOOL_META = {
-    "/tools#routine": { g: "study", nw: false, d: ["ক্লাস রুটিন বানিয়ে ডাউনলোড করুন", "Design & download your routine"],
+    "/tools#routine": { g: "study", d: ["ক্লাস রুটিন বানিয়ে ডাউনলোড করুন", "Design & download your routine"],
       ic: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2.5v3M16 2.5v3M8 13h2M12 13h4M8 17h5"/>' },
-    "/tools#cgpa": { g: "study", nw: false, d: ["সেমিস্টার ধরে মোট CGPA হিসাব", "Work out your cumulative CGPA"],
+    "/tools#cgpa": { g: "study", d: ["সেমিস্টার ধরে মোট CGPA হিসাব", "Work out your cumulative CGPA"],
       ic: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
-    "/tools#exam": { g: "study", nw: false, d: ["পরীক্ষা, টপিক ও ফোকাস টাইমার", "Exams, topics & focus timer"],
+    "/tools#exam": { g: "study", d: ["পরীক্ষা, টপিক ও ফোকাস টাইমার", "Exams, topics & focus timer"],
       ic: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>' },
-    "/dcu-calendar": { g: "study", nw: false, d: ["বাংলা ও ইংরেজি তারিখসহ ক্যালেন্ডার", "Calendar with Bangla & English dates"],
+    "/dcu-calendar": { g: "study", d: ["বাংলা ও ইংরেজি তারিখসহ ক্যালেন্ডার", "Calendar with Bangla & English dates"],
       ic: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>' },
-    "/cv": { g: "career", nw: false, d: ["৬টি টেমপ্লেটে সিভি বানান", "Build a CV with 6 templates"],
+    "/cv": { g: "career", d: ["৬টি টেমপ্লেটে সিভি বানান", "Build a CV with 6 templates"],
       ic: '<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><circle cx="10.5" cy="12.5" r="1.6"/><path d="M8 17c.4-1.4 1.3-2 2.5-2s2.1.6 2.5 2"/>' },
-    "/tools#pdf": { g: "career", nw: false, d: ["ছবি থেকে PDF বানান", "Turn images into a PDF"],
+    "/tools#pdf": { g: "career", d: ["ছবি থেকে PDF বানান", "Turn images into a PDF"],
       ic: '<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M8.5 17l2-3 1.5 2 1.2-1.4 1.3 2.4"/>' },
-    "/tools#card": { g: "util", nw: false, d: ["পরিচয়ের কার্ড বানিয়ে শেয়ার করুন", "Make a card and share it"],
+    "/tools#card": { g: "util", d: ["পরিচয়ের কার্ড বানিয়ে শেয়ার করুন", "Make a card and share it"],
       ic: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M14.5 10h4M14.5 13.5h3"/>' },
-    "/tools#frame": { g: "util", nw: false, d: ["প্রোফাইল ছবির জন্য গোল ফ্রেম", "Round frame for your profile photo"],
+    "/tools#frame": { g: "util", d: ["প্রোফাইল ছবির জন্য গোল ফ্রেম", "Round frame for your profile photo"],
       ic: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1-2.6 3-3.6 5.5-3.6s4.5 1 5.5 3.6"/>' },
-    "/tools#calc": { g: "util", nw: false, d: ["ফ্র্যাকশন ও ডিগ্রি মোডসহ", "With fraction & degree modes"],
+    "/tools#calc": { g: "util", d: ["ফ্র্যাকশন ও ডিগ্রি মোডসহ", "With fraction & degree modes"],
       ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>' },
-    "/tools#bus": { g: "util", nw: true, d: ["কোথা থেকে কোথায় কত ভাড়া, কোন বাস চলে", "Fares and which bus to take"],
+    "/tools#bus": { g: "util", added: "2026-12-10", d: ["কোথা থেকে কোথায় কত ভাড়া, কোন বাস চলে", "Fares and which bus to take"],
       ic: '<rect x="4" y="3" width="16" height="14" rx="2"/><path d="M4 11h16M7 21l1.5-4M17 21l-1.5-4"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/>' },
-    "/tools#examroutine": { g: "util", nw: true, d: ["আজ কার কার পরীক্ষা, অফিসিয়াল রুটিন", "Official exam routines, who has exams today"],
+    "/tools#examroutine": { g: "util", added: "2026-12-06", d: ["আজ কার কার পরীক্ষা, অফিসিয়াল রুটিন", "Official exam routines, who has exams today"],
       ic: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h4M8 17h7"/>' },
-    "/tools#result": { g: "util", nw: false, d: ["ঢাবি অধিভুক্ত ৭ কলেজের ফল", "Results of 7 DU-affiliated colleges"],
+    "/tools#result": { g: "util", d: ["ঢাবি অধিভুক্ত ৭ কলেজের ফল", "Results of 7 DU-affiliated colleges"],
       ic: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6.5h9M11 12.5h9M11 18.5h9"/>' }
   };
 
@@ -162,6 +164,15 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     );
   }
 
+  /* NEW badge: visible for 10 days from the tool's added date (Asia/Dhaka), then auto-hides */
+  function isNewTool(m) {
+    if (!m || !m.added) return false;
+    var added = new Date(m.added + "T00:00:00+06:00").getTime();
+    if (isNaN(added)) return false;
+    var age = Date.now() - added;
+    return age < 10 * 24 * 60 * 60 * 1000;
+  }
+
   /* ---------- header markup ---------- */
   function headerHTML() {
     var links = NAV.map(function (n) {
@@ -179,7 +190,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
         return (
           '<a href="' + t.href + '" role="menuitem" style="--i:' + (seq++) + '" data-dl-href="' + t.href + '">' +
           '<span class="cvx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m.ic + "</svg></span>" +
-          '<b><span class="mg-t">' + bi(t.bn, t.en) + (m.nw ? '<i class="mg-new">NEW</i>' : "") + "</span>" +
+          '<b><span class="mg-t">' + bi(t.bn, t.en) + (isNewTool(m) ? '<i class="mg-new">NEW</i>' : "") + "</span>" +
           "</b></a>"
         );
       }).join("");
