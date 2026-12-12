@@ -138,20 +138,6 @@ fieldset:disabled{opacity:.55}
 .closed{display:none;margin-bottom:6px}
 .closed.show{display:block}
 
-/* ---------- tracking timeline ---------- */
-.tl{list-style:none;margin:16px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
-.tl li{position:relative;text-align:center;font-size:12.5px;color:var(--mu);font-weight:600}
-.tl li::before{content:'';display:block;position:relative;z-index:1;width:14px;height:14px;border-radius:50%;margin:0 auto 6px;background:var(--cd);border:2px solid var(--ln)}
-.tl li::after{content:'';position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--ln)}
-.tl li:first-child::after{display:none}
-.tl li.done,.tl li.cur{color:var(--ink)}
-.tl li.done::before{background:var(--gold);border-color:var(--gold)}
-.tl li.done::after,.tl li.cur::after{background:var(--gold)}
-.tl li.cur::before{border-color:var(--gold);animation:ring 2s ease-out infinite}
-.tl li.bad{color:var(--err)}
-.tl li.bad::before{background:var(--err);border-color:var(--err)}
-.tl li.bad::after{background:var(--err)}
-
 /* ---------- leaderboard ---------- */
 .lb{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .lb li{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;padding:12px 14px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--cd2);animation:rowin .55s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
@@ -385,23 +371,19 @@ const D = {
   fSubmitting: ["জমা হচ্ছে…", "Submitting…"],
   successTitle: ["জমা সম্পন্ন হয়েছে", "Donation submitted"],
   successBody: ["কোডটি সংরক্ষণ করুন।", "Save this code."],
-  verifiedInstant: ["আপনার অনুদান যাচাই হয়ে গেছে — লিডারবোর্ডে নাম যোগ হয়েছে। কোডটি সংরক্ষণ করুন।", "Your donation is verified and added to the leaderboard. Save this code."],
+  verifiedInstant: ["আপনার অনুদান সম্পন্ন হয়েছে — লিডারবোর্ডে নাম যোগ হয়েছে। কোডটি সংরক্ষণ করুন।", "Your donation is complete and added to the leaderboard. Save this code."],
   codeLabel: ["ট্র্যাকিং কোড", "Tracking code"],
   trackTitle: ["অনুরোধের অবস্থা দেখুন", "Check your request"],
   trackDesc: ["জমা দেওয়ার সময় পাওয়া ট্র্যাকিং কোডটি লিখুন।", "Enter the tracking code you received when you submitted."],
   trackPh: ["যেমন DCU-XXXX-XXXX", "e.g. DCU-XXXX-XXXX"],
   trackBtn: ["দেখুন", "Check"],
-  st_pending: ["অপেক্ষমাণ — অনুমোদনের অপেক্ষায়", "Pending — awaiting approval"],
-  st_approved: ["অনুমোদিত — ধন্যবাদ!", "Approved — thank you!"],
+  st_pending: ["জমা হয়েছে", "Submitted"],
+  st_approved: ["সম্পন্ন — ধন্যবাদ!", "Completed — thank you!"],
   st_cancelled: ["বাতিল", "Cancelled"],
-  tl1: ["জমা হয়েছে", "Submitted"],
-  tl2: ["যাচাই চলছে", "In review"],
-  tl3: ["অনুমোদিত", "Approved"],
-  tl3x: ["বাতিল", "Cancelled"],
   notFound: ["এই কোডের কোনো অনুরোধ পাওয়া যায়নি। কোডটি আবার দেখুন।", "No request found for this code. Please check it again."],
   badCode: ["কোডের ফরম্যাট সঠিক নয়। DCU-XXXX-XXXX ধাঁচে লিখুন।", "The code format is not valid. Use the DCU-XXXX-XXXX format."],
   lbTitle: ["সেরা দাতারা", "Top donors"],
-  lbDesc: ["অনুমোদিত অনুদানের পরিমাণ অনুযায়ী সাজানো।", "Ranked by approved donation amount."],
+  lbDesc: ["অনুদানের পরিমাণ অনুযায়ী সাজানো।", "Ranked by donation amount."],
   lbEmpty: ["তালিকা এখনো ফাঁকা। প্রথম সহায়তাকারী হতে পারেন আপনিই।", "No donors listed yet. You could be the first."],
   anon: ["অজ্ঞাত দাতা", "Anonymous donor"],
   closed: ["এই মুহূর্তে অনুদান গ্রহণ বন্ধ আছে।", "Donations are paused right now."],
@@ -658,14 +640,6 @@ function renderTrack(code, data) {
   const st = ["pending", "approved", "cancelled"].includes(data.status) ? data.status : "pending";
   const badge = el("span", "st st-" + st, tr("st_" + st));
   wrap.appendChild(badge);
-
-  const tl = el("ol", "tl");
-  const last = st === "approved" ? tr("tl3") : st === "cancelled" ? tr("tl3x") : tr("tl3");
-  const c1 = "done";
-  const c2 = st === "pending" ? "cur" : "done";
-  const c3 = st === "approved" ? "done" : st === "cancelled" ? "bad" : "";
-  [[tr("tl1"), c1], [tr("tl2"), c2], [last, c3]].forEach(([t, c]) => tl.appendChild(el("li", c, t)));
-  wrap.appendChild(tl);
 
   const kv = el("div", "kv");
   kv.append(el("span", null, tr("amtLbl")), el("span", null, fmtAmt(data.amount)));
