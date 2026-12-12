@@ -10,7 +10,8 @@
 <title>DCU Student Calendar – বাংলা, হিজরি তারিখ ও ছুটি | DCUCore</title>
 <meta name="keywords" content="DCU calendar, student calendar Bangladesh, বাংলা ক্যালেন্ডার, হিজরি তারিখ, DCUCore">
 <meta name="description" content="স্টুডেন্ট ক্যালেন্ডার — বাংলা, ইংরেজি ও হিজরি তারিখ, ছুটির তালিকা ও নামাজের সময়।">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 :root{--bg:#f6f3ea;--card:#fff;--ink:#14213d;--mut:#6b7a8c;--pri:#0f766e;--acc:#d4a017;--red:#dc2626;--wk:#fbefc7;--hol:#fde4e1;--isl:#d9f2e3;--ln:#e8e0cb}
 :root[data-th=dark]{--bg:#0b1418;--card:#111e24;--ink:#eaf2f0;--mut:#8fa3ad;--wk:#2b2610;--hol:#3a1717;--isl:#10301f;--ln:#1d2f36}
@@ -702,9 +703,7 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
  .duo .t i{font-size:.9rem}
 }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Noto+Serif+Bengali:wght@300..800&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Serif+Bengali:wght@400;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="dcu-fonts.css">
 
 <link rel="canonical" href="https://dcucore.vercel.app/dcu-calendar">
@@ -866,6 +865,7 @@ body.pqL{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.pq,.pq-s,.pq-p{transition:none;animation:none}}
 @media print{.pq{display:none!important}}
 </style>
+<style>/* perf: reserve space before JS header/content (CLS) */#hdr{min-height:118px}.duo{min-height:190px}#tb{min-height:52px}#all{min-height:640px}@media(max-width:640px){#hdr{min-height:104px}.duo{min-height:170px}#all{min-height:560px}}</style>
 </head>
 <body>
 <div id="hdr"></div><!-- dcu-layout.js এখানে শেয়ার্ড হেডার বসায় -->
@@ -921,7 +921,7 @@ function info(d){const k=+d,c=cache[k];if(c)return c;const b=DCUTime.holiday(d,O
  const out={h:b.h,b:b.b,r,t,rz:b.rz,isl:b.h.m==8||(r&&/ঈদ|আশুরা|শবে|জুমাতুল/.test(r[0]))};cache[k]=out;return out}
 const AC=['#1d4ed8','#ca8a04','#be185d','#c2410c','#15803d','#0369a1','#4338ca','#0f766e','#7e22ce','#be123c','#b45309','#0e7490'];
 const MAPG=[3,4,5,6,7,8,9,10,11,0,1,2],BNE=['boishakh','joishtho','asharh','srabon','bhadro','ashwin','kartik','agrahayan','poush','magh','falgun','choitro'],IMGBASE='';
-function img(b){return `<img class="bph" src="${IMG[BNE[b]]}" alt="" onload="this.parentNode.classList.add('hi')" onerror="this.remove()">`}
+function img(b,m){const n=BNE[b],cur=m===M;return `<img class="bph" src="${n}.jpg" width="1100" height="619" alt="" loading="${cur?'eager':'lazy'}" fetchpriority="${cur?'high':'low'}" decoding="async" onload="this.parentNode.classList.add('hi')" onerror="this.remove()">`}
 const sp=(c,R,r,n)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,q=i%2?r:R;d+=(i?'L':'M')+(c+Math.cos(a)*q).toFixed(1)+' '+(c+Math.sin(a)*q).toFixed(1)}return d+'z'};
 const IC={fit:'<path d="M40 8a24 24 0 1 0 6 38 19 19 0 1 1-6-38z" fill="#d4a017"/><path d="'+sp(48,9,5,5).replace(/(\d+\.?\d*) (\d+\.?\d*)/g,(m,a,b)=>(+a+4)+' '+(+b-24))+'" fill="#f59e0b"/>',
 rz:'<path d="M40 8a24 24 0 1 0 6 38 19 19 0 1 1-6-38z" fill="#10b981"/>',
@@ -993,7 +993,7 @@ function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDa
  for(const q of grp){const a=q.a,b=q.b,f=a.f,span=b.d-a.d+1,rg=span>1;
   const wd=rg?DN[(st+a.d-1)%7][li]+' – '+DN[(st+b.d-1)%7][li]:DN[(st+a.d-1)%7][li];
   list+=`<div><span class="d ${f.isl?'i':''}${rg?' rg':''}">${rg?a.d+'–'+b.d:a.d}</span><span><b>${f.r[li]}</b><br><small style="color:var(--mut)">${wd} • ${dr(f.b,b.f.b,BM,nb)} • ${dr(f.h,b.f.h,HM,bd)}</small></span>${rg?`<span class="cnt">${nb(span)} ${T('দিন','days')}</span>`:''}${f.isl&&KM[f.r[1]]?`<button class="shb" data-o="${KM[f.r[1]]}" style="margin-left:${rg?'0':'auto'};padding:4px 9px">🎁</button>`:''}</div>`}
- return`<section class="m" data-m="${m}" data-i="${isl?1:0}" style="--ac:${AC[sc]}"><div class="panel"><div class="ban">${img(bi)}${isl?`<div class="sc">☪ ${occ.slice(0,3).join(' • ')}</div>`:''}<div class="tx"><div class="tm"><h2>${GM[m][L=='bn'?0:1]}</h2><span class="ty">${nb(y)}</span></div><div class="tr"><span class="tc">${rng(y,m)}</span></div></div></div><div class="g">${g}</div>
+ return`<section class="m" data-m="${m}" data-i="${isl?1:0}" style="--ac:${AC[sc]}"><div class="panel"><div class="ban">${img(bi,m)}${isl?`<div class="sc">☪ ${occ.slice(0,3).join(' • ')}</div>`:''}<div class="tx"><div class="tm"><h2>${GM[m][L=='bn'?0:1]}</h2><span class="ty">${nb(y)}</span></div><div class="tr"><span class="tc">${rng(y,m)}</span></div></div></div><div class="g">${g}</div>
  <div class="ls"><h4>📌 ${T('এই মাসের ছুটি','Holidays this month')}</h4>${list||`<small style="color:var(--mut)">${T('শুধু সাপ্তাহিক ছুটি (শুক্র-শনি)','Only weekends (Fri–Sat)')}</small>`}</div></div></section>`}
 function render(){const A=$('#all');A.innerHTML=Array.from({length:12},(_,i)=>month(Y,i)).join('');A.className=YV?'yr':'';sel(M,true);document.body.classList.toggle('isl',!!info(new Date()).isl);
  $('#tb').innerHTML=GM.map((g,i)=>`<button class="${i==M?'on':''}" data-i="${i}" style="--ac2:${AC[MAPG[bn(new Date(Y,i,16)).m]]}">${g[L=='bn'?0:1]}</button>`).join('');requestAnimationFrame(()=>ctab(0));
@@ -1119,7 +1119,7 @@ function draw(){const c=$('#cv'),x=c.getContext('2d'),e=WS[SK],n=$('#nm').value.
  else{x.fillStyle='rgba(233,199,102,.9)';[492,540,588].forEach(cx=>{x.beginPath();stp(x,cx,928,11);x.fill()})}
  // footer branding on the silhouette band
  x.fillStyle='#f7dc8f';x.font='700 34px '+F;x.fillText(T('আজই ভিজিট করুন','Visit today'),540,1312)}
-document.addEventListener('click',ev=>{const b=ev.target.closest('.shb');if(!b)return;SK=b.dataset.o;$('#nm').placeholder=T('আপনার নাম (ঐচ্ছিক)','Your name (optional)');$('#go').textContent=T('শেয়ার / ডাউনলোড','Share / Download');$('#cl').textContent='✕';$('#md').classList.add('o');draw();Promise.all([document.fonts.load('90px "Tiro Bangla"'),document.fonts.load('600 40px "Noto Serif Bengali"'),document.fonts.load('700 90px "Hind Siliguri"')]).then(draw)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('.shb');if(!b)return;SK=b.dataset.o;$('#nm').placeholder=T('আপনার নাম (ঐচ্ছিক)','Your name (optional)');$('#go').textContent=T('শেয়ার / ডাউনলোড','Share / Download');$('#cl').textContent='✕';$('#md').classList.add('o');draw();if(!document.getElementById('shareFonts')){const l=document.createElement('link');l.id='shareFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@700&family=Tiro+Bangla&display=swap';document.head.appendChild(l)}Promise.all([document.fonts.load('90px "Tiro Bangla"'),document.fonts.load('600 40px "Noto Serif Bengali"'),document.fonts.load('700 90px "Hind Siliguri"')]).then(draw)});
 $('#nm').oninput=draw;$('#cl').onclick=()=>$('#md').classList.remove('o');
 $('#go').onclick=()=>$('#cv').toBlob(async b=>{const f=new File([b],'dcu-wishes.png',{type:'image/png'}),tx=WS[SK].w[L=='bn'?0:1]+' 🌙 https://'+URL_;
  try{if(navigator.canShare&&navigator.canShare({files:[f]}))return await navigator.share({files:[f],text:tx})}catch(e){return}
