@@ -900,3 +900,8 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 (function(){ "use strict"; if(window.__dcuDlProgress||document.getElementById("dcuDlJs"))return;
  var s=document.createElement("script");s.id="dcuDlJs";s.src="/download-progress.js?v=1";s.async=true;
  (document.head||document.documentElement).appendChild(s);})();
+
+/* ---------- premium Messenger chat button (all public pages) ---------- */
+(function(){ "use strict"; if(window.__dcuMessengerJs||document.getElementById("dcuMessengerJs"))return;
+ var s=document.createElement("script");s.id="dcuMessengerJs";s.src="/messenger-widget.js?v=1";s.async=true;
+ (document.head||document.documentElement).appendChild(s);})();
