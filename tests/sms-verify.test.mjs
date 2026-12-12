@@ -85,6 +85,10 @@ class FakeDb {
     if (this.docs.has(path)) return false;
     this.docs.set(path, structuredClone(data)); return true;
   }
+  async set(path, data) {
+    this.docs.set(path, { ...(this.docs.get(path) || {}), ...structuredClone(data) });
+    return true;
+  }
   async transact(fn) {
     const writes = [];
     const tx = {
@@ -173,6 +177,18 @@ t("extract JSON variants", () => {
 t("extract form encoded", () => {
   const r = extractFields("sender=bKash&message=You+have+received", "application/x-www-form-urlencoded");
   assert.deepEqual([r.sender, r.message], ["bKash", "You have received"]);
+});
+t("extract URL-encoded JSON params (SmsForwarder form body)", () => {
+  const sms = "You have received Tk 10.00 from 01798331723. Fee Tk 0.00. Balance Tk 170.76. TrxID DLC7Q1OSRL at 12/12/2026 14:19";
+  const body = encodeURIComponent(JSON.stringify({ sender: "bKash", message: sms })).replace(/%20/g, "+");
+  const r = extractFields(body, "application/x-www-form-urlencoded");
+  assert.deepEqual([r.sender, r.message], ["bKash", sms]);
+  const p = parseSms(r.sender, r.message);
+  assert.deepEqual([p.method, p.amount, p.trxId], ["bkash", 10, "DLC7Q1OSRL"]);
+});
+t("extract JSON inside form value", () => {
+  const r = extractFields("params=" + encodeURIComponent('{"sender":"bKash","message":"hi TrxID ABC123XYZ9"}'), "application/x-www-form-urlencoded");
+  assert.equal(r.sender, "bKash");
 });
 t("extract plain text", () => {
   assert.equal(extractFields("You have received Tk 100", "text/plain").message, "You have received Tk 100");

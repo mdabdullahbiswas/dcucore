@@ -153,6 +153,16 @@ export class Firestore {
     return true;
   }
 
+  // Merge-write (create or update) a document.
+  async set(path, data) {
+    const r = await this.req("PATCH", "/" + path + "?updateMask.fieldPaths=" +
+      Object.keys(data).map(encodeURIComponent).join("&updateMask.fieldPaths="), {
+      fields: encodeFields(data),
+    });
+    if (!r.ok) throw new Error("firestore_set_" + r.status);
+    return true;
+  }
+
   // Read-modify-write inside a real Firestore transaction, retried on
   // contention. fn(tx) reads with tx.get(path) and queues tx.set(path, data)
   // (merge) / tx.create(path, data). Returning a value passes it through;

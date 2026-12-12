@@ -76,6 +76,15 @@ export async function recordSms(db, parsed) {
     receivedAt: new Date(),
     matchedCode: null,
   });
+  if (!created && db.set) {
+    // Re-delivery: refresh amount/method in case an earlier parse was wrong,
+    // unless this TrxID already approved a donation.
+    const existing = await db.get("verified_sms/" + trxHash);
+    if (existing && !existing.matchedCode &&
+        (Number(existing.amount) !== Number(parsed.amount) || existing.method !== parsed.method)) {
+      await db.set("verified_sms/" + trxHash, { amount: parsed.amount, method: parsed.method, sender: parsed.sender });
+    }
+  }
   const index = await db.get("trx_index/" + trxHash);
   let result = { status: "waiting_form", action: "waiting_form" };
   if (index && index.code) {
