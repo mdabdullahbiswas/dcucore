@@ -108,7 +108,7 @@ export function extractFields(raw, contentType) {
 }
 
 async function debugLog(db, data) {
-  try { await db.set("sms_webhook_debug/latest", { ...data, at: new Date() }); } catch (_) {}
+  try { await db.set("sms_webhook_debug/latest", { result: null, reason: null, method: null, amount: null, trxId: null, status: null, action: null, duplicate: null, sender: null, hasMessage: null, messageLength: null, ...data, at: new Date() }); } catch (_) {}
 }
 
 export default async function handler(req, res) {
