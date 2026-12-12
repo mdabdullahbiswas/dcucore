@@ -843,10 +843,6 @@ body .to-top { display: none !important; }
   color: var(--dl-brand-ink);
 }
 
-.dl-menu a.on b::after {
-  content: " \2713";
-  color: var(--dl-gold-d);
-}
 
 /* ---------- tools tab strip: same look as the tools page tabs ---------- */
 .dl-tabs {
@@ -1137,5 +1133,4 @@ body>.wrap,.hp-hero,.hp-band,body>.container{
 .dl-menu .cvx-ic svg{width:17px;height:17px;display:block}
 .dl-menu-cvx a b,.dl-menu-mega a b{display:flex;align-items:center;gap:6px;min-width:0;line-height:1.25;white-space:nowrap}
 .dl-menu a.on .cvx-ic{background:linear-gradient(135deg,#E8C46C,#D4AF37);color:#0B1F3A}
-.dl-menu a.on b::after{margin-left:2px;font-size:.9em;line-height:1}
 @media(max-width:960px){.dl-menu-cvx,.dl-menu-mega{width:auto}.dl-menu-cvx a,.dl-menu-mega a{min-height:42px}}
