@@ -33,7 +33,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .orb{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;filter:blur(6px)}
 .o1{right:-90px;top:-110px;width:340px;height:340px;background:radial-gradient(circle,rgba(212,175,55,.55),transparent 68%);animation:drift 14s ease-in-out infinite alternate}
 .o2{left:-120px;bottom:-160px;width:360px;height:360px;background:radial-gradient(circle,rgba(70,120,210,.45),transparent 68%);animation:drift 18s ease-in-out infinite alternate-reverse}
-.hero-in{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:center}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr;align-items:center}.hero-l{max-width:640px;margin:0 auto;text-align:center}.hero .mark{margin-left:auto;margin-right:auto}.hero p{margin-left:auto;margin-right:auto}.hero .cta-row{justify-content:center}
 .hero-l>*{animation:rise .85s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 80ms)}
 .mark{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;margin-bottom:16px;color:var(--gold2);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(232,196,108,.45);box-shadow:0 14px 30px -12px rgba(212,175,55,.55),inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .mark svg{width:28px;height:28px;fill:rgba(232,196,108,.22);stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:beat 2.8s ease-in-out infinite}
@@ -43,7 +43,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .hero .btn.o{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
 .hero .btn.o:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55)}
 .thanks{padding:26px 26px 22px;text-align:center;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(232,196,108,.32);border-radius:20px;color:#E8EEF8;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 24px 44px -28px rgba(0,0,0,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rise .85s var(--ease) both;animation-delay:440ms}.thanks-ico{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;color:var(--gold2);background:rgba(212,175,55,.14);border:1px solid rgba(232,196,108,.45)}.thanks-ico svg{width:25px;height:25px;fill:rgba(232,196,108,.25);stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pay-pills{display:flex;justify-content:center;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}.pay-pills span{padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;color:#fff;background:var(--b)}
-.thanks b{display:block;color:#F8E3AE;margin-bottom:4px;font-size:19px}
+.thanks b{display:block;color:#F8E3AE;margin-bottom:4px;font-size:19px}.p-ok .thanks{margin-bottom:16px;background:var(--cd);border-color:rgba(212,175,55,.55);color:var(--ink);box-shadow:var(--sh1);animation:pop .6s var(--ease)}.p-ok .thanks b{color:var(--goldd);font-size:21px}
 
 /* ---------- headings & cards ---------- */
 h2{margin:0 0 4px;font-size:21px;line-height:1.35;color:var(--ink)}
@@ -73,7 +73,7 @@ h2{margin:0 0 4px;font-size:21px;line-height:1.35;color:var(--ink)}
 .pay::after{content:'';position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--brand),transparent 70%);opacity:.12;transition:opacity .35s;pointer-events:none}
 .pay:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--gold)}
 .pay:hover::after{opacity:.24}
-.pay .tag{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;padding:3px 12px;border-radius:999px;background:var(--brand)}
+.pay-brand{display:flex;align-items:center;gap:11px}.pay-brand img{width:46px;height:46px;object-fit:contain;flex:none}.pay-brand b{font-size:20px;line-height:1}
 .pay .num{font-size:20px;font-weight:700;letter-spacing:.6px;margin:12px 0 12px;font-variant-numeric:tabular-nums;color:var(--ink);word-break:break-all}
 
 /* ---------- buttons ---------- */
@@ -212,20 +212,14 @@ fieldset:disabled{opacity:.55}
         <a class="btn o" href="#track"><span data-i18n="heroCta2">অবস্থা দেখুন</span></a>
       </div>
      </div>
-      <div class="thanks" style="--i:4">
-        <span class="thanks-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
-        <b data-i18n="thanksTitle">আপনাকে ধন্যবাদ</b>
-        <span data-i18n="thanksBody">প্রতিটি অনুদানের জন্য আমরা কৃতজ্ঞ।</span>
-        <div class="pay-pills" aria-hidden="true"><span style="--b:#D12053">bKash</span><span style="--b:#F6921E">Nagad</span><span style="--b:#8C3494">Rocket</span></div>
-      </div>
     </div>
   </section>
 
   <h2 class="steps-h" data-i18n="stepsTitle">তিনটি ধাপে সম্পন্ন</h2>
   <ol class="steps rv">
-    <li><b data-i18n="s1t">টাকা পাঠান</b><span data-i18n="s1d">bKash, Nagad বা Rocket-এ নিচের নম্বরে Send Money করুন।</span></li>
-    <li><b data-i18n="s2t">TrxID জমা দিন</b><span data-i18n="s2d">ফর্মে নাম, অঙ্ক ও TrxID লিখে অনুদান জমা দিন।</span></li>
-    <li><b data-i18n="s3t">কোড দিয়ে অবস্থা দেখুন</b><span data-i18n="s3d">ট্র্যাকিং কোড দিয়ে যেকোনো সময় অনুমোদনের অবস্থা দেখুন।</span></li>
+    <li><b data-i18n="s1t">টাকা পাঠান</b><span data-i18n="s1d">নিচের নম্বরে Send Money করুন।</span></li>
+    <li><b data-i18n="s2t">TrxID জমা দিন</b><span data-i18n="s2d">নাম, অঙ্ক ও TrxID জমা দিন।</span></li>
+    <li><b data-i18n="s3t">অবস্থা দেখুন</b><span data-i18n="s3d">কোড দিয়ে অবস্থা দেখুন।</span></li>
   </ol>
 
   <section class="card rv" id="pay" aria-labelledby="payTitle">
@@ -233,22 +227,22 @@ fieldset:disabled{opacity:.55}
       <span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
       <div>
         <h2 id="payTitle" data-i18n="payTitle">অনুদান পাঠানোর নম্বর</h2>
-        <p class="sub" data-i18n="payNote">bKash, Nagad বা Rocket-এ নিচের নম্বরে 'Send Money' করুন, তারপর ফর্মে TrxID দিয়ে জমা দিন। যাচাইয়ের পর অনুদান অনুমোদন করা হয়।</p>
+        <p class="sub" data-i18n="payNote">যেকোনো একটিতে Send Money করুন।</p>
       </div>
     </div>
     <div class="pays">
       <div class="pay" style="--brand:#D12053">
-        <span class="tag">bKash</span>
+        <div class="pay-brand"><img src="data:image/png;base64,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" alt="bKash logo" width="46" height="46"><b>bKash</b></div>
         <div class="num" data-num>01784402660</div>
         <button type="button" class="btn o s" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">কপি</span></button>
       </div>
       <div class="pay" style="--brand:#F6921E">
-        <span class="tag">Nagad</span>
+        <div class="pay-brand"><img src="data:image/png;base64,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" alt="Nagad logo" width="46" height="46"><b>Nagad</b></div>
         <div class="num" data-num>01784402660</div>
         <button type="button" class="btn o s" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">কপি</span></button>
       </div>
       <div class="pay" style="--brand:#8C3494">
-        <span class="tag">Rocket</span>
+        <div class="pay-brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAA/1BMVEUAAACMNJSRNZmqVap+AH6LNZP/AP99Pn2MM5SQNZiNNJaPNJeQNZh/f396NI2KK4yqAKpVAFVVVVWYOKJ/Kn9VVap3KIyILZK/P78AAP9/AP9/f/9VAKp/P78AAH8/AD8zM2Z/AAB/H39/NIefH5+qVf//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADq3olyAAAAQHRSTlMA/s0DAhUBBC2wTW+QAhERAwMD+wgDDyUEAQICAwQCBAUCCCIIAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADTRBOwAAA4RJREFUeNrtWceiozAMFMYF0xPSXtle/v8TV4aQQIKNwPiwu0+HnJKxMhqNZRvgI/7l4DIofBEHhY8x+0RAoP/AMfl9kkcJ8ADoMkZ4kemo0VAEgFf4gcmbyGDzMpjkq1RHXWzNkDSFFRm7wkeab8oQN9ykeXSPDNR28AqTr+7Jb8yQUSUWdgwf6a2awMD/vBV2a4ZaVZ4fuOnivAFDbceOCnsPprwZiouRKp8Yiv1VmeSRNfw0ZDq2nCjsgKGTB0OtKq3cdJGv1pAprHIm78OQjGtXYQcMHVbBX2YKO2QoXqXKcp6bLtKlC7RWbC/sow8xIReLXqZWbtjT/1rGkJLOwjY60R4MXa3YQXd2elqblWT4erjHTtKTlGythroBwS36vBRsSkNHqhW7VclSmMKPSl8r7jfFaho/h72nFfeOP42PDCn68GRPP7HhR8LZsQQrbtP/AtKCr6F2FfZAsRtmWCjZMh96nPxc4hRQ2fgxGpoyIvmJbMWYIgg7vp7SkFFlRbRirG58sePbGEpI3HTiVO9Q2b89pSFB3UfQeuCNvznyR4YeN2MJQjdE/PyA6old+JMjKScWF8UJO3h34tvGCcoSaD2497jzn2Cob7BEE6oLc/jWkdTsLM4lUJxHaRhy4zuGdrNEav1xztvM5vKP9N4x0MUcZ0Jmqa4k4c8da44wuYQW3c9m+TEakrODs3rsaRRnDaT8UUMv81OQsdRxdV9lh1+yeR+hDO3oq+LWFtkOLkDkhzy0m4J2S6D1FAUQ+cGvF5w865rmbnBjqfvalIzitPSR1ExdCfT4kpL/0mMN391u9aQk4TO18Pbglg7/TNov1h/8vnHSAuuPxgpyGkOrb4MgC8oQii8jMbRbu8ARUgJDwuPmA5IeZduj8T3KnoassTNUeyzwlV3teGcTLKt87ugk6GuWv209ncMvn/uhrhG0ubNPbCNp7bVA1s+1lp5gJ69bTNXqVBev1rb20xD+OL2zEFds8cGP1AjseyG7zfM8NbR73WLihhM1t5PF/rmxte9TgVRsYAXPhU59F+DAhiOJgod+O/neI79ANmRZ8nG/6Q0eU8ZeuR/3W7r9a40aFTrEg9mw34K8Z0F80Bt1mVVY4s5QiBe/q3+0DL2GebK8XPstwIvfuNA/wjBk2o8fmHnxewv2amz6rcmCaGhQ6CQYQ51YUwF/eXD4iP89/gBb6yEDudUjFgAAAABJRU5ErkJggg==" alt="Rocket logo" width="46" height="46"><b>Rocket</b></div>
         <div class="num" data-num>01784402660</div>
         <button type="button" class="btn o s" data-copy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">কপি</span></button>
       </div>
@@ -268,7 +262,6 @@ fieldset:disabled{opacity:.55}
         <fieldset id="donFs">
           <label for="fName" data-i18n="fName" style="margin-top:0">নাম</label>
           <input id="fName" name="name" maxlength="80" autocomplete="name" required>
-          <div class="hint" data-i18n="fNameHint">লিডারবোর্ডে এই নাম দেখানো হতে পারে; 'নাম গোপন রাখুন' টিক দিলে অজ্ঞাত দেখাবে।</div>
 
           <label for="fAmount" data-i18n="fAmount">অঙ্ক (টাকা)</label>
           <input id="fAmount" name="amount" type="number" inputmode="numeric" min="10" step="1" required>
@@ -290,13 +283,12 @@ fieldset:disabled{opacity:.55}
 
           <label for="fTrx" data-i18n="fTrx">TrxID</label>
           <input id="fTrx" name="trx" maxlength="30" autocomplete="off" autocapitalize="characters" required>
-          <div class="hint" data-i18n="fTrxHint">পেমেন্টের পর পাওয়া TrxID লিখুন।</div>
 
           <label class="chk" for="fAnon"><input id="fAnon" type="checkbox"> <span data-i18n="fAnon">নাম গোপন রাখুন</span></label>
 
           <div class="secure">
             <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span data-i18n="secureNote">আপনার TrxID শুধু অ্যাডমিন দেখতে পারেন, কখনো প্রকাশ্যে দেখানো হয় না। নাম তালিকায় আসবে কি না, সেটা আপনিই ঠিক করেন।</span>
+            <span data-i18n="secureNote">TrxID শুধু অ্যাডমিন দেখেন।</span>
           </div>
 
           <div style="margin-top:20px">
@@ -308,8 +300,13 @@ fieldset:disabled{opacity:.55}
       <div class="panel p-err" id="formErr" role="alert" hidden></div>
 
       <div class="panel p-ok" id="okBox" role="status" hidden>
+        <div class="thanks">
+          <span class="thanks-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <b data-i18n="thanksTitle">আপনাকে ধন্যবাদ</b>
+          <span data-i18n="thanksBody">আপনার অনুদানের জন্য আমরা কৃতজ্ঞ।</span>
+        </div>
         <div class="okhead"><span class="okic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-i18n="successTitle">জমা সম্পন্ন হয়েছে</b></div>
-        <div style="font-size:14.5px;margin-top:6px" data-i18n="successBody">অনুমোদনের অপেক্ষায় আছে। নিচের ট্র্যাকিং কোডটি সংরক্ষণ করুন, এটি দিয়ে অবস্থা দেখতে পারবেন।</div>
+        <div style="font-size:14.5px;margin-top:6px" data-i18n="successBody">কোডটি সংরক্ষণ করুন।</div>
         <div class="hint" style="color:inherit;opacity:.8;margin-top:10px" data-i18n="codeLabel">ট্র্যাকিং কোড</div>
         <div class="code" id="newCode"></div>
         <button type="button" class="btn o s" id="copyCode"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">কপি</span></button>
@@ -322,7 +319,6 @@ fieldset:disabled{opacity:.55}
           <span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
           <div>
             <h2 id="trackTitle" data-i18n="trackTitle">অনুরোধের অবস্থা দেখুন</h2>
-            <p class="sub" data-i18n="trackDesc">জমা দেওয়ার সময় পাওয়া ট্র্যাকিং কোডটি লিখুন।</p>
           </div>
         </div>
         <form id="trackForm" novalidate>
@@ -341,7 +337,6 @@ fieldset:disabled{opacity:.55}
           <span class="ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
           <div>
             <h2 id="lbTitle" data-i18n="lbTitle">সেরা দাতারা</h2>
-            <p class="sub" data-i18n="lbDesc">অনুমোদিত অনুদানের পরিমাণ অনুযায়ী সাজানো।</p>
           </div>
         </div>
         <ol class="lb" id="lbList" aria-live="polite"></ol>
@@ -367,16 +362,16 @@ const D = {
   heroCta: ["অনুদান দিন", "Donate now"],
   heroCta2: ["অবস্থা দেখুন", "Check status"],
   thanksTitle: ["আপনাকে ধন্যবাদ", "Thank you"],
-  thanksBody: ["প্রতিটি অনুদানের জন্য আমরা কৃতজ্ঞ।", "We are grateful for every contribution."],
+  thanksBody: ["আপনার অনুদানের জন্য আমরা কৃতজ্ঞ।", "We are grateful for your contribution."],
   stepsTitle: ["তিনটি ধাপে সম্পন্ন", "Three simple steps"],
   s1t: ["টাকা পাঠান", "Send money"],
-  s1d: ["bKash, Nagad বা Rocket-এ নিচের নম্বরে Send Money করুন।", "Use Send Money on bKash, Nagad or Rocket to the number below."],
+  s1d: ["নিচের নম্বরে Send Money করুন।", "Send Money to the number below."],
   s2t: ["TrxID জমা দিন", "Submit your TrxID"],
-  s2d: ["ফর্মে নাম, অঙ্ক ও TrxID লিখে অনুদান জমা দিন।", "Fill in your name, amount and TrxID, then submit."],
-  s3t: ["কোড দিয়ে অবস্থা দেখুন", "Track with your code"],
-  s3d: ["ট্র্যাকিং কোড দিয়ে যেকোনো সময় অনুমোদনের অবস্থা দেখুন।", "Use your tracking code to check the approval status any time."],
+  s2d: ["নাম, অঙ্ক ও TrxID জমা দিন।", "Submit name, amount and TrxID."],
+  s3t: ["অবস্থা দেখুন", "Track status"],
+  s3d: ["কোড দিয়ে অবস্থা দেখুন।", "Check status with your code."],
   payTitle: ["অনুদান পাঠানোর নম্বর", "Where to send"],
-  payNote: ["bKash, Nagad বা Rocket-এ নিচের নম্বরে 'Send Money' করুন, তারপর ফর্মে TrxID দিয়ে জমা দিন। যাচাইয়ের পর অনুদান অনুমোদন করা হয়।", "Send money to the number below via bKash, Nagad or Rocket, then submit the form with your TrxID. Donations are approved after verification."],
+  payNote: ["যেকোনো একটিতে Send Money করুন।", "Send Money with any one of these."],
   copy: ["কপি", "Copy"],
   copied: ["কপি হয়েছে", "Copied"],
   formTitle: ["অনুদানের তথ্য জমা দিন", "Submit your donation details"],
@@ -389,11 +384,11 @@ const D = {
   fTrx: ["TrxID", "TrxID"],
   fTrxHint: ["পেমেন্টের পর পাওয়া TrxID লিখুন।", "Enter the TrxID you received after payment."],
   fAnon: ["নাম গোপন রাখুন", "Keep my name private"],
-  secureNote: ["আপনার TrxID শুধু অ্যাডমিন দেখতে পারেন, কখনো প্রকাশ্যে দেখানো হয় না। নাম তালিকায় আসবে কি না, সেটা আপনিই ঠিক করেন।", "Only admins can see your TrxID; it is never shown publicly. You decide whether your name appears on the leaderboard."],
+  secureNote: ["TrxID শুধু অ্যাডমিন দেখেন।", "Only admins see your TrxID."],
   fSubmit: ["অনুদান জমা দিন", "Submit donation"],
   fSubmitting: ["জমা হচ্ছে…", "Submitting…"],
   successTitle: ["জমা সম্পন্ন হয়েছে", "Donation submitted"],
-  successBody: ["অনুমোদনের অপেক্ষায় আছে। নিচের ট্র্যাকিং কোডটি সংরক্ষণ করুন, এটি দিয়ে অবস্থা দেখতে পারবেন।", "Waiting for approval. Save the tracking code below to check your status."],
+  successBody: ["কোডটি সংরক্ষণ করুন।", "Save this code."],
   codeLabel: ["ট্র্যাকিং কোড", "Tracking code"],
   trackTitle: ["অনুরোধের অবস্থা দেখুন", "Check your request"],
   trackDesc: ["জমা দেওয়ার সময় পাওয়া ট্র্যাকিং কোডটি লিখুন।", "Enter the tracking code you received when you submitted."],
