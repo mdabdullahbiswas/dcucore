@@ -129,6 +129,10 @@ fieldset:disabled{opacity:.55}
 @keyframes slidebar{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
 @media(prefers-reduced-motion:reduce){.submit-ring::before,.submit-bar i{animation:none}}
 
+
+/* ---------- party popper confetti ---------- */
+.confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10000}
+
 /* ---------- panels ---------- */
 .panel{margin-top:16px;padding:15px 17px;border-radius:14px;font-size:15px}
 .panel[hidden]{display:none}
@@ -617,6 +621,57 @@ function hideSubmitOv() {
   setTimeout(() => { if (!ov.classList.contains("show")) ov.hidden = true; }, 380);
 }
 
+/* ---------- party popper: full-page confetti on donation success ---------- */
+function partyPopper() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas");
+  cv.className = "confetti-canvas"; cv.setAttribute("aria-hidden", "true");
+  document.body.appendChild(cv);
+  const ctx = cv.getContext("2d");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = () => window.innerWidth, H = () => window.innerHeight;
+  const size = () => { cv.width = W() * dpr; cv.height = H() * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size();
+  const colors = ["#D4AF37", "#E8C46C", "#0B1F3A", "#173D73", "#059669", "#E11D63", "#F59E0B", "#FFF6E0"];
+  const parts = [];
+  const burst = (x, y, angle, spread, count, power) => {
+    for (let i = 0; i < count; i++) {
+      const a = angle + (Math.random() - .5) * spread;
+      const v = power * (.45 + Math.random() * .75);
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        w: 5 + Math.random() * 7, h: 8 + Math.random() * 10,
+        rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .35,
+        color: colors[(Math.random() * colors.length) | 0],
+        shape: Math.random() < .25 ? 1 : 0, life: 0, ttl: 200 + Math.random() * 90 });
+    }
+  };
+  // two party poppers from bottom corners + centre fountain, then a second wave
+  burst(-10, H() + 10, -Math.PI / 3.2, .7, 110, 24);
+  burst(W() + 10, H() + 10, -Math.PI + Math.PI / 3.2, .7, 110, 24);
+  burst(W() / 2, H() + 10, -Math.PI / 2, .9, 90, 27);
+  setTimeout(() => { burst(W() * .25, H() + 10, -Math.PI / 2.4, .8, 70, 22);
+                     burst(W() * .75, H() + 10, -Math.PI + Math.PI / 2.4, .8, 70, 22); }, 420);
+  let last = performance.now();
+  (function frame(now) {
+    const dt = Math.min((now - last) / 16.7, 3); last = now;
+    ctx.clearRect(0, 0, W(), H());
+    let alive = false;
+    for (const q of parts) {
+      q.life += dt; if (q.life > q.ttl) continue; alive = true;
+      q.vy += .32 * dt; q.vx *= Math.pow(.992, dt); q.vy *= Math.pow(.995, dt);
+      q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
+      const fade = Math.min(1, (q.ttl - q.life) / 45);
+      ctx.save(); ctx.globalAlpha = fade; ctx.translate(q.x, q.y); ctx.rotate(q.rot);
+      ctx.fillStyle = q.color;
+      const squash = Math.abs(Math.sin(q.life * .18));
+      if (q.shape) { ctx.beginPath(); ctx.arc(0, 0, q.w / 2, 0, 7); ctx.fill(); }
+      else ctx.fillRect(-q.w / 2, -q.h / 2 * squash - 1, q.w, q.h * squash + 2);
+      ctx.restore();
+    }
+    if (alive) requestAnimationFrame(frame); else cv.remove();
+  })(last);
+}
+
 $("donForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (busy || !S.enabled) return;
@@ -670,6 +725,7 @@ $("donForm").addEventListener("submit", async (e) => {
     if (vStatus === "approved") loadLeaderboard();
     $("newCode").textContent = code;
     $("okBox").hidden = false;
+    if (vStatus === "approved") setTimeout(partyPopper, 380);
     $("okBox").scrollIntoView({ behavior: "smooth", block: "center" });
     $("fName").value = ""; $("fAmount").value = ""; $("fTrx").value = ""; $("fAnon").checked = false;
     document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
