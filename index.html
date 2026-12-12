@@ -513,6 +513,50 @@ body.dark .tc,:root[data-theme="dark"] .tc{background:#102644!important}
 .hp-mockwrap{filter:drop-shadow(0 30px 45px rgba(0,0,0,.45))}
 .hp-tpl{border:1px solid rgba(232,196,108,.55)!important;box-shadow:0 30px 60px -24px rgba(0,0,0,.75),inset 0 1px 0 #fff!important}
 .hp-dots{gap:7px!important}.hp-dots i{width:7px!important;height:7px!important;background:rgba(255,255,255,.38)!important}.hp-dots i.on{width:24px!important;background:linear-gradient(90deg,#e8c46c,#c9972f)!important}
+</style><style id="hp-text-align-final">
+/* Final text alignment: one container edge, one left axis, centred only where intended */
+.hp-hero,.hp-band,.ht,.wrap{width:min(1180px,calc(100% - 32px));max-width:1180px;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;box-sizing:border-box}
+.hp-copy,.hp-head,.hp-head>div,.tc,.hp-feat,.hp-tr{text-align:left}
+.hp-eyebrow,.hp-h1,.hp-lead{margin-left:0;margin-right:0}
+.hp-acts{justify-content:flex-start;align-items:stretch}
+.hp-btn{text-align:center;line-height:1.25}
+.hp-btn svg{flex:none}
+.hp-stats{align-items:stretch}
+.hp-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.hp-stat b,.hp-stat span{margin:0;line-height:1.3}
+.hp-grp a{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.hp-head{display:block}
+.hp-kicker{display:block;margin:0 0 7px;line-height:1.35;text-align:left}
+.hp-title{margin:0;line-height:1.22;text-align:left}
+.hp-sub{margin:8px 0 0;line-height:1.6;text-align:left;max-width:68ch}
+.hp-grid{align-items:stretch}
+.hp-tw{display:flex}
+.tc{display:flex;flex-direction:column;width:100%;height:100%;box-sizing:border-box}
+.tc-top{align-items:center}
+.tc h3{margin:0 0 6px;line-height:1.35;text-align:left}
+.tc p{margin:0;line-height:1.55;text-align:left}
+.ht-head,.ht-nm,.ht-sub,.ht-foot{text-align:left}
+.ht-p,.ht-p .ht-pn,.ht-p .ht-pp,.ht-p .ht-pt{text-align:center!important;justify-self:center}
+.ht-date,.ht-sbd,.ht-alt{text-align:left}
+.ht-dtop{align-items:center}
+.ht-scall{text-align:center}
+.hf-q{text-align:left;line-height:1.45}
+.hf-q>span:first-child{flex:1;text-align:left}
+.hf-a-txt{text-align:left}
+.hf-more{align-items:center}
+.hf-note{margin:0;text-align:left;line-height:1.55}
+.hp-cta{text-align:center}
+.hp-cta h2,.hp-cta p{margin-left:auto;margin-right:auto;text-align:center}
+.hp-cta .hp-acts{justify-content:center}
+@media(max-width:700px){
+ .hp-hero,.hp-band,.ht,.wrap{width:calc(100% - 20px)}
+ .hp-acts{align-items:stretch}
+ .hp-btn{display:flex;align-items:center;justify-content:center}
+ .hp-sub{max-width:none}
+ .tc h3,.tc p{text-align:left}
+ .hf-more{justify-content:center}
+ .hf-note{text-align:center}
+}
 </style></head>
 <body data-page="index" class="hp">
 <div class="bg-orbs" aria-hidden="true">
