@@ -830,44 +830,8 @@ body #ftr {
 /* menu item chosen: close the dropdown even while the pointer or focus is still on it */
 .dl-dd.dl-closed .dl-menu { opacity: 0 !important; visibility: hidden !important; }
 
-/* ---------- back-to-top: transparent, text behind stays readable ---------- */
-body .to-top {
-  width: 38px;
-  height: 38px;
-  right: 1rem;
-  bottom: 1rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  color: #0B1F3A;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-}
-
-body .to-top:hover,
-body .to-top:focus-visible {
-  background: rgba(255, 255, 255, 0.5);
-  border-color: rgba(212, 175, 55, 0.9);
-  transform: translateY(-2px);
-}
-
-body.dark .to-top,
-:root[data-theme="dark"] body .to-top {
-  background: rgba(17, 24, 39, 0.28);
-  color: #E8C46C;
-  border-color: rgba(212, 175, 55, 0.5);
-}
-
-body.dark .to-top:hover,
-:root[data-theme="dark"] body .to-top:hover {
-  background: rgba(17, 24, 39, 0.5);
-  border-color: rgba(212, 175, 55, 0.9);
-}
+/* back-to-top button removed: never show it behind the feedback button */
+body .to-top { display: none !important; }
 
 /* ---------- current item in dropdowns (tools tab / cover type) ---------- */
 .dl-menu a.on {

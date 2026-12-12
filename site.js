@@ -133,28 +133,6 @@
     items.forEach(function (el) { observer.observe(el); });
   }
 
-  /* ---------- back to top button ---------- */
-
-  function setupBackToTop() {
-    var btn = doc.createElement("button");
-    btn.type = "button";
-    btn.className = "to-top";
-    btn.setAttribute("aria-label", "উপরে যান");
-    btn.textContent = "↑";
-    doc.body.appendChild(btn);
-
-    function update() {
-      btn.classList.toggle("is-shown", window.scrollY > 400);
-    }
-
-    btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-  }
-
   /* ---------- boot ---------- */
 
   function init() {
@@ -162,7 +140,6 @@
     setupTheme();
     setupNav();
     setupReveal();
-    setupBackToTop();
   }
 
   if (doc.readyState === "loading") {

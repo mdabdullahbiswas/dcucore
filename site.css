@@ -363,33 +363,6 @@ a:focus-visible {
   transform: none;
 }
 
-/* ---------- back to top ---------- */
-
-.to-top {
-  position: fixed;
-  right: 1.1rem;
-  bottom: 1.1rem;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: var(--accent);
-  color: #fff;
-  font-size: 1.2rem;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.to-top.is-shown {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
