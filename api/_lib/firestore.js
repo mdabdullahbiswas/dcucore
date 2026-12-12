@@ -140,6 +140,16 @@ export class Firestore {
     return decodeFields(r.json.fields);
   }
 
+  // List a collection: [{ id, ...fields }]
+  async list(collection, pageSize = 300) {
+    const r = await this.req("GET", "/" + collection + "?pageSize=" + pageSize);
+    if (!r.ok) throw new Error("firestore_list_" + r.status);
+    return (r.json.documents || []).map(d => ({
+      id: String(d.name || "").split("/").pop(),
+      ...decodeFields(d.fields),
+    }));
+  }
+
   // Create only if absent. Returns true when created, false when it existed.
   async create(path, data) {
     const slash = path.lastIndexOf("/");
@@ -181,6 +191,9 @@ export class Firestore {
             update: { name: this.docPrefix + path, fields: encodeFields(data) },
             updateMask: { fieldPaths: Object.keys(data) },
           });
+        },
+        delete: path => {
+          writes.push({ delete: this.docPrefix + path });
         },
         create: (path, data) => {
           writes.push({

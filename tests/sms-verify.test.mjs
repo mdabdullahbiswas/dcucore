@@ -1,7 +1,7 @@
 // Run: node tests/sms-verify.test.mjs
 import assert from "node:assert";
 import { parseSms, sha256Hex } from "../api/_lib/sms.js";
-import { decide, tryApprove, recordSms, boardKey, trxVariants } from "../api/_lib/verify.js";
+import { decide, tryApprove, recordSms, boardKey, trxVariants, mobileHashOf, donorRank } from "../api/_lib/verify.js";
 import { extractFields } from "../api/sms-webhook.js";
 import { encodeValue, decodeValue } from "../api/_lib/firestore.js";
 
@@ -81,6 +81,7 @@ t("decide matrix", () => {
 class FakeDb {
   constructor() { this.docs = new Map(); }
   async get(path) { return this.docs.has(path) ? structuredClone(this.docs.get(path)) : null; }
+  async list(col) { return [...this.docs].filter(([p]) => p.startsWith(col + "/")).map(([p, d]) => ({ id: p.slice(col.length + 1), ...structuredClone(d) })); }
   async create(path, data) {
     if (this.docs.has(path)) return false;
     this.docs.set(path, structuredClone(data)); return true;
@@ -95,9 +96,10 @@ class FakeDb {
       get: p => this.get(p),
       set: (p, d) => writes.push([p, d]),
       create: (p, d) => writes.push([p, d]),
+      delete: p => writes.push([p, null]),
     };
     const r = await fn(tx);
-    for (const [p, d] of writes) this.docs.set(p, { ...(this.docs.get(p) || {}), ...structuredClone(d) });
+    for (const [p, d] of writes) { if (d === null) this.docs.delete(p); else this.docs.set(p, { ...(this.docs.get(p) || {}), ...structuredClone(d) }); }
     return r;
   }
 }
@@ -151,6 +153,39 @@ await ta("same donor twice -> leaderboard adds up", async () => {
   await seedForm(db, { code: "DCU-JKLM-NPQR", amount: 50, trxId: "ZZZ111YYY2" });
   await recordSms(db, { method: "bkash", amount: 50, trxId: "ZZZ111YYY2", sender: "bKash" });
   assert.equal(db.docs.get("support_leaderboard/" + boardKey("Rahim", false, "x")).total, 150);
+});
+t("donor mobile parsed from sms", () => {
+  assert.equal(parseSms("bKash", "You have received Tk 10.00 from 01798331723. Fee Tk 0.00. TrxID DLC7Q1OSRL").donorMobile, "01798331723");
+  assert.equal(parseSms("NAGAD", "Money Received. Amount: Tk 100.00 Sender: 01812345678 TxnID: 72A1B2C3").donorMobile, "01812345678");
+});
+await ta("same name+mobile adds, different mobile separate", async () => {
+  const db = new FakeDb();
+  await seedForm(db);
+  await recordSms(db, { method: "bkash", amount: 100, trxId: "BKA123XYZ9", sender: "bKash", donorMobile: "01712345678" });
+  await seedForm(db, { code: "DCU-JKLM-NPQR", amount: 50, trxId: "ZZZ111YYY2" });
+  await recordSms(db, { method: "bkash", amount: 50, trxId: "ZZZ111YYY2", sender: "bKash", donorMobile: "01712345678" });
+  const key = boardKey("Rahim", false, "x", mobileHashOf("01712345678"));
+  assert.equal(db.docs.get("support_leaderboard/" + key).total, 150);
+  await seedForm(db, { code: "DCU-STUV-WXYZ", amount: 70, trxId: "QQQ222WWW3" });
+  await recordSms(db, { method: "bkash", amount: 70, trxId: "QQQ222WWW3", sender: "bKash", donorMobile: "01912345678" });
+  assert.equal(db.docs.get("support_leaderboard/" + key).total, 150);
+  assert.equal(db.docs.get("support_leaderboard/" + boardKey("Rahim", false, "x", mobileHashOf("01912345678"))).total, 70);
+});
+await ta("legacy name-only total carried into name+mobile row", async () => {
+  const db = new FakeDb();
+  db.docs.set("support_leaderboard/" + boardKey("Rahim", false, "x"), { name: "Rahim", anonymous: false, total: 10, hidden: false });
+  await seedForm(db, { amount: 40 });
+  await recordSms(db, { method: "bkash", amount: 40, trxId: "BKA123XYZ9", sender: "bKash", donorMobile: "01712345678" });
+  assert.equal(db.docs.get("support_leaderboard/" + boardKey("Rahim", false, "x", mobileHashOf("01712345678"))).total, 50);
+  assert.equal(db.docs.has("support_leaderboard/" + boardKey("Rahim", false, "x")), false);
+});
+await ta("donorRank after approval", async () => {
+  const db = new FakeDb();
+  db.docs.set("support_leaderboard/n_other", { name: "Other", anonymous: false, total: 500, hidden: false });
+  await seedForm(db);
+  await recordSms(db, { method: "bkash", amount: 100, trxId: "BKA123XYZ9", sender: "bKash", donorMobile: "01712345678" });
+  assert.deepEqual(await donorRank(db, "DCU-ABCD-EFGH"), { rank: 2, total: 100 });
+  assert.equal(await donorRank(db, "DCU-XXXX-YYYY"), null);
 });
 await ta("anonymous donor -> anon board row, name null", async () => {
   const db = new FakeDb(); await seedForm(db, { anonymous: true });

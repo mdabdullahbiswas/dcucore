@@ -83,6 +83,15 @@ function parseTrxId(msg) {
   return null;
 }
 
+// Donor mobile inside the message ("received Tk 10.00 from 017...").
+// Returned only so the caller can hash it for leaderboard merging;
+// the raw number is never stored.
+function parseDonorMobile(msg) {
+  const m = msg.match(/(?:from|sender|a\/c|account)\s*[:=]?\s*(?:\+?880|0)?(1[3-9]\d{8})\b/i)
+    || msg.match(/\b(?:\+?880|0)(1[3-9]\d{8})\b/);
+  return m ? "0" + m[1] : null;
+}
+
 export function parseSms(rawSender, rawMessage) {
   const sender = normalize(rawSender);
   const message = normalize(rawMessage);
@@ -102,7 +111,7 @@ export function parseSms(rawSender, rawMessage) {
   const trxId = parseTrxId(message);
   if (!trxId) return { error: "trxid_not_found" };
 
-  return { method, amount, trxId, sender: sender || method };
+  return { method, amount, trxId, sender: sender || method, donorMobile: parseDonorMobile(message) };
 }
 
 export async function sha256Hex(text) {

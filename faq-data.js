@@ -256,7 +256,7 @@
 
     { id: "donate-how", cat: "support", pages: ["support"], top: false,
       q: { bn: "bKash, Nagad বা Rocket-এ পাঠানোর পর কী করব? TrxID কেন লাগে?", en: "What do I do after sending via bKash, Nagad or Rocket? Why is the TrxID needed?" },
-      a: { bn: "তিনটি ধাপ: ১. পাতায় দেখানো নম্বরে Send Money করুন। ২. ফর্মে নাম, অঙ্ক, মাধ্যম ও TrxID লিখে জমা দিন। ৩. জমার পর যে ট্র্যাকিং কোড পাবেন, সেটি সংরক্ষণ করুন।\nTrxID দিয়ে আমরা টাকা সত্যিই এসেছে কি না মেলাই। এটি শুধু অ্যাডমিন দেখতে পান, কখনো প্রকাশ্যে দেখানো হয় না। একই TrxID দুবার জমা দেওয়া যায় না।\nঅনুদান গ্রহণ সাময়িকভাবে বন্ধ থাকলে পাতায় সেটি লেখা থাকে।",
+      a: { bn: "তিনটি ধাপ: ১. পাতায় দেখানো নম্বরে Send Money করুন। ২. ফর্মে নাম, টাকার পরিমাণ, মাধ্যম ও TrxID লিখে জমা দিন। ৩. জমার পর যে ট্র্যাকিং কোড পাবেন, সেটি সংরক্ষণ করুন।\nTrxID দিয়ে আমরা টাকা সত্যিই এসেছে কি না মেলাই। এটি শুধু অ্যাডমিন দেখতে পান, কখনো প্রকাশ্যে দেখানো হয় না। একই TrxID দুবার জমা দেওয়া যায় না।\nঅনুদান গ্রহণ সাময়িকভাবে বন্ধ থাকলে পাতায় সেটি লেখা থাকে।",
            en: "Three steps: 1. Send Money to the number shown on the page. 2. Submit the form with your name, amount, method and TrxID. 3. Save the tracking code you receive after submitting.\nWe use the TrxID to confirm the money actually arrived. Only admins can see it and it is never shown publicly. The same TrxID cannot be submitted twice.\nIf donations are paused, the page says so." } },
 
     { id: "donate-status", cat: "support", pages: ["support"], top: false,

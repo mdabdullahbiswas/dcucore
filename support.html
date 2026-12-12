@@ -203,7 +203,7 @@ fieldset:disabled{opacity:.55}
   <h2 class="steps-h" data-i18n="stepsTitle">তিনটি ধাপে সম্পন্ন</h2>
   <ol class="steps rv">
     <li><b data-i18n="s1t">টাকা পাঠান</b><span data-i18n="s1d">নিচের নম্বরে Send Money করুন।</span></li>
-    <li><b data-i18n="s2t">TrxID জমা দিন</b><span data-i18n="s2d">নাম, অঙ্ক ও TrxID জমা দিন।</span></li>
+    <li><b data-i18n="s2t">TrxID জমা দিন</b><span data-i18n="s2d">নাম, টাকার পরিমাণ ও TrxID জমা দিন।</span></li>
     <li><b data-i18n="s3t">অবস্থা দেখুন</b><span data-i18n="s3d">কোড দিয়ে অবস্থা দেখুন।</span></li>
   </ol>
 
@@ -248,7 +248,7 @@ fieldset:disabled{opacity:.55}
           <label for="fName" data-i18n="fName" style="margin-top:0">নাম</label>
           <input id="fName" name="name" maxlength="80" autocomplete="name" data-i18n-ph="fNamePh" placeholder="যেমন: মোঃ আব্দুল্লাহ" required>
 
-          <label for="fAmount" data-i18n="fAmount">অঙ্ক (টাকা)</label>
+          <label for="fAmount" data-i18n="fAmount">টাকার পরিমাণ</label>
           <input id="fAmount" name="amount" type="number" inputmode="numeric" min="10" step="1" data-i18n-ph="fAmountPh" placeholder="যেমন: 100" required>
           <div class="chips" id="chips">
             <button type="button" class="chip" data-amt="50">৫০</button>
@@ -319,6 +319,7 @@ fieldset:disabled{opacity:.55}
             <h2 id="lbTitle" data-i18n="lbTitle">সেরা দাতারা</h2>
           </div>
         </div>
+        <div class="hint" style="margin:2px 0 10px" data-i18n="lbNote">একই নাম ও মোবাইল নম্বর থেকে আবার অনুদান দিলে আগের মোটের সঙ্গে যোগ হবে।</div>
         <ol class="lb" id="lbList" aria-live="polite"></ol>
         <div class="empty" id="lbEmpty" hidden data-i18n="lbEmpty">তালিকা এখনো ফাঁকা। প্রথম সহায়তাকারী হতে পারেন আপনিই।</div>
       </section>
@@ -347,7 +348,7 @@ const D = {
   s1t: ["টাকা পাঠান", "Send money"],
   s1d: ["নিচের নম্বরে Send Money করুন।", "Send Money to the number below."],
   s2t: ["TrxID জমা দিন", "Submit your TrxID"],
-  s2d: ["নাম, অঙ্ক ও TrxID জমা দিন।", "Submit name, amount and TrxID."],
+  s2d: ["নাম, টাকার পরিমাণ ও TrxID জমা দিন।", "Submit name, amount and TrxID."],
   s3t: ["অবস্থা দেখুন", "Track status"],
   s3d: ["কোড দিয়ে অবস্থা দেখুন।", "Check status with your code."],
   payTitle: ["অনুদান পাঠানোর নম্বর", "Where to send"],
@@ -357,7 +358,7 @@ const D = {
   formTitle: ["অনুদানের তথ্য জমা দিন", "Submit your donation details"],
   fName: ["নাম", "Name"],
   fNameHint: ["লিডারবোর্ডে এই নাম দেখানো হতে পারে; 'নাম গোপন রাখুন' টিক দিলে অজ্ঞাত দেখাবে।", "May appear on the leaderboard; if you tick 'Keep my name private' it shows as anonymous."],
-  fAmount: ["অঙ্ক (টাকা)", "Amount (BDT)"],
+  fAmount: ["টাকার পরিমাণ", "Amount (BDT)"],
   fAmountHint: ["সর্বনিম্ন {min} টাকা", "Minimum {min} BDT"],
   fMethod: ["মাধ্যম", "Method"],
   chooseOpt: ["মাধ্যম বাছাই করুন (যেমন: bKash)", "Choose a method (e.g. bKash)"],
@@ -384,11 +385,14 @@ const D = {
   badCode: ["কোডের ফরম্যাট সঠিক নয়। DCU-XXXX-XXXX ধাঁচে লিখুন।", "The code format is not valid. Use the DCU-XXXX-XXXX format."],
   lbTitle: ["সেরা দাতারা", "Top donors"],
   lbDesc: ["অনুদানের পরিমাণ অনুযায়ী সাজানো।", "Ranked by donation amount."],
+  lbNote: ["একই নাম ও মোবাইল নম্বর থেকে আবার অনুদান দিলে আগের মোটের সঙ্গে যোগ হবে।", "Donating again with the same name and mobile number adds to your previous total."],
+  trackThanks: ["আপনার অনুদানের জন্য ধন্যবাদ।", "Thank you for your donation."],
+  rankLine: ["লিডারবোর্ডে আপনার অবস্থান: #{rank} (মোট {total})", "Your leaderboard rank: #{rank} (total {total})"],
   lbEmpty: ["তালিকা এখনো ফাঁকা। প্রথম সহায়তাকারী হতে পারেন আপনিই।", "No donors listed yet. You could be the first."],
   anon: ["অজ্ঞাত দাতা", "Anonymous donor"],
   closed: ["এই মুহূর্তে অনুদান গ্রহণ বন্ধ আছে।", "Donations are paused right now."],
   errName: ["নাম লিখুন (কমপক্ষে ২ অক্ষর)।", "Please enter your name (at least 2 characters)."],
-  errAmount: ["সঠিক অঙ্ক লিখুন (সর্বনিম্ন {min} টাকা, পূর্ণ সংখ্যা)।", "Enter a valid whole amount (minimum {min} BDT)."],
+  errAmount: ["সঠিক টাকার পরিমাণ লিখুন (সর্বনিম্ন {min} টাকা, পূর্ণ সংখ্যা)।", "Enter a valid whole amount (minimum {min} BDT)."],
   errMethod: ["মাধ্যম বাছাই করুন।", "Choose a method."],
   errTrx: ["TrxID ৬–৩০ অক্ষরের হতে হবে (ইংরেজি অক্ষর ও সংখ্যা)।", "TrxID must be 6–30 letters or digits."],
   errDup: ["এই TrxID আগেই জমা হয়েছে। ভুল হলে আমাদের জানান।", "This TrxID was already submitted. If this is a mistake, please contact us."],
@@ -396,7 +400,7 @@ const D = {
   errGeneric: ["জমা দেওয়া যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন।", "Could not submit. Check your connection and try again."],
   errTrack: ["অবস্থা আনা যায়নি। আবার চেষ্টা করুন।", "Could not load status. Please try again."],
   dateLbl: ["তারিখ", "Date"],
-  amtLbl: ["অঙ্ক", "Amount"],
+  amtLbl: ["টাকার পরিমাণ", "Amount"],
   methodLbl: ["মাধ্যম", "Method"],
   reasonLbl: ["কারণ", "Reason"],
   statusLbl: ["অবস্থা", "Status"]
@@ -463,6 +467,9 @@ function fmtDate(ts) {
   return ts.toDate().toLocaleDateString(isEn() ? "en-GB" : "bn-BD", { day: "numeric", month: "short", year: "numeric" });
 }
 
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString(isEn() ? "en-US" : "bn-BD");
+}
 function fmtAmt(n) {
   return "৳ " + Number(n || 0).toLocaleString(isEn() ? "en-US" : "bn-BD");
 }
@@ -555,7 +562,7 @@ async function autoVerify(code) {
     clearTimeout(timer);
     if (!res.ok) return null;
     const j = await res.json();
-    return j && j.status ? j.status : null;
+    return j && j.status ? j : null;
   } catch (_) { return null; }
 }
 
@@ -603,10 +610,12 @@ $("donForm").addEventListener("submit", async (e) => {
     await batch.commit();
 
     try { localStorage.setItem("dcu-support-last", String(Date.now())); } catch (x) {}
-    const vStatus = await autoVerify(code);
+    const v = await autoVerify(code);
+    const vStatus = v && v.status;
     const sb = $("successBody");
-    sb.setAttribute("data-i18n", vStatus === "approved" ? "verifiedInstant" : "successBody");
-    sb.textContent = tr(vStatus === "approved" ? "verifiedInstant" : "successBody");
+    sb.removeAttribute("data-i18n");
+    sb.textContent = tr(vStatus === "approved" ? "verifiedInstant" : "successBody")
+      + (v && v.rank ? " " + tr("rankLine", { rank: fmtNum(v.rank), total: fmtAmt(v.total) }) : "");
     if (vStatus === "approved") loadLeaderboard();
     $("newCode").textContent = code;
     $("okBox").hidden = false;
@@ -627,7 +636,7 @@ $("donForm").addEventListener("submit", async (e) => {
 });
 
 /* ---------- tracking ---------- */
-function renderTrack(code, data) {
+function renderTrack(code, data, rankInfo) {
   const out = $("trackOut");
   out.textContent = "";
   const wrap = el("div", "panel", null);
@@ -640,6 +649,11 @@ function renderTrack(code, data) {
   const st = ["pending", "approved", "cancelled"].includes(data.status) ? data.status : "pending";
   const badge = el("span", "st st-" + st, tr("st_" + st));
   wrap.appendChild(badge);
+  if (st === "approved") {
+    const th = el("div", "hint", tr("trackThanks"));
+    th.style.marginTop = "8px";
+    wrap.appendChild(th);
+  }
 
   const kv = el("div", "kv");
   kv.append(el("span", null, tr("amtLbl")), el("span", null, fmtAmt(data.amount)));
@@ -649,6 +663,11 @@ function renderTrack(code, data) {
     kv.append(el("span", null, tr("reasonLbl")), el("span", null, String(data.reason)));
   }
   wrap.appendChild(kv);
+  if (st === "approved" && rankInfo && rankInfo.rank) {
+    const rk = el("div", "hint", tr("rankLine", { rank: fmtNum(rankInfo.rank), total: fmtAmt(rankInfo.total) }));
+    rk.style.marginTop = "10px"; rk.style.fontWeight = "700";
+    wrap.appendChild(rk);
+  }
   out.appendChild(wrap);
   out.hidden = false;
 }
@@ -670,12 +689,13 @@ $("trackForm").addEventListener("submit", async (e) => {
   try {
     let snap = await getDoc(doc(db, "support_requests", code));
     if (!snap.exists()) { lastTrack = null; return showTrackErr("notFound"); }
-    if (snap.data().status === "pending" && await autoVerify(code) === "approved") {
+    const v = await autoVerify(code);
+    if (snap.data().status === "pending" && v && v.status === "approved") {
       snap = await getDoc(doc(db, "support_requests", code));
       loadLeaderboard();
     }
-    lastTrack = { code, data: snap.data() };
-    renderTrack(code, snap.data());
+    lastTrack = { code, data: snap.data(), rankInfo: v };
+    renderTrack(code, snap.data(), v);
   } catch (err) {
     console.warn("[support] track failed:", err && err.code);
     lastTrack = null;
@@ -748,7 +768,7 @@ function applyI18n() {
   document.querySelectorAll("[data-i18n='copy']").forEach(n => { n.textContent = tr("copy"); });
   paintChips();
   if (lbRows) renderLeaderboard();
-  if (lastTrack) renderTrack(lastTrack.code, lastTrack.data);
+  if (lastTrack) renderTrack(lastTrack.code, lastTrack.data, lastTrack.rankInfo);
   if (lastFormMsg) showFormMsg(lastFormMsg.key, lastFormMsg.cls, lastFormMsg.vars);
   if (!$("trackErr").hidden && $("trackErr").dataset.key) $("trackErr").textContent = tr($("trackErr").dataset.key);
   $("donBtn").querySelector("span").textContent = tr("fSubmit");

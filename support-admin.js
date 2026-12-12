@@ -13,10 +13,12 @@ const FILTERS = [["pending", "অপেক্ষায়"], ["approved", "অ�
 
 const BN = n => Number(n || 0).toLocaleString("bn-BD");
 
-// দাতার স্থির আইডি। একই নামের সব অনুদান একটি সারিতে যোগ হবে; বেনামী হলে প্রতিটি অনুদান আলাদা সারি।
-function boardKey(name, anonymous, code) {
+// দাতার স্থির আইডি। একই নাম + একই মোবাইল (হ্যাশ) হলে আগের মোটের সঙ্গে যোগ হবে;
+// বেনামী হলে প্রতিটি অনুদান আলাদা সারি।
+function boardKey(name, anonymous, code, mobileHash) {
   if (anonymous || !name) return "anon_" + code;
-  return "n_" + name.trim().toLowerCase().replace(/[\/\s]+/g, "_").slice(0, 100);
+  const base = "n_" + name.trim().toLowerCase().replace(/[\/\s]+/g, "_").slice(0, 80);
+  return mobileHash ? base + "_" + String(mobileHash).slice(0, 16) : base;
 }
 
 function injectStyle() {
@@ -85,7 +87,7 @@ export function createSupportAdmin(ctx) {
       const p = PRIV[r.code] || {};
       const anonymous = p.anonymous === true;
       const name = anonymous ? null : (String(p.name || "").trim() || null);
-      const key = boardKey(name, anonymous, r.code);
+      const key = boardKey(name, anonymous, r.code, p.donorMobileHash || null);
       const cur = totals.get(key) || { name, anonymous, total: 0 };
       cur.total += Number(r.amount) || 0;
       totals.set(key, cur);

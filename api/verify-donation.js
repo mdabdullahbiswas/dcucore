@@ -5,7 +5,7 @@
 // same TrxID, amount and method; the code alone approves nothing.
 
 import { Firestore, isConfigured } from "./_lib/firestore.js";
-import { tryApprove } from "./_lib/verify.js";
+import { tryApprove, donorRank } from "./_lib/verify.js";
 
 const CODE_RE = /^DCU-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
 
@@ -38,8 +38,13 @@ export default async function handler(req, res) {
   if (!CODE_RE.test(code)) return res.status(400).json({ ok: false, error: "bad_code" });
 
   try {
-    const r = await tryApprove(new Firestore(), code);
-    return res.status(200).json({ ok: true, status: r.status, action: r.action });
+    const db = new Firestore();
+    const r = await tryApprove(db, code);
+    let rank = null, total = null;
+    if (r.status === "approved") {
+      try { const d = await donorRank(db, code); if (d) { rank = d.rank; total = d.total; } } catch (_) {}
+    }
+    return res.status(200).json({ ok: true, status: r.status, action: r.action, rank, total });
   } catch (e) {
     console.error("[verify-donation] failed:", e && e.message);
     return res.status(500).json({ ok: false, error: "server_error" });

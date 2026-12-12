@@ -29,9 +29,17 @@ export function trxVariants(trxId) {
 }
 
 // Same leaderboard key as support-admin.js so totals merge into one row.
-export function boardKey(name, anonymous, code) {
+// Same name + same mobile (hashed, from the payment SMS) = one row whose
+// total keeps adding up; same name from a different mobile stays separate.
+export function boardKey(name, anonymous, code, mobileHash) {
   if (anonymous || !name) return "anon_" + code;
-  return "n_" + String(name).trim().toLowerCase().replace(/[\/\s]+/g, "_").slice(0, 100);
+  const base = "n_" + String(name).trim().toLowerCase().replace(/[\/\s]+/g, "_").slice(0, 80);
+  return mobileHash ? base + "_" + String(mobileHash).slice(0, 16) : base;
+}
+
+export function mobileHashOf(mobile) {
+  if (!mobile) return null;
+  return hashOf("dcucore-donor:" + String(mobile).replace(/\D/g, ""));
 }
 
 // Pure decision, unit-tested: given the three records, should we approve?
@@ -81,8 +89,20 @@ export async function tryApprove(db, code) {
 
     const anonymous = priv.anonymous === true;
     const name = anonymous ? null : (String(priv.name || "").trim() || null);
-    const key = boardKey(name, anonymous, code);
-    const board = await tx.get("support_leaderboard/" + key);
+    const mobileHash = sms.donorMobileHash || priv.donorMobileHash || null;
+    const key = boardKey(name, anonymous, code, mobileHash);
+    let board = await tx.get("support_leaderboard/" + key);
+    if (!board && mobileHash && name) {
+      // Carry over a legacy name-only row so the previous total is kept.
+      const legacyKey = boardKey(name, anonymous, code);
+      const legacy = await tx.get("support_leaderboard/" + legacyKey);
+      if (legacy) {
+        board = legacy;
+        if (tx.delete) tx.delete("support_leaderboard/" + legacyKey);
+        else tx.set("support_leaderboard/" + legacyKey, { total: 0, hidden: true, updatedAt: now });
+      }
+    }
+    if (mobileHash) tx.set("support_private/" + code, { donorMobileHash: mobileHash });
     tx.set("support_leaderboard/" + key, {
       name,
       anonymous,
@@ -105,6 +125,7 @@ export async function recordSms(db, parsed) {
     amount: parsed.amount,
     method: parsed.method,
     sender: parsed.sender,
+    donorMobileHash: mobileHashOf(parsed.donorMobile),
     receivedAt: new Date(),
     matchedCode: null,
   });
@@ -132,4 +153,22 @@ export async function recordSms(db, parsed) {
     result = await tryApprove(db, index.code);
   }
   return { created, duplicate: !created, code: index ? index.code || null : null, ...result };
+}
+
+// Leaderboard rank for one donation's donor (same name+mobile row).
+// Returns { rank, total } or null when not approved / hidden / unknown.
+export async function donorRank(db, code) {
+  const request = await db.get("support_requests/" + code);
+  if (!request || request.status !== "approved") return null;
+  const priv = await db.get("support_private/" + code);
+  if (!priv) return null;
+  const anonymous = priv.anonymous === true;
+  const name = anonymous ? null : (String(priv.name || "").trim() || null);
+  const key = boardKey(name, anonymous, code, priv.donorMobileHash || null);
+  const rows = (await db.list("support_leaderboard"))
+    .filter(r => r.hidden !== true && Number(r.total) > 0)
+    .sort((a, b) => Number(b.total) - Number(a.total));
+  const i = rows.findIndex(r => r.id === key);
+  if (i < 0) return null;
+  return { rank: i + 1, total: Number(rows[i].total) };
 }
