@@ -300,7 +300,7 @@ fieldset:disabled{opacity:.55}
           <span data-i18n="thanksBody">আপনার অনুদানের জন্য আমরা কৃতজ্ঞ।</span>
         </div>
         <div class="okhead"><span class="okic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><b data-i18n="successTitle">জমা সম্পন্ন হয়েছে</b></div>
-        <div style="font-size:14.5px;margin-top:6px" data-i18n="successBody">কোডটি সংরক্ষণ করুন।</div>
+        <div style="font-size:14.5px;margin-top:6px" id="successBody" data-i18n="successBody">কোডটি সংরক্ষণ করুন।</div>
         <div class="hint" style="color:inherit;opacity:.8;margin-top:10px" data-i18n="codeLabel">ট্র্যাকিং কোড</div>
         <div class="code" id="newCode"></div>
         <button type="button" class="btn o s" id="copyCode"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-i18n="copy">কপি</span></button>
@@ -385,6 +385,7 @@ const D = {
   fSubmitting: ["জমা হচ্ছে…", "Submitting…"],
   successTitle: ["জমা সম্পন্ন হয়েছে", "Donation submitted"],
   successBody: ["কোডটি সংরক্ষণ করুন।", "Save this code."],
+  verifiedInstant: ["আপনার অনুদান যাচাই হয়ে গেছে — লিডারবোর্ডে নাম যোগ হয়েছে। কোডটি সংরক্ষণ করুন।", "Your donation is verified and added to the leaderboard. Save this code."],
   codeLabel: ["ট্র্যাকিং কোড", "Tracking code"],
   trackTitle: ["অনুরোধের অবস্থা দেখুন", "Check your request"],
   trackDesc: ["জমা দেওয়ার সময় পাওয়া ট্র্যাকিং কোডটি লিখুন।", "Enter the tracking code you received when you submitted."],
@@ -558,6 +559,24 @@ $("fAmount").addEventListener("input", () => {
   document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x.dataset.amt === $("fAmount").value));
 });
 
+/* ---------- SMS auto-verify (server matches TrxID + amount + method) ---------- */
+async function autoVerify(code) {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch("/api/verify-donation", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code }),
+      signal: ctl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const j = await res.json();
+    return j && j.status ? j.status : null;
+  } catch (_) { return null; }
+}
+
 /* ---------- donation submit ---------- */
 $("donForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -602,6 +621,11 @@ $("donForm").addEventListener("submit", async (e) => {
     await batch.commit();
 
     try { localStorage.setItem("dcu-support-last", String(Date.now())); } catch (x) {}
+    const vStatus = await autoVerify(code);
+    const sb = $("successBody");
+    sb.setAttribute("data-i18n", vStatus === "approved" ? "verifiedInstant" : "successBody");
+    sb.textContent = tr(vStatus === "approved" ? "verifiedInstant" : "successBody");
+    if (vStatus === "approved") loadLeaderboard();
     $("newCode").textContent = code;
     $("okBox").hidden = false;
     $("okBox").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -670,8 +694,12 @@ $("trackForm").addEventListener("submit", async (e) => {
   if (!code) { lastTrack = null; return showTrackErr("badCode"); }
   $("trackBtn").disabled = true;
   try {
-    const snap = await getDoc(doc(db, "support_requests", code));
+    let snap = await getDoc(doc(db, "support_requests", code));
     if (!snap.exists()) { lastTrack = null; return showTrackErr("notFound"); }
+    if (snap.data().status === "pending" && await autoVerify(code) === "approved") {
+      snap = await getDoc(doc(db, "support_requests", code));
+      loadLeaderboard();
+    }
     lastTrack = { code, data: snap.data() };
     renderTrack(code, snap.data());
   } catch (err) {

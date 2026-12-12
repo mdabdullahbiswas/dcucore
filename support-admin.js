@@ -245,7 +245,7 @@ export function createSupportAdmin(ctx) {
     list.innerHTML =
       `<div class="sa-sec"><div class="sa-h">${ic("inbox")}<b>সহায়তা অনুরোধ</b></div>` +
         filterBar() +
-        (filter === "pending" && hasPending ? `<p class="sa-note">bKash, নগদ বা রকেট অ্যাপে TrxID ও পরিমাণ মিলিয়ে তবেই অনুমোদন করুন।</p>` : "") +
+        (filter === "pending" && hasPending ? `<p class="sa-note">SMS অটো-যাচাই চালু থাকলে মিলে যাওয়া অনুদান নিজে নিজে অনুমোদিত হবে; বাকিগুলো অ্যাপে TrxID ও পরিমাণ মিলিয়ে অনুমোদন করুন।</p>` : "") +
         reqRows() + `</div>` +
       `<div class="sa-sec"><div class="sa-h">${ic("users")}<b>লিডারবোর্ড</b></div>${boardHtml()}</div>` +
       `<div class="sa-sec"><div class="sa-h">${ic("shield")}<b>সেটিংস</b></div>${settingsHtml()}</div>`;
