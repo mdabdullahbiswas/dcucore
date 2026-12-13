@@ -63,22 +63,28 @@ function showGreeting(done){
  setTimeout(function(){ov.classList.add("out")},hold);
  setTimeout(function(){if(ov.__stopConfetti)ov.__stopConfetti();var c=ov.querySelector("canvas");if(c)c.remove();ov.remove();css.remove();if(done)done()},hold+(reduced?350:800));
 }
-/* ---------- 14 December Shaheed Buddhijibi Dibosh splash ----------
-   Full-screen poster for exactly 5 seconds, only on 14 December
-   (Asia/Dhaka date), exactly once per user/device ever. Click / skip / Esc
+/* ---------- Special-day poster splash (14 & 16 December) ----------
+   Full-screen poster for exactly 5 seconds, only on its date
+   (Asia/Dhaka), exactly once per user/device ever. Click / skip / Esc
    dismisses early. Greeting logic below is unchanged and runs after. */
-var SKEY="dcu14DecSplashSeen";
+var SPLASHES={
+ "12-14":{key:"dcu14DecSplashSeen",webp:"/14dec-buddhijibi-poster.webp",jpg:"/14dec-buddhijibi-poster.jpg",
+  label:"১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস — বিনম্র শ্রদ্ধাঞ্জলি"},
+ "12-16":{key:"dcu16DecSplashSeen",webp:"/16dec-vijoy-poster.webp",jpg:"/16dec-vijoy-poster.jpg",
+  label:"১৬ ডিসেম্বর ৫৫তম বিজয় দিবস — বিজয়ের গৌরবে, শহীদদের স্মরণে"}
+};
+var splashCfg=null;
 function dhakaToday(){
  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
  catch(e){return greetToday()}
 }
 function splashDue(){
- var d=dhakaToday();
- if(d.slice(5)!=="12-14")return false;
- try{return !localStorage.getItem(SKEY)}catch(e){return true}
+ splashCfg=SPLASHES[dhakaToday().slice(5)]||null;
+ if(!splashCfg)return false;
+ try{return !localStorage.getItem(splashCfg.key)}catch(e){return true}
 }
 function showSplash(done){
- try{localStorage.setItem(SKEY,"1")}catch(e){}
+ try{localStorage.setItem(splashCfg.key,"1")}catch(e){}
  var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
  var css=document.createElement("style");css.textContent=
  ".dcs-ov{position:fixed;inset:0;z-index:99997;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 42%,rgba(16,52,96,.96),rgba(4,18,38,.985) 72%);opacity:0;transition:opacity .38s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
@@ -95,8 +101,8 @@ function showSplash(done){
  "@media(prefers-reduced-motion:reduce){.dcs-ov,.dcs-frame{transition:opacity .25s ease}.dcs-frame{transform:none}}";
  document.head.appendChild(css);
  var ov=document.createElement("div");ov.className="dcs-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
- ov.setAttribute("aria-label","১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস — বিনম্র শ্রদ্ধাঞ্জলি");
- ov.innerHTML='<div class="dcs-frame"><picture><source srcset="/14dec-buddhijibi-poster.webp" type="image/webp"><img src="/14dec-buddhijibi-poster.jpg" alt="১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস — বিনম্র শ্রদ্ধাঞ্জলি" fetchpriority="high"></picture>'+
+ ov.setAttribute("aria-label",splashCfg.label);
+ ov.innerHTML='<div class="dcs-frame"><picture><source srcset="'+splashCfg.webp+'" type="image/webp"><img src="'+splashCfg.jpg+'" alt="'+splashCfg.label+'" fetchpriority="high"></picture>'+
  '<button type="button" class="dcs-skip" aria-label="এড়িয়ে যান">এড়িয়ে যান ✕</button><span class="dcs-bar" aria-hidden="true"><i></i></span></div>';
  document.body.appendChild(ov);
  var prevOverflow=document.documentElement.style.overflow;

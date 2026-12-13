@@ -904,7 +904,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 
 /* ---------- premium first-visit welcome (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuWelcome||document.getElementById("dcuWelcomeJs"))return;
- var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=13";s.async=true;
+ var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=14";s.async=true;
  (document.head||document.documentElement).appendChild(s);})();
 
 /* ---------- download button progress animation (all public pages) ---------- */
