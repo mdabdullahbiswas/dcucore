@@ -77,7 +77,6 @@
     ["shantinagar", "শান্তিনগর", "Shantinagar",23.739,90.413],
     ["moghbazar", "মগবাজার", "Moghbazar",23.751,90.409],
     ["hatirjheel", "হাতিরঝিল / গুলশান লিংক", "Hatirjheel / Gulshan Link",23.766,90.413],
-    ["aftabnagar", "আফতাবনগর", "Aftabnagar", 23.768, 90.438],
     ["bashundhara", "বসুন্ধরা / যমুনা ফিউচার পার্ক", "Bashundhara / Jamuna Future Park",23.814,90.424],
     ["notunbazar", "নতুন বাজার / নর্দা", "Notun Bazar / Nadda",23.799,90.426],
     ["shahjadpur", "শাহজাদপুর", "Shahjadpur",23.792,90.427],
@@ -895,8 +894,11 @@
     function doSearch() {
       var q = ($("busSearch").value || "").trim();
       if (!q) return;
-      var hit = STOPS.find(function (s) { return s[1] === q || s[2].toLowerCase() === q.toLowerCase(); })
-        || STOPS.find(function (s) { return s[1].indexOf(q) >= 0 || s[2].toLowerCase().indexOf(q.toLowerCase()) >= 0; });
+      var ALIAS = { "doiyagonj": "doiyagonj", "doyagonj": "doiyagonj", "doiya gonj": "doiyagonj", "দোয়াগঞ্জ": "doiyagonj" };
+      var aliasHit = ALIAS[q.toLowerCase()] ? BY[ALIAS[q.toLowerCase()]] : null;
+      var hit = aliasHit
+        || STOPS.find(function (s) { return s[0].toLowerCase() === q.toLowerCase() || s[1] === q || s[2].toLowerCase() === q.toLowerCase(); })
+        || STOPS.find(function (s) { return s[0].toLowerCase().indexOf(q.toLowerCase()) >= 0 || s[1].indexOf(q) >= 0 || s[2].toLowerCase().indexOf(q.toLowerCase()) >= 0; });
       if (hit) { $("busTo").value = hit[0]; render(true); locMsg(L("গন্তব্য: ", "Destination: ") + name(hit)); return; }
       locMsg(L("খুঁজছি…", "Searching…"));
       fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=bd&q=" + encodeURIComponent(q + ", Dhaka"))
