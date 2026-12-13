@@ -64,8 +64,8 @@ function showGreeting(done){
  setTimeout(function(){if(ov.__stopConfetti)ov.__stopConfetti();var c=ov.querySelector("canvas");if(c)c.remove();ov.remove();css.remove();if(done)done()},hold+(reduced?350:800));
 }
 /* ---------- 14 December Shaheed Buddhijibi Dibosh splash ----------
-   Full-screen poster for exactly 2 seconds, only on 14 December
-   (Asia/Dhaka date), once per device that day. Click / skip / Esc
+   Full-screen poster for exactly 5 seconds, only on 14 December
+   (Asia/Dhaka date), exactly once per user/device ever. Click / skip / Esc
    dismisses early. Greeting logic below is unchanged and runs after. */
 var SKEY="dcu14DecSplashSeen";
 function dhakaToday(){
@@ -75,10 +75,10 @@ function dhakaToday(){
 function splashDue(){
  var d=dhakaToday();
  if(d.slice(5)!=="12-14")return false;
- try{return localStorage.getItem(SKEY)!==d}catch(e){return true}
+ try{return !localStorage.getItem(SKEY)}catch(e){return true}
 }
 function showSplash(done){
- try{localStorage.setItem(SKEY,dhakaToday())}catch(e){}
+ try{localStorage.setItem(SKEY,"1")}catch(e){}
  var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
  var css=document.createElement("style");css.textContent=
  ".dcs-ov{position:fixed;inset:0;z-index:99997;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 42%,rgba(16,52,96,.96),rgba(4,18,38,.985) 72%);opacity:0;transition:opacity .38s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
@@ -90,7 +90,7 @@ function showSplash(done){
  ".dcs-skip:focus-visible{outline:2px solid #e8c96a;outline-offset:2px}"+
  ".dcs-bar{position:absolute;left:14px;right:14px;bottom:12px;height:3px;border-radius:99px;background:rgba(255,248,230,.22);overflow:hidden}"+
  ".dcs-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8860b,#f0c75e,#fff0bd)}"+
- ".dcs-ov.run .dcs-bar i{width:100%;transition:width 2s linear}"+
+ ".dcs-ov.run .dcs-bar i{width:100%;transition:width 5s linear}"+
  "@media(max-width:480px){.dcs-ov{padding:12px}.dcs-frame img{border-radius:14px;max-height:calc(100dvh - 48px)}}"+
  "@media(prefers-reduced-motion:reduce){.dcs-ov,.dcs-frame{transition:opacity .25s ease}.dcs-frame{transform:none}}";
  document.head.appendChild(css);
@@ -117,7 +117,7 @@ function showSplash(done){
   if(started||closed)return;started=true;clearTimeout(waitTimer);
   requestAnimationFrame(function(){requestAnimationFrame(function(){
    ov.classList.add("on");ov.classList.add("run");
-   holdTimer=setTimeout(close,2000);
+   holdTimer=setTimeout(close,5000);
   })});
  }
  if(img.complete&&img.naturalWidth)begin();
