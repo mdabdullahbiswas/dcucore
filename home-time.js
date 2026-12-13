@@ -386,7 +386,7 @@
     /* headline = the prayer running now; in the gap after sunrise it falls back to the next prayer */
     var hk = cur || k, hs = cur ? c.curStart : c.nextH, hend = cur ? c.curEnd : c.nextH;
     st.cdH = hend;
-    var nt = clock(hs), nx = clock(c.nextH % 24);
+    var nt = clock(hs), nx = clock(c.nextH % 24); if (lang() !== "en") { if (hk === "mg") nt.p = "সন্ধ্যা"; if (hk === "is") nt.p = "রাত"; if (k === "mg") nx.p = "সন্ধ্যা"; if (k === "is") nx.p = "রাত"; }
     var cdLabel = cur
       ? (st.rz && cur === "is" ? T("ইশা ও সেহরি শেষ হতে বাকি", "Until Isha & sehri end") : T(pname(cur) + " শেষ হতে বাকি", "Until " + pname(cur) + " ends"))
       : (st.rz && k === "mg" ? T("ইফতারে বাকি", "Until iftar") : T(pname(k) + " শুরু হতে বাকি", "Until " + pname(k)));
@@ -398,7 +398,7 @@
 
     var lis = KEYS.map(function (q) {
       var yest = q === "is" && cur === "is" && now.h < st.today.fj;   /* after midnight, before Fajr: Isha is still last night's */
-      var cl = clock(yest ? st.yesterday.is : st.today[q]);
+      var cl = clock(yest ? st.yesterday.is : st.today[q]); if (lang() !== "en") { if (q === "mg") cl.p = "সন্ধ্যা"; if (q === "is") cl.p = "রাত"; }
       var cls = q === hk ? " is-next" : (st.today[q] <= now.h && !yest ? " is-past" : "");
       return '<li class="ht-p' + cls + '" data-k="' + q + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[q] + "</svg>" +
         '<span class="ht-pn">' + pname(q) + (yest ? " <small>" + T("(গতকাল)", "(yest.)") + "</small>" : "") + '</span><span class="ht-pt">' + cl.t + '</span><span class="ht-pp">' + cl.p + "</span></li>";

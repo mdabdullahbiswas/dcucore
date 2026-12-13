@@ -458,3 +458,23 @@ html:not([data-lang="en"]) .ht-qb{font-size:1rem}
 .ht-scall{min-height:44px;padding:10px}
 @media(max-width:960px){.ht-card{grid-template-columns:1fr;padding:20px}.ht-main{padding:0}}
 @media(max-width:720px){.ht-card{padding:16px}.ht-list{gap:6px}.ht-p{min-height:86px;padding:9px 2px}.ht-ds select{width:118px;max-width:118px}}
+
+/* mobile prayer-card fix 2026-12-13: notice/date/tiles/overlap */
+@media(max-width:720px){
+  .ht-card{padding:14px 14px 16px}
+  .ht-line{gap:2px 0;padding-bottom:8px;margin-bottom:10px;font-size:.82rem;line-height:1.45}
+  .ht-line .ht-l1{order:1;font-size:.98rem}
+  .ht-line .ht-badge{order:2;margin-left:auto;padding:1px 10px;font-size:.7rem;white-space:nowrap}
+  .ht-line span:not(.ht-l1):not(.ht-badge){order:3;white-space:nowrap}
+  .ht-line span+span::before{margin:0 6px}
+  .ht-kick{padding:4px 10px 4px 8px}
+  .ht-nm{margin-top:6px;gap:10px}
+  .ht-nx{margin-top:4px}
+  .ht-cd{margin-top:8px;padding:10px 14px}
+  .ht-list{margin-top:10px;align-items:stretch}
+  .ht-p{height:100%;min-height:82px;box-sizing:border-box}
+  .ht-p.is-next{transform:none}
+  .ht-p:hover{transform:none}
+  .ht-sub{margin-top:4px}
+  .ht-foot{margin-top:6px;padding-top:10px;padding-right:58px}
+}
