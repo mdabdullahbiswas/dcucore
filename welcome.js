@@ -63,8 +63,73 @@ function showGreeting(done){
  setTimeout(function(){ov.classList.add("out")},hold);
  setTimeout(function(){if(ov.__stopConfetti)ov.__stopConfetti();var c=ov.querySelector("canvas");if(c)c.remove();ov.remove();css.remove();if(done)done()},hold+(reduced?350:800));
 }
+/* ---------- 14 December Shaheed Buddhijibi Dibosh splash ----------
+   Full-screen poster for exactly 2 seconds, only on 14 December
+   (Asia/Dhaka date), once per device that day. Click / skip / Esc
+   dismisses early. Greeting logic below is unchanged and runs after. */
+var SKEY="dcu14DecSplashSeen";
+function dhakaToday(){
+ try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+ catch(e){return greetToday()}
+}
+function splashDue(){
+ var d=dhakaToday();
+ if(d.slice(5)!=="12-14")return false;
+ try{return localStorage.getItem(SKEY)!==d}catch(e){return true}
+}
+function showSplash(done){
+ try{localStorage.setItem(SKEY,dhakaToday())}catch(e){}
+ var reduced=false;try{reduced=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+ var css=document.createElement("style");css.textContent=
+ ".dcs-ov{position:fixed;inset:0;z-index:99997;display:grid;place-items:center;padding:18px;box-sizing:border-box;background:radial-gradient(90% 90% at 50% 42%,rgba(16,52,96,.96),rgba(4,18,38,.985) 72%);opacity:0;transition:opacity .38s ease;cursor:pointer;-webkit-tap-highlight-color:transparent}"+
+ ".dcs-ov.on{opacity:1}.dcs-ov.out{opacity:0;transition-duration:.45s;pointer-events:none}"+
+ ".dcs-frame{position:relative;max-width:min(520px,94vw);transform:translateY(14px) scale(.975);transition:transform .55s cubic-bezier(.2,.9,.25,1.08)}"+
+ ".dcs-ov.on .dcs-frame{transform:none}.dcs-ov.out .dcs-frame{transform:translateY(-8px) scale(.985);transition-duration:.45s}"+
+ ".dcs-frame img{display:block;width:100%;height:auto;max-height:calc(100dvh - 64px);object-fit:contain;border-radius:18px;border:1px solid rgba(232,201,106,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(201,150,46,.10),0 0 44px rgba(201,150,46,.22)}"+
+ ".dcs-skip{position:absolute;top:12px;right:12px;z-index:2;border:1px solid rgba(232,201,106,.6);background:rgba(4,18,38,.72);color:#fff8e6;font:700 .82rem/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px)}"+
+ ".dcs-skip:focus-visible{outline:2px solid #e8c96a;outline-offset:2px}"+
+ ".dcs-bar{position:absolute;left:14px;right:14px;bottom:12px;height:3px;border-radius:99px;background:rgba(255,248,230,.22);overflow:hidden}"+
+ ".dcs-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8860b,#f0c75e,#fff0bd)}"+
+ ".dcs-ov.run .dcs-bar i{width:100%;transition:width 2s linear}"+
+ "@media(max-width:480px){.dcs-ov{padding:12px}.dcs-frame img{border-radius:14px;max-height:calc(100dvh - 48px)}}"+
+ "@media(prefers-reduced-motion:reduce){.dcs-ov,.dcs-frame{transition:opacity .25s ease}.dcs-frame{transform:none}}";
+ document.head.appendChild(css);
+ var ov=document.createElement("div");ov.className="dcs-ov";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");
+ ov.setAttribute("aria-label","১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস — বিনম্র শ্রদ্ধাঞ্জলি");
+ ov.innerHTML='<div class="dcs-frame"><picture><source srcset="/14dec-buddhijibi-poster.webp" type="image/webp"><img src="/14dec-buddhijibi-poster.jpg" alt="১৪ ডিসেম্বর শহীদ বুদ্ধিজীবী দিবস — বিনম্র শ্রদ্ধাঞ্জলি" fetchpriority="high"></picture>'+
+ '<button type="button" class="dcs-skip" aria-label="এড়িয়ে যান">এড়িয়ে যান ✕</button><span class="dcs-bar" aria-hidden="true"><i></i></span></div>';
+ document.body.appendChild(ov);
+ var prevOverflow=document.documentElement.style.overflow;
+ document.documentElement.style.overflow="hidden";
+ var closed=false,holdTimer=0,waitTimer=0;
+ function close(){
+  if(closed)return;closed=true;
+  clearTimeout(holdTimer);clearTimeout(waitTimer);
+  document.removeEventListener("keydown",onKey,true);
+  ov.classList.add("out");
+  setTimeout(function(){ov.remove();css.remove();document.documentElement.style.overflow=prevOverflow;if(done)done()},reduced?260:460);
+ }
+ function onKey(e){if(e.key==="Escape")close()}
+ document.addEventListener("keydown",onKey,true);
+ ov.addEventListener("click",close);
+ var img=ov.querySelector("img"),started=false;
+ function begin(){
+  if(started||closed)return;started=true;clearTimeout(waitTimer);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+   ov.classList.add("on");ov.classList.add("run");
+   holdTimer=setTimeout(close,2000);
+  })});
+ }
+ if(img.complete&&img.naturalWidth)begin();
+ else{
+  img.addEventListener("load",begin);
+  img.addEventListener("error",function(){if(!started){started=true;close()}});
+  waitTimer=setTimeout(begin,1500);
+ }
+}
 function start(){
- if(!greetSeen())showGreeting();
+ if(splashDue())showSplash(function(){if(!greetSeen())showGreeting()});
+ else if(!greetSeen())showGreeting();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(start,350)});
 else setTimeout(start,350);
