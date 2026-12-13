@@ -19,7 +19,7 @@
     ".dcumsg-card p{margin:0;font-size:13px;line-height:1.55;color:#41506b}",
     ".dcumsg-x{position:absolute;top:6px;right:8px;border:0;background:none;color:#8a94a6;font-size:15px;cursor:pointer;padding:2px 4px}",
     ".dcumsg-card{position:relative}",
-    "@media(max-width:560px){.dcumsg-wrap{right:14px;bottom:calc(66px + env(safe-area-inset-bottom))}.dcumsg-btn{padding:11px;border-radius:50%}.dcumsg-txt{display:none}.dcumsg-ico{width:32px;height:32px}.dcumsg-card{max-width:230px}}",
+    "@media(max-width:560px){.dcumsg-wrap{right:12px;bottom:calc(70px + env(safe-area-inset-bottom))}.dcumsg-btn{padding:9px;border-radius:50%}.dcumsg-txt{display:none}.dcumsg-ico{width:28px;height:28px}.dcumsg-card{display:none}}",
     "@media(prefers-reduced-motion:reduce){.dcumsg-dot::after{animation:none}.dcumsg-btn,.dcumsg-card{transition:none}}"
   ].join("\n");
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);

@@ -1244,3 +1244,6 @@ body[data-page="tools"] .dl-strip-wrap{width:100%;max-width:none;margin:12px 0 1
 :root[data-theme="dark"] .dl-strip-wrap,:root[data-th="dark"] .dl-strip-wrap{background:#121E33;border-color:#2A3A5C}
 :root[data-theme="dark"] .dl-strip-arrow{background:#16233C;border-color:#2A3A5C;color:#E8C46C}
 @media(max-width:640px){.dl-strip-wrap{padding:6px 48px 11px 6px;border-radius:15px}.dl-strip-wrap .dl-tabs a,body[data-page="tools"] .dl-strip-wrap .tabs button,body[data-page="tools"] .dl-strip-wrap .tabs a.cvst{min-height:44px;padding:4px 12px 4px 5px;font-size:13px}.dl-strip-ic{flex-basis:31px;width:31px;height:31px}.dl-strip-arrow{right:7px;width:33px;height:33px}}
+
+/* mobile header: full brand, no truncation */
+@media(max-width:560px){.dl-bar{gap:5px;padding:7px 10px}.dl-brand{gap:7px;flex:none}.dl-brand img{width:30px;height:30px;border-radius:9px}.dl-brand-txt b{font-size:.92rem;letter-spacing:.02em;white-space:nowrap}.dl-actions{gap:4px;margin-left:auto}.dl-icon-btn{width:34px;height:34px;flex:none}}

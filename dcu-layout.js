@@ -209,7 +209,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       '<div class="dl-bar">' +
       '<a class="dl-brand" href="/" aria-label="DCUCore — হোম">' +
       '<img src="logo.webp" alt="" width="38" height="38" onerror="this.style.display=\'none\'">' +
-      '<span class="dl-brand-txt"><b>DCU</b><small>Core · শিক্ষার্থী টুলকিট</small></span></a>' +
+      '<span class="dl-brand-txt"><b>DCUCore</b><small>শিক্ষার্থী টুলকিট</small></span></a>' +
       '<nav class="dl-nav" id="dlNav" aria-label="প্রধান নেভিগেশন">' + links.join("") + "</nav>" +
       '<div class="dl-actions">' +
       '<button type="button" class="dl-icon-btn dl-search" data-dl-search aria-label="সার্চ করুন" aria-haspopup="dialog" aria-expanded="false" title="সার্চ (Ctrl+K)">' +
