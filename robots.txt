@@ -1,3 +1,6 @@
+# DCUCore — search engines and AI assistants are welcome to crawl and cite public pages.
+# Admin areas stay private for every crawler.
+
 User-agent: *
 Allow: /
 Disallow: /admin
@@ -7,5 +10,226 @@ Disallow: /support-admin
 Disallow: /visitors-admin
 Disallow: /announcement-admin
 Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: cohere-ai
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /admin
+Disallow: /admin-panel
+Disallow: /library-admin
+Disallow: /support-admin
+Disallow: /visitors-admin
+Disallow: /announcement-admin
+Disallow: /feedback-admin
+Disallow: /api/
 
 Sitemap: https://dcucore.vercel.app/sitemap.xml
