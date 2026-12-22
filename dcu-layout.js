@@ -252,12 +252,14 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       '<div class="dl-foot-brand"><img src="logo.webp" alt="" width="52" height="52" onerror="this.style.display=\'none\'">' +
       "<div><b>DCUCore</b>" +
       "<p>" + bi(
-        "DCU শিক্ষার্থীদের জন্য বিনামূল্যের ডিজিটাল টুলকিট।",
-        "A free digital toolkit for DCU students."
+        "ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের জন্য বিনামূল্যের ডিজিটাল টুলকিট।",
+        "A free digital toolkit for Dhaka Central University students."
       ) + "</p>" +
       '<div style="display:flex;gap:10px;margin-top:12px">' +
       '<a class="dl-soc" href="https://www.facebook.com/dcucore" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>' +
       '<a class="dl-soc" href="https://www.youtube.com/@dcucore" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81z"/><path fill="#fff" d="M9.55 15.57V8.43L15.82 12z"/></svg></a>' +
+      '<a class="dl-soc" href="https://instagram.com/dcucore" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="dlIgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><path fill="url(#dlIgG)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2M12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.9A6.1 6.1 0 1 0 18.1 12 6.1 6.1 0 0 0 12 5.9zm0 10.1A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm7.8-10.4a1.4 1.4 0 1 1-2.9 0 1.4 1.4 0 0 1 2.9 0z"/></svg></a>' +
+      '<a class="dl-soc" href="https://whatsapp.com/channel/0029VbAHe0gA2pLIWaEOtM06" target="_blank" rel="noopener" aria-label="WhatsApp Channel" title="WhatsApp Channel"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.7 11.7 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg></a>' +
       "</div>" +
       "</div></div>" +
       col("টুলস", "Tools", toolLinks) +
@@ -821,6 +823,32 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     "@media(prefers-reduced-motion:reduce){.dl-menu,.dl-menu a,.cvx-ic{animation:none!important;transition:none!important;filter:none!important}}"
   ].join("");
 
+  /* ---------- page share bar (tools/cover/library/calendar) ---------- */
+  function mountShareBar(ftr) {
+    var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+    if (["/tools", "/cover", "/library", "/dcu-calendar"].indexOf(path) < 0) return;
+    if (document.getElementById("dlShare")) return;
+    var url = "https://dcucore.vercel.app" + path;
+    var text = document.title.split("|")[0].trim() + " — ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ফ্রি টুলস";
+    var wa = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+    var fb = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    var btn = "display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;cursor:pointer;white-space:nowrap";
+    var bar = document.createElement("div");
+    bar.id = "dlShare";
+    bar.style.cssText = "max-width:1100px;margin:22px auto 6px;padding:0 16px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center";
+    bar.innerHTML =
+      '<span style="font-weight:700;font-size:15px">' + bi("বন্ধুদের সাথে শেয়ার করুন", "Share with friends") + "</span>" +
+      '<a style="' + btn + '" href="' + wa + '" target="_blank" rel="noopener" aria-label="WhatsApp-এ শেয়ার"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6zm0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.7 11.7 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2z"/></svg>WhatsApp</a>' +
+      '<a style="' + btn + '" href="' + fb + '" target="_blank" rel="noopener" aria-label="Facebook-এ শেয়ার"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a>' +
+      '<button type="button" id="dlShareCopy" style="' + btn + '">🔗 ' + bi("লিংক কপি", "Copy link") + "</button>";
+    ftr.parentNode.insertBefore(bar, ftr);
+    bar.querySelector("#dlShareCopy").addEventListener("click", function () {
+      var b = this, done = function () { b.textContent = "✓ " + (document.documentElement.getAttribute("data-lang") === "en" ? "Copied" : "কপি হয়েছে"); setTimeout(function () { b.innerHTML = "🔗 " + bi("লিংক কপি", "Copy link"); }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, done);
+      else { var t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); done(); }
+    });
+  }
+
   function mount() {
     if (!document.querySelector('link[data-dcu-font]')) {
       var pc = document.createElement("link"); pc.rel = "preconnect"; pc.href = "https://fonts.gstatic.com"; pc.crossOrigin = "";
@@ -854,6 +882,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
       document.body.appendChild(ftr);
     }
     ftr.innerHTML = footerHTML();
+    mountShareBar(ftr);
 
     var year = String(new Date().getFullYear());
     ftr.querySelectorAll("[data-dl-year]").forEach(function (el) { el.textContent = year; });
