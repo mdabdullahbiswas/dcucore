@@ -1247,3 +1247,110 @@ body[data-page="tools"] .dl-strip-wrap{width:100%;max-width:none;margin:12px 0 1
 
 /* mobile header: full brand, no truncation */
 @media(max-width:560px){.dl-bar{gap:5px;padding:7px 10px}.dl-brand{gap:7px;flex:none}.dl-brand img{width:30px;height:30px;border-radius:9px}.dl-brand-txt b{font-size:.92rem;letter-spacing:.02em;white-space:nowrap}.dl-actions{gap:4px;margin-left:auto}.dl-icon-btn{width:34px;height:34px;flex:none}}
+
+/* ---------- motion: loading + toggle micro-interactions (2026-12-23) ----------
+   One shared loader + livelier switches. Pure CSS, fixed/absolute overlays
+   only, so nothing shifts layout (no CLS). Saved states are untouched. */
+
+/* page-load progress bar: navy-to-gold sweep across the very top */
+html::before{
+  content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;
+  pointer-events:none;transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--dl-navy,#0B1F3A),var(--dl-gold,#D4AF37) 55%,#F2D98C);
+  animation:dcu-loadbar .95s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes dcu-loadbar{
+  0%{transform:scaleX(0);opacity:1}
+  55%{transform:scaleX(.72);opacity:1}
+  100%{transform:scaleX(1);opacity:0}
+}
+
+/* reusable loader: pulse rings around a gold arc (use .dcu-loader anywhere) */
+.dcu-loader{
+  --dcu-loader-size:44px;position:relative;display:inline-block;flex:none;
+  width:var(--dcu-loader-size);height:var(--dcu-loader-size);
+}
+.dcu-loader::before,.dcu-loader::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+}
+.dcu-loader::before{
+  border:3px solid color-mix(in srgb,var(--dl-gold,#D4AF37) 22%,transparent);
+  border-top-color:var(--dl-gold,#D4AF37);
+  animation:dcu-spin .8s linear infinite;
+}
+.dcu-loader::after{
+  inset:32%;background:var(--dl-navy,#0B1F3A);
+  animation:dcu-pulse 1.2s ease-in-out infinite;
+}
+@keyframes dcu-spin{to{transform:rotate(360deg)}}
+@keyframes dcu-pulse{0%,100%{transform:scale(.72);opacity:.65}50%{transform:scale(1);opacity:1}}
+
+/* busy regions (library grid etc.): soft shimmer, no layout change */
+[aria-busy="true"]{position:relative}
+[aria-busy="true"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--dl-gold,#D4AF37) 13%,transparent) 50%,transparent 70%);
+  background-size:220% 100%;animation:dcu-shimmer 1.35s ease-in-out infinite;
+}
+@keyframes dcu-shimmer{from{background-position:180% 0}to{background-position:-40% 0}}
+
+/* buttons in a loading state get the same gold arc */
+button.loading:not(.btn)::after,button[aria-busy="true"]::after{
+  content:"";display:inline-block;width:14px;height:14px;margin-left:8px;
+  vertical-align:-2px;border-radius:50%;
+  border:2px solid color-mix(in srgb,currentColor 25%,transparent);
+  border-top-color:currentColor;animation:dcu-spin .7s linear infinite;
+}
+
+/* toggle switches (cover .bnd-sw and any .dcu-switch): liquid fill + bouncy knob */
+.bnd-sw i,.dcu-switch i{
+  overflow:hidden;
+  background-image:linear-gradient(135deg,#F2D98C,var(--dl-gold,#D4AF37) 55%,#B98A2C);
+  background-size:0% 100%;background-repeat:no-repeat;
+  transition:background-size .45s cubic-bezier(.2,.8,.2,1),background-color .35s ease,box-shadow .35s ease;
+}
+.bnd-sw i::before,.dcu-switch i::before{
+  content:"✓";position:absolute;left:7px;top:50%;z-index:1;
+  transform:translateY(-50%) scale(.4);opacity:0;
+  font-size:12px;font-weight:800;line-height:1;color:#0B1F3A;
+  transition:opacity .25s ease .12s,transform .35s cubic-bezier(.34,1.56,.64,1) .12s;
+}
+.bnd-sw i::after,.dcu-switch i::after{
+  transition:transform .45s cubic-bezier(.34,1.45,.64,1),box-shadow .3s ease;
+}
+.bnd-sw input:checked+i,.dcu-switch input:checked+i{
+  background-size:100% 100%;
+  box-shadow:inset 0 1px 3px rgba(10,26,51,.18),0 4px 14px -6px rgba(212,175,55,.9);
+}
+.bnd-sw input:checked+i::before,.dcu-switch input:checked+i::before{
+  opacity:1;transform:translateY(-50%) scale(1);
+}
+.bnd-sw:active i::after,.dcu-switch:active i::after{box-shadow:0 1px 4px rgba(10,26,51,.35)}
+
+/* plain checkboxes: gold accent + a small pop when ticked */
+input[type="checkbox"]{accent-color:#B98A2C}
+.ck input[type="checkbox"],.chk input[type="checkbox"]{
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.ck input[type="checkbox"]:checked,.chk input[type="checkbox"]:checked{transform:scale(1.18)}
+
+/* header theme + language toggles: springier thumb/icon */
+body .dl-theme{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s ease,background-color .3s ease,color .2s ease}
+body .dl-theme:active{transform:scale(.88)}
+body .dl-theme[aria-pressed="true"]{
+  background:linear-gradient(135deg,#F2D98C,var(--dl-gold,#D4AF37));
+  border-color:transparent;color:#0B1F3A;
+}
+body .dl-lang-thumb{transition:transform .5s cubic-bezier(.34,1.35,.64,1)}
+body .dl-lang:active .dl-lang-thumb{filter:brightness(1.07)}
+
+@media (prefers-reduced-motion: reduce){
+  html::before{animation:none;opacity:0}
+  .dcu-loader::before,.dcu-loader::after,
+  [aria-busy="true"]::after,
+  button.loading:not(.btn)::after,button[aria-busy="true"]::after{animation:none}
+  .bnd-sw i,.bnd-sw i::before,.bnd-sw i::after,
+  .dcu-switch i,.dcu-switch i::before,.dcu-switch i::after,
+  .ck input[type="checkbox"],.chk input[type="checkbox"],
+  body .dl-theme,body .dl-lang-thumb{transition:none}
+}
