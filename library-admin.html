@@ -1113,7 +1113,7 @@ function openReview(id, from) {
         '<div class="pv">' +
           '<div class="probe" id="probe"><span>ফাইল যাচাই হচ্ছে…</span></div>' +
           '<iframe id="pf" title="ফাইলের প্রিভিউ" src="' + esc(previewUrl(r)) + '" referrerpolicy="no-referrer" allow="autoplay" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>' +
-          '<a class="btn sm" href="' + esc(r.driveUrl) + '" target="_blank" rel="noopener noreferrer">Drive-এ খুলুন</a>' +
+          (/^https:\/\/(drive|docs)\.google\.com\//.test(r.driveUrl||"")?'<a class="btn sm" href="' + esc(r.driveUrl) + '" target="_blank" rel="noopener noreferrer">Drive-এ খুলুন</a>':'') +
           '<p class="sub">প্রিভিউতে “অনুমতি লাগবে” বা লগইন চাইলে লিংকটি ব্যক্তিগত। নিশ্চিত হতে লিংকটি প্রাইভেট/ইনকগনিটো উইন্ডোতে খুলে দেখুন, কারণ আপনার নিজের Google অ্যাকাউন্টে ফাইলটি খুলে গেলেও অন্যদের কাছে নাও খুলতে পারে।</p>' +
         '</div>' +
         '<div class="fm">' +

@@ -50,7 +50,7 @@ function injectStyle() {
 
 export function createSupportAdmin(ctx) {
   const { db, $, esc, ic, fd, ms, toast, ask, err, pill, tbl, empty, onChange } = ctx;
-  let REQ = [], PRIV = {}, PRIV_OK = true, BOARD = [], SET = { ...DEFAULTS }, filter = "pending", busy = false;
+  let REQ = [], PRIV = {}, PRIV_OK = true, BOARD_OK = true, SET_OK = true, BOARD = [], SET = { ...DEFAULTS }, filter = "pending", busy = false;
   const list = $("list");
 
   injectStyle();
@@ -67,7 +67,9 @@ export function createSupportAdmin(ctx) {
     REQ = rq.docs.map(x => ({ code: x.id, ...x.data() })).sort((a, b) => ms(b.createdAt) - ms(a.createdAt));
     PRIV = {}; PRIV_OK = !!pv;
     if (pv) pv.docs.forEach(x => { PRIV[x.id] = x.data(); });
+    BOARD_OK = !!bd;
     BOARD = bd ? bd.docs.map(x => ({ key: x.id, ...x.data() })).sort((a, b) => (b.total || 0) - (a.total || 0)) : [];
+    SET_OK = !!st;
     SET = { ...DEFAULTS, ...(st && st.exists() ? st.data() : {}) };
   }
 
@@ -80,7 +82,7 @@ export function createSupportAdmin(ctx) {
 
   // অনুমোদিত অনুদান থেকে লিডারবোর্ড নতুন করে বানায়। আগের "লুকানো" অবস্থা ধরে রাখে।
   async function recomputeBoard() {
-    if (!PRIV_OK) throw new Error("দাতার নাম লোড হয়নি; লিডারবোর্ড বদলানো হয়নি। রিফ্রেশ করে আবার চেষ্টা করুন।");
+    if (!PRIV_OK || !BOARD_OK) throw new Error("ডেটা পুরোপুরি লোড হয়নি; লিডারবোর্ড বদলানো হয়নি। রিফ্রেশ করে আবার চেষ্টা করুন।");
     const totals = new Map();
     for (const r of REQ) {
       if (r.status !== "approved") continue;
@@ -93,19 +95,26 @@ export function createSupportAdmin(ctx) {
       totals.set(key, cur);
     }
     const old = new Map(BOARD.map(b => [b.key, b]));
-    const batch = writeBatch(db);
-    totals.forEach((v, key) => batch.set(doc(db, "support_leaderboard", key), {
+    const ops = [];
+    totals.forEach((v, key) => ops.push(["set", key, {
       name: v.name, anonymous: v.anonymous, total: v.total,
       hidden: old.get(key)?.hidden === true, updatedAt: serverTimestamp()
-    }));
-    BOARD.forEach(b => { if (!totals.has(b.key)) batch.delete(doc(db, "support_leaderboard", b.key)); });
-    await batch.commit();
+    }]));
+    BOARD.forEach(b => { if (!totals.has(b.key)) ops.push(["delete", b.key]); });
+    for (let i = 0; i < ops.length; i += 400) {
+      const batch = writeBatch(db);
+      ops.slice(i, i + 400).forEach(([op, key, data]) => op === "set"
+        ? batch.set(doc(db, "support_leaderboard", key), data)
+        : batch.delete(doc(db, "support_leaderboard", key)));
+      await batch.commit();
+    }
     BOARD = [...totals].map(([key, v]) => ({ key, ...v, hidden: old.get(key)?.hidden === true }))
       .sort((a, b) => b.total - a.total);
   }
 
   /* ---------- কাজ ---------- */
   async function approve(code) {
+    if (!PRIV_OK || !BOARD_OK) throw new Error("ডেটা পুরোপুরি লোড হয়নি; আগে রিফ্রেশ করুন।");
     await updateDoc(doc(db, "support_requests", code), { status: "approved", reason: deleteField(), decidedAt: serverTimestamp() });
     const r = patch(code, { status: "approved" }); if (r) delete r.reason;
     await recomputeBoard();
@@ -128,9 +137,11 @@ export function createSupportAdmin(ctx) {
   async function remove(code) {
     const was = REQ.find(x => x.code === code)?.status;
     const p = PRIV[code] || {};
-    await deleteDoc(doc(db, "support_requests", code));
-    try { await deleteDoc(doc(db, "support_private", code)); } catch (_) {}
-    if (p.trxHash) { try { await deleteDoc(doc(db, "trx_index", p.trxHash)); } catch (_) {} }
+    const batch = writeBatch(db);
+    batch.delete(doc(db, "support_requests", code));
+    batch.delete(doc(db, "support_private", code));
+    if (p.trxHash) batch.delete(doc(db, "trx_index", p.trxHash));
+    await batch.commit();
     REQ = REQ.filter(x => x.code !== code);
     delete PRIV[code];
     if (was === "approved") await recomputeBoard();
@@ -148,8 +159,9 @@ export function createSupportAdmin(ctx) {
     const number = v("number").value.trim();
     const minAmount = Math.round(Number(v("minAmount").value));
     const lbCount = Math.round(Number(v("lbCount").value));
-    if (number.length < 5) { toast("বিকাশ/নগদ নম্বর লিখুন", "err"); return; }
-    if (!(minAmount >= 1)) { toast("সর্বনিম্ন পরিমাণ ১ বা তার বেশি হতে হবে", "err"); return; }
+    if (!SET_OK) { toast("সেটিংস লোড হয়নি; রিফ্রেশ করে আবার চেষ্টা করুন", "err"); return; }
+    if (!/^01[3-9]\d{8}$/.test(number)) { toast("সঠিক ১১ অঙ্কের মোবাইল নম্বর লিখুন", "err"); return; }
+    if (!(minAmount >= 1 && minAmount <= 100000)) { toast("সর্বনিম্ন পরিমাণ ১ থেকে ১০০০০০-এর মধ্যে হতে হবে", "err"); return; }
     const next = { enabled: v("enabled").checked, number, minAmount, lbCount: Math.min(50, Math.max(1, lbCount || 10)) };
     await setDoc(doc(db, "site_settings", "support"), next, { merge: true });
     SET = { ...SET, ...next };

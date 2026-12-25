@@ -546,7 +546,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 
   /* ---------- current location: highlight the matching menu item ---------- */
   /* tools: the page shows the tab named by #hash (unknown/empty -> card), same as tools.html */
-  var TOOL_IDS = ["card", "frame", "routine", "cgpa", "exam", "pdf", "calc", "result", "bus"];
+  var TOOL_IDS = ["card", "frame", "routine", "cgpa", "exam", "pdf", "calc", "result", "bus", "examroutine"];
 
   function activeTab() {
     var h = (location.hash || "").slice(1);

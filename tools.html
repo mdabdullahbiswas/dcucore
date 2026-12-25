@@ -524,7 +524,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div class="bus-hero-tags"><span class="t">BRTA হার ৳২.৭০/কিমি|BRTA rate Tk 2.70/km</span><span class="t">শিক্ষার্থী হাফ ভাড়া|Student half fare</span><span class="t">৭ কলেজের রুট|Routes to 7 colleges</span></div>
 </div>
 </div>
-<div class="bus-mode" role="tablist"><button type="button" id="busModeLive" class="t">🔴 ক্যাম্পাস বাস লাইভ|🔴 Campus Bus Live</button><button type="button" id="busModeFare" class="t on">💰 ভাড়া ও রুট|💰 Fare &amp; Routes</button></div>
+<div class="bus-mode" role="tablist"><button type="button" id="busModeLive" class="t">🔴 ক্যাম্পাস বাস লাইভ|🔴 Campus Bus Live</button><button type="button" id="busModeFare" class="t on">💰 ভাড়া ও রুট|💰 Fare &amp; Routes</button><button type="button" id="busModeMetro" class="t">🚇 মেট্রোরেল|🚇 Metro Rail</button></div><div id="metroRoot" hidden></div>
 <div id="blRoot" hidden></div><div id="busCampus" hidden></div>
 <div id="busFarePanel"><div class="bus-panel">
 <div class="bus-form">
@@ -592,13 +592,13 @@ function dragPan(el,cv,xs,ys,get){let st=null;
 
 const TB=['card','frame','routine','cgpa','exam','pdf','calc','result','bus','examroutine'];
 /* tab from the clean path /tools/<tab>; old #tab links are turned into that path */
-function curTab(){return location.hash.slice(1)}
+function curTab(){var p=location.pathname.replace(/^\/tools\/?/,'');if(TB.includes(p))return p;return location.hash.slice(1)}
 function keepTabVisible(){const bar=document.querySelector('.tabs'),a=bar&&bar.querySelector('.on');if(!a)return;const sr=bar.getBoundingClientRect(),ar=a.getBoundingClientRect();bar.scrollLeft+=(ar.left-sr.left)-(sr.width-ar.width)/2}
 function goTab(h){if(curTab()!==h)location.hash=h;go()}
-function go(){let h=curTab();if(!TB.includes(h))h='card';keepTabVisible();$$('main section').forEach(s=>s.classList.toggle('on',s.id==h));$$('.tabs button').forEach(b=>{const o=b.dataset.t==h;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
-$$('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.t));addEventListener('popstate',go);go();addEventListener('load',keepTabVisible);if(document.fonts)document.fonts.ready.then(keepTabVisible);
+function go(){let h=curTab();if(!TB.includes(h))h='card';keepTabVisible();$$('main section').forEach(s=>s.classList.toggle('on',s.id==h));$$('.tabs button').forEach(b=>{const o=b.dataset.t==h;b.classList.toggle('on',o);b.setAttribute('aria-selected',o)});scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));if(window.syncRF)syncRF()}
+$$('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.t));addEventListener('popstate',go);addEventListener('hashchange',go);go();addEventListener('load',keepTabVisible);if(document.fonts)document.fonts.ready.then(keepTabVisible);
 /* পোর্টাল ফ্রেম শুধু রেজাল্ট ট্যাব খোলা থাকলে লোড হবে */
-function syncRF(){var f=document.getElementById('rf');if(!f)return;if(curTab()==='result'){if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}else if(f.getAttribute('src')){f.setAttribute('src','about:blank');f.removeAttribute('src')}}
+function syncRF(){var f=document.getElementById('rf');if(!f)return;if(curTab()==='result'){if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}else if(f.getAttribute('src')){f.setAttribute('src','about:blank');f.removeAttribute('src')}}window.syncRF=syncRF;
 addEventListener('popstate',syncRF);syncRF();
 /* এই পেজেই থাকা অবস্থায় মেনু/লিংকে ক্লিক করলে সবসময় ট্যাব বদলাবে */
 document.addEventListener('click',function(e){
@@ -987,7 +987,7 @@ const tstop=()=>{clearInterval(TM.iv);TM.iv=0;$('#tgo').textContent=L('শুর
 $('#tgo').onclick=()=>{if(TM.iv)return tstop();TM.end=Date.now()+TM.t*1000;$('#tgo').textContent=L('বিরতি|Pause');
  TM.iv=setInterval(()=>{TM.t=Math.max(0,Math.round((TM.end-Date.now())/1000));tdraw();if(!TM.t){tstop();try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();setTimeout(()=>o.stop(),700)}catch(e){}navigator.vibrate&&navigator.vibrate(400)}},500)};
 $('#trs').onclick=()=>{tstop();TM.t=TM.m*60;tdraw()};
-$$('[data-m]').forEach(b=>b.onclick=()=>{tstop();TM.m=+b.dataset.m;TM.t=TM.m*60;tdraw()});
+$$('.bs[data-m]').forEach(b=>b.onclick=()=>{tstop();TM.m=+b.dataset.m;TM.t=TM.m*60;tdraw()});
 
 /* ===== ৫. PDF টুলকিট ===== */
 let PL;const lp=()=>PL||(PL=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';s.onload=()=>ok(window.PDFLib);s.onerror=()=>{PL=null;no()};document.head.appendChild(s)}));

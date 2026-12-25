@@ -149,9 +149,9 @@ function checkLink() {
 }
 
 let linkTimer = 0;
-$("ls-url").addEventListener("input", () => { clearTimeout(linkTimer); linkTimer = setTimeout(checkLink, 400); });
+$("ls-url").addEventListener("input", () => { link = null; linkDup = false; clearTimeout(linkTimer); linkTimer = setTimeout(checkLink, 400); });
 $("ls-url").addEventListener("paste", () => setTimeout(() => { clearTimeout(linkTimer); checkLink(); }, 0));
-$("ls-url").addEventListener("blur", () => { clearTimeout(linkTimer); if (probeSeq === 0 || !link) checkLink(); });
+$("ls-url").addEventListener("blur", () => { clearTimeout(linkTimer); if (!link) checkLink(); });
 
 /* ---------- ফর্মের মান পড়া ---------- */
 const radio = name => { const r = form.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ""; };
@@ -352,7 +352,7 @@ function focusErr(key) {
 async function validate(n) {
   const bad = [];
   if (n === 1) {
-    await Promise.race([linkPromise, new Promise(r => setTimeout(r, 3500))]);
+    clearTimeout(linkTimer); await checkLink();
     const raw = $("ls-url").value.trim();
     if (!raw) bad.push(showErr("url", "Drive লিংক পেস্ট করুন।|Paste a Drive link."));
     else if (!link) { const r = parseDrive(raw); setStatus("err", bi(LINK_ERR[r.err] || LINK_ERR.format)); bad.push("url"); }
@@ -470,7 +470,7 @@ const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ব্রাউজার বন্ধ করে রাখলেও চলবে */ } }
 };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
 
 function gate() {
   if (Date.now() - openedAt < MIN_FILL_MS) {
@@ -508,6 +508,7 @@ function submitError(e) {
 
 async function submit() {
   if (sending) return;
+  sending = true; btnSend.disabled = true; btnPrev.disabled = true;
   const err = $("err-submit");
   err.hidden = true;
 
@@ -517,13 +518,13 @@ async function submit() {
   /* সব ধাপ আবার যাচাই (কেউ ধাপ এড়িয়ে এলে ধরা পড়ে) */
   for (let n = 1; n <= 4; n++) {
     const bad = await validate(n);
-    if (bad.length) { if (n !== step) goto(n); focusErr(bad[0]); return; }
+    if (bad.length) { sending = false; btnSend.disabled = false; btnPrev.disabled = false; if (n !== step) goto(n); focusErr(bad[0]); return; }
   }
   const g = gate();
-  if (g) { err.innerHTML = bi(g); err.hidden = false; return; }
+  if (g) { sending = false; btnSend.disabled = false; btnPrev.disabled = false; err.innerHTML = bi(g); err.hidden = false; return; }
 
   const d = collectData();
-  if (!FILE_ID_RE.test(d.fileId) || !D.department(d.dept) || !D.college(d.college)) { goto(1); return; }
+  if (!FILE_ID_RE.test(d.fileId) || !D.department(d.dept) || !D.college(d.college)) { sending = false; btnSend.disabled = false; btnPrev.disabled = false; goto(1); return; }
 
   sending = true;
   btnSend.disabled = true; btnPrev.disabled = true;

@@ -253,7 +253,7 @@ function evc(s){let p=0;const pk=()=>s[p],S=()=>{throw 'S'},D=W.deg=='D'?Math.PI
   if(pk()!='(')S();const a=A(),re=a[0]*D;
   switch(w){case'sqrt':return sq(a);case'abs':return R(ab(a));case'arg':return R(Math.atan2(a[1],a[0])/D);case'conj':return[a[0],-a[1]];case'rep':return R(a[0]);case'imp':return R(a[1]);case'ln':return ln(a);
    case'log':{const l=ln(a);return[l[0]/Math.LN10,l[1]/Math.LN10]}
-   case'sin':return[Math.sin(re)*Math.cosh(a[1]),Math.cos(re)*Math.sinh(a[1])];case'cos':return[Math.cos(re)*Math.cosh(a[1]),-Math.sin(re)*Math.sinh(a[1])]}S()}
+   case'sin':return[Math.sin(re)*Math.cosh(a[1]*D),Math.cos(re)*Math.sinh(a[1]*D)];case'cos':return[Math.cos(re)*Math.cosh(a[1]*D),-Math.sin(re)*Math.sinh(a[1]*D)]}S()}
  const v=E();if(p<s.length)S();const z=a=>Math.abs(a)<1e-14?0:a,c=[z(v[0]),z(v[1])];if(!isFinite(c[0])||!isFinite(c[1]))throw 'M';return{v:c[0],cx:c}}
 function cxHTML(c){const a=Math.abs(c[0])<1e-13?0:c[0],b=Math.abs(c[1])<1e-13?0:c[1],D=W.deg=='D'?Math.PI/180:W.deg=='G'?Math.PI/200:1;
  if(!b)return numHTML(a);

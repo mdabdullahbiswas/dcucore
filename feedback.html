@@ -186,11 +186,13 @@ const S=v=>({stringValue:String(v==null?'':v)}),I=v=>({integerValue:String(Math.
 async function submitToAdmin(payload){
  const now=new Date();
  try{
-  await fbPost('feedback_submissions',{
+  const docId='fb'+payload.ts.toString(36)+Math.random().toString(36).slice(2,10);
+  const cr=await fetch(FB_BASE.replace(/documents\/$/,'documents:commit')+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({writes:[{update:{name:'projects/dcu-blood-bank/databases/(default)/documents/feedback_submissions/'+docId,fields:{
    type:S(payload.type),rating:I(payload.rating),message:S(payload.message),
    contact:S(payload.contact),tool:S(payload.tool),page:S(payload.page),
-   lang:S(payload.lang),status:S('pending'),ts:I(payload.ts),
-   createdAt:{timestampValue:now.toISOString()}});
+   lang:S(payload.lang),status:S('pending'),ts:I(payload.ts)}},
+   updateTransforms:[{fieldPath:'createdAt',setToServerValue:'REQUEST_TIME'}]}]})});
+  if(!cr.ok)throw new Error('feedback commit '+cr.status);
   return 'direct';
  }catch(e){
   const json=JSON.stringify(payload);

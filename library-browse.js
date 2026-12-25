@@ -6,7 +6,7 @@
  * ডেটা:
  *   lib_meta      → LibData.merge() দিয়ে ডিফল্ট তালিকার সঙ্গে মেশে (অ্যাডমিনের যোগ করা বিভাগ/কোর্স)
  *   lib_resources → where("status","==","approved") — Rules এই কোয়েরিই মেনে নেয়; কোনো ইনডেক্স লাগে না
- *   একবারে সর্বোচ্চ ১০০০ ফাইল আনে ও ব্রাউজারে সাজায়। ফাইল এর চেয়ে বাড়লে পাতা-ভাগ (pagination) যোগ করতে হবে।
+ *   ১০০০ করে পাতা-ভাগে সব approved ফাইল আনে (সর্বোচ্চ ২০০০০) ও ব্রাউজারে সাজায়।
  *   sessionStorage-এ ৩ মিনিট জমা রাখে, তাই বিভাগ বদলালে বারবার Firestore পড়া হয় না।
  *
  * URL: /library#economics  ·  /library#economics-2nd  ·  /library#economics-2nd-222201?type=question&sort=pop&c=dhaka-college
@@ -21,7 +21,7 @@
  *   window.LibBrowse.find(id) / .files() দিয়ে ফাইলের তথ্য পাওয়া যায়।
  */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, limit, startAfter } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const CFG = {
   apiKey: "AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0",
@@ -43,7 +43,7 @@ const app = getApps().find(a => a.name === "dcu-library") || initializeApp(CFG, 
 const db = getFirestore(app);
 
 /* ---------- ধ্রুবক ---------- */
-const MAX_FILES = 1000;
+const MAX_FILES = 20000; const PAGE_FILES = 1000;
 const CACHE_KEY = "dcu-lib-cache-v2";
 const CACHE_TTL = 3 * 60 * 1000;
 const RECENT_COUNT = 6;
@@ -147,11 +147,24 @@ async function load(fresh) {
     let c = fresh || isReload() ? null : readCache();
     if (!c) {
       let metaOk = true;
-      const [m, f] = await Promise.all([
+      const fetchAll = async () => {
+        const rows = []; let last = null;
+        while (rows.length < MAX_FILES) {
+          const q = last
+            ? query(collection(db, "lib_resources"), where("status", "==", "approved"), startAfter(last), limit(PAGE_FILES))
+            : query(collection(db, "lib_resources"), where("status", "==", "approved"), limit(PAGE_FILES));
+          const snap = await getDocs(q);
+          snap.docs.forEach(d => rows.push(norm(d.id, d.data())));
+          if (snap.docs.length < PAGE_FILES) break;
+          last = snap.docs[snap.docs.length - 1];
+        }
+        return rows;
+      };
+      const [m, rows] = await Promise.all([
         getDocs(collection(db, "lib_meta")).catch(err => { metaOk = false; console.warn("lib_meta পড়া যায়নি", err); return null; }),
-        getDocs(query(collection(db, "lib_resources"), where("status", "==", "approved"), limit(MAX_FILES)))
+        fetchAll()
       ]);
-      c = { t: Date.now(), meta: m ? m.docs.map(d => d.data()) : [], rows: f.docs.map(d => norm(d.id, d.data())) };
+      c = { t: Date.now(), meta: m ? m.docs.map(d => d.data()) : [], rows };
       if (metaOk) writeCache(c.meta, c.rows);
     }
     if (c.meta.length) D.merge(c.meta);

@@ -1533,7 +1533,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){aut
 initUi();window.__uiReady=1;
 render();
 /* পুরোনো সার্ভিস ওয়ার্কার সরিয়ে ফেলা */
-if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})}).catch(function(){})}
+/* service worker kept: calendar notifications need it */
 })();
 
 (function(){var b=document.getElementById('thm');if(!b)return;var r=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
@@ -2125,7 +2125,7 @@ update();
 "use strict";
 /* tab from the clean path /cover/<tab>; an old #tab link is turned into that path */
 function tabName(){
-  return (location.hash||'').slice(1);
+  var p=location.pathname.replace(/^\/cover\/?/,'');if(p&&p.indexOf('/')<0)return p;return (location.hash||'').slice(1);
 }
 function fromHash(){
   var v=tabName();if(!v)return;
