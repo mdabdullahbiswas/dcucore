@@ -158,7 +158,7 @@
 
   var RULES = {
     name:    { req: 'নাম লিখুন|Please enter your name', min: 2, max: 60,
-               test: /^[\p{L}\s.'\-]+$/u, msg: 'শুধু অক্ষর, স্পেস, . ও - ব্যবহার করুন|Use letters, spaces, . or - only' },
+               test: /^[\p{L}\p{M}\s.'\-]+$/u, msg: 'শুধু অক্ষর, স্পেস, . ও - ব্যবহার করুন|Use letters, spaces, . or - only' },
     title:   { max: 90 },
     email:   { test: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, msg: 'সঠিক ইমেইল লিখুন, যেমন name@mail.com|Enter a valid email, e.g. name@mail.com' },
     phone:   { test: /^\+?[\p{Nd}\s()\-]{7,20}$/u, msg: 'সঠিক ফোন নম্বর লিখুন (৭–২০ সংখ্যা)|Enter a valid phone number (7–20 digits)' },

@@ -1366,3 +1366,18 @@ body .dl-lang:active .dl-lang-thumb{filter:brightness(1.07)}
   .ck input[type="checkbox"],.chk input[type="checkbox"],
   body .dl-theme,body .dl-lang-thumb{transition:none}
 }
+
+/* ===== CLS reserve: space held for JS-injected bars so content never jumps =====
+   Announcement bar (35px, injected async above #hdr), shared header (filled by
+   dcu-layout.js), privacy line + tool strip (inserted on calendar/CV), and the
+   tools tab strip wrap. Each reserve disappears the moment the real element
+   arrives, so the final layout is unchanged. */
+body{padding-top:35px}
+body:has(>.dca-bar){padding-top:0}
+body #hdr{min-height:69px;box-sizing:border-box}
+@media(max-width:960px){body #hdr{min-height:59px}}
+.dl-strip-reserve{height:131px}
+@media(max-width:960px){.dl-strip-reserve{height:154px}}
+@media(max-width:640px){.dl-strip-reserve{height:172px}}
+@media(max-width:400px){.dl-strip-reserve{height:195px}}
+body[data-page="tools"]:not(:has(.dl-strip-wrap)) .tabs{margin-bottom:27px}

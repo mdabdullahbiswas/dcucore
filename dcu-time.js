@@ -27,7 +27,7 @@
   var WD = [['রবিবার','Sunday'],['সোমবার','Monday'],['মঙ্গলবার','Tuesday'],['বুধবার','Wednesday'],['বৃহস্পতিবার','Thursday'],['শুক্রবার','Friday'],['শনিবার','Saturday']];
 
   /* ---------- Bangla + Hijri ---------- */
-  var BS=[[0,14,9],[1,13,10],[2,15,11],[3,14,0],[4,15,1],[5,15,2],[6,16,3],[7,16,4],[8,16,5],[9,16,6],[10,15,7],[11,15,8]];
+  var BS=[[0,15,9],[1,14,10],[2,15,11],[3,14,0],[4,15,1],[5,15,2],[6,16,3],[7,16,4],[8,16,5],[9,17,6],[10,16,7],[11,16,8]];
   function bangla(d){var y=d.getFullYear(),mo=d.getMonth(),t=Date.UTC(y,mo,d.getDate());let best=null,bt=-1e18;for(var yy of[y-1,y])for(var q of BS){var st=Date.UTC(yy,q[0],q[1]);if(st<=t&&st>bt){bt=st;best=q}}
  return{d:Math.round((t-bt)/864e5)+1,m:best[2],y:y-(mo>3||(mo==3&&d.getDate()>=14)?593:594)}}
   var hf=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});

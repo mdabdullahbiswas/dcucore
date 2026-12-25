@@ -3,7 +3,18 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/(cover|tools)/(.+\\.(?:js|css|png|jpe?g|svg|webp|ico|json|woff2?|txt|webmanifest))", "destination": "/$2" },
-    { "source": "/cover/:tab", "destination": "/cover.html" },
-    { "source": "/tools/:tab", "destination": "/tools.html" }
+    { "source": "/cover/:tab", "destination": "/cover" },
+    { "source": "/tools/:tab", "destination": "/tools" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
   ]
 }

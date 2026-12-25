@@ -620,6 +620,9 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   function mountToolTabs(hdr) {
     var here = file === "cv.html" ? "cv" : file === "dcu-calendar.html" ? "calendar" : null;
     if (!here || document.querySelector(".dl-tabs")) return;
+    /* same-frame swap with the reserved space so content never jumps */
+    var reserve = document.querySelector(".dl-strip-reserve");
+    if (reserve) reserve.remove();
     /* same privacy line as the tools page, above the tabs */
     var note = document.createElement("div");
     note.className = "dl-pv";

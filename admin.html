@@ -719,7 +719,7 @@ $("list").onclick = async e => {
   } catch (er) { b.disabled = false; err(er); }
 };
 $("csv").onclick = () => {
-  const c = v => '"' + String(v ?? "").replace(/"/g, '""') + '"', rows = [["Name","Group","Address","Phone","Donations","Status","Registered","LastDonation","Verified"]].concat(D.map(d => [d.name, d.group, d.address, d.phone, d.donationCount, d.status, ms(d.createdAt) ? new Date(ms(d.createdAt)).toISOString() : "", d.lastDonation || "", d.verified === true ? "yes" : ""]));
+  const c = v => { const s = String(v ?? ""); return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"'; }, rows = [["Name","Group","Address","Phone","Donations","Status","Registered","LastDonation","Verified"]].concat(D.map(d => [d.name, d.group, d.address, d.phone, d.donationCount, d.status, ms(d.createdAt) ? new Date(ms(d.createdAt)).toISOString() : "", d.lastDonation || "", d.verified === true ? "yes" : ""]));
   const a = document.createElement("a"); a.download = "donors.csv"; a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(c).join(",")).join("\n")], { type: "text/csv" })); a.click();
   toast("CSV ডাউনলোড হচ্ছে");
 };

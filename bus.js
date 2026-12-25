@@ -702,7 +702,7 @@
       '<div class="bus-cards">' +
       '<div class="bus-card"><small>📍 ' + L("আনুমানিক দূরত্ব", "Approx. distance") + '</small><b>' + kmTxt + " " + L("কিমি", "km") + "</b></div>" +
       '<div class="bus-card gold" style="animation-delay:70ms"><small>🎟️ ' + L("আনুমানিক ভাড়া", "Estimated fare") + '</small><b>৳' + num(f) + "</b></div>" +
-      '<div class="bus-card student" style="animation-delay:140ms"><span class="bus-badge">' + L("৫০% ছাড়", "50% off") + '</span><small>🎓 ' + L("শিক্ষার্থী হাফ ভাড়া", "Student half fare") + '</small><b>৳' + num(sf) + "</b></div></div>" +
+      '<div class="bus-card student" style="animation-delay:140ms"><span class="bus-badge">' + (f > sf ? num(Math.round((1 - sf / f) * 100)) + "% " + L("ছাড়", "off") : L("সর্বনিম্ন ভাড়া", "Minimum fare")) + '</span><small>🎓 ' + L("শিক্ষার্থী হাফ ভাড়া", "Student half fare") + '</small><b>৳' + num(sf) + "</b></div></div>" +
       '<div class="bus-mini">' +
       '<div class="bus-mini-card"><small>⏱️ ' + L("আনুমানিক সময়", "Travel time") + '</small><b>' + fmtMin(tOff) + " – " + fmtMin(tPeak) + '</b><span>' + L("অফ-পিক – পিক আওয়ার", "Off-peak – peak hour") + "</span></div>" +
       '<div class="bus-mini-card" style="animation-delay:70ms"><small>❄️ ' + L("এসি বাস ভাড়া", "AC bus fare") + '</small><b>৳' + num(acLo) + "–" + num(acHi) + '</b><span>' + L("আনুমানিক, অপারেটরভেদে ভিন্ন", "Estimate, varies by operator") + "</span></div>" +

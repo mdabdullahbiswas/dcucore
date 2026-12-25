@@ -197,6 +197,11 @@
   }
 
   function init() {
+    /* pairs already split before first paint by dcu-lang-early.js */
+    (window.__dcuEarly || []).forEach(function (t) {
+      seen.add(t.node);
+      tracked.push(t);
+    });
     scanPageText();
     scanChrome();
     mountButton();

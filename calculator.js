@@ -64,7 +64,7 @@ function ev(s,vr){
   if(w=='ran'){raw();ex=0;return Math.floor(Math.random()*1000)/1000}
   if(fu[w]){const v=A();if(!/^(sqrt|cbrt|abs|rnd)$/.test(w))ex=0;const r=fu[w](v);if(isNaN(r)||!isFinite(r))Mt();return r}
   const a=raw(),need=n=>{if(a.length!=n)S()};
-  if(w=='logb'){need(2);ex=0;const r=Math.log(sub(a[1]))/Math.log(sub(a[0]));if(isNaN(r))Mt();return r}
+  if(w=='logb'){need(2);ex=0;const bs=sub(a[0]),vl=sub(a[1]);const r=Math.log(vl)/Math.log(bs);if(bs<=0||bs==1||vl<=0||isNaN(r)||!isFinite(r))Mt();return r}
   if(w=='root'){need(2);const n=sub(a[0]),x=sub(a[1]);let r=x<0&&n%2==1?-Math.pow(-x,1/n):Math.pow(x,1/n);if(isNaN(r)||!n)Mt();r=Math.abs(r-Math.round(r))<1e-12?Math.round(r):r;if(!Number.isInteger(r))ex=0;return r}
   if(w=='ranint'){need(2);const l=Math.ceil(sub(a[0])),h=Math.floor(sub(a[1]));if(h<l)Mt();ex=0;return l+Math.floor(Math.random()*(h-l+1))}
   if(w=='pol'){need(2);ex=0;const x=sub(a[0]),y=sub(a[1]),r=Math.hypot(x,y),t=Math.atan2(y,x)/D;W.M.X=r;W.M.Y=t;xt=[['r',r],['θ',t]];return r}
@@ -219,7 +219,7 @@ function stCalc(){
  for(const[xs,fs,ys]of W.st.rows){if(xs===''&&ys==='')continue;const x=+xs,y=+ys,f=two||fs===''?1:+fs;if(xs===''||isNaN(x)||isNaN(f)||f<0||(two&&(ys===''||isNaN(y))))throw 'M';R.push({x,y,f})}
  if(!R.length)throw 'M';
  const sum=g=>R.reduce((s,r)=>s+r.f*g(r),0),n=sum(r=>1),sx=sum(r=>r.x),sx2=sum(r=>r.x*r.x);
- const o={n,[XM]:sx/n,'Σx':sx,'Σx²':sx2,'σx':Math.sqrt(Math.max(0,sx2/n-(sx/n)**2)),sx:n>1?Math.sqrt(Math.max(0,(sx2-sx*sx/n)/(n-1))):NaN,minX:Math.min(...R.map(r=>r.x)),maxX:Math.max(...R.map(r=>r.x))};
+ const o={n,[XM]:sx/n,'Σx':sx,'Σx²':sx2,'σx':Math.sqrt(Math.max(0,sx2/n-(sx/n)**2)),sx:n>1?Math.sqrt(Math.max(0,(sx2-sx*sx/n)/(n-1))):NaN,minX:Math.min(...R.filter(r=>r.f>0).map(r=>r.x)),maxX:Math.max(...R.filter(r=>r.f>0).map(r=>r.x))};
  if(!two)return o;
  const sy=sum(r=>r.y),sy2=sum(r=>r.y*r.y),sxy=sum(r=>r.x*r.y);
  Object.assign(o,{[YM]:sy/n,'Σy':sy,'Σy²':sy2,'Σxy':sxy,'σy':Math.sqrt(Math.max(0,sy2/n-(sy/n)**2)),sy:n>1?Math.sqrt(Math.max(0,(sy2-sy*sy/n)/(n-1))):NaN});
