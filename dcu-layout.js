@@ -41,7 +41,8 @@
   var GROUPS = [
     { id: "campus", bn: "ক্যাম্পাস", en: "Campus", items: [
       { href: "/blood", bn: "ডোনার ডিরেক্টরি", en: "Donor Directory" },
-      { href: "/library", bn: "লাইব্রেরি", en: "Library" }
+      { href: "/library", bn: "লাইব্রেরি", en: "Library" },
+      { href: "/admission", bn: "ভর্তি গাইড", en: "Admission Guide" }
     ] },
     { id: "more", bn: "আরও", en: "More", right: true, items: [
       { href: "/faq", bn: "প্রশ্নোত্তর", en: "FAQ" },
@@ -829,7 +830,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   /* ---------- page share bar (tools/cover/library/calendar) ---------- */
   function mountShareBar(ftr) {
     var path = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
-    if (["/tools", "/cover", "/library", "/dcu-calendar"].indexOf(path) < 0) return;
+    if (["/tools", "/cover", "/library", "/dcu-calendar", "/admission"].indexOf(path) < 0) return;
     if (document.getElementById("dlShare")) return;
     var url = "https://dcucore.vercel.app" + path;
     var text = document.title.split("|")[0].trim() + " — ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ফ্রি টুলস";
