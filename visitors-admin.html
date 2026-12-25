@@ -239,6 +239,18 @@ td .m{display:block;margin-top:1px;font-size:12px;color:var(--mu);max-width:260p
   .seg button{padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* visitor thank-you card */
+.seg{flex-wrap:wrap;border-radius:20px}
+.custom{display:none;align-items:center;gap:8px;flex-wrap:wrap}
+.custom.on{display:inline-flex}
+.custom input{height:38px;border:1px solid var(--ln);border-radius:11px;padding:0 10px;background:var(--surface);color:var(--ink);font:600 13px var(--f)}
+.cardbox{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:20px;align-items:start}
+#vcard{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -18px rgba(8,23,46,.55);display:block}
+.sharegrid{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.sharegrid .btn{height:42px}
+.capbox{margin-top:14px;padding:13px 15px;border:1px dashed color-mix(in srgb,var(--gold) 55%,var(--ln));border-radius:14px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+@media(max-width:760px){.cardbox{grid-template-columns:1fr}.custom input{flex:1;min-width:130px}}
 </style>
 <link rel="manifest" href="manifest.json">
 <script>if(new URLSearchParams(location.search).has("embed"))document.documentElement.classList.add("embed");</script>
@@ -303,7 +315,32 @@ td .m{display:block;margin-top:1px;font-size:12px;color:var(--mu);max-width:260p
 
     <div class="bar2">
       <div class="seg" id="seg" role="tablist" aria-label="সময়কাল"></div>
+      <span class="custom" id="custom"><input type="date" id="dFrom" aria-label="শুরুর তারিখ"><span>থেকে</span><input type="date" id="dTo" aria-label="শেষের তারিখ"><button class="btn sm" id="dGo" type="button">দেখান</button></span>
       <span class="note" id="cap"></span>
+    </div>
+
+    <div class="card panel" id="cardPanel">
+      <div class="ph"><h3>ধন্যবাদ কার্ড</h3><span class="sp"></span><span class="note">নির্বাচিত সময়কালের হিসাব</span></div>
+      <div class="cardbox">
+        <canvas id="vcard" width="1080" height="1080" aria-label="ভিজিটর ধন্যবাদ কার্ড প্রিভিউ"></canvas>
+        <div>
+          <p class="note" style="font-size:13.5px;line-height:1.7">কার্ডে শুধু মোট ভিজিট, ইউনিক ভিজিটর আর সময়কাল থাকবে — ডিভাইস বা মোবাইলের কোনো তথ্য নয়। ইউনিক ভিজিটর ব্রাউজার অনুযায়ী গণনা হয়।</p>
+          <div class="sharegrid">
+            <button class="btn" id="dlCard" type="button">PNG ডাউনলোড</button>
+            <button class="btn" id="shFb" type="button">Facebook</button>
+            <button class="btn" id="shWa" type="button">WhatsApp</button>
+            <button class="btn" id="shCom" type="button">কমিউনিটি</button>
+            <button class="btn" id="shIg" type="button">Instagram ক্যাপশন কপি</button>
+            <button class="btn" id="newCap" type="button">নতুন ক্যাপশন</button>
+          </div>
+          <div class="capbox" id="capText"></div>
+          <div class="sharegrid">
+            <button class="btn sm" id="ownToggle" type="button"></button>
+            <button class="btn sm" id="backfill" type="button">ইতিহাসের দৈনিক সারসংক্ষেপ তৈরি</button>
+          </div>
+          <p class="note" style="margin-top:10px;font-size:12.5px;line-height:1.7">অন্য ডিভাইসে নিজের ভিজিট বাদ দিতে ওই ডিভাইসে একবার খুলুন: <b>dcucore.vercel.app/?notrack=1</b> · আবার চালু করতে <b>?track=1</b></p>
+        </div>
+      </div>
     </div>
 
     <div id="main"></div>
@@ -314,7 +351,7 @@ td .m{display:block;margin-top:1px;font-size:12px;color:var(--mu);max-width:260p
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, where, orderBy, limit, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, orderBy, limit, writeBatch, startAfter, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 /* ---------- config (admin.html / events-admin.html-এর সাথে মিল) ---------- */
 const ADMIN_ID = "admin";
@@ -324,8 +361,8 @@ const ADMIN_LOGINS = [ADMIN_EMAIL, "mdabdullahbiswas48@gmail.com"];
 const GOOGLE_ADMIN_EMAIL = "ojanaraja3@gmail.com";
 const COL = "site_visits";
 const TZ = "Asia/Dhaka";
-const LIMIT = 5000;       /* এক রেঞ্জে সর্বোচ্চ কতগুলো ভিজিট লোড হবে */
-const PURGE_DAYS = 90;    /* এর চেয়ে পুরনো ডেটা মোছা যাবে */
+const PAGE = 1000;        /* পেজিনেশন: কোনো মোট সীমা নেই, সব ভিজিট লোড হয় */
+const PURGE_DAYS = 90;    /* কাঁচা ডেটা মোছা যাবে শুধু দৈনিক সারসংক্ষেপ তৈরি থাকলে; সারসংক্ষেপ কখনো মোছা হয় না */
 const LIVE_MS = 5 * 60e3; /* "এখন সক্রিয়" = গত ৫ মিনিট */
 
 const app = initializeApp({ apiKey:"AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0", authDomain:"dcu-blood-bank.firebaseapp.com", projectId:"dcu-blood-bank", storageBucket:"dcu-blood-bank.firebasestorage.app", messagingSenderId:"835221249900", appId:"1:835221249900:web:facf545941825a4efa5d49" }, "dcu-admin");
@@ -429,7 +466,7 @@ onAuthStateChanged(auth, u => {
   const isG = u.email === GOOGLE_ADMIN_EMAIL && u.emailVerified;
   if (!isPw && !isG) { $("gmsg").textContent = "এই অ্যাকাউন্টের প্রবেশাধিকার নেই।"; signOut(auth); return; }
   /* এডমিনের নিজের ভিজিট যাতে ট্র্যাক না হয় */
-  try { localStorage.setItem("dcuNoTrack", "1"); } catch (e) {}
+  try { if (localStorage.getItem("dcuTrackChoice") !== "on") localStorage.setItem("dcuNoTrack", "1"); } catch (e) {}
   $("gate").style.display = "none"; $("app").style.display = "block";
   const nm = (isG || u.email !== ADMIN_EMAIL) ? u.email : ADMIN_ID;
   $("who").textContent = nm; $("whoA").textContent = (nm[0] || "A").toUpperCase();
@@ -439,20 +476,64 @@ onAuthStateChanged(auth, u => {
 });
 
 /* ---------- data ---------- */
-const RANGES = [["today", "আজ", 1], ["7", "৭ দিন", 7], ["30", "৩০ দিন", 30], ["90", "৯০ দিন", 90]];
-let range = "7", V = [], capped = false, shown = 100, LIVE = [], failed = null;
+const RANGES = [["today", "আজ"], ["7", "গত ৭ দিন"], ["30", "গত ৩০ দিন"], ["365", "গত ১ বছর"], ["all", "শুরু থেকে এখন পর্যন্ত"], ["custom", "নির্দিষ্ট তারিখ"]];
+let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null;
+let TOT = { views: 0, uv: 0 }; /* সারসংক্ষেপসহ সঠিক মোট */
 
-const startOf = r => day0(Date.now()) - ((r === "today" ? 1 : +r) - 1) * 864e5;
+function bounds() {
+  const today = day0(Date.now()), end = Math.min(today + 864e5, Date.now() + 5 * 60e3);
+  if (range === "today") return [today, end];
+  if (range === "all") return [0, end];
+  if (range === "custom") {
+    const f = $("dFrom").value, t = $("dTo").value;
+    if (!f || !t) return null;
+    const a = new Date(f + "T00:00:00+06:00").getTime(), b = new Date(t + "T00:00:00+06:00").getTime() + 864e5;
+    return a < b ? [a, Math.min(b, end)] : null;
+  }
+  return [today - (+range - 1) * 864e5, end];
+}
+const periodLabel = () => {
+  if (range === "today") return "আজ";
+  if (range === "all") return "শুরু থেকে এখন পর্যন্ত";
+  if (range === "custom") { const f = $("dFrom").value, t = $("dTo").value; return f && t ? FD.format(new Date(f + "T00:00+06:00")) + " – " + FD.format(new Date(t + "T00:00+06:00")) : "নির্দিষ্ট সময়ে"; }
+  return "গত " + nb(+range) + " দিনে";
+};
+async function hashVid(v) {
+  try { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(v))); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 16); }
+  catch (e) { return "x" + String(v).slice(0, 15); }
+}
 const skeleton = () => '<div class="sk"></div>'.repeat(3);
 
+async function fetchRange(a, b) {
+  const raw = [], sum = []; let cur = null;
+  for (;;) {
+    const q = cur
+      ? query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), startAfter(cur), limit(PAGE))
+      : query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), limit(PAGE));
+    const snap = await getDocs(q);
+    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev !== "feedback") raw.push(v); });
+    if (snap.size < PAGE) break;
+    cur = snap.docs[snap.docs.length - 1];
+  }
+  return { raw, sum };
+}
 async function load() {
   $("main").innerHTML = skeleton(); shown = 100; failed = null;
   paintSeg();
+  const bd = bounds();
+  if (!bd) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; render(true); return; }
   try {
-    const s = await getDocs(query(collection(db, COL), where("ts", ">=", startOf(range)), orderBy("ts", "desc"), limit(LIMIT)));
-    V = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(v => v.dev !== 'feedback');
-    capped = s.size >= LIMIT;
-  } catch (e) { V = []; capped = false; failed = e; }
+    const { raw, sum } = await fetchRange(bd[0], bd[1]);
+    SUM = sum.filter(x => x.final);
+    const sumDays = new Set(SUM.map(x => x.date));
+    V = raw.filter(v => !sumDays.has(dkey(v.ts)));
+    /* সঠিক মোট: সারসংক্ষেপের দিন + কাঁচা দিন; ইউনিক = হ্যাশের union */
+    const hashes = new Set();
+    SUM.forEach(x => (x.hashes || []).forEach(h => hashes.add(h)));
+    const rawVids = [...new Set(V.map(v => v.vid))];
+    await Promise.all(rawVids.map(async v => hashes.add(await hashVid(v))));
+    TOT = { views: V.length + SUM.reduce((n, x) => n + (+x.views || 0), 0), uv: hashes.size };
+  } catch (e) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; failed = e; }
   await loadLive(true);
   render(true);
 }
@@ -471,17 +552,21 @@ function agg() {
   const newSet = new Set(V.filter(v => v.isNew === true).map(v => v.vid));
   const mob = new Set(V.filter(v => v.dev === "mobile").map(v => v.vid));
   const lv = uniq(LIVE), lastLive = LIVE[0];
-  return { views: V.length, uv: U.size, sess: S.size, nw: newSet.size, ret: Math.max(0, U.size - newSet.size), mobPct: U.size ? Math.round(mob.size / U.size * 100) : null, live: lv.size, lastLive };
+  return { views: TOT.views, uv: TOT.uv, sess: S.size, nw: newSet.size, ret: Math.max(0, U.size - newSet.size), mobPct: U.size ? Math.round(mob.size / U.size * 100) : null, live: lv.size, lastLive };
 }
 function buckets() {
-  const start = startOf(range), out = [], idx = new Map();
-  if (range === "today") {
-    for (let h = 0; h < 24; h++) { const k = String(h).padStart(2, "0"); idx.set(k, out.length); out.push({ k, label: nb(h), full: nb(h) + ":০০", views: 0, u: new Set() }); }
-  } else {
-    const days = +range;
-    for (let i = 0; i < days; i++) { const ms = start + i * 864e5, k = dkey(ms); idx.set(k, out.length); out.push({ k, label: FD.format(ms), full: FD.format(ms), views: 0, u: new Set() }); }
+  const bd = bounds() || [day0(Date.now()), Date.now()], out = [], idx = new Map();
+  const spanDays = Math.max(1, Math.ceil((bd[1] - bd[0]) / 864e5));
+  const mode = range === "today" ? "hour" : spanDays <= 62 ? "day" : spanDays <= 400 ? "week" : "month";
+  const keyOf = ms => mode === "hour" ? parts(ms).hour : mode === "day" ? dkey(ms) : mode === "week" ? dkey(day0(ms) - ((new Date(dkey(ms) + "T00:00+06:00").getDay() + 6) % 7) * 864e5) : dkey(ms).slice(0, 7);
+  if (mode === "hour") { for (let h = 0; h < 24; h++) { const k = String(h).padStart(2, "0"); idx.set(k, out.length); out.push({ k, label: nb(h), full: nb(h) + ":০০", views: 0, u: new Set() }); } }
+  else {
+    const step = mode === "day" ? 864e5 : mode === "week" ? 7 * 864e5 : 30 * 864e5;
+    for (let ms = bd[0]; ms < bd[1] && out.length < 400; ms += step) { const k = keyOf(ms); if (!idx.has(k)) { idx.set(k, out.length); out.push({ k, label: FD.format(ms), full: FD.format(ms), views: 0, u: new Set() }); } }
   }
-  V.forEach(v => { const k = range === "today" ? parts(v.ts).hour : dkey(v.ts); const i = idx.get(k); if (i != null) { out[i].views++; out[i].u.add(v.vid); } });
+  const put = (ms, views, vids) => { const i = idx.get(keyOf(ms)); if (i != null) { out[i].views += views; vids.forEach(v => out[i].u.add(v)); } };
+  V.forEach(v => put(v.ts, 1, [v.vid]));
+  SUM.forEach(x => put(x.ts, +x.views || 0, x.hashes || []));
   return out;
 }
 const grp = fn => { const m = new Map(); V.forEach(v => { const k = fn(v); if (!k) return; if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v.vid); }); return [...m].map(([t, s]) => ({ t, n: s.size })).sort((a, b) => b.n - a.n).slice(0, 8); };
@@ -500,6 +585,7 @@ function countUp(el, to, suffix) {
 }
 function paintSeg() {
   $("seg").innerHTML = RANGES.map(([k, l]) => `<button type="button" role="tab" data-r="${k}" class="${k === range ? "on" : ""}" aria-selected="${k === range}">${l}</button>`).join("");
+  $("custom").classList.toggle("on", range === "custom");
 }
 function paintStats() {
   const a = agg(), box = $("stats");
@@ -522,14 +608,16 @@ function paintStats() {
 
 function render(animate) {
   paintStats();
-  $("cap").textContent = capped ? `⚠ সর্বোচ্চ ${nb(LIMIT)}টি সাম্প্রতিক ভিজিট দেখানো হচ্ছে — ছোট সময়কাল বেছে নিন।` : (V.length ? `সময়: ${FL.format(startOf(range))} থেকে এখন পর্যন্ত` : "");
+  const bd = bounds();
+  $("cap").textContent = bd ? `সময়: ${range === "all" ? "শুরু" : FL.format(bd[0])} থেকে ${FL.format(Math.min(bd[1], Date.now()))} পর্যন্ত · মোট ${nb(TOT.views)} ভিজিট` : "শুরু ও শেষের তারিখ বেছে ‘দেখান’ চাপুন।";
+  drawCard(); paintCaption();
   const m = $("main");
   if (failed) {
     const denied = failed.code === "permission-denied";
     m.innerHTML = `<div class="card empty">${ic("alert")}<p>ডেটা লোড হয়নি: ${esc(failed.code || failed.message)}<br><span style="font-size:12.5px">${denied ? `Firestore Rules-এ <code>site_visits</code> কালেকশনে এডমিনের জন্য read অনুমতি যোগ করুন।` : "ইন্টারনেট সংযোগ ও Firestore সেটিং দেখুন।"}</span></p></div>`;
     return;
   }
-  if (!V.length) {
+  if (!V.length && !SUM.length) {
     m.innerHTML = `<div class="card empty">${ic("inbox")}<p>এই সময়ে কোনো ভিজিট রেকর্ড হয়নি।<br><span style="font-size:12.5px">পাবলিক পেজগুলোতে <code>&lt;script src="/track.js" defer&gt;&lt;/script&gt;</code> যোগ করা আছে কিনা এবং Firestore Rules-এ <code>site_visits</code> create অনুমতি আছে কিনা দেখুন।</span></p></div>`;
     return;
   }
@@ -556,7 +644,7 @@ function render(animate) {
     <div class="card panel"><div class="ph"><h3>অপারেটিং সিস্টেম</h3></div>${list(grp(v => v.os), uv)}</div>
   </div>`;
 
-  m.innerHTML = `<div class="card panel"><div class="ph"><h3>${range === "today" ? "ঘণ্টা অনুযায়ী ভিজিট" : "দিন অনুযায়ী ভিজিট"}</h3><span class="sp"></span><span class="lg"><span><i class="a"></i>পেজ ভিউ</span><span><i class="b"></i>ইউনিক ভিজিটর</span></span></div>${chart}</div>
+  m.innerHTML = `<div class="card panel"><div class="ph"><h3>${range === "today" ? "ঘণ্টা অনুযায়ী ভিজিট" : "সময় অনুযায়ী ভিজিট"}</h3><span class="sp"></span><span class="lg"><span><i class="a"></i>পেজ ভিউ</span><span><i class="b"></i>ইউনিক ভিজিটর</span></span></div>${chart}</div>
     ${brk}
     <div class="card panel"><div class="ph"><h3>সাম্প্রতিক ভিজিট</h3><span class="sp"></span>
       <label class="search"><input class="inp" id="q" type="search" autocomplete="off" placeholder="পেজ, উৎস, ব্রাউজার…">${ic("search")}</label></div>
@@ -567,7 +655,7 @@ function render(animate) {
 
 function paintTable() {
   const q = ($("q").value || "").trim().toLowerCase();
-  const L = q ? V.filter(v => [v.path, v.title, srcName(v.ref), v.ref, v.br, v.os, DEV[v.dev], v.tz, TZN[v.tz], v.vid].join(" ").toLowerCase().includes(q)) : V;
+  const L = q ? V.filter(v => [v.path, v.title, srcName(v.ref), v.ref, v.br, v.os, DEV[v.dev], v.tz, TZN[v.tz]].join(" ").toLowerCase().includes(q)) : V;
   const rows = L.slice(0, shown).map(v => `<tr>
     <td class="nm">${FT.format(v.ts)}</td>
     <td><b>${esc(v.path || "/")}</b><span class="m" title="${esc(v.title)}">${esc(v.title)}</span></td>
@@ -575,7 +663,7 @@ function paintTable() {
     <td>${esc(DEV[v.dev] || v.dev)}<span class="m">${v.sw ? nb(v.sw) + "×" + nb(v.sh) : ""}</span></td>
     <td>${esc(v.br)}<span class="m">${esc(v.os)}</span></td>
     <td>${esc(TZN[v.tz] || v.tz || "—")}<span class="m">${esc(v.lang)}</span></td>
-    <td class="nm"><span class="tag ${v.isNew ? "new" : "ret"}">${v.isNew ? "নতুন" : "ফিরতি"}</span><span class="vid" title="ভিজিটর আইডি">#${esc(String(v.vid || "").slice(0, 6))}</span></td>
+    <td class="nm"><span class="tag ${v.isNew ? "new" : "ret"}">${v.isNew ? "নতুন" : "ফিরতি"}</span></td>
   </tr>`).join("");
   $("tblBox").innerHTML = L.length
     ? `<div class="tw"><table><thead><tr><th>সময়</th><th>পেজ</th><th>উৎস</th><th>ডিভাইস</th><th>ব্রাউজার · OS</th><th>অবস্থান</th><th>ধরন</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -586,13 +674,14 @@ function paintTable() {
 
 /* ---------- interactions ---------- */
 $("seg").onclick = e => { const b = e.target.closest("button[data-r]"); if (b && b.dataset.r !== range) { range = b.dataset.r; load(); } };
+$("dGo").onclick = () => { if (!bounds()) return toast("সঠিক শুরু ও শেষের তারিখ দিন", "err"); load(); };
 $("ref").onclick = async () => { const b = $("ref"); b.disabled = true; await load(); b.disabled = false; toast("ডেটা হালনাগাদ হয়েছে"); };
 
 $("csv").onclick = () => {
-  if (!V.length) return toast("এক্সপোর্ট করার মতো ডেটা নেই", "err");
+  if (!V.length) return toast("এই সময়কালে কাঁচা ডেটা নেই (সারসংক্ষেপ থাকতে পারে)", "err");
   const c = v => { const s = String(v ?? ""); return '"' + (/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""') + '"'; };
-  const rows = [["Time","Path","Title","Source","Device","Browser","OS","Screen","Language","Timezone","New","Visitor","Session"]]
-    .concat(V.map(v => [new Date(v.ts).toISOString(), v.path, v.title, v.ref, v.dev, v.br, v.os, (v.sw || "") + "x" + (v.sh || ""), v.lang, v.tz, v.isNew ? "yes" : "", v.vid, v.sid]));
+  const rows = [["Time","Path","Title","Source","Device","Browser","OS","Screen","Language","Timezone","New"]]
+    .concat(V.map(v => [new Date(v.ts).toISOString(), v.path, v.title, v.ref, v.dev, v.br, v.os, (v.sw || "") + "x" + (v.sh || ""), v.lang, v.tz, v.isNew ? "yes" : ""]));
   const a = document.createElement("a");
   a.download = "visitors-" + range + ".csv";
   a.href = URL.createObjectURL(new Blob(["﻿" + rows.map(r => r.map(c).join(",")).join("\n")], { type: "text/csv" }));
@@ -600,21 +689,117 @@ $("csv").onclick = () => {
   toast("CSV ডাউনলোড হচ্ছে");
 };
 
+async function backfill(beforeMs) {
+  const { raw } = await fetchRange(0, beforeMs);
+  const byDay = new Map();
+  raw.forEach(v => { const k = dkey(v.ts); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(v); });
+  let days = 0;
+  for (const [date, rows] of byDay) {
+    const hashes = [...new Set(await Promise.all([...new Set(rows.map(v => v.vid))].map(hashVid)))];
+    await setDoc(doc(db, COL, "summary_" + date), { dev: "__summary", date, ts: new Date(date + "T00:00:00+06:00").getTime(), views: rows.length, hashes, final: true });
+    days++;
+  }
+  return days;
+}
+$("backfill").onclick = async () => {
+  const b = $("backfill"); b.disabled = true; b.textContent = "সারসংক্ষেপ তৈরি হচ্ছে…";
+  try { const n = await backfill(day0(Date.now())); toast(n ? nb(n) + " দিনের দৈনিক সারসংক্ষেপ তৈরি হয়েছে" : "সারসংক্ষেপ করার মতো পুরনো ডেটা নেই"); load(); }
+  catch (e) { err(e); }
+  b.disabled = false; b.textContent = "ইতিহাসের দৈনিক সারসংক্ষেপ তৈরি";
+};
 $("purge").onclick = async () => {
-  if (!(await ask(`${nb(PURGE_DAYS)} দিনের চেয়ে পুরনো সব ভিজিট ডেটা স্থায়ীভাবে মুছে ফেলবেন? এটি ফেরানো যাবে না।`, "হ্যাঁ, মুছুন"))) return;
+  if (!(await ask(`${nb(PURGE_DAYS)} দিনের চেয়ে পুরনো কাঁচা ভিজিট মুছবেন? আগে দৈনিক সারসংক্ষেপ তৈরি হবে, সারসংক্ষেপ কখনো মোছা হবে না — ‘শুরু থেকে’ হিসাব থাকবে।`, "হ্যাঁ, সারসংক্ষেপ রেখে মুছুন"))) return;
   const b = $("purge"); b.disabled = true;
-  const cutoff = Date.now() - PURGE_DAYS * 864e5; let total = 0;
+  const cutoff = day0(Date.now()) - PURGE_DAYS * 864e5; let total = 0;
   try {
-    for (let i = 0; i < 25; i++) {
-      const s = await getDocs(query(collection(db, COL), where("ts", "<", cutoff), orderBy("ts", "asc"), limit(400)));
-      if (s.empty) break;
-      const bt = writeBatch(db); s.docs.forEach(d => bt.delete(d.ref)); await bt.commit();
-      total += s.size; if (s.size < 400) break;
+    await backfill(cutoff); /* ব্যর্থ হলে মোছা হবে না */
+    for (;;) {
+      const snap = await getDocs(query(collection(db, COL), where("ts", "<", cutoff), orderBy("ts", "asc"), limit(400)));
+      const rawDocs = snap.docs.filter(d => d.data().dev !== "__summary");
+      if (!rawDocs.length) break;
+      const bt = writeBatch(db); rawDocs.forEach(d => bt.delete(d.ref)); await bt.commit();
+      total += rawDocs.length; if (snap.size < 400) break;
     }
-    toast(total ? `${nb(total)}টি পুরনো রেকর্ড মুছে ফেলা হয়েছে` : "মোছার মতো পুরনো ডেটা নেই");
+    toast(total ? `${nb(total)}টি কাঁচা রেকর্ড মোছা হয়েছে, সারসংক্ষেপ রয়ে গেছে` : "মোছার মতো পুরনো কাঁচা ডেটা নেই");
+    load();
   } catch (e) { err(e); }
   b.disabled = false;
 };
+
+/* ---------- ধন্যবাদ কার্ড (ডার্ক প্রিমিয়াম) ---------- */
+const logoImg = new Image(); logoImg.src = "logo.webp"; logoImg.onload = () => drawCard();
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function fit(c, text, maxW, size, weight) { let s = size; c.font = weight + " " + s + "px 'Noto Serif Bengali',serif"; while (c.measureText(text).width > maxW && s > 20) { s -= 4; c.font = weight + " " + s + "px 'Noto Serif Bengali',serif"; } return s; }
+function drawCard() {
+  const cv = $("vcard"); if (!cv) return; const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, "#081a33"); g.addColorStop(1, "#0d2c52");
+  c.fillStyle = g; c.fillRect(0, 0, 1080, 1080);
+  let seed = 42; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  c.fillStyle = "#d9b45c";
+  for (let i = 0; i < 130; i++) { c.globalAlpha = .35 + rnd() * .65; c.beginPath(); c.arc(rnd() * 1080, rnd() * 1080, 1.5 + rnd() * 3.5, 0, 7); c.fill(); }
+  c.globalAlpha = 1; c.textAlign = "center";
+  if (logoImg.complete && logoImg.naturalWidth) {
+    c.save(); c.beginPath(); c.arc(540, 150, 88, 0, 7); c.clip(); c.fillStyle = "#fff"; c.fillRect(452, 62, 176, 176);
+    c.drawImage(logoImg, 452, 62, 176, 176); c.restore();
+    c.strokeStyle = "#c9a54e"; c.lineWidth = 5; c.beginPath(); c.arc(540, 150, 88, 0, 7); c.stroke();
+  }
+  c.fillStyle = "#fff"; c.font = "800 64px 'Noto Serif Bengali',serif"; c.fillText("DCUCore", 540, 315);
+  c.fillStyle = "#b9c9de"; fit(c, "ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ফ্রি টুলস", 940, 34, "500"); c.fillText("ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের ফ্রি টুলস", 540, 365);
+  c.fillStyle = "#fff"; fit(c, "আপনাদের ভালোবাসায় এগিয়ে চলেছি", 960, 56, "800"); c.fillText("আপনাদের ভালোবাসায় এগিয়ে চলেছি", 540, 455);
+  const per = periodLabel(); fit(c, per, 520, 36, "700"); const pw = c.measureText(per).width + 90;
+  c.fillStyle = "#d9b45c"; rr(c, 540 - pw / 2, 490, pw, 66, 33); c.fill();
+  c.fillStyle = "#231a04"; c.fillText(per, 540, 537);
+  const box = (x, n, label) => {
+    c.fillStyle = "#fff"; rr(c, x, 600, 430, 215, 34); c.fill();
+    c.fillStyle = "#d9b45c"; rr(c, x + 35, 628, 360, 9, 5); c.fill();
+    c.fillStyle = "#0b2340"; fit(c, nb(n), 380, 82, "800"); c.fillText(nb(n), x + 215, 730);
+    c.fillStyle = "#5b6b80"; c.font = "600 36px 'Noto Serif Bengali',serif"; c.fillText(label, x + 215, 782);
+  };
+  box(85, TOT.views, "মোট ভিজিট"); box(565, TOT.uv, "ইউনিক ভিজিটর");
+  c.fillStyle = "#e8eef7"; fit(c, "সবাইকে আন্তরিক ধন্যবাদ — পাশে থাকুন, এগিয়ে যাই একসাথে", 980, 36, "600");
+  c.fillText("সবাইকে আন্তরিক ধন্যবাদ — পাশে থাকুন, এগিয়ে যাই একসাথে", 540, 890);
+  c.strokeStyle = "#c9a54e"; c.lineWidth = 3; rr(c, 290, 925, 500, 72, 36); c.stroke();
+  c.fillStyle = "#fff"; c.font = "700 40px 'Noto Serif Bengali',serif"; c.fillText("dcucore.vercel.app", 540, 974);
+}
+const CAPS = [
+  () => `আলহামদুলিল্লাহ! ${periodLabel()} DCUCore-এ মোট ${nb(TOT.views)} ভিজিট, ইউনিক ভিজিটর ${nb(TOT.uv)} জন। ঢাকা সেন্ট্রাল ইউনিভার্সিটির প্রতিটি শিক্ষার্থীর পাশে থাকার এই যাত্রায় আপনাদের ভালোবাসাই আমাদের শক্তি। সবাইকে আন্তরিক ধন্যবাদ।
+
+ফ্রি টুলস: https://dcucore.vercel.app
+#dcucore #DhakaCentralUniversity`,
+  () => `আপনাদের আস্থায় এগিয়ে চলেছে DCUCore। ${periodLabel()} ${nb(TOT.uv)} জন ইউনিক ভিজিটর আর মোট ${nb(TOT.views)} ভিজিট — প্রতিটি সংখ্যার পেছনে একজন শিক্ষার্থীর উপকার। পাশে থাকার জন্য ধন্যবাদ সবাইকে।
+
+https://dcucore.vercel.app
+#dcucore #DhakaCentralUniversity`,
+  () => `ধন্যবাদ ঢাকা সেন্ট্রাল ইউনিভার্সিটির শিক্ষার্থীদের! ${periodLabel()} DCUCore দেখেছেন ${nb(TOT.uv)} জন, মোট ভিজিট ${nb(TOT.views)}। কভার পেজ, CV, CGPAসহ সব ফ্রি টুল এক জায়গায়।
+
+https://dcucore.vercel.app
+#dcucore #DhakaCentralUniversity`,
+  () => `একসাথে এগিয়ে যাওয়ার গল্প। ${periodLabel()} মোট ${nb(TOT.views)} ভিজিট ও ${nb(TOT.uv)} জন ইউনিক ভিজিটর DCUCore-এ। আপনাদের প্রতিটি ভিজিট আমাদের আরও ভালো করতে অনুপ্রাণিত করে। কৃতজ্ঞতা সবার প্রতি।
+
+https://dcucore.vercel.app
+#dcucore #DhakaCentralUniversity`
+];
+let capIdx = Math.floor(Math.random() * CAPS.length);
+function paintCaption() { $("capText").textContent = CAPS[capIdx](); }
+$("newCap").onclick = () => { capIdx = (capIdx + 1 + Math.floor(Math.random() * (CAPS.length - 1))) % CAPS.length; paintCaption(); };
+function downloadCard() {
+  drawCard();
+  const a = document.createElement("a"); a.download = "dcucore-visitor-card-" + dkey(Date.now()) + ".png";
+  a.href = $("vcard").toDataURL("image/png"); a.click();
+}
+$("dlCard").onclick = downloadCard;
+$("shFb").onclick = () => { downloadCard(); window.open("https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://dcucore.vercel.app") + "&quote=" + encodeURIComponent(CAPS[capIdx]()), "_blank"); toast("কার্ড ডাউনলোড হয়েছে — Facebook পোস্টে ছবিটি যোগ করুন"); };
+$("shWa").onclick = () => { downloadCard(); window.open("https://wa.me/?text=" + encodeURIComponent(CAPS[capIdx]()), "_blank"); toast("কার্ড ডাউনলোড হয়েছে — WhatsApp-এ ছবিটি যোগ করুন"); };
+$("shCom").onclick = () => { downloadCard(); window.open("https://www.facebook.com/groups/1117938730621996", "_blank"); toast("কার্ড ডাউনলোড হয়েছে — কমিউনিটি গ্রুপে ছবি ও ক্যাপশন দিন"); };
+$("shIg").onclick = async () => {
+  downloadCard();
+  try { await navigator.clipboard.writeText(CAPS[capIdx]()); toast("ক্যাপশন কপি হয়েছে, কার্ড ডাউনলোড হয়েছে — Instagram-এ পোস্ট করুন"); }
+  catch (e) { toast("ক্যাপশন কপি হয়নি, উপরের লেখা থেকে কপি করুন", "err"); }
+};
+function paintOwn() { let on = false; try { on = localStorage.getItem("dcuNoTrack") === "1"; } catch (e) {} $("ownToggle").textContent = on ? "এই ডিভাইসের ভিজিট বাদ আছে (চালু করতে চাপুন)" : "এই ডিভাইসের ভিজিট বাদ দিন"; }
+$("ownToggle").onclick = () => { try { if (localStorage.getItem("dcuNoTrack") === "1") { localStorage.removeItem("dcuNoTrack"); localStorage.setItem("dcuTrackChoice", "on"); } else { localStorage.setItem("dcuNoTrack", "1"); localStorage.setItem("dcuTrackChoice", "off"); } } catch (e) {} paintOwn(); toast("সংরক্ষিত হয়েছে"); };
+paintOwn();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawCard());
 </script>
 </body>
 </html>

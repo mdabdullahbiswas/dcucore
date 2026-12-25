@@ -12,7 +12,7 @@
 
   var PROJECT = "dcu-blood-bank";
   var API_KEY = "AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0";
-  var ENDPOINT = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/site_visits?key=" + API_KEY;
+  var ENDPOINT = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents:commit?key=" + API_KEY;
 
   try {
     var path = (location.pathname || "/").replace(/\/index\.html$/i, "/") || "/";
@@ -23,7 +23,12 @@
     if (navigator.webdriver) return;
     var ua = navigator.userAgent || "";
     if (/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegram/i.test(ua)) return;
-    try { if (localStorage.getItem("dcuNoTrack") === "1") return; } catch (e) {}
+    try {
+      var qp = new URLSearchParams(location.search);
+      if (qp.has("notrack")) { localStorage.setItem("dcuNoTrack", "1"); localStorage.setItem("dcuTrackChoice", "off"); }
+      if (qp.has("track")) { localStorage.removeItem("dcuNoTrack"); localStorage.setItem("dcuTrackChoice", "on"); }
+      if (localStorage.getItem("dcuNoTrack") === "1") return;
+    } catch (e) {}
 
     /* একই পেজ রিলোড স্প্যাম ঠেকাতে ২০ সেকেন্ডের ঠান্ডা সময় */
     var now = Date.now();
@@ -81,7 +86,8 @@
 
     var S = function (v, n) { return { stringValue: String(v == null ? "" : v).slice(0, n) }; };
     var I = function (v) { return { integerValue: String(Math.max(0, Math.round(+v || 0))) }; };
-    var body = {
+    var body = { writes: [{ update: {
+      name: "projects/" + PROJECT + "/databases/(default)/documents/site_visits/" + uid(),
       fields: {
         vid: S(vid, 64), sid: S(sid, 64),
         path: S(path, 200), title: S(document.title, 150), ref: S(ref, 100),
@@ -91,8 +97,7 @@
         tz: S((Intl.DateTimeFormat().resolvedOptions().timeZone || ""), 40),
         isNew: { booleanValue: isNew },
         ts: I(now)
-      }
-    };
+      } }, updateTransforms: [{ fieldPath: "sts", setToServerValue: "REQUEST_TIME" }] }] };
 
     var send = function () {
       try {
