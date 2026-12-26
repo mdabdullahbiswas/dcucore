@@ -97,7 +97,7 @@
         tz: S((Intl.DateTimeFormat().resolvedOptions().timeZone || ""), 40),
         isNew: { booleanValue: isNew },
         ts: I(now)
-      } }, updateTransforms: [{ fieldPath: "sts", setToServerValue: "REQUEST_TIME" }] }] };
+      } } }] };
 
     var send = function () {
       try {
