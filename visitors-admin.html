@@ -351,7 +351,7 @@ td .m{display:block;margin-top:1px;font-size:12px;color:var(--mu);max-width:260p
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, collection, getDocs, query, where, orderBy, limit, writeBatch, startAfter, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, getDocs, query, where, orderBy, limit, writeBatch, startAfter, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 /* ---------- config (admin.html / events-admin.html-এর সাথে মিল) ---------- */
 const ADMIN_ID = "admin";
@@ -431,7 +431,9 @@ function toast(msg, type) {
   $("toasts").appendChild(t);
   setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 320); }, type === "err" ? 4800 : 2600);
 }
-const err = e => toast("কাজটি সম্পন্ন হয়নি: " + (e.code || e.message), "err");
+const err = e => toast(e.code === "permission-denied"
+  ? "সারসংক্ষেপ সংরক্ষণে অনুমতি মেলেনি — তবে ভিজিটর কার্ড ও হিসাব কাঁচা ডেটা থেকেই ঠিকমতো চলবে, কিছু আটকাবে না।"
+  : "কাজটি সম্পন্ন হয়নি: " + (e.code || e.message), "err");
 function ask(msg, okLabel) {
   return new Promise(res => {
     const o = document.createElement("div"); o.className = "ov";
@@ -517,6 +519,16 @@ async function fetchRange(a, b) {
   }
   return { raw, sum };
 }
+/* দৈনিক সারসংক্ষেপ admin-এর আলাদা ডকুমেন্টে থাকে (site_visits-এ শুধু ভিজিটের
+   নির্দিষ্ট ফরম্যাট অনুমোদিত, তাই সেখানে সারসংক্ষেপ লিখলে permission-denied আসে) */
+const SUM_DOC = () => doc(db, "site_settings", "visitor_summaries");
+async function readSummaries() {
+  try {
+    const snap = await getDoc(SUM_DOC());
+    const obj = JSON.parse(snap.data()?.summariesJson || "{}");
+    return Object.entries(obj).map(([date, x]) => ({ date, views: +x.views || 0, hashes: x.hashes || [], ts: new Date(date + "T00:00:00+06:00").getTime(), final: true }));
+  } catch (e) { return []; }
+}
 async function load() {
   $("main").innerHTML = skeleton(); shown = 100; failed = null;
   paintSeg();
@@ -524,7 +536,11 @@ async function load() {
   if (!bd) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; render(true); return; }
   try {
     const { raw, sum } = await fetchRange(bd[0], bd[1]);
-    SUM = sum.filter(x => x.final);
+    const stored = (await readSummaries()).filter(x => x.ts >= bd[0] && x.ts < bd[1]);
+    const byDate = new Map();
+    sum.filter(x => x.final).forEach(x => byDate.set(x.date, x));
+    stored.forEach(x => byDate.set(x.date, x));
+    SUM = [...byDate.values()];
     const sumDays = new Set(SUM.map(x => x.date));
     V = raw.filter(v => !sumDays.has(dkey(v.ts)));
     /* সঠিক মোট: সারসংক্ষেপের দিন + কাঁচা দিন; ইউনিক = হ্যাশের union */
@@ -693,12 +709,15 @@ async function backfill(beforeMs) {
   const { raw } = await fetchRange(0, beforeMs);
   const byDay = new Map();
   raw.forEach(v => { const k = dkey(v.ts); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(v); });
+  const existing = {};
+  (await readSummaries()).forEach(x => { existing[x.date] = { views: x.views, hashes: x.hashes }; });
   let days = 0;
   for (const [date, rows] of byDay) {
     const hashes = [...new Set(await Promise.all([...new Set(rows.map(v => v.vid))].map(hashVid)))];
-    await setDoc(doc(db, COL, "summary_" + date), { dev: "__summary", date, ts: new Date(date + "T00:00:00+06:00").getTime(), views: rows.length, hashes, final: true });
+    existing[date] = { views: rows.length, hashes };
     days++;
   }
+  if (days) await setDoc(SUM_DOC(), { summariesJson: JSON.stringify(existing) }, { merge: true });
   return days;
 }
 $("backfill").onclick = async () => {
