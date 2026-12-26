@@ -519,13 +519,16 @@ async function fetchRange(a, b) {
   }
   return { raw, sum };
 }
-/* দৈনিক সারসংক্ষেপ admin-এর আলাদা ডকুমেন্টে থাকে (site_visits-এ শুধু ভিজিটের
-   নির্দিষ্ট ফরম্যাট অনুমোদিত, তাই সেখানে সারসংক্ষেপ লিখলে permission-denied আসে) */
-const SUM_DOC = () => doc(db, "site_settings", "visitor_summaries");
+/* দৈনিক সারসংক্ষেপ site_settings/support ডকুমেন্টের আলাদা ক্ষেত্রে থাকে —
+   ঘোষণা (announcementsJson) ও সাপোর্ট সেটিংসের মতো admin এই ডকুমেন্টেই লিখতে পারে।
+   site_visits ও নতুন আলাদা ডকুমেন্টে Rules অনুমতি দেয় না
+   (permission-denied, Rajon-এর স্ক্রিনশটে যাচাই)। এখানে শুধু দিনের মোট ভিজিট আর
+   SHA-256 হ্যাশ করা ভিজিটর-আইডি থাকে, আসল আইডি/ব্যক্তিগত তথ্য নয়। */
+const SUM_DOC = () => doc(db, "site_settings", "support");
 async function readSummaries() {
   try {
     const snap = await getDoc(SUM_DOC());
-    const obj = JSON.parse(snap.data()?.summariesJson || "{}");
+    const obj = JSON.parse(snap.data()?.visitorSummariesJson || "{}");
     return Object.entries(obj).map(([date, x]) => ({ date, views: +x.views || 0, hashes: x.hashes || [], ts: new Date(date + "T00:00:00+06:00").getTime(), final: true }));
   } catch (e) { return []; }
 }
@@ -717,7 +720,7 @@ async function backfill(beforeMs) {
     existing[date] = { views: rows.length, hashes };
     days++;
   }
-  if (days) await setDoc(SUM_DOC(), { summariesJson: JSON.stringify(existing) }, { merge: true });
+  if (days) await setDoc(SUM_DOC(), { visitorSummariesJson: JSON.stringify(existing) }, { merge: true });
   return days;
 }
 $("backfill").onclick = async () => {
