@@ -43,10 +43,47 @@
     ['2026-05-24', '2026-06-04', 'ঈদুল আযহার ছুটি', 'Eid ul-Adha vacation'],
     ['2026-10-18', '2026-10-29', 'দুর্গাপূজার ছুটি', 'Durga Puja vacation']
   ];
+  /* ২০২৭ শিক্ষাবর্ষের সংশোধিত ছুটির তালিকা হুবহু (শিক্ষা মন্ত্রণালয়, মাধ্যমিক ও উচ্চ শিক্ষা বিভাগের
+   * প্রজ্ঞাপন ২৩-১২-২০২৬, shed.gov.bd): সাপ্তাহিক ছুটিসহ মোট ৭২ দিন, সাপ্তাহিক বাদে ৫৪ দিন।
+   * এই বছরে সাধারণ হিসাবের বদলে শুধু এই তালিকাই প্রযোজ্য। */
+  var HOL2027 = {
+    '1-6': ['শব-ই-মিরাজ', 'Shab-e-Miraj'], '1-24': ['শব-ই-বরাত', 'Shab-e-Barat'],
+    '2-11': ['শ্রী শ্রী সরস্বতী পূজা', 'Saraswati Puja'], '2-20': ['মাঘী পূর্ণিমা', 'Maghi Purnima'],
+    '2-21': ['শহিদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস', 'Language Martyrs’ Day'],
+    '3-5': ['জুমাতুল বিদা', 'Jumatul Bida'], '3-6': ['শ্রী শ্রী শিবরাত্রি', 'Shivaratri'],
+    '3-7': ['শব-ই-কদর', 'Shab-e-Qadr'], '3-10': ['ঈদুল ফিতর', 'Eid ul-Fitr'],
+    '3-22': ['শুভ দোলযাত্রা', 'Doljatra'], '3-26': ['স্বাধীনতা ও জাতীয় দিবস', 'Independence Day'],
+    '3-28': ['ইস্টার সানডে', 'Easter Sunday'], '4-12': ['বৈসাবি উৎসব', 'Boisabi Festival'],
+    '4-13': ['চৈত্র সংক্রান্তি', 'Chaitra Sankranti'], '4-14': ['বাংলা নববর্ষ', 'Bengali New Year'],
+    '5-1': ['মে দিবস', 'May Day'], '5-17': ['ঈদুল আযহা', 'Eid ul-Adha'],
+    '5-20': ['বুদ্ধ পূর্ণিমা (বৈশাখী পূর্ণিমা)', 'Buddha Purnima'],
+    '6-16': ['পবিত্র আশুরা', 'Ashura'], '7-28': ['আখেরি চাহার সোম্বা', 'Akhiri Chahar Shambah'],
+    '8-5': ['জুলাই গণঅভ্যুত্থান দিবস', 'July Uprising Day'],
+    '8-15': ['ঈদ-ই-মিলাদুন্নবী (সা.)', 'Eid-e-Miladunnabi'], '8-25': ['শুভ জন্মাষ্টমী', 'Janmashtami'],
+    '9-13': ['ফাতেহা-ই-ইয়াজদাহম', 'Fateha-e-Yazdaham'],
+    '10-10': ['বিজয়া দশমী (দুর্গাপূজা)', 'Bijoya Dashami'],
+    '10-14': ['শ্রী শ্রী লক্ষ্মীপূজা/প্রবারণা পূর্ণিমা', 'Lakshmi Puja / Prabarana Purnima'],
+    '10-28': ['শ্রী শ্রী শ্যামাপূজা', 'Shyama Puja'],
+    '11-7': ['জাতীয় বিপ্লব ও সংহতি দিবস', 'National Revolution & Solidarity Day'],
+    '12-16': ['বিজয় দিবস', 'Victory Day'], '12-25': ['যীশু খ্রিস্টের জন্মদিন (বড়দিন)', 'Christmas'],
+    '12-26': ['শব-ই-মিরাজ', 'Shab-e-Miraj']
+  };
+  var VAC2027 = [
+    ['2027-02-24', '2027-03-13', 'পবিত্র রমজান ও ঈদুল ফিতরের ছুটি', 'Ramadan & Eid ul-Fitr vacation'],
+    ['2027-05-15', '2027-05-27', 'ঈদুল আযহা, বুদ্ধ পূর্ণিমা ও গ্রীষ্মকালীন অবকাশ', 'Eid ul-Adha, Buddha Purnima & summer vacation'],
+    ['2027-10-07', '2027-10-11', 'দুর্গাপূজার ছুটি', 'Durga Puja vacation'],
+    ['2027-12-14', '2027-12-28', 'শীতকালীন অবকাশ', 'Winter vacation']
+  ];
   function holiday(d, off) {
     var h = hijri(d, off), wk = d.getDay(), key = (d.getMonth() + 1) + '-' + d.getDate(), r = null, t = '';
     if (wk == 5 || wk == 6) { r = ['সাপ্তাহিক ছুটি (শুক্র-শনি)', 'Weekend (Fri–Sat)']; t = 'w'; }
     function o(a, tp) { r = a; t = tp; }
+    if (d.getFullYear() == 2027) {
+      var iso27 = '2027-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      VAC2027.forEach(function (v) { if (iso27 >= v[0] && iso27 <= v[1]) o([v[2], v[3]], 'h'); });
+      if (HOL2027[key]) o(HOL2027[key], 'h');
+      return { h: h, b: bangla(d), r: r, t: t, rz: h.m == 8 };
+    }
     /* অবকাশ (সাধারণ লেবেল) — নির্দিষ্ট দিনের নাম পরে এসে এটিকে ছাপিয়ে যাবে */
     var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     VAC.forEach(function (v) { if (iso >= v[0] && iso <= v[1]) o([v[2], v[3]], 'h'); });
