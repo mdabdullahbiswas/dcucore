@@ -35,6 +35,21 @@
     '<span class="dcumsg-dot"></span></a>';
   document.body.appendChild(wrap);
   var card = wrap.querySelector(".dcumsg-card");
+  /* Keep the popup in the page language when the visitor toggles বাংলা/English
+     without reloading (the text above is only the initial paint). */
+  var paintLang = function () {
+    var e = isEn();
+    card.querySelector("b").textContent = e ? "Assalamu Alaikum!" : "আসসালামু আলাইকুম!";
+    card.querySelector("p").textContent = e
+      ? "Have a question? Message us on Messenger — we reply as soon as possible."
+      : "কোনো প্রশ্ন থাকলে Messenger-এ মেসেজ করুন, যত দ্রুত সম্ভব উত্তর দেব ইনশাআল্লাহ।";
+    wrap.querySelector(".dcumsg-btn").setAttribute("aria-label",
+      e ? "Message DCUCore on Messenger" : "Messenger-এ DCUCore-কে মেসেজ করুন");
+  };
+  if (window.MutationObserver) {
+    new MutationObserver(paintLang).observe(document.documentElement,
+      { attributes: true, attributeFilter: ["lang"] });
+  }
   var hide = function () { card.classList.remove("show"); try { sessionStorage.setItem("dcuMsgCard", "1"); } catch (e) {} };
   wrap.querySelector(".dcumsg-x").addEventListener("click", hide);
   wrap.querySelector(".dcumsg-btn").addEventListener("click", hide);
