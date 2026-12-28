@@ -173,4 +173,4 @@ $('list').onclick=async e=>{
 ['fType','fStatus','fTag'].forEach(id=>$(id).onchange=render);
 $('fSearch').oninput=render;
 $('refresh').onclick=load;
-</script></body></html>
+</script><script>document.addEventListener('click',function(e){if(e.target.closest('button')){[700,2200].forEach(function(t){setTimeout(function(){try{parent.postMessage({type:'dcu-badge-refresh'},location.origin)}catch(_){}},t)})}});</script></body></html>

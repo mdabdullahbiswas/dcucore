@@ -729,4 +729,4 @@ const drawIc = () => document.querySelectorAll(".si svg:not(.draw),.empty svg:no
 new MutationObserver(drawIc).observe(document.body, { childList: true, subtree: true });
 $("stats").addEventListener("pointermove", e => { const s = e.target.closest(".stat"); if (!s) return; const r = s.getBoundingClientRect(); s.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg"); s.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 8 + "deg"); });
 </script>
-</body></html>
+<script>document.addEventListener('click',function(e){if(e.target.closest('button')){[700,2200].forEach(function(t){setTimeout(function(){try{parent.postMessage({type:'dcu-badge-refresh'},location.origin)}catch(_){}},t)})}});</script></body></html>
