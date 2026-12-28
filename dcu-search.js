@@ -437,6 +437,36 @@
     );
   }
 
+
+  /* ব্যর্থ সার্চের শব্দ বেনামে অ্যাডমিনে পাঠানো (শুধু শব্দ+সময়, পরিচয় নয়)।
+     ফিডব্যাকের প্রমাণিত site_visits ফরম্যাটই ব্যবহার করা হয়, যাতে Rules না ভাঙে
+     এবং ভিজিট গণনায় এটি না ঢোকে (dev=feedback বাদ যায়)। ব্যর্থ হলে নীরব। */
+  var missSent = {};
+  function logMiss(q) {
+    try {
+      var term = String(q || "").trim().slice(0, 80);
+      if (term.length < 2 || missSent[term]) return;
+      try { if (localStorage.getItem("dcuNoTrack") === "1") return; } catch (e) {}
+      missSent[term] = 1;
+      var S = function (v, n) { return { stringValue: String(v == null ? "" : v).slice(0, n) }; };
+      var I = function (v) { return { integerValue: String(Math.max(0, Math.round(+v || 0))) }; };
+      var id = "sm" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      var body = { writes: [{ update: {
+        name: "projects/dcu-blood-bank/databases/(default)/documents/site_visits/" + id,
+        fields: {
+          vid: S("sm:" + id, 64), sid: S(id, 64),
+          path: S(term, 200), title: S("", 150), ref: S("", 100),
+          dev: S("feedback", 10), br: S("", 30), os: S("", 20),
+          sw: I(0), sh: I(0), lang: S(lang(), 12), tz: S("", 40),
+          isNew: { booleanValue: false }, ts: I(Date.now())
+        } } }] };
+      var key = "AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0"; /* প্রকাশ্য Firebase web key, track.js-এর মতোই */
+      if (!key) return;
+      fetch("https://firestore.googleapis.com/v1/projects/dcu-blood-bank/databases/(default)/documents:commit?key=" + key,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), keepalive: true, mode: "cors", credentials: "omit" }).catch(function () {});
+    } catch (e) { /* সার্চ কখনো ভাঙবে না */ }
+  }
+
   function render() {
     if (!el) return;
     var q = input.value;
@@ -471,6 +501,7 @@
           '<a data-dls-plain href="/faq">' + tr("প্রশ্নোত্তর দেখুন", "Browse the FAQ") + "</a>" +
           '<a data-dls-plain href="/feedback">' + tr("আমাদের জানান", "Tell us what you need") + "</a></div>";
         countEl.textContent = tr("০টি ফলাফল", "0 results");
+        clearTimeout(logMiss._t); logMiss._t = setTimeout(function () { logMiss(q); }, 1200);
       } else {
         var bnN = String(items.length).replace(/\d/g, function (d) { return BN_DIGITS.charAt(+d); });
         countEl.textContent = tr(bnN + "টি ফলাফল", items.length + (items.length === 1 ? " result" : " results"));

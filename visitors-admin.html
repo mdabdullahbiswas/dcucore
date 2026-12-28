@@ -168,7 +168,7 @@ html[data-theme=dark] .col .v{background:color-mix(in srgb,var(--navy2) 70%,var(
 .axis span em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal}
 
 /* breakdown */
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.heat{overflow-x:auto}.heat table{border-collapse:separate;border-spacing:3px;min-width:640px;width:100%}.heat td,.heat th{font-size:11px;text-align:center;padding:0}.heat td{height:22px;border-radius:5px;background:var(--s2,#f3efe4);color:var(--mu)}.heat td.on{color:#3a2c05;font-weight:700}.heat th{color:var(--mu);font-weight:600;white-space:nowrap}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .grid3 .panel{margin:0}
 .bi{margin-bottom:12px}.bi:last-child{margin-bottom:0}
 .bt{display:flex;align-items:baseline;gap:8px;font-size:13px}
@@ -479,7 +479,7 @@ onAuthStateChanged(auth, u => {
 
 /* ---------- data ---------- */
 const RANGES = [["today", "আজ"], ["7", "গত ৭ দিন"], ["30", "গত ৩০ দিন"], ["365", "গত ১ বছর"], ["all", "শুরু থেকে এখন পর্যন্ত"], ["custom", "নির্দিষ্ট তারিখ"]];
-let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null;
+let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null, MISS = [];
 let TOT = { views: 0, uv: 0 }; /* সারসংক্ষেপসহ সঠিক মোট */
 
 function bounds() {
@@ -507,17 +507,17 @@ async function hashVid(v) {
 const skeleton = () => '<div class="sk"></div>'.repeat(3);
 
 async function fetchRange(a, b) {
-  const raw = [], sum = []; let cur = null;
+  const raw = [], sum = [], miss = []; let cur = null;
   for (;;) {
     const q = cur
       ? query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), startAfter(cur), limit(PAGE))
       : query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), limit(PAGE));
     const snap = await getDocs(q);
-    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev !== "feedback") raw.push(v); });
+    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev === "feedback") { if (String(v.vid||"").startsWith("sm:")) miss.push(v); } else raw.push(v); });
     if (snap.size < PAGE) break;
     cur = snap.docs[snap.docs.length - 1];
   }
-  return { raw, sum };
+  return { raw, sum, miss };
 }
 /* দৈনিক সারসংক্ষেপ site_settings/support ডকুমেন্টের আলাদা ক্ষেত্রে থাকে —
    ঘোষণা (announcementsJson) ও সাপোর্ট সেটিংসের মতো admin এই ডকুমেন্টেই লিখতে পারে।
@@ -538,7 +538,7 @@ async function load() {
   const bd = bounds();
   if (!bd) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; render(true); return; }
   try {
-    const { raw, sum } = await fetchRange(bd[0], bd[1]);
+    const { raw, sum, miss } = await fetchRange(bd[0], bd[1]); MISS = miss || [];
     const stored = (await readSummaries()).filter(x => x.ts >= bd[0] && x.ts < bd[1]);
     const byDate = new Map();
     sum.filter(x => x.final).forEach(x => byDate.set(x.date, x));
@@ -653,6 +653,25 @@ function render(animate) {
   const sm = new Map(); first.forEach(v => { const k = srcName(v.ref); sm.set(k, (sm.get(k) || 0) + 1); });
   const srcs = [...sm].map(([t, n]) => ({ t, n })).sort((a, b) => b.n - a.n).slice(0, 8);
   const uv = uniq(V).size;
+  /* --- ১) সবচেয়ে বেশি খোলা টুল (বেনামি, পেজ ভিউ থেকে) --- */
+  const TOOL_NAMES = {"/cover":"কভার পেজ","/cv":"CV Studio","/tools":"সব টুলস","/library":"লাইব্রেরি","/dcu-calendar":"শিক্ষার্থী ক্যালেন্ডার","/blood":"ব্লাড ডোনার","/admission":"ভর্তি গাইড","/guide":"টুল গাইড","/faq":"প্রশ্নোত্তর","/support":"সাপোর্ট","/feedback":"মতামত","/about":"পরিচিতি"};
+  const tm = new Map();
+  V.forEach(v => { const path = String(v.path||"").replace(/\.html$/,"") || "/"; const key = Object.keys(TOOL_NAMES).find(k => path === k || path.startsWith(k + "/")); if (!key) return; const o = tm.get(key) || { n:0, u:new Set() }; o.n++; o.u.add(v.vid); tm.set(key, o); });
+  const tools = [...tm].map(([k,o]) => ({ t: TOOL_NAMES[k], n: o.n, html: `${esc(TOOL_NAMES[k])}<small>${esc(k)} · ${nb(o.u.size)} জন ভিজিটর</small>` })).sort((a,b)=>b.n-a.n).slice(0,10);
+  /* --- ২) খুঁজে পাওয়া যায়নি এমন শব্দ --- */
+  const mm = new Map(); MISS.forEach(v => { const t = String(v.path||"").trim().toLowerCase(); if (t) mm.set(t, (mm.get(t)||0)+1); });
+  const misses = [...mm].map(([t,n]) => ({ t, n })).sort((a,b)=>b.n-a.n).slice(0,10);
+  /* --- ৬) বার × ঘণ্টা হিটম্যাপ (ঢাকা সময়) --- */
+  const DAYS = ["শনি","রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র"];
+  const heat = Array.from({length:7}, () => Array(24).fill(0)); let heatMax = 0, peak = null;
+  V.forEach(v => { const dk = dkey(v.ts); const dow = new Date(dk + "T00:00:00+06:00").getDay(); const row = (dow + 1) % 7; const h = +parts(v.ts).hour % 24; heat[row][h]++; if (heat[row][h] > heatMax) { heatMax = heat[row][h]; peak = { d: DAYS[row], h, n: heat[row][h] }; } });
+  const heatHtml = `<div class="heat"><table aria-label="বার ও ঘণ্টা অনুযায়ী ভিজিট"><tr><th></th>${Array.from({length:24},(_,h)=>`<th>${h%3===0?nb(h):""}</th>`).join("")}</tr>${heat.map((row,i)=>`<tr><th>${DAYS[i]}</th>${row.map((n,h)=>`<td class="${n?"on":""}" title="${DAYS[i]} ${nb(h)}:০০ — ${nb(n)} ভিজিট" style="${n?`background:rgba(201,165,78,${(0.18+0.82*n/Math.max(1,heatMax)).toFixed(2)})`:""}">${n?nb(n):""}</td>`).join("")}</tr>`).join("")}</table></div>${peak?`<p class="none" style="text-align:left">সবচেয়ে বেশি ভিজিট: <b>${peak.d}বার ${nb(peak.h)}:০০</b> (${nb(peak.n)} বার)</p>`:""}`;
+  const insights = `<div class="grid3">
+    <div class="card panel"><div class="ph"><h3>সবচেয়ে বেশি খোলা টুল</h3></div>${list(tools, tools.reduce((a,x)=>a+x.n,0), "এই সময়ে টুল পেজে ভিজিট নেই")}</div>
+    <div class="card panel"><div class="ph"><h3>খুঁজে পাওয়া যায়নি</h3></div>${list(misses, misses.reduce((a,x)=>a+x.n,0), "এখনো কোনো ব্যর্থ সার্চ রেকর্ড হয়নি — সার্চে ফল না পেলে শব্দটি এখানে আসবে")}</div>
+  </div>
+  <div class="card panel"><div class="ph"><h3>কোন বারে কোন ঘণ্টায় ভিজিটর বেশি</h3></div>${heatHtml}</div>`;
+
 
   const brk = `<div class="grid3">
     <div class="card panel"><div class="ph"><h3>জনপ্রিয় পেজ</h3></div>${list(pages, V.length)}</div>
@@ -664,6 +683,7 @@ function render(animate) {
   </div>`;
 
   m.innerHTML = `<div class="card panel"><div class="ph"><h3>${range === "today" ? "ঘণ্টা অনুযায়ী ভিজিট" : "সময় অনুযায়ী ভিজিট"}</h3><span class="sp"></span><span class="lg"><span><i class="a"></i>পেজ ভিউ</span><span><i class="b"></i>ইউনিক ভিজিটর</span></span></div>${chart}</div>
+    ${insights}
     ${brk}
     <div class="card panel"><div class="ph"><h3>সাম্প্রতিক ভিজিট</h3><span class="sp"></span>
       <label class="search"><input class="inp" id="q" type="search" autocomplete="off" placeholder="পেজ, উৎস, ব্রাউজার…">${ic("search")}</label></div>

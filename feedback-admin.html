@@ -43,6 +43,11 @@ html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#
 <button class="btn" id="glogin" type="button">Google দিয়ে সাইন ইন</button><p id="gmsg" role="alert"></p></div>
 <section id="app" style="display:none">
 <div class="hero"><h1>💬 মতামত ও পরামর্শ</h1><p>ওয়েবসাইট থেকে পাঠানো সব মতামত এখানে আসবে — রেটিং, ধরন, বার্তা ও যোগাযোগসহ।</p></div>
+<div class="stats" id="tagStats">
+<div class="stat"><b id="tgBug">০</b><span>🐞 সমস্যা / Bug (অটো-ট্যাগ)</span></div>
+<div class="stat"><b id="tgReq">০</b><span>🙋 অনুরোধ / পরামর্শ (অটো-ট্যাগ)</span></div>
+<div class="stat"><b id="tgPraise">০</b><span>💛 প্রশংসা (অটো-ট্যাগ)</span></div>
+<div class="stat"><b id="tgOther">০</b><span>💬 অন্যান্য</span></div></div>
 <div class="stats">
 <div class="stat"><b id="stTotal">০</b><span>মোট মতামত</span></div>
 <div class="stat"><b id="stUnread">০</b><span>নতুন (পড়া হয়নি)</span></div>
@@ -50,6 +55,7 @@ html[data-theme=dark]{--bg:#050c18;--s:#0c182b;--s2:#10203a;--ink:#eef2fa;--mu:#
 <div class="stat"><b id="stToday">০</b><span>আজ এসেছে</span></div></div>
 <div class="bar">
 <select id="fType"><option value="">সব ধরন</option><option value="suggestion">পরামর্শ</option><option value="problem">সমস্যা (Bug)</option><option value="feature">ফিচারের অনুরোধ</option><option value="question">প্রশ্ন</option></select>
+<select id="fTag"><option value="">সব ট্যাগ</option><option value="bug">🐞 সমস্যা / Bug</option><option value="request">🙋 অনুরোধ / পরামর্শ</option><option value="praise">💛 প্রশংসা</option><option value="other">💬 অন্যান্য</option></select>
 <select id="fStatus"><option value="">সব অবস্থা</option><option value="pending">নতুন</option><option value="read">পড়া হয়েছে</option></select>
 <input id="fSearch" placeholder="বার্তা, টুল বা যোগাযোগ খুঁজুন…">
 <button class="btn" id="refresh" type="button">↻ রিফ্রেশ</button></div>
@@ -67,6 +73,21 @@ const nb=n=>Number(n||0).toLocaleString("bn-BD");
 const TYPES={suggestion:"পরামর্শ",problem:"সমস্যা (Bug)",feature:"ফিচারের অনুরোধ",question:"প্রশ্ন"};
 const ADMINS=['admin@dcu-blood-bank.app','mdabdullahbiswas48@gmail.com','ojanaraja3@gmail.com'];
 let ITEMS=[];
+/* অটো-ট্যাগ: বার্তার শব্দ + ধরন + রেটিং দেখে ভাগ করা হয়, সংরক্ষিত ডেটা বদলায় না */
+const TAG_WORDS={
+ bug:["bug","error","problem","not working","broken","fix","issue","সমস্যা","ভুল","কাজ করে না","কাজ করছে না","হচ্ছে না","আসছে না","খুলছে না","লোড হয় না","এরর","ত্রুটি","নষ্ট","আটকে"],
+ request:["please add","add ","request","feature","suggest","want","need","যোগ করুন","যোগ করলে","দিলে ভালো","চাই","দরকার","অনুরোধ","পরামর্শ","বানান","করুন","হলে ভালো"],
+ praise:["thank","great","awesome","excellent","love","best","nice","good","ধন্যবাদ","মাশাআল্লাহ","আলহামদুলিল্লাহ","সুন্দর","ভালো হয়েছে","অসাধারণ","চমৎকার","উপকার","জাযাকাল্লাহ","দারুণ"]};
+const TAGS={bug:"🐞 সমস্যা",request:"🙋 অনুরোধ",praise:"💛 প্রশংসা",other:"💬 অন্যান্য"};
+function autoTag(x){
+ const m=String(x.message||"").toLowerCase();
+ const has=k=>TAG_WORDS[k].some(w=>m.includes(w));
+ if(x.type==="problem"||has("bug"))return"bug";
+ if(has("praise")||(+x.rating>=4&&!has("request")))return"praise";
+ if(x.type==="feature"||x.type==="suggestion"||has("request"))return"request";
+ return"other";
+}
+
 const readSet=()=>{try{return new Set(JSON.parse(localStorage.getItem('dcuFeedbackRead')||'[]'))}catch(e){return new Set()}};
 const saveRead=s=>{try{localStorage.setItem('dcuFeedbackRead',JSON.stringify([...s]))}catch(e){}};
 setPersistence(auth,browserLocalPersistence).catch(()=>{});
@@ -113,12 +134,13 @@ function render(){
  $('stUnread').textContent=nb(ITEMS.filter(x=>x.status!=='read').length);
  $('stAvg').textContent=rated.length?(rated.reduce((a,x)=>a+x.rating,0)/rated.length).toFixed(1)+' ★':'—';
  $('stToday').textContent=nb(ITEMS.filter(x=>x.ts&&new Date(x.ts).toLocaleDateString('en-CA',{timeZone:'Asia/Dhaka'})===today).length);
- const ft=$('fType').value,fs=$('fStatus').value,q=$('fSearch').value.trim().toLowerCase();
- const rows=ITEMS.filter(x=>(!ft||x.type===ft)&&(!fs||(fs==='read'?x.status==='read':x.status!=='read'))&&(!q||(x.message+' '+x.contact+' '+x.tool).toLowerCase().includes(q)));
+ const tc={bug:0,request:0,praise:0,other:0};ITEMS.forEach(x=>tc[autoTag(x)]++);$('tgBug').textContent=nb(tc.bug);$('tgReq').textContent=nb(tc.request);$('tgPraise').textContent=nb(tc.praise);$('tgOther').textContent=nb(tc.other);
+ const ft=$('fType').value,fs=$('fStatus').value,ftag=$('fTag').value,q=$('fSearch').value.trim().toLowerCase();
+ const rows=ITEMS.filter(x=>(!ftag||autoTag(x)===ftag)&&(!ft||x.type===ft)&&(!fs||(fs==='read'?x.status==='read':x.status!=='read'))&&(!q||(x.message+' '+x.contact+' '+x.tool).toLowerCase().includes(q)));
  if(!rows.length){$('list').innerHTML='<div class="card empty">এখনো কোনো মতামত আসেনি।</div>';return}
  const fmt=new Intl.DateTimeFormat('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
  $('list').innerHTML=rows.map(x=>`<article class="card ${x.status!=='read'?'unread':''}">
-  <div class="meta"><span class="chip">${esc(TYPES[x.type]||x.type)}</span>
+  <div class="meta"><span class="chip">${esc(TYPES[x.type]||x.type)}</span><span class="chip">${TAGS[autoTag(x)]}</span>
   ${x.rating?`<span class="stars">${'★'.repeat(Math.max(0,Math.min(5,Math.round(x.rating)||0)))}${'☆'.repeat(5-Math.max(0,Math.min(5,Math.round(x.rating)||0)))}</span><span>${nb(x.rating)}/৫</span>`:''}
   ${x.tool?`<span class="chip">${esc(x.tool)}</span>`:''}
   <span>${x.ts?esc(fmt.format(x.ts)):''}</span>
@@ -148,7 +170,7 @@ $('list').onclick=async e=>{
   }
  }catch(err){alert('কাজটি সম্পন্ন হয়নি: '+(err.code||err.message));b.disabled=false}
 };
-['fType','fStatus'].forEach(id=>$(id).onchange=render);
+['fType','fStatus','fTag'].forEach(id=>$(id).onchange=render);
 $('fSearch').oninput=render;
 $('refresh').onclick=load;
 </script></body></html>
