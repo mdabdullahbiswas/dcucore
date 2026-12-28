@@ -23,6 +23,7 @@
   /* header + footer strings (Bengali -> English) */
   var DICT = {
     "Core · শিক্ষার্থী টুলকিট": "Core · Student Toolkit",
+    "শিক্ষার্থী টুলকিট": "Student Toolkit",
     "হোম": "Home",
     "কভার পেজ": "Cover Page",
     "টুলস": "Tools",
