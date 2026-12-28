@@ -739,7 +739,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
     window.DCU_NAV = { TOOLS: TOOLS, TOOL_META: TOOL_META, COVER_TYPES: COVER_TYPES, pageOfPath: pageOfPath };
     searchLoad = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "/dcu-search.js";
+      s.src = "/dcu-search.js?v=20261228b";
       s.async = true;
       s.onload = function () { resolve(window.DCUSearch); };
       s.onerror = function () { searchLoad = null; reject(new Error("search failed to load")); };

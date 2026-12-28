@@ -502,7 +502,7 @@
           '<a data-dls-plain href="/faq">' + tr("প্রশ্নোত্তর দেখুন", "Browse the FAQ") + "</a>" +
           '<a data-dls-plain href="/feedback">' + tr("আমাদের জানান", "Tell us what you need") + "</a></div>";
         countEl.textContent = tr("০টি ফলাফল", "0 results");
-        clearTimeout(logMiss._t); logMiss._t = setTimeout(function () { logMiss(q); }, 1200);
+        clearTimeout(logMiss._t); logMiss._pending = q; logMiss._t = setTimeout(function () { logMiss._pending = ""; logMiss(q); }, 600);
       } else {
         var bnN = String(items.length).replace(/\d/g, function (d) { return BN_DIGITS.charAt(+d); });
         countEl.textContent = tr(bnN + "টি ফলাফল", items.length + (items.length === 1 ? " result" : " results"));
@@ -601,6 +601,7 @@
   }
 
   function close(skipFocus) {
+    if (logMiss._pending) { clearTimeout(logMiss._t); var _p = logMiss._pending; logMiss._pending = ""; logMiss(_p); }
     if (!isOpen) return;
     isOpen = false;
     el.classList.remove("is-open");
