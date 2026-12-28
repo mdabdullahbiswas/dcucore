@@ -440,13 +440,14 @@
 
   /* ব্যর্থ সার্চের শব্দ বেনামে অ্যাডমিনে পাঠানো (শুধু শব্দ+সময়, পরিচয় নয়)।
      ফিডব্যাকের প্রমাণিত site_visits ফরম্যাটই ব্যবহার করা হয়, যাতে Rules না ভাঙে
-     এবং ভিজিট গণনায় এটি না ঢোকে (dev=feedback বাদ যায়)। ব্যর্থ হলে নীরব। */
+     এবং ভিজিট গণনায় এটি না ঢোকে (dev=feedback বাদ যায়)। ব্যর্থ হলে নীরব।
+     এটি বেনামি (শুধু শব্দ+সময়) বলে ?notrack=1 ভিজিট-বাদ এর ক্ষেত্রে প্রযোজ্য নয় —
+     নিজের ডিভাইসের ব্যর্থ সার্চও অ্যাডমিনে আসবে, কিন্তু ভিজিট গণনা আগের মতোই বাদ থাকবে। */
   var missSent = {};
   function logMiss(q) {
     try {
       var term = String(q || "").trim().slice(0, 80);
       if (term.length < 2 || missSent[term]) return;
-      try { if (localStorage.getItem("dcuNoTrack") === "1") return; } catch (e) {}
       missSent[term] = 1;
       var S = function (v, n) { return { stringValue: String(v == null ? "" : v).slice(0, n) }; };
       var I = function (v) { return { integerValue: String(Math.max(0, Math.round(+v || 0))) }; };

@@ -137,7 +137,7 @@ function render(){
  const tc={bug:0,request:0,praise:0,other:0};ITEMS.forEach(x=>tc[autoTag(x)]++);$('tgBug').textContent=nb(tc.bug);$('tgReq').textContent=nb(tc.request);$('tgPraise').textContent=nb(tc.praise);$('tgOther').textContent=nb(tc.other);
  const ft=$('fType').value,fs=$('fStatus').value,ftag=$('fTag').value,q=$('fSearch').value.trim().toLowerCase();
  const rows=ITEMS.filter(x=>(!ftag||autoTag(x)===ftag)&&(!ft||x.type===ft)&&(!fs||(fs==='read'?x.status==='read':x.status!=='read'))&&(!q||(x.message+' '+x.contact+' '+x.tool).toLowerCase().includes(q)));
- if(!rows.length){$('list').innerHTML='<div class="card empty">এখনো কোনো মতামত আসেনি।</div>';return}
+ if(!rows.length){$('list').innerHTML='<div class="card empty">'+(ITEMS.length?'এই ফিল্টারে কোনো মতামত নেই।':'এখনো কোনো মতামত আসেনি।')+'</div>';return}
  const fmt=new Intl.DateTimeFormat('bn-BD',{timeZone:'Asia/Dhaka',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'});
  $('list').innerHTML=rows.map(x=>`<article class="card ${x.status!=='read'?'unread':''}">
   <div class="meta"><span class="chip">${esc(TYPES[x.type]||x.type)}</span><span class="chip">${TAGS[autoTag(x)]}</span>
