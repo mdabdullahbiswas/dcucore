@@ -55,10 +55,11 @@ body.light .btn.ghost{color:#7A5A14}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:clamp(18px,4.8vw,28px);line-height:1.2;color:var(--gold)}
 .stat span{font-size:12px;color:var(--mut)}
-#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:calc(2em*3 + 52px);overflow:hidden;position:relative;word-break:break-word;box-shadow:var(--shadow);letter-spacing:.2px;word-spacing:0}
+#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:calc(2em*3 + 52px);overflow:hidden;position:relative;word-break:normal;overflow-wrap:normal;box-shadow:var(--shadow);letter-spacing:.2px;word-spacing:0}
 #passage:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18),var(--shadow)}
 #passage .c{color:var(--mut);opacity:.55;transition:color .08s}
 #passage .c.sp{display:inline-block;width:.48em;text-align:center}
+#passage .w{display:inline-block;white-space:nowrap}
 #passage .c.ok{color:var(--ok);opacity:1}
 #passage .c.bad{color:var(--bad);opacity:1;text-decoration:underline wavy}
 #passage .c.part{color:var(--gold);opacity:1}
@@ -431,14 +432,19 @@ function graphemes(str){
 function effectiveTyped(){return typed+(pendingKar&&typed&&!/[\s।]$/.test(typed)?pendingKar:"")}
 function renderPassage(){
  const tg=graphemes(target),yg=graphemes(effectiveTyped());
- const start=Math.max(0,Math.min(yg.length-25,tg.length-160));
- let html="";
- for(let i=start;i<Math.min(tg.length,start+180);i++){
+ let start=Math.max(0,Math.min(yg.length-25,tg.length-160));
+ while(start>0&&tg[start-1]!==" ")start--;
+ let end=Math.min(tg.length,start+180);
+ while(end<tg.length&&tg[end]!==" ")end++;
+ let html='<span class="w">';
+ for(let i=start;i<end;i++){
    let cls="c";
    if(i<yg.length){const yb=yg[i].replace(/[িেৈ]$/,"");cls+=yg[i]===tg[i]?" ok":((tg[i].startsWith(yg[i])||tg[i].endsWith(yg[i])||(yb&&tg[i].startsWith(yb)))?" part":" bad")}
    else if(i===yg.length)cls+=" cur";
-   html+='<span class="'+cls+(tg[i]===" "?" sp":"")+'">'+(tg[i]===" "?"&nbsp;":tg[i].replace(/</g,"&lt;"))+"</span>";
+   if(tg[i]===" "){html+='</span><span class="'+cls+' sp">&nbsp;</span><span class="w">';continue}
+   html+='<span class="'+cls+'">'+tg[i].replace(/</g,"&lt;")+"</span>";
  }
+ html+="</span>";
  $("#passage").innerHTML=html;
  highlightNext();
 }
