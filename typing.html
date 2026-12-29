@@ -130,6 +130,37 @@ details.guide summary::-webkit-details-marker{display:none}
 .guideScroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:4px 10px;margin-top:10px}
 .ruleBox{background:#3ddc9714;border:1px solid #3ddc9766;border-radius:14px;padding:12px 16px;margin-top:12px}
 @media(max-width:520px){#passage{padding:18px 14px;max-height:calc(2em*3 + 36px)}.panel{padding:14px}#kb{padding-left:7px;padding-right:7px}.kbPlate{padding:6px}.key{height:46px}.stats{gap:5px}}
+
+/* ===== Typing.com-style learning path ===== */
+.learnGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.lesson{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px;text-align:center;cursor:pointer;font:inherit;color:var(--tx);transition:transform .12s,box-shadow .12s}
+.lesson:hover{transform:translateY(-2px);box-shadow:0 10px 24px #00000033}
+.lesson.lock{opacity:.45;cursor:not-allowed}
+.lesson b{display:block;font-size:15px;line-height:1.35}
+.lesson .keys{color:var(--gold);font-weight:800;font-size:13px}
+.lesson .stars{font-size:17px;letter-spacing:2px;color:var(--gold)}
+.lesson .stars .off{color:var(--mut);opacity:.4}
+.xpbar{height:14px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin:8px 0}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold),#3ddc97);border-radius:99px;transition:width .5s}
+.badgeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
+.badge{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 8px;text-align:center;opacity:.45;filter:grayscale(.8)}
+.badge.got{opacity:1;filter:none;border-color:#e8c46c88;box-shadow:0 8px 20px #e8c46c22}
+.badge .ic{font-size:30px;line-height:1.2}
+.badge b{display:block;font-size:13.5px;line-height:1.3}
+.badge span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
+.fingerWrap{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+@media(min-width:760px){.fingerWrap{grid-template-columns:1fr 1fr}}
+.hand{border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:14px;text-align:center}
+.hand .fingers{display:flex;justify-content:center;gap:6px;align-items:flex-end;margin:8px 0}
+.finger{width:44px;border-radius:22px 22px 10px 10px;padding:8px 2px;font-size:12px;font-weight:800;color:#0b1f3a;line-height:1.25}
+.finger small{display:block;font-size:10.5px;font-weight:700}
+.goalRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+#gameBox{position:relative;height:320px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(600px 300px at 50% -20%,#e8c46c26,transparent 60%),var(--card2);margin-top:10px}
+.fallWord{position:absolute;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1f3a;font-weight:900;border-radius:999px;padding:4px 16px;font-size:19px;white-space:nowrap;box-shadow:0 8px 18px #00000044}
+.fallWord.hit{background:linear-gradient(135deg,#3ddc97,#1fae72);color:#fff}
+.gameHud{display:flex;flex-wrap:wrap;gap:14px;font-weight:800;margin-top:10px}
+.gameHud b{color:var(--gold)}
+@media(max-width:520px){.learnGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}#gameBox{height:280px}.finger{width:38px}}
 </style>
 </head>
 <body>
@@ -137,7 +168,7 @@ details.guide summary::-webkit-details-marker{display:none}
 <header class="hero">
 <span class="eyebrow">DCUCore · ঢাকা সেন্ট্রাল ইউনিভার্সিটি</span>
 <h1>টাইপিং টেস্ট <span class="gold">বাংলা + English</span></h1>
-<p>সরকারি চাকরির মান অনুযায়ী পরীক্ষা, বিজয়/অভ্র/ইউনিকোড লেআউট, লেভেল, দৈনিক টাস্ক আর সার্টিফিকেট — সম্পূর্ণ ফ্রি, লগইন ছাড়া। আপনার সব রেকর্ড এই ডিভাইসেই থাকে।</p>
+<p>সরকারি চাকরির মান অনুযায়ী পরীক্ষা, বিজয়/অভ্র/ইউনিকোড লেআউট, লেসন, গেম, লেভেল, দৈনিক টাস্ক আর সার্টিফিকেট — সম্পূর্ণ ফ্রি, লগইন ছাড়া। আপনার সব রেকর্ড এই ডিভাইসেই থাকে।</p>
 </header>
 
 <section class="panel" aria-label="সেটিংস">
@@ -192,6 +223,32 @@ details.guide summary::-webkit-details-marker{display:none}
 <canvas id="graph" width="640" height="120"></canvas>
 <h2 style="margin-top:10px">🕘 সাম্প্রতিক ফলাফল</h2><div id="historyBox" class="mut"></div></section>
 </div>
+
+
+<section class="panel" id="learnPanel"><h2>🎓 শেখার পথ — ধাপে ধাপে লেসন</h2>
+<p class="mut" style="margin:0">Typing.com-ধাঁচের সাজানো পাঠ: হোম রো থেকে শুরু করে একটা একটা কী, তারপর শব্দ, বাক্য আর পরীক্ষার প্রস্তুতি। লেসন শেষ করলেই তারা (★) পাবেন — শেষ করা ১, নির্ভুলতা ৯০%+ হলে ২, ৯৫%+ হলে ৩ তারা। পরের লেসন নিজে খুলে যাবে। লেসন শেষে সার্টিফিকেটও নিতে পারবেন।</p>
+<div id="xpBox"></div>
+<div class="row" style="margin-top:8px"><span class="lbl">লেসনের ভাষা</span></div>
+<div id="lessonGrid" class="learnGrid"></div></section>
+
+<section class="panel"><h2>🖐️ আঙুলের অবস্থান গাইড</h2>
+<p class="mut" style="margin:0">দুই হাতের আঙুল হোম রো-তে রাখুন — বাম হাত <b>A S D F</b>, ডান হাত <b>J K L ;</b>। F আর J কীতে ছোট বাম্প আছে, না তাকিয়েই বুঝতে পারবেন। প্রতিটি কী চাপার পর আঙুল আবার হোম রো-তে ফিরিয়ে আনুন। বৃদ্ধাঙ্গুল শুধু স্পেসের জন্য।</p>
+<div class="fingerWrap" id="fingerBox"></div></section>
+
+<section class="panel" id="gamePanel"><h2>🎮 শব্দ-বৃষ্টি গেম</h2>
+<p class="mut" style="margin:0">উপর থেকে শব্দ পড়বে — মাটিতে পড়ার আগেই নিচের বাক্সে শব্দটা টাইপ করে স্পেস/Enter চাপুন। ৬০ সেকেন্ডে যত বেশি শব্দ, তত বেশি স্কোর। ৩টা শব্দ মাটিতে পড়লেই গেম শেষ।</p>
+<div class="row" style="margin-top:10px">
+<button class="btn" id="gameStart">▶️ গেম শুরু</button>
+<span class="mut">কঠিনতা:</span><span id="gameDiff"></span>
+</div>
+<div class="gameHud"><span>স্কোর <b id="gScore">০</b></span><span>জীবন <b id="gLives">❤️❤️❤️</b></span><span>সময় <b id="gTime">৬০</b> সে.</span><span>সেরা <b id="gBest">০</b></span></div>
+<div id="gameBox"><p class="mut center" id="gameMsg" style="margin-top:130px">শুরু চাপুন — শব্দ পড়া শুরু হবে!</p></div>
+<input type="text" id="gameIn" placeholder="পড়ন্ত শব্দ এখানে টাইপ করুন…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:10px">
+</section>
+
+<section class="panel"><h2>🏅 লক্ষ্য ও ব্যাজ</h2>
+<div id="goalBox"></div>
+<div id="badgeGrid" class="badgeGrid"></div></section>
 
 <section class="panel"><details class="guide" open>
 <summary>🔤 যুক্তবর্ণ গাইড — কোন কী চাপলে কোন যুক্তবর্ণ (চাপ দিয়ে খুলুন/বন্ধ করুন)</summary>
@@ -298,18 +355,18 @@ function avroWord(w){
  return out;
 }
 const store={get(k,d){try{const v=localStorage.getItem("dcuTyping"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("dcuTyping"+k,JSON.stringify(v))}catch(e){}}};
-let S={mode:"practice",lang:"bn",layout:"bijoy",dur:60,level:0};
+let S={mode:"practice",lang:"bn",layout:"bijoy",dur:60,level:0,lesson:0,lessonLang:"bn"};
 Object.assign(S,store.get("Settings",{}));
 let hasantPending=false,clusterOpen=false;
 let target="",typed="",started=0,timer=null,samples=[],keyErr={},keyTot={},lastKeyT=0,finished=false,pendingKar="",avroBuf="",customMode=false;
 let hist=store.get("Hist",[]),best=store.get("Best",{}),doneLevels=store.get("Levels",[]),dailyDone=store.get("Daily",{}),weakStore=store.get("Weak",{});
 let soundOn=store.get("Sound",true),vol=store.get("Vol",60);
-const MODES=[["practice","✍️ অনুশীলন"],["exam","📝 পরীক্ষা"],["daily","📅 আজকের টাস্ক"],["level","🏆 লেভেল"],["drill","🎯 দুর্বল অক্ষর"],["custom","📋 নিজের লেখা"]];
+const MODES=[["practice","✍️ অনুশীলন"],["lesson","🎓 লেসন"],["exam","📝 পরীক্ষা"],["daily","📅 আজকের টাস্ক"],["level","🏆 লেভেল"],["drill","🎯 দুর্বল অক্ষর"],["custom","📋 নিজের লেখা"]];
 const LAYOUTS_BN=[["bijoy","বিজয়"],["avro","অভ্র (ফোনেটিক)"],["system","আমার কিবোর্ড (ইউনিকোড)"]];
 const DURS=[60,120,300,600];
 function chips(el,items,cur,fn){el.querySelectorAll(".chip").forEach(e=>e.remove());items.forEach(([v,t])=>{const b=document.createElement("button");b.className="chip"+(String(v)===String(cur)?" on":"");b.textContent=t;b.onclick=()=>fn(v);el.appendChild(b)})}
 function renderControls(){
- chips($("#modeRow"),MODES,S.mode,v=>{S.mode=v;customMode=v==="custom";$("#customBox").classList.toggle("hidden",!customMode);saveS();newTest()});
+ chips($("#modeRow"),MODES,S.mode,v=>{S.mode=v;customMode=v==="custom";$("#customBox").classList.toggle("hidden",!customMode);saveS();if(v==="lesson")startLesson(S.lessonLang,S.lesson);else newTest()});
  const langs=[["bn","বাংলা"],["en","English"]];
  const lay=S.lang==="bn"?LAYOUTS_BN:[["qwerty","QWERTY"]];
  chips($("#langRow"),langs.concat(lay),null,v=>{
@@ -344,14 +401,16 @@ function drillText(){
  let out=[];for(let i=0;i<70;i++)out.push(words[Math.floor(Math.random()*words.length)]);
  return out.join(" ");
 }
+let lessonBase=null;
 function newTest(custom){
  clearInterval(timer);timer=null;started=0;typed="";samples=[];keyErr={};keyTot={};finished=false;pendingKar="";hasantPending=false;clusterOpen=false;avroBuf="";
  $("#resultPanel").classList.add("hidden");
- let base=custom||(S.mode==="drill"?drillText():pickText());
+ let base=custom||(S.mode==="lesson"&&lessonBase?lessonBase:S.mode==="drill"?drillText():pickText());
  if(S.mode==="level"){const L=LEVELS[S.level];S.dur=L.dur}
  if(S.mode==="daily")S.dur=120;
  target=base;
- if(custom){while(Array.from(target).length<S.dur*3)target+=" "+custom}
+ if(S.mode==="lesson"){S.dur=60;while(Array.from(target).length<220)target+=" "+base}
+ else if(custom){while(Array.from(target).length<S.dur*3)target+=" "+custom}
  else while(Array.from(target).length<S.dur*3)target+=" "+(S.mode==="drill"?drillText():pickText());
  target=target.replace(/\s+/g," ").trim();
  renderPassage();updateStats();renderControls();
@@ -505,7 +564,7 @@ function finish(){
  if(finished)return;flushKar();finished=true;clearInterval(timer);
  const m=metrics(),cons=consistency();
  beep(880,0.18,"sine",0.06);setTimeout(()=>beep(1174,0.25,"sine",0.06),160);
- const rec={d:new Date().toISOString(),mode:S.mode,lang:S.lang,layout:S.layout,dur:S.dur,wpm:m.net,raw:m.raw,acc:m.acc,cons,err:m.err};
+ const rec={d:new Date().toISOString(),mode:S.mode,lang:S.lang,layout:S.layout,dur:S.dur,wpm:m.net,raw:m.raw,acc:m.acc,cons,err:m.err,lesson:S.mode==="lesson"?LESSONS[S.lessonLang][S.lesson].n:""};
  hist.unshift(rec);hist=hist.slice(0,60);store.set("Hist",hist);
  const bk=S.lang+S.dur;if(!best[bk]||m.net>best[bk])best[bk]=m.net;store.set("Best",best);
  Object.entries(keyErr).forEach(([k,v])=>weakStore[k]=(weakStore[k]||0)+v);store.set("Weak",weakStore);
@@ -513,6 +572,10 @@ function finish(){
  let days=store.get("Days",[]);if(!days.includes(today)){days.push(today);store.set("Days",days)}
  if(S.mode==="daily"){dailyDone[today]=m.net;store.set("Daily",dailyDone)}
  let levelMsg="";
+ if(S.mode==="lesson"){const stars=m.acc>=95?3:m.acc>=90?2:1;const key=S.lessonLang+S.lesson;const prev=lessonDone[key];
+   if(!prev||stars>prev.stars||m.net>prev.wpm)lessonDone[key]={stars:Math.max(stars,prev?prev.stars:0),wpm:Math.max(m.net,prev?prev.wpm:0),acc:m.acc};
+   store.set("Lessons",lessonDone);
+   levelMsg="🎓 লেসন শেষ! পেয়েছেন "+"★".repeat(stars)+"☆".repeat(3-stars)+" ("+bn(stars)+" তারা)"+(S.lesson<LESSONS[S.lessonLang].length-1?" — পরের লেসন খুলে গেছে, নিচের ‘শেখার পথ’ থেকে শুরু করুন।":" — সব লেসন শেষ, অভিনন্দন!")+" সার্টিফিকেট নিতে নাম বসিয়ে ডাউনলোড করুন।";}
  if(S.mode==="level"){const L=LEVELS[S.level];
    if(m.net>=L.wpm&&m.acc>=L.acc){if(!doneLevels.includes(S.level)){doneLevels.push(S.level);store.set("Levels",doneLevels)}
      levelMsg="✅ "+L.n+" পাস! পরের লেভেল খুলেছে।"}
@@ -531,7 +594,7 @@ function finish(){
      :"<p>পরামর্শ: মানের উপরে আছেন — এখন দীর্ঘ সময় (৫–১০ মিনিট) ধরে রাখার অনুশীলন করুন।</p>");
  $("#resultPanel").classList.remove("hidden");
  $("#resultPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
- renderSide();
+ renderSide();renderLearn();
 }
 const KB_ROWS=[
  [{label:"Esc",mod:1,accent:1},{spacer:1},{label:"F1",mod:1},{label:"F2",mod:1},{label:"F3",mod:1},{label:"F4",mod:1},{spacer:.5},{label:"F5",mod:1},{label:"F6",mod:1},{label:"F7",mod:1},{label:"F8",mod:1},{spacer:.5},{label:"F9",mod:1},{label:"F10",mod:1},{label:"F11",mod:1},{label:"F12",mod:1},{spacer:.5},{label:"PrtSc",mod:1},{label:"ScrLk",mod:1},{label:"Pause",mod:1},{spacer:.5},{label:"DCUCore",w:4,mod:1}],
@@ -696,7 +759,7 @@ function drawGraph(){
 }
 function certData(){
  const h=hist[0];if(!h)return null;
- return{name:$("#certName").value.trim()||"শিক্ষার্থী",wpm:h.wpm,raw:h.raw,acc:h.acc,cons:h.cons,
+ return{name:$("#certName").value.trim()||"শিক্ষার্থী",wpm:h.wpm,raw:h.raw,acc:h.acc,cons:h.cons,lesson:h.lesson||"",
   lang:h.lang==="bn"?"বাংলা":"English",dur:h.dur/60,date:new Date(h.d).toLocaleDateString("en-GB")};
 }
 $("#certBtn").onclick=()=>{
@@ -712,7 +775,7 @@ $("#certBtn").onclick=()=>{
  x.font="400 40px 'Noto Serif Bengali'";x.fillStyle="#c9d6ec";x.fillText("এই মর্মে প্রত্যয়ন করা যাচ্ছে যে",800,400);
  x.fillStyle="#e8c46c";x.font="800 72px 'Noto Serif Bengali'";x.fillText(d.name,800,510);
  x.fillStyle="#ffffff";x.font="400 42px 'Noto Serif Bengali'";
- x.fillText(d.lang+" টাইপিং পরীক্ষায় ("+bn(d.dur)+" মিনিট) তিনি অর্জন করেছেন",800,610);
+ x.fillText((d.lesson?"লেসন: "+d.lesson+" · ":"")+d.lang+" টাইপিংয়ে ("+bn(d.dur)+" মিনিট) তিনি অর্জন করেছেন",800,610);
  x.font="900 110px 'Noto Serif Bengali'";x.fillStyle="#3ddc97";x.fillText(bn(d.wpm)+" WPM",800,760);
  x.font="400 40px 'Noto Serif Bengali'";x.fillStyle="#c9d6ec";
  x.fillText("নির্ভুলতা "+bn(d.acc)+"% · ধারাবাহিকতা "+bn(d.cons)+"% · তারিখ "+bn(d.date),800,850);
@@ -731,6 +794,164 @@ $("#soundBtn").onclick=()=>{soundOn=!soundOn;store.set("Sound",soundOn);renderCo
 $("#vol").oninput=e=>{vol=+e.target.value;store.set("Vol",vol)};
 $("#themeBtn").onclick=()=>{const l=document.body.classList.toggle("light");store.set("Light",l);$("#themeBtn").textContent=l?"🌙 গাঢ়":"☀️ হালকা"};
 if(store.get("Light",false)){document.body.classList.add("light");$("#themeBtn").textContent="🌙 গাঢ়"}
+
+/* ===== Typing.com-style: lessons, fingers, game, badges ===== */
+const LESSONS={
+bn:[
+{n:"লেসন ১ · F ও J",keys:"F J",t:"কা কা বা বা কাবা বাকা কা বা কাবা"},
+{n:"লেসন ২ · D ও K",keys:"D K",t:"কিতাব তিকা কিতা তাকি কিতাব"},
+{n:"লেসন ৩ · S ও L",keys:"S L",t:"দুতা তুদা দাতা তাদা দুতা"},
+{n:"লেসন ৪ · হোম রো শব্দ",keys:"A S D F J K L",t:"কবিতা বাবা দাদা তাকা কাতা বাতা"},
+{n:"লেসন ৫ · উপরের সারি ১",keys:"R U I",t:"পাকা জাকা হাতা পাজা হাকা"},
+{n:"লেসন ৬ · উপরের সারি ২",keys:"W O E Q",t:"যাতা গাতা ডাকা ঙাকা যাগা"},
+{n:"লেসন ৭ · নিচের সারি",keys:"V B N M",t:"রানা মানা সানা নারা মারা"},
+{n:"লেসন ৮ · কার চিহ্ন",keys:"ে ো ৌ ী ূ",t:"কেকে কোকো কৌকা কীকা কূকা"},
+{n:"লেসন ৯ · যুক্তবর্ণ",keys:"ক্ষ ষ্ট কর্ম",t:"শিক্ষা পরীক্ষা যুক্ত কর্ম স্পষ্ট"},
+{n:"লেসন ১০ · সংখ্যা",keys:"১–০",t:"১২৩৪৫ ৬৭৮৯০ ১০ ২০ ৩০ ৪০ ৫০"},
+{n:"লেসন ১১ · বাক্য",keys:"বাক্য",t:"আমি প্রতিদিন টাইপিং অনুশীলন করি। গতি ও নির্ভুলতা দুটোই বাড়ে।"},
+{n:"লেসন ১২ · পরীক্ষার প্রস্তুতি",keys:"অনুচ্ছেদ",t:"সরকারি চাকরির পরীক্ষায় টাইপিং একটি গুরুত্বপূর্ণ অংশ। প্রতিদিন অনুশীলন করলে গতি বাড়ে, ভুল কমে।"}],
+en:[
+{n:"Lesson 1 · F and J",keys:"F J",t:"fff jjj fjf jfj ff jj fj jf"},
+{n:"Lesson 2 · D and K",keys:"D K",t:"ddd kkk dkd kdk dk kd dad kak"},
+{n:"Lesson 3 · S and L",keys:"S L",t:"sss lll sls lsl sad lad fall"},
+{n:"Lesson 4 · Home Row Words",keys:"A S D F J K L ;",t:"sad dad fall salad flask ask lad"},
+{n:"Lesson 5 · Top Row 1",keys:"R U I",t:"fur rug rid jury fruit fair"},
+{n:"Lesson 6 · Top Row 2",keys:"W O E Q P",t:"power tower quiet quote proper"},
+{n:"Lesson 7 · Bottom Row",keys:"V B N M",t:"van ban man number banana cabin"},
+{n:"Lesson 8 · Capital Letters",keys:"Shift",t:"Dhaka Bangladesh Sunday Monday January"},
+{n:"Lesson 9 · Numbers",keys:"1-0",t:"12345 67890 10 20 30 40 50 100"},
+{n:"Lesson 10 · Punctuation",keys:". , ?",t:"Hello, how are you? I am fine. Thank you."},
+{n:"Lesson 11 · Sentences",keys:"Sentences",t:"Practice makes a person perfect. Type every day and grow fast."},
+{n:"Lesson 12 · Exam Ready",keys:"Paragraph",t:"Typing is an important skill for government jobs. Accuracy first, then speed will follow with daily practice."}]};
+let lessonDone=store.get("Lessons",{});
+function lessonUnlocked(lang,i){return i===0||!!lessonDone[lang+(i-1)]}
+function startLesson(lang,i){
+ if(!lessonUnlocked(lang,i))return;
+ S.mode="lesson";S.lessonLang=lang;S.lesson=i;S.lang=lang;S.layout=lang==="bn"?(S.layout==="qwerty"?"bijoy":S.layout):"qwerty";
+ lessonBase=LESSONS[lang][i].t;customMode=false;$("#customBox").classList.add("hidden");saveS();newTest();
+ $("#hint").textContent="🎓 "+LESSONS[lang][i].n+" — লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন। শেষ করলেই তারা পাবেন।";
+ window.scrollTo({top:0,behavior:"smooth"});$("#passage").focus();
+}
+function xpTotal(){
+ let xp=hist.length*10+doneLevels.length*50;
+ Object.values(lessonDone).forEach(l=>xp+=l.stars*30);
+ xp+=store.get("GameBest",0)*2;
+ return xp;
+}
+const BADGES=[
+["🌱","প্রথম পদক্ষেপ","প্রথম পরীক্ষা শেষ",()=>hist.length>=1],
+["🎓","লেসন শুরু","প্রথম লেসন শেষ",()=>Object.keys(lessonDone).length>=1],
+["⭐","তিন তারা","কোনো লেসনে ৩ তারা",()=>Object.values(lessonDone).some(l=>l.stars>=3)],
+["📚","অর্ধেক পথ","৬টি লেসন শেষ",()=>Object.keys(lessonDone).length>=6],
+["🏆","সব লেসন","১২টি লেসন শেষ",()=>Object.keys(lessonDone).length>=12],
+["🎯","নির্ভুল হাত","৯৫%+ নির্ভুলতা",()=>hist.some(h=>h.acc>=95)],
+["⚡","গতি ২০","২০ WPM অর্জন",()=>hist.some(h=>h.wpm>=20)],
+["🚀","গতি ৩০","৩০ WPM অর্জন",()=>hist.some(h=>h.wpm>=30)],
+["🔥","৭ দিনের ধারা","৭ দিন ধারাবাহিকতা",()=>streak()>=7],
+["🎮","গেমার","গেমে স্কোর ১৫+",()=>store.get("GameBest",0)>=15],
+["👑","গেম চ্যাম্পিয়ন","গেমে স্কোর ৩০+",()=>store.get("GameBest",0)>=30],
+["💎","XP ৫০০","মোট ৫০০ XP",()=>xpTotal()>=500]];
+function renderLearn(){
+ const lang=S.lessonLang||"bn";
+ const xp=xpTotal(),lvl=Math.floor(xp/200)+1,prog=xp%200;
+ $("#xpBox").innerHTML="<p class='mut' style='margin:10px 0 0'>আপনার লেভেল <b style='color:var(--gold)'>"+bn(lvl)+"</b> · মোট <b>"+bn(xp)+" XP</b> · পরের লেভেলে আর "+bn(200-prog)+" XP</p><div class='xpbar'><i style='width:"+Math.round(prog/2)+"%'></i></div>";
+ const row=$("#learnPanel .row");row.querySelectorAll(".chip").forEach(e=>e.remove());
+ [["bn","বাংলা লেসন"],["en","English Lessons"]].forEach(([v,t])=>{
+   const b=document.createElement("button");b.className="chip"+(lang===v?" on":"");b.textContent=t;
+   b.onclick=()=>{S.lessonLang=v;saveS();renderLearn()};row.appendChild(b)});
+ $("#lessonGrid").innerHTML=LESSONS[lang].map((L,i)=>{
+   const d=lessonDone[lang+i],un=lessonUnlocked(lang,i);
+   const stars=d?"★".repeat(d.stars)+"<span class='off'>"+"★".repeat(3-d.stars)+"</span>":"<span class='off'>★★★</span>";
+   return "<button class='lesson"+(un?"":" lock")+"' data-lesson='"+i+"' "+(un?"":"disabled")+"><span class='keys'>"+(un?L.keys:"🔒 আগেরটা শেষ করুন")+"</span><b>"+L.n+"</b><span class='stars'>"+stars+"</span>"+(d?"<br><span class='mut'>সেরা "+bn(d.wpm)+" WPM</span>":"")+"</button>";
+ }).join("");
+ document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>startLesson(lang,+b.dataset.lesson));
+ // goals
+ const goalWpm=store.get("GoalWpm",25),goalAcc=store.get("GoalAcc",95);
+ const bestWpm=hist.reduce((a,h)=>Math.max(a,h.wpm),0),bestAcc=hist.reduce((a,h)=>Math.max(a,h.acc),0);
+ $("#goalBox").innerHTML="<div class='goalRow'><span>আমার লক্ষ্য:</span>"
+  +"<label class='mut'>গতি <input type='text' id='goalWpmIn' value='"+bn(goalWpm)+"' style='width:64px;display:inline-block;padding:5px 8px'> WPM</label>"
+  +"<label class='mut'>নির্ভুলতা <input type='text' id='goalAccIn' value='"+bn(goalAcc)+"' style='width:64px;display:inline-block;padding:5px 8px'> %</label>"
+  +"<button class='chip' id='goalSave'>লক্ষ্য সেভ করুন</button></div>"
+  +"<p class='mut'>এখন পর্যন্ত সেরা গতি <b>"+bn(bestWpm)+" WPM</b> (লক্ষ্যের "+bn(Math.min(100,Math.round(bestWpm/goalWpm*100)))+"%) · সেরা নির্ভুলতা <b>"+bn(bestAcc)+"%</b>"+(bestWpm>=goalWpm&&bestAcc>=goalAcc?" · 🎉 লক্ষ্য পূরণ! নতুন বড় লক্ষ্য ঠিক করুন।":"")+"</p>";
+ $("#goalSave").onclick=()=>{
+   const num=v=>parseInt(String(v).replace(/[০-৯]/g,d=>BN_DIG.indexOf(d)),10);
+   const w=num($("#goalWpmIn").value),a=num($("#goalAccIn").value);
+   if(w>0)store.set("GoalWpm",Math.min(120,w));if(a>0)store.set("GoalAcc",Math.min(100,a));renderLearn()};
+ $("#badgeGrid").innerHTML=BADGES.map(([ic,n,d,fn])=>{
+   const got=fn();return "<div class='badge"+(got?" got":"")+"'><div class='ic'>"+ic+"</div><b>"+n+"</b><span>"+d+(got?" · ✅ অর্জিত":"")+"</span></div>"}).join("");
+}
+function renderFingers(){
+ const hands=[
+  ["বাম হাত",[["কনিষ্ঠা","A Q Z","#ff6b81",86],["অনামিকা","S W X","#38bdf8",104],["মধ্যমা","D E C","#3ddc97",116],["তর্জনী","F R V T G B","#e8c46c",104]]],
+  ["ডান হাত",[["তর্জনী","J U M H Y N","#e8c46c",104],["মধ্যমা","K I ,","#3ddc97",116],["অনামিকা","L O .","#38bdf8",104],["কনিষ্ঠা","; P /","#ff6b81",86]]]];
+ $("#fingerBox").innerHTML=hands.map(([t,fs])=>"<div class='hand'><b>"+t+"</b><div class='fingers'>"
+  +fs.map(([n,keys,c,h])=>"<div class='finger' style='background:"+c+";height:"+h+"px'>"+n+"<small>"+keys+"</small></div>").join("")
+  +"</div><span class='mut'>হোম রো: "+(t==="বাম হাত"?"A S D F":"J K L ;")+" · বৃদ্ধাঙ্গুল: স্পেস</span></div>").join("");
+}
+/* falling-words game */
+const GAME_WORDS={bn:"কাজ সময় মানুষ দেশ শিক্ষা বই স্কুল পরীক্ষা চাকরি বাংলা ঢাকা ছাত্র শিক্ষক বন্ধু সরকার অফিস ফাইল নোটিশ আবেদন ফলাফল কম্পিউটার বিশ্ববিদ্যালয়".split(" "),
+en:"time work people school exam office typing speed practice student teacher book result notice file letter report computer keyboard accuracy".split(" ")};
+let game={on:false,score:0,lives:3,left:60,words:[],raf:0,last:0,spawn:0,diff:store.get("GameDiff",1)};
+function gameBest(){return store.get("GameBest",0)}
+function renderGameHud(){
+ $("#gScore").textContent=bn(game.score);
+ $("#gLives").textContent="❤️".repeat(Math.max(0,game.lives))||"💔";
+ $("#gTime").textContent=bn(Math.max(0,Math.ceil(game.left)));
+ $("#gBest").textContent=bn(gameBest());
+ const dd=$("#gameDiff");dd.innerHTML="";
+ [[1,"সহজ"],[2,"মাঝারি"],[3,"কঠিন"]].forEach(([v,t])=>{
+   const b=document.createElement("button");b.className="chip"+(game.diff===v?" on":"");b.textContent=t;
+   b.onclick=()=>{game.diff=v;store.set("GameDiff",v);renderGameHud()};dd.appendChild(b)});
+}
+function spawnWord(){
+ const pool=GAME_WORDS[S.lang]||GAME_WORDS.bn;
+ const w=pool[Math.floor(Math.random()*pool.length)];
+ const el=document.createElement("div");el.className="fallWord";el.textContent=w;
+ el.style.left=(12+Math.random()*76)+"%";el.style.top="-40px";
+ $("#gameBox").appendChild(el);
+ game.words.push({w,el,y:-40,speed:(34+game.diff*16+Math.random()*22)*(1+game.score/60)});
+}
+function gameLoop(ts){
+ if(!game.on)return;
+ const dt=Math.min(.05,(ts-game.last)/1000||0);game.last=ts;
+ game.left-=dt;game.spawn-=dt;
+ if(game.spawn<=0){spawnWord();game.spawn=Math.max(.55,1.7-game.diff*.35-game.score*.012)}
+ const boxH=$("#gameBox").clientHeight;
+ game.words=game.words.filter(o=>{
+   o.y+=o.speed*dt;o.el.style.top=o.y+"px";
+   if(o.y>boxH-34){o.el.remove();game.lives--;beep(140,.15,"square",.05);renderGameHud();
+     if(game.lives<=0)endGame("৩টা শব্দ মাটিতে পড়ে গেছে!");return false}
+   return true});
+ renderGameHud();
+ if(game.left<=0){endGame("সময় শেষ!");return}
+ game.raf=requestAnimationFrame(gameLoop);
+}
+function startGame(){
+ game.words.forEach(o=>o.el.remove());
+ game={on:true,score:0,lives:3,left:60,words:[],raf:0,last:performance.now(),spawn:0,diff:game.diff};
+ $("#gameMsg").textContent="";$("#gameIn").value="";$("#gameIn").focus();
+ renderGameHud();game.raf=requestAnimationFrame(gameLoop);
+}
+function endGame(why){
+ if(!game.on)return;game.on=false;cancelAnimationFrame(game.raf);
+ game.words.forEach(o=>o.el.remove());game.words=[];
+ if(game.score>gameBest())store.set("GameBest",game.score);
+ $("#gameMsg").innerHTML="🎮 "+why+"<br>আপনার স্কোর: <b>"+bn(game.score)+"</b> · সেরা: <b>"+bn(gameBest())+"</b><br>আবার খেলতে ‘গেম শুরু’ চাপুন।";
+ beep(880,.2,"sine",.06);renderGameHud();renderLearn();
+}
+$("#gameStart").onclick=startGame;
+$("#gameIn").addEventListener("keydown",e=>{
+ if(e.key!==" "&&e.key!=="Enter")return;
+ e.preventDefault();if(!game.on)return;
+ const v=e.target.value.trim();e.target.value="";
+ const idx=game.words.findIndex(o=>o.w===v);
+ if(idx>=0){const o=game.words[idx];o.el.classList.add("hit");game.score++;
+   setTimeout(()=>o.el.remove(),120);game.words.splice(idx,1);beep(740,.07,"sine",.05)}
+ else beep(180,.09,"square",.04);
+ renderGameHud();
+});
+renderFingers();renderLearn();renderGameHud();
+
 renderConj("");
 $("#conjSearch").addEventListener("input",e=>renderConj(e.target.value));
 newTest();
