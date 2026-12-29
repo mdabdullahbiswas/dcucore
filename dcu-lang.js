@@ -176,7 +176,16 @@
     }
   }
 
+  function ensureStyles() {
+    if (document.querySelector('link[href*="dcu-lang.css"]')) return;
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "/dcu-lang.css";
+    document.head.appendChild(l);
+  }
+
   function mountButton() {
+    ensureStyles();
     var actions = document.querySelector("#hdr .dl-actions");
     if (!actions || actions.querySelector(".dl-lang")) return;
 
