@@ -29,6 +29,7 @@
 *{box-sizing:border-box}
 :root{--bg:#081426;--card:#0e2242;--card2:#122a52;--tx:#eaf0fa;--mut:#aebfda;--gold:#e8c46c;--gold2:#b98a2c;--ok:#3ddc97;--bad:#ff6b81;--line:#ffffff22}
 body.light{--bg:#f4f6fb;--card:#ffffff;--card2:#eef2fa;--tx:#14213d;--mut:#4a5a78;--line:#14213d22}
+html,body{overflow-x:clip}
 body{margin:0;font-family:'Noto Serif Bengali',serif;background:var(--bg);color:var(--tx);line-height:1.6}
 .wrap{max-width:1060px;margin:auto;padding:16px 12px 60px}
 .hero{background:linear-gradient(140deg,#0b1f3a,#14335f 60%,#1b4479);color:#eaf0fa;border:1px solid var(--line);border-radius:22px;padding:24px 20px;position:relative;overflow:hidden}
@@ -60,7 +61,7 @@ body.light .btn.ghost{color:#8a6414}
 #kb{margin-top:12px;display:grid;gap:5px}
 .krow{display:flex;gap:5px;justify-content:center}
 .key{flex:1;max-width:64px;background:var(--card2);border:1px solid var(--line);border-bottom-width:3px;border-radius:8px;text-align:center;padding:6px 0 4px;font-size:15px;line-height:1.25;min-width:0}
-.key small{display:block;font-size:10px;color:var(--mut)}
+.key small{display:block;font-size:11.5px;font-weight:600;color:var(--mut)}
 .key.next{border-color:var(--gold);background:#e8c46c33}
 .key.hit{background:var(--gold);color:#0b1f3a}
 .key.wide{flex:5;max-width:340px}
@@ -117,7 +118,7 @@ canvas#graph{width:100%;height:120px}
 </div>
 
 <div id="passage" tabindex="0" role="textbox" aria-label="টাইপিংয়ের লেখা"></div>
-<input id="mobileIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="position:absolute;opacity:0;pointer-events:none;height:1px" aria-hidden="true">
+<input id="mobileIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="position:absolute;left:0;width:1px;opacity:0;pointer-events:none;height:1px" aria-hidden="true">
 <p id="hint">লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন — প্রথম অক্ষরেই সময় শুরু হবে।</p>
 <div id="kb" aria-hidden="true"></div>
 
