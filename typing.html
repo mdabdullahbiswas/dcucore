@@ -27,12 +27,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://dcucore.vercel.app/typing#app","name":"DCUCore টাইপিং টেস্ট","url":"https://dcucore.vercel.app/typing","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":["bn","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"},"description":"Free Bangla (Bijoy, Avro, Unicode) and English typing test with WPM, accuracy, levels, daily tasks and certificate for Dhaka Central University students. Government job standard: Bangla 20-25 WPM, English 20-30 WPM."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"সরকারি চাকরিতে টাইপিং গতি কত লাগে?","acceptedAnswer":{"@type":"Answer","text":"কম্পিউটার অপারেটর পদে সাধারণত বাংলা ২৫ ও ইংরেজি ৩০ WPM (১০ মিনিট), অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক পদে ২০ ও ২০ WPM চাওয়া হয়। নিজের বিজ্ঞপ্তিতে যাচাই করুন।"}},{"@type":"Question","name":"বিজয় লেআউটে অনুশীলন করা যাবে কি?","acceptedAnswer":{"@type":"Answer","text":"হ্যাঁ, DCUCore টাইপিং টেস্টে বিজয় লেআউট বেছে নিলে ইংরেজি কিবোর্ডেই বিজয় নিয়মে বাংলা টাইপ হয়, আলাদা সফটওয়্যার লাগে না।"}},{"@type":"Question","name":"লগইন লাগবে কি?","acceptedAnswer":{"@type":"Answer","text":"না। সব ফলাফল, লেভেল ও ইতিহাস আপনার ডিভাইসেই সংরক্ষিত থাকে।"}}]}]}</script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#070d1a;--bg2:#0b1f3a;--card:#0e2242cc;--card2:#16294d;--tx:#eef3fc;--mut:#9db1d1;--gold:#e8c46c;--gold2:#c99b3f;--ok:#3ddc97;--bad:#ff6b81;--line:#ffffff1f;--shadow:0 18px 45px #00000055}
+:root{--bg:#22385c;--bg2:#35598c;--card:#2c4a78d9;--card2:#38598c;--tx:#f4f8ff;--mut:#c3d4ee;--gold:#f0d084;--gold2:#d9ab4e;--ok:#4fe3a5;--bad:#ff8fa0;--line:#ffffff30;--shadow:0 16px 40px #10233f55}
 body.light{--bg:#eef2f9;--bg2:#dbe6f7;--card:#ffffffd9;--card2:#eef2fa;--tx:#14213d;--mut:#54678a;--line:#14213d1f;--shadow:0 18px 40px #14213d22}
 html,body{overflow-x:clip}
-body{margin:0;font-family:'Noto Serif Bengali',serif;color:var(--tx);line-height:1.6;background:radial-gradient(900px 500px at 85% -10%,#e8c46c2e,transparent 60%),radial-gradient(800px 600px at -10% 20%,#2b5aa855,transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh}
+body{margin:0;font-family:'Noto Serif Bengali',serif;color:var(--tx);line-height:1.6;background:radial-gradient(900px 500px at 85% -10%,#f0d08440,transparent 60%),radial-gradient(800px 600px at -10% 20%,#7fb0e855,transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh}
 .wrap{max-width:1060px;margin:auto;padding:18px 12px 64px}
-.hero{background:linear-gradient(140deg,#0b1f3a,#163a6b 58%,#1d4a86);color:#eaf0fa;border:1px solid #ffffff2a;border-radius:26px;padding:28px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow);text-align:center}
+.hero{background:linear-gradient(140deg,#2a4d80,#3a6bab 58%,#4a84c4);color:#eaf0fa;border:1px solid #ffffff2a;border-radius:26px;padding:28px 24px;position:relative;overflow:hidden;box-shadow:var(--shadow);text-align:center}
 .hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#e8c46c66,transparent 70%);top:-140px;right:-70px}
 .hero::before{content:"ক্ষ ষ্ট ঙ্গ ত্র";position:absolute;left:14px;bottom:-16px;font-size:64px;font-weight:900;color:#ffffff10;letter-spacing:6px}
 .eyebrow{display:inline-block;background:#e8c46c22;color:var(--gold);border:1px solid #e8c46c66;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700;position:relative;z-index:1}
@@ -54,9 +54,10 @@ body.light .btn.ghost{color:#8a6414}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:clamp(18px,4.8vw,28px);line-height:1.2;color:var(--gold)}
 .stat span{font-size:12px;color:var(--mut)}
-#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:calc(2em*3 + 52px);overflow:hidden;position:relative;word-break:break-word;box-shadow:var(--shadow);letter-spacing:.2px}
+#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:calc(2em*3 + 52px);overflow:hidden;position:relative;word-break:break-word;box-shadow:var(--shadow);letter-spacing:.2px;word-spacing:0}
 #passage:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px #e8c46c2e,var(--shadow)}
-#passage .c{color:var(--mut);opacity:.5;transition:color .08s}
+#passage .c{color:var(--mut);opacity:.55;transition:color .08s}
+#passage .c.sp{display:inline-block;width:.48em;text-align:center}
 #passage .c.ok{color:var(--ok);opacity:1}
 #passage .c.bad{color:var(--bad);opacity:1;text-decoration:underline wavy}
 #passage .c.part{color:var(--gold);opacity:1}
@@ -67,7 +68,7 @@ body.light .btn.ghost{color:#8a6414}
 #keyHint b{color:var(--gold)}
 #keyHint .seq{display:inline-block;background:var(--card2);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:0 8px;margin:0 2px;font-weight:800}
 '/* ===== realistic premium mechanical keyboard ===== */
-#kb{--case1:#2a3242;--case2:#141a26;--case3:#0b0f18;--plate:#1b2231;--cap1:#3d465c;--cap2:#262e40;--cap3:#171e2c;--capTx:#eef3fc;--capMut:#9fb0cc;--mod1:#232b3d;--mod2:#121826;--accent:#e8c46c;position:relative;margin:18px auto 4px;max-width:980px;padding:clamp(12px,2.6vw,26px) clamp(10px,2.4vw,24px) clamp(16px,3vw,30px);border-radius:clamp(16px,3vw,26px);background:linear-gradient(165deg,var(--case1),var(--case2) 45%,var(--case3));border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 6px #00000088,0 30px 60px #00000070,0 6px 18px #00000055}
+#kb{--case1:#4a5a76;--case2:#33435e;--case3:#26344c;--plate:#3a4c6a;--cap1:#5d6f8f;--cap2:#43536f;--cap3:#32425c;--capTx:#eef3fc;--capMut:#9fb0cc;--mod1:#3d4f6e;--mod2:#2c3c58;--accent:#e8c46c;position:relative;margin:18px auto 4px;max-width:980px;padding:clamp(12px,2.6vw,26px) clamp(10px,2.4vw,24px) clamp(16px,3vw,30px);border-radius:clamp(16px,3vw,26px);background:linear-gradient(165deg,var(--case1),var(--case2) 45%,var(--case3));border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 6px #00000088,0 30px 60px #00000070,0 6px 18px #00000055}
 #kb::before{content:"DCUCore · MECHANICAL";position:absolute;top:clamp(4px,1vw,9px);left:50%;transform:translateX(-50%);font-size:clamp(7px,1.4vw,10px);letter-spacing:.34em;font-weight:800;color:#c8d4ea88;white-space:nowrap}
 #kb::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#e8c46c99,transparent);opacity:.7;pointer-events:none}
 body.light #kb{--case1:#e8ecf4;--case2:#c3cbdb;--case3:#9aa7bf;--plate:#aeb9cf;--cap1:#ffffff;--cap2:#eef1f7;--cap3:#c9d2e2;--capTx:#1b2740;--capMut:#5a6b8c;--mod1:#d7deeb;--mod2:#aeb9cf;border-color:#14213d33;box-shadow:inset 0 1px 0 #ffffff,inset 0 -3px 6px #14213d33,0 26px 50px #14213d33,0 6px 16px #14213d22}
@@ -88,8 +89,8 @@ body.light .key small{color:#42557a}
 .key.fn .main{font-size:clamp(6.5px,1.3vw,9.5px);letter-spacing:0;white-space:nowrap}
 .key.tall{z-index:3}.key.tall .cap{bottom:calc(-100% - var(--kgap))}
 .key.next-shift{z-index:2}.key.next-shift .cap{transform:translateY(-2px);border-color:#ffe9ad;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #e8c46c55,0 7px 0 #05080f,0 0 0 2px #e8c46c,0 0 22px #e8c46c99,0 12px 20px #00000070}.key.next-shift .main{color:#ffe9ad}
-.key.accent .cap{background:radial-gradient(120% 90% at 50% 0%,#ffffff55,transparent 55%),linear-gradient(180deg,#f4d98c,#e8c46c 60%,#b98a2c);color:#0b1f3a}
-.key.accent .main{color:#0b1f3a;text-shadow:none}
+.key.accent .cap{background:radial-gradient(120% 90% at 50% 0%,#ffffff33,transparent 55%),linear-gradient(180deg,var(--mod1),var(--mod2));color:var(--gold);box-shadow:inset 0 1px 0 #ffffff33,inset 0 -7px 0 #00000033,inset 0 -3px 0 #e8c46c88,0 5px 0 #05080f,0 9px 14px #00000055}
+.key.accent .main{color:var(--gold)}
 .key[data-f="1"] .cap{box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #ff6b8126,inset 3px 0 5px #ffffff14,inset -3px 0 5px #00000030,0 5px 0 #05080f,0 9px 12px #00000070}
 .key[data-f="2"] .cap{box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #38bdf826,inset 3px 0 5px #ffffff14,inset -3px 0 5px #00000030,0 5px 0 #05080f,0 9px 12px #00000070}
 .key[data-f="3"] .cap{box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #3ddc9726,inset 3px 0 5px #ffffff14,inset -3px 0 5px #00000030,0 5px 0 #05080f,0 9px 12px #00000070}
@@ -97,7 +98,8 @@ body.light .key small{color:#42557a}
 .key.home .cap::after{content:"";position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width:26%;height:3px;border-radius:99px;background:#ffffff55;box-shadow:0 1px 2px #00000066}
 body.light .key.home .cap::after{background:#14213d44}
 .key.next{z-index:2}
-.key.next .cap{transform:translateY(-3px);background:radial-gradient(120% 90% at 50% 0%,#fff8e0,transparent 60%),linear-gradient(180deg,#f7e2a0,#e8c46c 60%,#c99b3f);color:#0b1f3a;border-color:#ffe9ad;box-shadow:inset 0 1px 0 #ffffff,inset 0 -7px 0 #8a641455,0 8px 0 #6d4f14,0 0 0 2px #e8c46c,0 0 26px #e8c46ccc,0 14px 22px #00000070}
+@keyframes nextPulse{0%,100%{box-shadow:inset 0 1px 0 #ffffff,inset 0 -7px 0 #8a641455,0 8px 0 #6d4f14,0 0 0 2px #ffe9ad,0 0 18px #e8c46c99,0 14px 22px #00000070}50%{box-shadow:inset 0 1px 0 #ffffff,inset 0 -7px 0 #8a641455,0 8px 0 #6d4f14,0 0 0 4px #fff3cf,0 0 38px #e8c46cff,0 14px 22px #00000070}}
+.key.next .cap{animation:nextPulse .9s ease-in-out infinite;transform:translateY(-3px);background:radial-gradient(120% 90% at 50% 0%,#fff8e0,transparent 60%),linear-gradient(180deg,#f7e2a0,#e8c46c 60%,#c99b3f);color:#0b1f3a;border-color:#ffe9ad;box-shadow:inset 0 1px 0 #ffffff,inset 0 -7px 0 #8a641455,0 8px 0 #6d4f14,0 0 0 2px #e8c46c,0 0 26px #e8c46ccc,0 14px 22px #00000070}
 .key.next .main{color:#0b1f3a;text-shadow:none}
 .key.next small{color:#5c4510}
 .key.hasant .cap{border-color:#3ddc97;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #3ddc9740,0 5px 0 #05080f,0 0 14px #3ddc9788,0 9px 12px #00000070}
@@ -156,10 +158,13 @@ details.guide summary::-webkit-details-marker{display:none}
 .finger small{display:block;font-size:10.5px;font-weight:700}
 .goalRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 #gameBox{position:relative;height:320px;border:2px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(600px 300px at 50% -20%,#e8c46c26,transparent 60%),var(--card2);margin-top:10px}
-.fallWord{position:absolute;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1f3a;font-weight:900;border-radius:999px;padding:4px 16px;font-size:19px;white-space:nowrap;box-shadow:0 8px 18px #00000044}
+.fallWord{position:absolute;transform:translateX(-50%);animation:fallIn .3s ease-out}
+@keyframes fallIn{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.85)}to{opacity:1;transform:translateX(-50%)}}background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b1f3a;font-weight:900;border-radius:999px;padding:4px 16px;font-size:19px;white-space:nowrap;box-shadow:0 8px 18px #00000044}
 .fallWord.hit{background:linear-gradient(135deg,#3ddc97,#1fae72);color:#fff}
 .gameHud{display:flex;flex-wrap:wrap;gap:14px;font-weight:800;margin-top:10px}
 .gameHud b{color:var(--gold)}
+#gLives .heart{color:#ff4d6d;font-size:19px;letter-spacing:3px;text-shadow:0 2px 8px #ff4d6d66}
+#gLives .heart.off{color:#ffffff38;text-shadow:none}
 @media(max-width:520px){.learnGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}#gameBox{height:280px}.finger{width:38px}}
 </style>
 </head>
@@ -168,7 +173,7 @@ details.guide summary::-webkit-details-marker{display:none}
 <header class="hero">
 <span class="eyebrow">DCUCore · ঢাকা সেন্ট্রাল ইউনিভার্সিটি</span>
 <h1>টাইপিং টেস্ট <span class="gold">বাংলা + English</span></h1>
-<p>সরকারি চাকরির মান অনুযায়ী পরীক্ষা, বিজয়/অভ্র/ইউনিকোড লেআউট, লেসন, গেম, লেভেল, দৈনিক টাস্ক আর সার্টিফিকেট — সম্পূর্ণ ফ্রি, লগইন ছাড়া। আপনার সব রেকর্ড এই ডিভাইসেই থাকে।</p>
+<p>বিজয় · অভ্র · English — লেসন, গেম, সার্টিফিকেট। ফ্রি, লগইন ছাড়া।</p>
 </header>
 
 <section class="panel" aria-label="সেটিংস">
@@ -199,7 +204,7 @@ details.guide summary::-webkit-details-marker{display:none}
 <div id="passage" tabindex="0" role="textbox" aria-label="টাইপিংয়ের লেখা"></div>
 <input id="mobileIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="position:absolute;left:0;width:1px;opacity:0;pointer-events:none;height:1px" aria-hidden="true">
 <div id="keyHint"></div>
-<p id="hint">লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন — প্রথম অক্ষরেই সময় শুরু হবে।</p>
+<p id="hint">বাক্সে চাপ দিয়ে টাইপ শুরু করুন।</p>
 <div id="kb" aria-hidden="true"></div>
 
 <section class="panel hidden" id="resultPanel">
@@ -226,22 +231,22 @@ details.guide summary::-webkit-details-marker{display:none}
 
 
 <section class="panel" id="learnPanel"><h2>🎓 শেখার পথ — ধাপে ধাপে লেসন</h2>
-<p class="mut" style="margin:0">Typing.com-ধাঁচের সাজানো পাঠ: হোম রো থেকে শুরু করে একটা একটা কী, তারপর শব্দ, বাক্য আর পরীক্ষার প্রস্তুতি। লেসন শেষ করলেই তারা (★) পাবেন — শেষ করা ১, নির্ভুলতা ৯০%+ হলে ২, ৯৫%+ হলে ৩ তারা। পরের লেসন নিজে খুলে যাবে। লেসন শেষে সার্টিফিকেটও নিতে পারবেন।</p>
+<p class="mut" style="margin:0">হোম রো থেকে ধাপে ধাপে। শেষ করলেই ★, পরের লেসন খুলবে।</p>
 <div id="xpBox"></div>
 <div class="row" style="margin-top:8px"><span class="lbl">লেসনের ভাষা</span></div>
 <div id="lessonGrid" class="learnGrid"></div></section>
 
 <section class="panel"><h2>🖐️ আঙুলের অবস্থান গাইড</h2>
-<p class="mut" style="margin:0">দুই হাতের আঙুল হোম রো-তে রাখুন — বাম হাত <b>A S D F</b>, ডান হাত <b>J K L ;</b>। F আর J কীতে ছোট বাম্প আছে, না তাকিয়েই বুঝতে পারবেন। প্রতিটি কী চাপার পর আঙুল আবার হোম রো-তে ফিরিয়ে আনুন। বৃদ্ধাঙ্গুল শুধু স্পেসের জন্য।</p>
+<p class="mut" style="margin:0">বাম হাত <b>A S D F</b>, ডান হাত <b>J K L ;</b> — F/J-তে বাম্প আছে। বৃদ্ধাঙ্গুল স্পেসে।</p>
 <div class="fingerWrap" id="fingerBox"></div></section>
 
 <section class="panel" id="gamePanel"><h2>🎮 শব্দ-বৃষ্টি গেম</h2>
-<p class="mut" style="margin:0">উপর থেকে শব্দ পড়বে — মাটিতে পড়ার আগেই নিচের বাক্সে শব্দটা টাইপ করে স্পেস/Enter চাপুন। ৬০ সেকেন্ডে যত বেশি শব্দ, তত বেশি স্কোর। ৩টা শব্দ মাটিতে পড়লেই গেম শেষ।</p>
+<p class="mut" style="margin:0">শব্দ মাটিতে পড়ার আগেই টাইপ করে স্পেস চাপুন। ৩টা পড়লেই শেষ।</p>
 <div class="row" style="margin-top:10px">
 <button class="btn" id="gameStart">▶️ গেম শুরু</button>
 <span class="mut">কঠিনতা:</span><span id="gameDiff"></span>
 </div>
-<div class="gameHud"><span>স্কোর <b id="gScore">০</b></span><span>জীবন <b id="gLives">❤️❤️❤️</b></span><span>সময় <b id="gTime">৬০</b> সে.</span><span>সেরা <b id="gBest">০</b></span></div>
+<div class="gameHud"><span>স্কোর <b id="gScore">০</b></span><span>জীবন <b id="gLives"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></b></span><span>সময় <b id="gTime">৬০</b> সে.</span><span>সেরা <b id="gBest">০</b></span></div>
 <div id="gameBox"><p class="mut center" id="gameMsg" style="margin-top:130px">শুরু চাপুন — শব্দ পড়া শুরু হবে!</p></div>
 <input type="text" id="gameIn" placeholder="পড়ন্ত শব্দ এখানে টাইপ করুন…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="margin-top:10px">
 </section>
@@ -261,7 +266,7 @@ details.guide summary::-webkit-details-marker{display:none}
 </details></section>
 
 <section class="panel"><h2>💡 পরামর্শ</h2><div id="tips" class="mut"></div>
-<p class="mut">সরকারি মান (সাধারণ): কম্পিউটার অপারেটর — বাংলা ২৫, ইংরেজি ৩০ WPM (১০ মিনিট করে, প্রায়ই বিজয়); অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক — ২০ ও ২০ WPM। নিজের বিজ্ঞপ্তিতে অবশ্যই যাচাই করুন। লক্ষ্য রাখুন মানের চেয়ে ৫ WPM বেশি। <a href="/guide/typing-test" style="color:var(--gold)">পূর্ণ গাইড পড়ুন →</a></p></section>
+<p class="mut">সরকারি মান: কম্পিউটার অপারেটর বাংলা ২৫ / English ৩০ WPM; অফিস সহকারী ২০/২০। বিজ্ঞপ্তিতে যাচাই করুন। <a href="/guide/typing-test" style="color:var(--gold)">পূর্ণ গাইড পড়ুন →</a></p></section>
 </div>
 <div id="cert"></div>
 <script src="/track.js" defer></script>
@@ -415,7 +420,7 @@ function newTest(custom){
  target=target.replace(/\s+/g," ").trim();
  renderPassage();updateStats();renderControls();
  $("#stTime").textContent=bn(Math.floor(S.dur/60))+":"+bn(String(S.dur%60).padStart(2,"0"));
- $("#hint").textContent=custom?"আপনার নিজের লেখাতেই অনুশীলন — সময় শেষ না হওয়া পর্যন্ত একই লেখা বারবার আসবে। প্রথম অক্ষরেই সময় শুরু হবে।":"লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন — প্রথম অক্ষরেই সময় শুরু হবে।";
+ $("#hint").textContent=custom?"নিজের লেখায় অনুশীলন — প্রথম অক্ষরেই সময় শুরু।":"বাক্সে চাপ দিয়ে টাইপ শুরু করুন।";
  $("#stWpm").textContent=bn(0);$("#stRaw").textContent=bn(0);$("#stAcc").textContent=bn(100)+"%";$("#stErr").textContent=bn(0);
 }
 function graphemes(str){
@@ -431,7 +436,7 @@ function renderPassage(){
    let cls="c";
    if(i<yg.length){const yb=yg[i].replace(/[িেৈ]$/,"");cls+=yg[i]===tg[i]?" ok":((tg[i].startsWith(yg[i])||tg[i].endsWith(yg[i])||(yb&&tg[i].startsWith(yb)))?" part":" bad")}
    else if(i===yg.length)cls+=" cur";
-   html+='<span class="'+cls+'">'+(tg[i]===" "?"&nbsp;":tg[i].replace(/</g,"&lt;"))+"</span>";
+   html+='<span class="'+cls+(tg[i]===" "?" sp":"")+'">'+(tg[i]===" "?"&nbsp;":tg[i].replace(/</g,"&lt;"))+"</span>";
  }
  $("#passage").innerHTML=html;
  highlightNext();
@@ -793,18 +798,18 @@ $("#customGo").onclick=()=>{const v=$("#customText").value.replace(/\s+/g," ").t
 $("#soundBtn").onclick=()=>{soundOn=!soundOn;store.set("Sound",soundOn);renderControls();beep(700,0.08)};
 $("#vol").oninput=e=>{vol=+e.target.value;store.set("Vol",vol)};
 $("#themeBtn").onclick=()=>{const l=document.body.classList.toggle("light");store.set("Light",l);$("#themeBtn").textContent=l?"🌙 গাঢ়":"☀️ হালকা"};
-if(store.get("Light",false)){document.body.classList.add("light");$("#themeBtn").textContent="🌙 গাঢ়"}
+if(store.get("Light",true)){document.body.classList.add("light");$("#themeBtn").textContent="🌙 গাঢ়"}
 
 /* ===== Typing.com-style: lessons, fingers, game, badges ===== */
 const LESSONS={
 bn:[
-{n:"লেসন ১ · F ও J",keys:"F J",t:"কা কা বা বা কাবা বাকা কা বা কাবা"},
-{n:"লেসন ২ · D ও K",keys:"D K",t:"কিতাব তিকা কিতা তাকি কিতাব"},
-{n:"লেসন ৩ · S ও L",keys:"S L",t:"দুতা তুদা দাতা তাদা দুতা"},
-{n:"লেসন ৪ · হোম রো শব্দ",keys:"A S D F J K L",t:"কবিতা বাবা দাদা তাকা কাতা বাতা"},
-{n:"লেসন ৫ · উপরের সারি ১",keys:"R U I",t:"পাকা জাকা হাতা পাজা হাকা"},
-{n:"লেসন ৬ · উপরের সারি ২",keys:"W O E Q",t:"যাতা গাতা ডাকা ঙাকা যাগা"},
-{n:"লেসন ৭ · নিচের সারি",keys:"V B N M",t:"রানা মানা সানা নারা মারা"},
+{n:"লেসন ১ · ক ও ব",keys:"ক · ব · া",t:"কা কা বা বা কাবা বাকা কা বা কাবা"},
+{n:"লেসন ২ · ি ও ত",keys:"ি · ত",t:"কিতাব তিকা কিতা তাকি কিতাব"},
+{n:"লেসন ৩ · ু ও দ",keys:"ু · দ",t:"দুতা তুদা দাতা তাদা দুতা"},
+{n:"লেসন ৪ · হোম রো শব্দ",keys:"া ি ু ক ত দ",t:"কবিতা বাবা দাদা তাকা কাতা বাতা"},
+{n:"লেসন ৫ · প জ হ",keys:"প · জ · হ",t:"পাকা জাকা হাতা পাজা হাকা"},
+{n:"লেসন ৬ · য গ ড ঙ",keys:"য · গ · ড · ঙ",t:"যাতা গাতা ডাকা ঙাকা যাগা"},
+{n:"লেসন ৭ · র ন স ম",keys:"র · ন · স · ম",t:"রানা মানা সানা নারা মারা"},
 {n:"লেসন ৮ · কার চিহ্ন",keys:"ে ো ৌ ী ূ",t:"কেকে কোকো কৌকা কীকা কূকা"},
 {n:"লেসন ৯ · যুক্তবর্ণ",keys:"ক্ষ ষ্ট কর্ম",t:"শিক্ষা পরীক্ষা যুক্ত কর্ম স্পষ্ট"},
 {n:"লেসন ১০ · সংখ্যা",keys:"১–০",t:"১২৩৪৫ ৬৭৮৯০ ১০ ২০ ৩০ ৪০ ৫০"},
@@ -829,7 +834,7 @@ function startLesson(lang,i){
  if(!lessonUnlocked(lang,i))return;
  S.mode="lesson";S.lessonLang=lang;S.lesson=i;S.lang=lang;S.layout=lang==="bn"?(S.layout==="qwerty"?"bijoy":S.layout):"qwerty";
  lessonBase=LESSONS[lang][i].t;customMode=false;$("#customBox").classList.add("hidden");saveS();newTest();
- $("#hint").textContent="🎓 "+LESSONS[lang][i].n+" — লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন। শেষ করলেই তারা পাবেন।";
+ $("#hint").textContent="🎓 "+LESSONS[lang][i].n+" — টাইপ শুরু করুন, শেষে ★ পাবেন।";
  window.scrollTo({top:0,behavior:"smooth"});$("#passage").focus();
 }
 function xpTotal(){
@@ -858,7 +863,7 @@ function renderLearn(){
  const row=$("#learnPanel .row");row.querySelectorAll(".chip").forEach(e=>e.remove());
  [["bn","বাংলা লেসন"],["en","English Lessons"]].forEach(([v,t])=>{
    const b=document.createElement("button");b.className="chip"+(lang===v?" on":"");b.textContent=t;
-   b.onclick=()=>{S.lessonLang=v;saveS();renderLearn()};row.appendChild(b)});
+   b.onclick=()=>{if(v!==lang){startLesson(v,0);renderLearn()}};row.appendChild(b)});
  $("#lessonGrid").innerHTML=LESSONS[lang].map((L,i)=>{
    const d=lessonDone[lang+i],un=lessonUnlocked(lang,i);
    const stars=d?"★".repeat(d.stars)+"<span class='off'>"+"★".repeat(3-d.stars)+"</span>":"<span class='off'>★★★</span>";
@@ -895,7 +900,7 @@ let game={on:false,score:0,lives:3,left:60,words:[],raf:0,last:0,spawn:0,diff:st
 function gameBest(){return store.get("GameBest",0)}
 function renderGameHud(){
  $("#gScore").textContent=bn(game.score);
- $("#gLives").textContent="❤️".repeat(Math.max(0,game.lives))||"💔";
+ $("#gLives").innerHTML=[0,1,2].map(i=>'<span class="heart'+(i<game.lives?'':' off')+'">'+(i<game.lives?'♥':'♡')+'</span>').join("");
  $("#gTime").textContent=bn(Math.max(0,Math.ceil(game.left)));
  $("#gBest").textContent=bn(gameBest());
  const dd=$("#gameDiff");dd.innerHTML="";
@@ -907,9 +912,9 @@ function spawnWord(){
  const pool=GAME_WORDS[S.lang]||GAME_WORDS.bn;
  const w=pool[Math.floor(Math.random()*pool.length)];
  const el=document.createElement("div");el.className="fallWord";el.textContent=w;
- el.style.left=(12+Math.random()*76)+"%";el.style.top="-40px";
+ el.style.left=(14+Math.random()*72)+"%";el.style.top="10px";
  $("#gameBox").appendChild(el);
- game.words.push({w,el,y:-40,speed:(34+game.diff*16+Math.random()*22)*(1+game.score/60)});
+ game.words.push({w,el,y:10,speed:(34+game.diff*16+Math.random()*22)*(1+game.score/60)});
 }
 function gameLoop(ts){
  if(!game.on)return;
