@@ -395,8 +395,9 @@ function renderControls(){
  const langs=[["bn","বাংলা"],["en","English"]];
  const lay=S.lang==="bn"?LAYOUTS_BN:[["qwerty","QWERTY"]];
  chips($("#langRow"),langs.concat(lay),null,v=>{
-   if(v==="bn"||v==="en"){S.lang=v;S.layout=v==="bn"?"bijoy":"qwerty"}else S.layout=v;
-   saveS();newTest()});
+   if(v==="bn"||v==="en"){S.lang=v;S.layout=v==="bn"?"bijoy":"qwerty";saveS();
+     if(S.mode==="lesson"){startLesson(v,0);return}newTest();return}
+   S.layout=v;saveS();newTest()});
  [...$("#langRow").querySelectorAll(".chip")].forEach((b,i)=>{const vals=langs.concat(lay).map(x=>x[0]);b.classList.toggle("on",vals[i]===S.lang||vals[i]===S.layout)});
  chips($("#durRow"),DURS.map(d=>[d,bn(d/60)+" মিনিট"]),S.dur,v=>{S.dur=v;saveS();newTest()});
  $("#stdNote").textContent=S.mode==="exam"
@@ -561,20 +562,24 @@ function bijoyKey(key){
  if(ch==="ৗ"&&typed.endsWith("ে")){typed=typed.slice(0,-1)+"ৌ";startTimer();renderPassage();updateStats();return}
  feed(ch);
 }
+function expectedChar(){const t=Array.from(target);const pos=Array.from(typed).length;return pos<t.length?t[pos]:""}
+const SHIFT_BASE={"~":"`","!":"1","@":"2","#":"3","$":"4","%":"5","^":"6","&":"7","*":"8","(":"9",")":"0","_":"-","+":"=","{":"[","}":"]","|":"\\",":":";",'"':"'","<":",",">":".","?":"/"};
 document.addEventListener("keydown",e=>{
  if(e.target.tagName==="TEXTAREA"||e.target.tagName==="INPUT"&&e.target.id!=="mobileIn")return;
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==="Backspace"){e.preventDefault();backspace();return}
  if(S.lang==="bn"&&S.layout==="bijoy"){
-   if(e.key.length===1){e.preventDefault();flashKey(e.key);bijoyKey(e.key)}return;
+   if(e.key.length===1){e.preventDefault();flashKey(e.key);
+     if(/[A-Za-z]/.test(expectedChar())||(expectedChar()&&".,?!;:'\"()".includes(expectedChar())))feed(e.key);else bijoyKey(e.key)}return;
  }
  if(S.lang==="bn"&&S.layout==="avro"){
    if(e.key===" "){e.preventDefault();avroBuf="";syncAvro.last="";feed(" ");return}
-   if(/^[a-zA-Z]$/.test(e.key)){e.preventDefault();startTimer();avroBuf+=e.key;syncAvro();beep(600,0.04);return}
-   if(e.key.length===1){e.preventDefault();feed(e.key)}return;
+   if(/^[a-zA-Z]$/.test(e.key)&&!/[A-Za-z]/.test(expectedChar())){e.preventDefault();startTimer();avroBuf+=e.key;syncAvro();beep(600,0.04);return}
+   if(e.key.length===1){e.preventDefault();flashKey(e.key);feed(e.key)}return;
  }
  if(S.lang==="en"){
-   if(e.key.length===1){e.preventDefault();flashKey(e.key);feed(e.key)}return;
+   if(e.key.length===1){e.preventDefault();flashKey(e.key);
+     if(/[\u0980-\u09FF]/.test(expectedChar())&&/[A-Za-z]/.test(e.key))bijoyKey(e.key);else feed(e.key)}return;
  }
  // system Bangla: let mobileIn/input handle
 });
@@ -728,7 +733,7 @@ function highlightNext(){
  const g=tg[idx];
  let phys=null,needShift=false;
  if(g===" "){phys=" ";hint.innerHTML="পরের অক্ষর <b>␣ স্পেস</b> — চাপুন: "+'<span class="seq">স্পেস</span>'}
- else if(S.lang==="en"){phys=g[0].toLowerCase();needShift=/[A-Z]/.test(g[0])||"~!@#$%^&*()_+{}|:<>?".includes(g[0]);hint.innerHTML="Next: <b>"+g+"</b>"}
+ else if(S.lang==="en"||/[A-Za-z]/.test(g[0])||".,?!;:'\"()".includes(g[0])){phys=SHIFT_BASE[g[0]]||g[0].toLowerCase();needShift=/[A-Z]/.test(g[0])||"~!@#$%^&*()_+{}|:<>?\"".includes(g[0]);hint.innerHTML="Next: <b>"+g+"</b>"+(needShift?" — <b>Shift+"+phys.toUpperCase()+"</b>":"")}
  else if(S.layout==="bijoy"){
    const offset=tg.slice(0,idx).reduce((a,x)=>a+Array.from(x).length,0);
    const suffix=Array.from(typed).slice(offset).join("");
@@ -819,7 +824,9 @@ $("#certPrint").onclick=()=>{
 };
 $("#newBtn").onclick=()=>newTest();
 $("#againBtn").onclick=()=>{newTest();window.scrollTo({top:0,behavior:"smooth"})};
-$("#customGo").onclick=()=>{const v=$("#customText").value.replace(/\s+/g," ").trim();if(!v){$("#customMsg").textContent="⚠️ আগে লেখা বসান — খালি লেখায় অনুশীলন শুরু হবে না।";$("#customText").focus();return}$("#customMsg").textContent="";S.mode="custom";saveS();newTest(v);$("#passage").focus()};
+$("#customGo").onclick=()=>{const v=$("#customText").value.replace(/\s+/g," ").trim();if(!v){$("#customMsg").textContent="⚠️ আগে লেখা বসান — খালি লেখায় অনুশীলন শুরু হবে না।";$("#customText").focus();return}$("#customMsg").textContent="";S.mode="custom";const bnCount=(v.match(/[\u0980-\u09FF]/g)||[]).length,enCount=(v.match(/[A-Za-z]/g)||[]).length;
+ if(enCount>bnCount){S.lang="en";S.layout="qwerty"}else if(bnCount>0){S.lang="bn";if(S.layout==="qwerty")S.layout="bijoy"}
+ saveS();newTest(v);$("#passage").focus()};
 $("#soundBtn").onclick=()=>{soundOn=!soundOn;store.set("Sound",soundOn);renderControls();beep(700,0.08)};
 $("#vol").oninput=e=>{vol=+e.target.value;store.set("Vol",vol)};
 $("#themeBtn").onclick=()=>{const l=document.body.classList.toggle("light");store.set("Light",l);$("#themeBtn").textContent=l?"🌙 গাঢ়":"☀️ হালকা"};
@@ -990,23 +997,23 @@ newTest();
 #passage{background:linear-gradient(180deg,#ffffff,#fbfcfe);background-image:repeating-linear-gradient(180deg,transparent 0 calc(2em - 1px),#e2e8f0 calc(2em - 1px) 2em);background-position:0 26px}
 body:not(.light) #passage{background-image:repeating-linear-gradient(180deg,transparent 0 calc(2em - 1px),#243049 calc(2em - 1px) 2em)}
 #passage .c.cur{background:transparent;color:#1d7fe0;box-shadow:none;text-decoration:underline;text-decoration-color:#1d7fe0;text-decoration-thickness:3px;text-underline-offset:6px;animation:none}
-.kbTop{display:flex;justify-content:space-between;align-items:center;min-width:780px;margin:2px 2px 8px;color:#c8d4ea;font-size:12px;font-weight:800;letter-spacing:.08em}
-.kbTop b{color:#fff;font-size:15px}
+.kbTop{display:flex;justify-content:space-between;align-items:center;min-width:780px;margin:18px 4px 8px;color:#c8d4ea;font-size:13px;font-weight:700;letter-spacing:.04em}
+.kbTop b{color:#fff;font-size:13px;font-weight:800}
 #handsBtn{background:#ffffff14;border:1px solid #d4af3766;color:#e8c46c;border-radius:99px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .kbPlate{position:relative}
-.hands{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;border-radius:inherit}
+.hands{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;border-radius:inherit;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 99%);mask-image:linear-gradient(180deg,#000 78%,transparent 99%)}
 .hands.off{display:none}
-.finger{position:absolute;width:3.4%;height:52%;top:36%;border-radius:99px 99px 46% 46%;background:linear-gradient(180deg,rgba(255,214,190,.62),rgba(232,180,150,.5) 60%,rgba(214,160,132,.42));box-shadow:inset 2px 0 5px #ffffff55,inset -3px 0 6px #7a4a2b33,0 4px 10px #00000033;transform-origin:50% 100%;transition:background .15s,box-shadow .15s}
-.finger::after{content:"";position:absolute;top:3%;left:22%;right:22%;height:11%;border-radius:50%;background:rgba(255,240,230,.75)}
-.finger.on{background:linear-gradient(180deg,rgba(96,190,255,.92),rgba(29,127,224,.78));box-shadow:0 0 22px rgba(56,160,255,.9),inset 2px 0 6px #ffffff88}
-.palm{position:absolute;width:17%;height:34%;bottom:-16%;border-radius:48% 48% 40% 40%;background:radial-gradient(90% 90% at 50% 20%,rgba(255,214,190,.55),rgba(222,170,140,.42));box-shadow:inset 3px 0 8px #ffffff44,inset -4px 0 10px #7a4a2b2e}
-.thumb{position:absolute;width:3.6%;height:30%;top:66%;border-radius:99px;background:linear-gradient(180deg,rgba(255,214,190,.58),rgba(222,170,140,.44));box-shadow:inset 2px 0 5px #ffffff55}
-.thumb.on{background:linear-gradient(180deg,rgba(96,190,255,.92),rgba(29,127,224,.78));box-shadow:0 0 22px rgba(56,160,255,.9)}
+.handFinger{position:absolute;width:3.1%;height:27%;border-radius:99px 99px 46% 46%;background:linear-gradient(180deg,rgba(255,222,200,.52),rgba(238,196,168,.44) 60%,rgba(222,176,148,.34));box-shadow:inset 0 0 0 1px rgba(146,96,64,.30),inset 2px 0 4px #ffffff44,inset -3px 0 5px #7a4a2b2e;transform-origin:50% 100%}
+.handFinger::after{content:"";position:absolute;top:2%;left:24%;right:24%;height:12%;border-radius:50%;background:rgba(255,244,236,.55)}
+.handFinger.on::before{content:"";position:absolute;top:-4%;left:50%;transform:translateX(-50%);width:58%;padding-top:58%;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.95),rgba(29,127,224,.55) 55%,transparent 72%);box-shadow:0 0 14px rgba(56,160,255,.8)}
+.palm{position:absolute;width:15%;height:24%;bottom:-7%;border-radius:48% 48% 40% 40%;background:radial-gradient(90% 90% at 50% 15%,rgba(255,222,200,.44),rgba(228,182,152,.28) 75%,transparent);box-shadow:inset 3px 0 7px #ffffff26}
+.thumb{position:absolute;width:3%;height:17%;top:74%;border-radius:99px;background:linear-gradient(180deg,rgba(255,222,200,.48),rgba(228,182,152,.34));box-shadow:inset 2px 0 4px #ffffff2e}
+.thumb.on::before{content:"";position:absolute;top:-6%;left:50%;transform:translateX(-50%);width:58%;padding-top:58%;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.95),rgba(29,127,224,.55) 55%,transparent 72%);box-shadow:0 0 14px rgba(56,160,255,.8)}
 </style>
 <script>
 (function(){
 const FING={q:'L1',a:'L1',z:'L1','1':'L1',w:'L2',s:'L2',x:'L2','2':'L2',e:'L3',d:'L3',c:'L3','3':'L3',r:'L4',f:'L4',v:'L4',t:'L4',g:'L4',b:'L4','4':'L4','5':'L4',y:'R4',h:'R4',n:'R4',u:'R4',j:'R4',m:'R4','6':'R4','7':'R4',i:'R3',k:'R3',',':'R3','8':'R3',o:'R2',l:'R2','.':'R2','9':'R2',p:'R1',';':'R1','/':'R1','0':'R1','[':'R1',']':'R1',' ':'TH'};
-const POS={L1:[8.3,-7,44],L2:[12.7,-3,38],L3:[17.1,0,36],L4:[21.5,4,40],R4:[35.8,-4,40],R3:[40.2,0,36],R2:[44.6,3,38],R1:[49,7,44]};
+const POS={L1:[7.2,-6,52],L2:[11.8,-3,48],L3:[16.2,0,46],L4:[20.6,3,49],R4:[34.6,-3,49],R3:[39,0,46],R2:[43.4,3,48],R1:[47.8,6,52]};
 let handsOn=localStorage.getItem('dcucoreHands')!=='0';
 function build(){
  const kb=document.querySelector('#kb'),plate=document.querySelector('.kbPlate');
@@ -1020,7 +1027,7 @@ function build(){
  if(!plate.querySelector('.hands')){
   const h=document.createElement('div');h.className='hands';
   let html='<div class="palm" style="left:3%"></div><div class="palm" style="left:32%"></div>';
-  for(const id in POS){const p=POS[id];html+='<div class="finger" data-finger="'+id+'" style="left:'+p[0]+'%;transform:rotate('+p[1]+'deg);top:'+p[2]+'%"></div>'}
+  for(const id in POS){const p=POS[id];html+='<div class="handFinger" data-finger="'+id+'" style="left:'+p[0]+'%;transform:rotate('+p[1]+'deg);top:'+p[2]+'%"></div>'}
   html+='<div class="thumb" data-finger="TH" style="left:24%;transform:rotate(38deg)"></div><div class="thumb" data-finger="TH" style="left:33%;transform:rotate(-38deg)"></div>';
   h.innerHTML=html;plate.appendChild(h);
  }
