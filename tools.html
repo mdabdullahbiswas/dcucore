@@ -382,6 +382,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <label class="t">ক্লাসের সময়কাল|Class length</label><div class="dy" id="rdq"><button type="button" class="dchip t" data-m="30">৩০ মিনিট|30 min</button><button type="button" class="dchip t" data-m="60">৬০ মিনিট|60 min</button><button type="button" class="dchip t" data-m="90">৯০ মিনিট|90 min</button></div>
 <label class="t">কোন কোন দিন|Days</label><div class="dy" id="rdp"><button type="button" class="dchip t" data-p="all" aria-pressed="false">সব দিন|All days</button></div><div class="dy" id="rdy"></div>
 <button class="bt t" id="rta">ক্লাস যোগ করুন|Add Class</button> <button class="bs t" id="rcr">ফর্ম খালি করুন|Clear form</button><span id="rw" class="hint" aria-live="polite"></span></div>
+<div id="rtConflict" role="alert" hidden style="margin:12px 0 0;padding:12px 14px;border:1.5px solid #dc2626;border-radius:12px;background:rgba(220,38,38,.08);color:#b91c1c;font-weight:700;line-height:1.7"></div>
 <div id="rls" class="np" style="margin:12px 0 14px"></div>
 <button type="button" class="rt-tgrow t" id="tgB" aria-pressed="false"><span class="rt-tgic">☕</span><span class="rt-tglb">বিরতি যোগ করুন|Add Breaks</span><span class="rt-sw" aria-hidden="true"><i></i></span></button>
 <div class="bx np" id="bxB" hidden><h2 class="t">বিরতি যোগ করুন|Add a Break</h2>
@@ -688,18 +689,22 @@ function rtC_old(){
   x.font='700 22px "Hind Siliguri"';x.fillText(r.c,bx+10,by+22,bw-20);x.font='500 17px "Hind Siliguri"';
   let ty=by+46;[hm(tm(r.s))+' – '+hm(tm(r.e)),r.r,r.t].forEach(s=>{if(s&&ty<by+bh-6){x.fillText(s,bx+10,ty,bw-20);ty+=22}})}));
 }
+function rtConflicts(){const out=[];for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j];const days=a.d.filter(z=>b.d.includes(z));if(days.length&&tm(a.s)<tm(b.e)&&tm(b.s)<tm(a.e))out.push({i,j,days})}return out}
 function rtR(){sv('dcuRt',R);rtK();rdpSync();rtP();rcR();
+ const cf=rtConflicts(),bad=new Set();cf.forEach(x=>{bad.add(x.i);bad.add(x.j)});
+ const cw=$('#rtConflict');if(cw){cw.hidden=!cf.length;cw.innerHTML=cf.length?L('⚠️ সময়-সংঘর্ষ! একই সময়ে দুটি ক্লাস পড়েছে:|⚠️ Time conflict! Two classes overlap:')+'<br>'+cf.map(x=>{const a=R[x.i],b=R[x.j];return '• '+esc(a.c)+' ('+hm(tm(a.s))+' – '+hm(tm(a.e))+') ↔ '+esc(b.c)+' ('+hm(tm(b.s))+' – '+hm(tm(b.e))+') — '+x.days.map(z=>L(DN[z])).join(', ')}).join('<br>'):''}
  const gd=(new Date().getDay()+1)%7,now=new Date().getHours()*60+new Date().getMinutes();
  const td=gd<6?R.filter(r=>r.d.includes(gd)).sort((a,b)=>tm(a.s)-tm(b.s)):[],nx=td.find(r=>tm(r.s)>now);
  $('#rtoday').innerHTML=`<h2>${L('আজকের ক্লাস|Today\'s Classes')}</h2>`+(td.length?td.map(r=>`<div>${hm(tm(r.s))} – ${hm(tm(r.e))} · <b>${esc(r.c)}</b> ${esc(r.r)}</div>`).join('')+(nx?`<div class="hint">${L('পরবর্তী ক্লাস|Next class')}: <b>${esc(nx.c)}</b> — ${tm(nx.s)-now} ${L('মিনিট পর|min from now')}</div>`:''):`<p class="hint">${L('আজ কোনো ক্লাস নেই।|No classes today.')}</p>`);
- $('#rls').innerHTML=R.map((r,i)=>`<div class="fi rt-item" data-i="${i}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start"><span style="display:block;min-width:0"><b>${esc(r.c)}</b>${r.t?' · '+esc(r.t):''}${r.r?' · '+L('কক্ষ|Room')+': '+esc(r.r):''}<br><small class="hint" style="margin:2px 0 0">${r.d.map(d=>L(DN[d])).join(', ')} · ${hm(tm(r.s))} – ${hm(tm(r.e))}</small></span><button class="ic" data-i="${i}" aria-label="Delete" style="flex:none">✕</button></div>`).join('')}
+ $('#rls').innerHTML=R.map((r,i)=>`<div class="fi rt-item" data-i="${i}" role="button" tabindex="0" style="cursor:pointer;align-items:flex-start${bad.has(i)?';border:1.5px solid #dc2626;background:rgba(220,38,38,.06)':''}"><span style="display:block;min-width:0"><b>${esc(r.c)}</b>${r.t?' · '+esc(r.t):''}${r.r?' · '+L('কক্ষ|Room')+': '+esc(r.r):''}<br><small class="hint" style="margin:2px 0 0">${r.d.map(d=>L(DN[d])).join(', ')} · ${hm(tm(r.s))} – ${hm(tm(r.e))}</small></span><button class="ic" data-i="${i}" aria-label="Delete" style="flex:none">✕</button></div>`).join('')}
 $('#rls').onclick=e=>{const b=e.target.closest('.ic');if(b){R.splice(+b.dataset.i,1);rtEdit=null;setEditUI(false);rtR();return}const it=e.target.closest('.rt-item');if(it)rtLoad(+it.dataset.i)};
 $('#rls').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('rt-item')){e.preventDefault();rtLoad(+e.target.dataset.i)}};
 $('#rta').onclick=()=>{const c=$('#rc').value.trim(),d=$$('#rdy input:checked').map(i=>+i.value),s=$('#rs').value,e=$('#re').value,w=$('#rw');
  if(!c||!d.length||!s||!e)return w.textContent=L('কোর্স, দিন, শুরু ও শেষের সময় দিন।|Enter course, days, start and end time.');
  if(tm(e)<=tm(s))return w.textContent=L('শেষের সময় শুরুর পরে হতে হবে।|End time must be after start time.');
- const ov=R.some((r,k)=>k!==rtEdit&&r.d.some(z=>d.includes(z))&&tm(r.s)<tm(e)&&tm(s)<tm(r.e));
-if(ov)return w.textContent=L('⚠️ এই সময় অন্য ক্লাসের সাথে মিলে গেছে, তাই সংরক্ষণ হয়নি। সময় বদলান।|⚠️ This time overlaps another class, so it was not saved. Change the time.');
+ const ov=R.find((r,k)=>k!==rtEdit&&r.d.some(z=>d.includes(z))&&tm(r.s)<tm(e)&&tm(s)<tm(r.e));
+if(ov){w.style.color='#dc2626';w.style.fontWeight='700';return w.textContent=L('⚠️ সময়-সংঘর্ষ: এই সময়ে |⚠️ Time conflict: ')+ov.c+' ('+hm(tm(ov.s))+' – '+hm(tm(ov.e))+') '+L('ক্লাসটি আছে, তাই সংরক্ষণ হয়নি। সময় বদলান।|already has a class then, so it was not saved. Change the time.')}
+w.style.color='';w.style.fontWeight='';
 const rec={c,t:$('#rt').value.trim(),r:$('#rr').value.trim(),d,s,e};
 if(rtEdit!=null&&R[rtEdit]){R[rtEdit]=rec;rtEdit=null;setEditUI(false);w.textContent=L('ক্লাস আপডেট হয়েছে।|Class updated.')}
 else{R.push(rec);w.textContent=''}

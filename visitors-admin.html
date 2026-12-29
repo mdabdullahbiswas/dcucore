@@ -677,7 +677,16 @@ function render(animate) {
   const heat = Array.from({length:7}, () => Array(24).fill(0)); let heatMax = 0, peak = null;
   V.forEach(v => { const dk = dkey(v.ts); const dow = new Date(dk + "T00:00:00+06:00").getDay(); const row = (dow + 1) % 7; const h = +parts(v.ts).hour % 24; heat[row][h]++; if (heat[row][h] > heatMax) { heatMax = heat[row][h]; peak = { d: DAYS[row], h, n: heat[row][h] }; } });
   const heatHtml = `<div class="heat"><table aria-label="বার ও ঘণ্টা অনুযায়ী ভিজিট"><tr><th></th>${Array.from({length:24},(_,h)=>`<th>${h%3===0?nb(h):""}</th>`).join("")}</tr>${heat.map((row,i)=>`<tr><th>${DAYS[i]}</th>${row.map((n,h)=>`<td class="${n?"on":""}" title="${DAYS[i]} ${nb(h)}:০০ — ${nb(n)} ভিজিট" style="${n?`background:rgba(201,165,78,${(0.18+0.82*n/Math.max(1,heatMax)).toFixed(2)})`:""}">${n?nb(n):""}</td>`).join("")}</tr>`).join("")}</table></div>${peak?`<p class="none" style="text-align:left">সবচেয়ে বেশি ভিজিট: <b>${peak.d}বার ${nb(peak.h)}:০০</b> (${nb(peak.n)} বার)</p>`:""}`;
+  /* --- ৪) মোবাইল বনাম কম্পিউটার + মোবাইলে বেশি খোলা পেজ --- */
+  const devU = { mobile:new Set(), tablet:new Set(), desktop:new Set() };
+  V.forEach(v => { if (devU[v.dev]) devU[v.dev].add(v.vid); });
+  const devRows = [["মোবাইল",devU.mobile.size],["কম্পিউটার",devU.desktop.size],["ট্যাবলেট",devU.tablet.size]].filter(x=>x[1]>0).map(([t,n])=>({t,n}));
+  const mp = new Map();
+  V.forEach(v => { const k=v.path||"/"; const o=mp.get(k)||{n:0,m:0}; o.n++; if(v.dev==="mobile")o.m++; mp.set(k,o); });
+  const mobPages = [...mp].filter(([,o])=>o.m>0).map(([t,o])=>({t,n:o.m,html:`${esc(t)}<small>মোবাইলে ${nb(o.m)} · মোট ${nb(o.n)} ভিউয়ের ${nb(Math.round(o.m/o.n*100))}% মোবাইল</small>`})).sort((a,b)=>b.n-a.n).slice(0,8);
   const insights = `<div class="grid3">
+    <div class="card panel"><div class="ph"><h3>মোবাইল বনাম কম্পিউটার</h3></div>${list(devRows, uv, "এই সময়ে ডিভাইসের ডেটা নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">ইউনিক ভিজিটর অনুযায়ী · সময় বদলালে এই হিসাবও বদলায়</p></div>
+    <div class="card panel"><div class="ph"><h3>মোবাইলে বেশি খোলা পেজ</h3></div>${list(mobPages, mobPages.reduce((a,x)=>a+x.n,0), "এই সময়ে মোবাইল ভিজিট নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">আসল লোড-সময় সংরক্ষণ হয় না, তাই কোন পেজ ধীর তা এখানে মাপা যায় না — মোবাইলে সবচেয়ে বেশি খোলা পেজগুলোই আগে হালকা/দ্রুত করা উচিত; আসল গতি সাপ্তাহিক SEO রিপোর্টের PageSpeed-এ দেখা হয়</p></div>
     <div class="card panel"><div class="ph"><h3>সবচেয়ে বেশি খোলা টুল</h3></div>${list(tools, tools.reduce((a,x)=>a+x.n,0), "এই সময়ে টুল পেজে ভিজিট নেই")}</div>
     <div class="card panel"><div class="ph"><h3>খুঁজে পাওয়া যায়নি</h3></div>${list(misses, misses.reduce((a,x)=>a+x.n,0), "এখনো কোনো ব্যর্থ সার্চ রেকর্ড হয়নি — সার্চে ফল না পেলে শব্দটি এখানে আসবে")}</div>
   </div>
