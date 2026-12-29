@@ -73,14 +73,25 @@
       : /CrOS/i.test(ua) ? "ChromeOS"
       : /Linux/i.test(ua) ? "Linux" : "Other";
 
-    /* সূত্র (referrer / utm) */
+    /* সূত্র (utm / click-id / referrer / অ্যাপের ভেতরের ব্রাউজার) — একই ref ফিল্ডে, নতুন ফিল্ড নয় */
     var ref = "";
     try {
       var q = new URLSearchParams(location.search), us = q.get("utm_source") || q.get("ref");
       if (us) ref = us.slice(0, 60);
+      else if (q.has("fbclid")) ref = "facebook.com";
+      else if (q.has("ttclid")) ref = "tiktok.com";
+      else if (q.has("gclid") || q.has("gbraid") || q.has("wbraid")) ref = "google.com";
+      else if (q.has("igshid") || q.has("igsh")) ref = "instagram.com";
       else if (document.referrer) {
         var h = new URL(document.referrer).hostname.replace(/^www\./, "");
         if (h && h !== location.hostname.replace(/^www\./, "")) ref = h.slice(0, 100);
+      }
+      /* অ্যাপ থেকে খুললে referrer থাকে না — অ্যাপ চিনে চ্যানেল বসানো */
+      if (!ref) {
+        if (/FBAN|FBAV/i.test(ua)) ref = "facebook.com";
+        else if (/Messenger|FB_IAB/i.test(ua)) ref = "messenger.com";
+        else if (/Instagram/i.test(ua)) ref = "instagram.com";
+        else if (/musical_ly|TikTok|BytedanceWebview/i.test(ua)) ref = "tiktok.com";
       }
     } catch (e) {}
 

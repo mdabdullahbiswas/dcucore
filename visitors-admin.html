@@ -381,19 +381,30 @@ const dkey = ms => { const p = parts(ms); return p.year + "-" + p.month + "-" + 
 const day0 = ms => new Date(dkey(ms) + "T00:00:00+06:00").getTime();
 const DEV = { mobile:"মোবাইল", tablet:"ট্যাবলেট", desktop:"ডেস্কটপ" };
 const TZN = { "Asia/Dhaka":"বাংলাদেশ", "Asia/Kolkata":"ভারত", "Asia/Calcutta":"ভারত", "Asia/Riyadh":"সৌদি আরব", "Asia/Dubai":"সংযুক্ত আরব আমিরাত", "Asia/Qatar":"কাতার", "Asia/Kuwait":"কুয়েত", "Asia/Muscat":"ওমান", "Asia/Bahrain":"বাহরাইন", "Asia/Kuala_Lumpur":"মালয়েশিয়া", "Asia/Singapore":"সিঙ্গাপুর", "Europe/London":"যুক্তরাজ্য", "America/New_York":"যুক্তরাষ্ট্র (পূর্ব)", "America/Chicago":"যুক্তরাষ্ট্র (মধ্য)", "America/Los_Angeles":"যুক্তরাষ্ট্র (পশ্চিম)", "Australia/Sydney":"অস্ট্রেলিয়া", "Asia/Tokyo":"জাপান", "Asia/Karachi":"পাকিস্তান" };
-const srcName = r => {
-  if (!r) return "সরাসরি / বুকমার্ক";
-  const l = r.toLowerCase();
-  if (/facebook|(^|\.)fb\.com|(^|\.)fb\.me/.test(l)) return "Facebook";
-  if (/messenger/.test(l)) return "Messenger";
-  if (/google\./.test(l)) return "Google";
-  if (/instagram/.test(l)) return "Instagram";
-  if (/(^|\.)t\.co$|twitter|(^|\.)x\.com$/.test(l)) return "X (Twitter)";
-  if (/youtube|youtu\.be/.test(l)) return "YouTube";
-  if (/whatsapp|wa\.me/.test(l)) return "WhatsApp";
-  if (/(^|\.)t\.me$|telegram/.test(l)) return "Telegram";
-  if (/linkedin|lnkd\.in/.test(l)) return "LinkedIn";
-  return r;
+/* চ্যানেল: ref (utm/click-id/referrer) থেকে; না থাকলে অ্যাপ-ব্রাউজার (br) থেকে; অজানা সাইট একসাথে "অন্যান্য" */
+const channelOf = v => {
+  const r = String((v && v.ref) || "").trim().toLowerCase();
+  if (r) {
+    if (/facebook|(^|\.)fb\.(com|me)$|^fb$|^meta$/.test(r)) return "Facebook";
+    if (/messenger|^msg$/.test(r)) return "Messenger";
+    if (/tiktok|musical|^tt$/.test(r)) return "TikTok";
+    if (/youtube|youtu\.be|^yt$/.test(r)) return "YouTube";
+    if (/whatsapp|wa\.me|^wa$/.test(r)) return "WhatsApp";
+    if (/google\.|^google$/.test(r)) return "Google";
+    if (/instagram|^ig$/.test(r)) return "Instagram";
+    if (/(^|\.)t\.co$|twitter|(^|\.)x\.com$/.test(r)) return "X (Twitter)";
+    if (/(^|\.)t\.me$|telegram/.test(r)) return "Telegram";
+    if (/linkedin|lnkd\.in/.test(r)) return "LinkedIn";
+    if (/bing\.|^bing$/.test(r)) return "Bing";
+    return "অন্যান্য";
+  }
+  const br = String((v && v.br) || "");
+  if (/facebook/i.test(br)) return "Facebook";
+  if (/messenger/i.test(br)) return "Messenger";
+  if (/instagram/i.test(br)) return "Instagram";
+  if (/tiktok/i.test(br)) return "TikTok";
+  if (/youtube/i.test(br)) return "YouTube";
+  return "সরাসরি / বুকমার্ক";
 };
 
 /* ---------- icons ---------- */
@@ -650,8 +661,8 @@ function render(animate) {
   const pages = [...pm].map(([t, o]) => ({ t, n: o.n, html: `${esc(t)}<small>${esc(o.title)}</small>` })).sort((a, b) => b.n - a.n).slice(0, 8);
   /* উৎস: সেশনের প্রথম ভিজিট */
   const first = new Map(); for (let i = V.length - 1; i >= 0; i--) if (!first.has(V[i].sid)) first.set(V[i].sid, V[i]);
-  const sm = new Map(); first.forEach(v => { const k = srcName(v.ref); sm.set(k, (sm.get(k) || 0) + 1); });
-  const srcs = [...sm].map(([t, n]) => ({ t, n })).sort((a, b) => b.n - a.n).slice(0, 8);
+  const sm = new Map(); first.forEach(v => { const k = channelOf(v); sm.set(k, (sm.get(k) || 0) + 1); });
+  const srcs = [...sm].map(([t, n]) => ({ t, n })).sort((a, b) => b.n - a.n);
   const uv = uniq(V).size;
   /* --- ১) সবচেয়ে বেশি খোলা টুল (বেনামি, পেজ ভিউ থেকে) --- */
   const TOOL_NAMES = {"/cover":"কভার পেজ","/cv":"CV Studio","/tools":"সব টুলস","/library":"লাইব্রেরি","/dcu-calendar":"শিক্ষার্থী ক্যালেন্ডার","/blood":"ব্লাড ডোনার","/admission":"ভর্তি গাইড","/guide":"টুল গাইড","/faq":"প্রশ্নোত্তর","/support":"সাপোর্ট","/feedback":"মতামত","/about":"পরিচিতি"};
@@ -675,7 +686,7 @@ function render(animate) {
 
   const brk = `<div class="grid3">
     <div class="card panel"><div class="ph"><h3>জনপ্রিয় পেজ</h3></div>${list(pages, V.length)}</div>
-    <div class="card panel"><div class="ph"><h3>ভিজিটর কোথা থেকে এলেন</h3></div>${list(srcs, first.size)}</div>
+    <div class="card panel"><div class="ph"><h3>কোন চ্যানেল থেকে ভিজিটর এলেন</h3></div>${list(srcs, first.size)}<p class="none" style="text-align:left;padding:10px 0 2px">সেশনের প্রথম ভিজিট ধরে গণনা · সরাসরি = বুকমার্ক, লিংক কপি বা অ্যাপ থেকে (উৎস জানা যায়নি)</p></div>
     <div class="card panel"><div class="ph"><h3>অবস্থান <span class="note">(আনুমানিক)</span></h3></div>${list(grp(v => v.tz ? (TZN[v.tz] || v.tz) : ""), uv)}</div>
     <div class="card panel"><div class="ph"><h3>ডিভাইস</h3></div>${list(grp(v => DEV[v.dev] || v.dev), uv)}</div>
     <div class="card panel"><div class="ph"><h3>ব্রাউজার</h3></div>${list(grp(v => v.br), uv)}</div>
@@ -694,11 +705,11 @@ function render(animate) {
 
 function paintTable() {
   const q = ($("q").value || "").trim().toLowerCase();
-  const L = q ? V.filter(v => [v.path, v.title, srcName(v.ref), v.ref, v.br, v.os, DEV[v.dev], v.tz, TZN[v.tz]].join(" ").toLowerCase().includes(q)) : V;
+  const L = q ? V.filter(v => [v.path, v.title, channelOf(v), v.ref, v.br, v.os, DEV[v.dev], v.tz, TZN[v.tz]].join(" ").toLowerCase().includes(q)) : V;
   const rows = L.slice(0, shown).map(v => `<tr>
     <td class="nm">${FT.format(v.ts)}</td>
     <td><b>${esc(v.path || "/")}</b><span class="m" title="${esc(v.title)}">${esc(v.title)}</span></td>
-    <td>${v.ref ? esc(srcName(v.ref)) : '<span style="color:var(--mu)">সরাসরি</span>'}</td>
+    <td>${esc(channelOf(v))}</td>
     <td>${esc(DEV[v.dev] || v.dev)}<span class="m">${v.sw ? nb(v.sw) + "×" + nb(v.sh) : ""}</span></td>
     <td>${esc(v.br)}<span class="m">${esc(v.os)}</span></td>
     <td>${esc(TZN[v.tz] || v.tz || "—")}<span class="m">${esc(v.lang)}</span></td>
