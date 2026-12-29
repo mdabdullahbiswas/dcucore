@@ -69,11 +69,10 @@ body.light .btn.ghost{color:#8a6414}
 '/* ===== realistic premium mechanical keyboard ===== */
 #kb{--case1:#2a3242;--case2:#141a26;--case3:#0b0f18;--plate:#1b2231;--cap1:#3d465c;--cap2:#262e40;--cap3:#171e2c;--capTx:#eef3fc;--capMut:#9fb0cc;--mod1:#232b3d;--mod2:#121826;--accent:#e8c46c;position:relative;margin:18px auto 4px;max-width:980px;padding:clamp(12px,2.6vw,26px) clamp(10px,2.4vw,24px) clamp(16px,3vw,30px);border-radius:clamp(16px,3vw,26px);background:linear-gradient(165deg,var(--case1),var(--case2) 45%,var(--case3));border:1px solid #ffffff2e;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 6px #00000088,0 30px 60px #00000070,0 6px 18px #00000055}
 #kb::before{content:"DCUCore · MECHANICAL";position:absolute;top:clamp(4px,1vw,9px);left:50%;transform:translateX(-50%);font-size:clamp(7px,1.4vw,10px);letter-spacing:.34em;font-weight:800;color:#c8d4ea88;white-space:nowrap}
-#kb::after{content:"";position:absolute;left:6%;right:6%;bottom:5px;height:4px;border-radius:99px;background:linear-gradient(90deg,#3ddc97,#38bdf8,#a78bfa,#e8c46c,#ff6b81,#3ddc97);background-size:200% 100%;filter:blur(2px);opacity:.85;animation:kbGlow 7s linear infinite}
-@keyframes kbGlow{to{background-position:200% 0}}
+#kb::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#e8c46c99,transparent);opacity:.7;pointer-events:none}
 body.light #kb{--case1:#e8ecf4;--case2:#c3cbdb;--case3:#9aa7bf;--plate:#aeb9cf;--cap1:#ffffff;--cap2:#eef1f7;--cap3:#c9d2e2;--capTx:#1b2740;--capMut:#5a6b8c;--mod1:#d7deeb;--mod2:#aeb9cf;border-color:#14213d33;box-shadow:inset 0 1px 0 #ffffff,inset 0 -3px 6px #14213d33,0 26px 50px #14213d33,0 6px 16px #14213d22}
 body.light #kb::before{color:#3d4f73aa}
-#kb{overflow-x:auto;scrollbar-width:thin}.kbPlate{min-width:780px;display:grid;gap:clamp(4px,.9vw,8px);margin-top:clamp(8px,1.6vw,14px);padding:clamp(7px,1.6vw,14px);border-radius:clamp(12px,2.2vw,18px);background:linear-gradient(180deg,#00000055,#00000022),var(--plate);box-shadow:inset 0 2px 10px #00000090,inset 0 -1px 0 #ffffff22}
+#kb{overflow-x:auto;scrollbar-width:thin}.kbPlate{--kgap:clamp(4px,.9vw,8px);min-width:780px;display:grid;gap:var(--kgap);margin-top:clamp(8px,1.6vw,14px);padding:clamp(7px,1.6vw,14px);border-radius:clamp(12px,2.2vw,18px);background:linear-gradient(180deg,#00000055,#00000022),var(--plate);box-shadow:inset 0 2px 10px #00000090,inset 0 -1px 0 #ffffff22}
 body.light .kbPlate{background:linear-gradient(180deg,#14213d22,#14213d0d),var(--plate);box-shadow:inset 0 2px 10px #14213d40,inset 0 -1px 0 #ffffffaa}
 .krow{display:flex;gap:clamp(3px,.8vw,7px)}
 .key{position:relative;flex:1 1 0;min-width:0;height:clamp(38px,7.4vw,62px);perspective:300px}
@@ -82,9 +81,13 @@ body.light .key .cap{border-color:#14213d26;box-shadow:inset 0 1px 0 #ffffff,ins
 .key .cap::before{content:"";position:absolute;left:7%;right:7%;top:6%;height:56%;border-radius:6px;background:radial-gradient(90% 100% at 50% 0%,transparent 40%,#00000026);box-shadow:inset 0 2px 5px #00000035;pointer-events:none}
 .key .main{position:relative;font-size:clamp(13px,2.7vw,21px);font-weight:800;line-height:1.12;text-shadow:0 1px 2px #00000066}
 body.light .key .main{text-shadow:none}
-.key small{position:relative;display:block;font-size:clamp(7.5px,1.55vw,11.5px);font-weight:700;color:var(--capMut);line-height:1.15;letter-spacing:.02em;white-space:nowrap}
+body.light .key small{color:#42557a}
+.key small{position:relative;display:block;font-size:clamp(9px,1.85vw,13px);font-weight:800;color:#d3def2;line-height:1.15;letter-spacing:.02em;white-space:nowrap}
 .key.mod .cap{background:radial-gradient(120% 90% at 50% 0%,#ffffff22,transparent 55%),linear-gradient(180deg,var(--mod1),var(--mod2) 65%,var(--cap3))}
 .key.mod .main{font-size:clamp(8px,1.7vw,12.5px);letter-spacing:.06em;color:var(--capMut)}
+.key.fn .main{font-size:clamp(6.5px,1.3vw,9.5px);letter-spacing:0;white-space:nowrap}
+.key.tall{z-index:3}.key.tall .cap{bottom:calc(-100% - var(--kgap))}
+.key.next-shift{z-index:2}.key.next-shift .cap{transform:translateY(-2px);border-color:#ffe9ad;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #e8c46c55,0 7px 0 #05080f,0 0 0 2px #e8c46c,0 0 22px #e8c46c99,0 12px 20px #00000070}.key.next-shift .main{color:#ffe9ad}
 .key.accent .cap{background:radial-gradient(120% 90% at 50% 0%,#ffffff55,transparent 55%),linear-gradient(180deg,#f4d98c,#e8c46c 60%,#b98a2c);color:#0b1f3a}
 .key.accent .main{color:#0b1f3a;text-shadow:none}
 .key[data-f="1"] .cap{box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #ff6b8126,inset 3px 0 5px #ffffff14,inset -3px 0 5px #00000030,0 5px 0 #05080f,0 9px 12px #00000070}
@@ -98,7 +101,7 @@ body.light .key.home .cap::after{background:#14213d44}
 .key.next .main{color:#0b1f3a;text-shadow:none}
 .key.next small{color:#5c4510}
 .key.hasant .cap{border-color:#3ddc97;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -7px 0 #3ddc9740,0 5px 0 #05080f,0 0 14px #3ddc9788,0 9px 12px #00000070}
-.key.hit .cap{transform:translateY(4px);background:radial-gradient(120% 90% at 50% 0%,#ffffff88,transparent 55%),linear-gradient(180deg,#ffe9ad,#e8c46c 65%,#a87c28);color:#0b1f3a;box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 #8a641455,0 1px 0 #6d4f14,0 0 20px #e8c46caa}
+.key.hit .cap{transform:translateY(7px) scale(.965);background:radial-gradient(120% 90% at 50% 0%,#ffffff88,transparent 55%),linear-gradient(180deg,#ffe9ad,#e8c46c 65%,#a87c28);color:#0b1f3a;box-shadow:inset 0 1px 0 #ffffff,inset 0 -2px 0 #8a641455,0 0 0 #6d4f14,0 0 26px #e8c46ccc}
 .key.hit .main{color:#0b1f3a;text-shadow:none}
 .key.space .main{font-size:clamp(9px,2vw,14px);letter-spacing:.5em;color:var(--capMut)}
 .key.space.next .main{color:#0b1f3a}
@@ -533,10 +536,10 @@ function finish(){
 const KB_ROWS=[
  [{label:"Esc",mod:1,accent:1},{spacer:1},{label:"F1",mod:1},{label:"F2",mod:1},{label:"F3",mod:1},{label:"F4",mod:1},{spacer:.5},{label:"F5",mod:1},{label:"F6",mod:1},{label:"F7",mod:1},{label:"F8",mod:1},{spacer:.5},{label:"F9",mod:1},{label:"F10",mod:1},{label:"F11",mod:1},{label:"F12",mod:1},{spacer:.5},{label:"PrtSc",mod:1},{label:"ScrLk",mod:1},{label:"Pause",mod:1},{spacer:.5},{label:"DCUCore",w:4,mod:1}],
  [{k:"`"},{k:"1"},{k:"2"},{k:"3"},{k:"4"},{k:"5"},{k:"6"},{k:"7"},{k:"8"},{k:"9"},{k:"0"},{k:"-"},{k:"="},{label:"⌫ Back",w:2,mod:1},{spacer:.5},{label:"Ins",mod:1},{label:"Home",mod:1},{label:"PgUp",mod:1},{spacer:.5},{label:"Num",mod:1},{label:"/",mod:1},{label:"*",mod:1},{label:"-",mod:1}],
- [{label:"Tab",w:1.5,mod:1},"qwertyuiop",{k:"["},{k:"]"},{k:"\\",w:1.5},{spacer:.5},{label:"Del",mod:1},{label:"End",mod:1},{label:"PgDn",mod:1},{spacer:.5},{label:"7",np:1},{label:"8",np:1},{label:"9",np:1},{label:"+",mod:1}],
- [{label:"Caps",w:1.75,mod:1},"asdfghjkl",{k:";"},{k:"'"},{label:"Enter ⏎",w:2.25,mod:1,accent:1},{spacer:4},{label:"4",np:1},{label:"5",np:1},{label:"6",np:1},{label:"+",mod:1}],
- [{label:"Shift",w:2.25,mod:1},"zxcvbnm",{k:","},{k:"."},{k:"/"},{label:"Shift",w:2.75,mod:1},{spacer:1.5},{label:"↑",mod:1},{spacer:1},{label:"1",np:1},{label:"2",np:1},{label:"3",np:1},{label:"⏎",mod:1,accent:1}],
- [{label:"Ctrl",w:1.25,mod:1},{label:"Win",w:1.25,mod:1},{label:"Alt",w:1.25,mod:1},{k:" ",w:6.25,space:1},{label:"Alt",w:1.25,mod:1},{label:"Win",w:1.25,mod:1},{label:"Menu",w:1.25,mod:1},{label:"Ctrl",w:1.25,mod:1},{spacer:.5},{label:"←",mod:1},{label:"↓",mod:1},{label:"→",mod:1},{spacer:.5},{label:"0",w:2,np:1},{label:".",np:1},{label:"⏎",mod:1,accent:1}]
+ [{label:"Tab",w:1.5,mod:1},"qwertyuiop",{k:"["},{k:"]"},{k:"\\",w:1.5},{spacer:.5},{label:"Del",mod:1},{label:"End",mod:1},{label:"PgDn",mod:1},{spacer:.5},{label:"7",np:1},{label:"8",np:1},{label:"9",np:1},{label:"+",mod:1,tall:1}],
+ [{label:"Caps",w:1.75,mod:1},"asdfghjkl",{k:";"},{k:"'"},{label:"Enter ⏎",w:2.25,mod:1,accent:1},{spacer:4},{label:"4",np:1},{label:"5",np:1},{label:"6",np:1},{spacer:1}],
+ [{label:"Shift",w:2.25,mod:1},"zxcvbnm",{k:","},{k:"."},{k:"/"},{label:"Shift",w:2.75,mod:1},{spacer:1.5},{label:"↑",mod:1},{spacer:1},{label:"1",np:1},{label:"2",np:1},{label:"3",np:1},{label:"⏎",mod:1,accent:1,tall:1}],
+ [{label:"Ctrl",w:1.25,mod:1},{label:"Win",w:1.25,mod:1},{label:"Alt",w:1.25,mod:1},{k:" ",w:6.25,space:1},{label:"Alt",w:1.25,mod:1},{label:"Win",w:1.25,mod:1},{label:"Menu",w:1.25,mod:1},{label:"Ctrl",w:1.25,mod:1},{spacer:.5},{label:"←",mod:1},{label:"↓",mod:1},{label:"→",mod:1},{spacer:.5},{label:"0",w:2,np:1},{label:".",np:1},{spacer:1}]
 ];
 const FINGER={q:1,a:1,z:1,w:2,s:2,x:2,e:3,d:3,c:3,r:4,f:4,v:4,t:4,g:4,b:4,y:4,h:4,n:4,u:3,j:3,m:3,i:2,k:2,",":2,o:1,l:1,".":1,p:1,";":1,"/":1};
 function keyLabel(k){
@@ -555,7 +558,8 @@ function renderKb(){
      keys.forEach(it=>{
        if(it.spacer){const sp=document.createElement("div");sp.style.flexGrow=it.spacer;sp.style.flexBasis="0";r.appendChild(sp);return}
        const d=document.createElement("div");
-       d.className="key"+(it.mod?" mod":"")+(it.accent?" accent":"")+(it.space?" space":"")+((it.k==="f"||it.k==="j")?" home":"");
+       d.className="key"+(it.mod?" mod":"")+(it.accent?" accent":"")+(it.space?" space":"")+(it.tall?" tall":"")+((it.label&&it.label.length>=5&&it.w===undefined)?" fn":"")+((it.k==="f"||it.k==="j")?" home":"");
+       if(it.label==="Shift")d.dataset.shift="1";
        if(it.k!==undefined)d.dataset.k=it.k;
        if(it.k&&FINGER[it.k])d.dataset.f=FINGER[it.k];
        d.style.flexGrow=it.w||1;
@@ -570,7 +574,7 @@ function renderKb(){
 }
 function flashKey(k){
  const el=document.querySelector('.key[data-k="'+k.toLowerCase()+'"]');
- if(el){el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),120)}
+ if(el){el.classList.add("hit");setTimeout(()=>el.classList.remove("hit"),170)}
 }
 const REV={};for(const k in BIJOY)if(!(BIJOY[k] in REV))REV[BIJOY[k]]=k;
 function keyName(k){return k===" "?"স্পেস":(k.length===1&&k===k.toUpperCase()&&/[A-Z]/.test(k)?"Shift+"+k:k.toUpperCase())}
@@ -623,28 +627,29 @@ function remainingSeq(g,suffix){
  return rem;
 }
 function highlightNext(){
- document.querySelectorAll(".key.next").forEach(e=>e.classList.remove("next"));
+ document.querySelectorAll(".key.next,.key.next-shift").forEach(e=>e.classList.remove("next","next-shift"));
  const gk=document.querySelector('.key[data-k="g"]');if(gk&&S.layout==="bijoy")gk.classList.add("hasant");
  const tg=graphemes(target),yg=graphemes(effectiveTyped()),hint=$("#keyHint");
  let idx=0;while(idx<tg.length&&idx<yg.length&&yg[idx]===tg[idx])idx++;
  if(idx>=tg.length){hint.innerHTML="";return}
  const g=tg[idx];
- let phys=null;
+ let phys=null,needShift=false;
  if(g===" "){phys=" ";hint.innerHTML="পরের অক্ষর <b>␣ স্পেস</b> — চাপুন: "+'<span class="seq">স্পেস</span>'}
- else if(S.lang==="en"){phys=g[0].toLowerCase();hint.innerHTML="Next: <b>"+g+"</b>"}
+ else if(S.lang==="en"){phys=g[0].toLowerCase();needShift=/[A-Z]/.test(g[0])||"~!@#$%^&*()_+{}|:<>?".includes(g[0]);hint.innerHTML="Next: <b>"+g+"</b>"}
  else if(S.layout==="bijoy"){
    const offset=tg.slice(0,idx).reduce((a,x)=>a+Array.from(x).length,0);
    const suffix=Array.from(typed).slice(offset).join("");
    const seq=bijoySeq(g),rem=remainingSeq(g,suffix);
-   phys=rem.length?rem[0].toLowerCase():null;
+   phys=rem.length?rem[0].toLowerCase():null;needShift=rem.length>0&&(/^[A-Z]$/.test(rem[0])||"~!@#$%^&*()_+{}|:<>?".includes(rem[0]));
    hint.innerHTML="পরের অক্ষর <b>"+g+"</b> — চাপুন: "+seq.map(k=>{
      const isNext=rem.length&&k===rem[0]&&seq.indexOf(k)===seq.length-rem.length;
      return '<span class="seq"'+(isNext?' style="background:#e8c46c;color:#0b1f3a"':"")+">"+keyName(k)+"</span>"}).join(" → ")
      +(Array.from(g).includes("্")?" <b>(যুক্তবর্ণ: G = হসন্ত, রেফ ব্যঞ্জনের পরে Shift+A)</b>":"");
  }
- else if(S.layout==="avro"){for(const k in AVRO)if(AVRO[k]===g[0]&&k.length===1){phys=k.toLowerCase();break}
+ else if(S.layout==="avro"){for(const k in AVRO)if(AVRO[k]===g[0]&&k.length===1){phys=k.toLowerCase();needShift=/^[A-Z]$/.test(k);break}
    hint.innerHTML="পরের অক্ষর <b>"+g+"</b> — অভ্রতে যেমন শোনা যায় তেমন লিখুন (ক্ষ = kkh)। নিচের গাইড দেখুন।";}
  else hint.innerHTML="পরের অক্ষর <b>"+g+"</b>";
+ if(needShift)document.querySelectorAll('.key[data-shift="1"]').forEach(e=>e.classList.add("next-shift"));
  if(phys){const el=document.querySelector('.key[data-k="'+phys+'"]');if(el){el.classList.add("next");const kb=$("#kb");if(kb.scrollWidth>kb.clientWidth){const x=el.offsetLeft-kb.clientWidth/2+el.offsetWidth/2;kb.scrollTo({left:Math.max(0,x),behavior:"smooth"})}}}
 }
 const CONJ=[["ক্ষ","kkh","শিক্ষা, পরীক্ষা, ক্ষমা"],["ষ্ট","ShT","কষ্ট, স্পষ্ট"],["ষ্ঠ","ShTh","শ্রেষ্ঠ"],["ঙ্গ","ngg","বঙ্গ, সঙ্গ"],["ঙ্ক","ngk","অঙ্ক, শঙ্কা"],["ত্র","tr","পত্র, মিত্র"],["স্ত্র","str","স্ত্রী, শাস্ত্র"],["প্র","pr","প্রথম, প্রযুক্তি"],["গ্র","gr","গ্রাম, গ্রহণ"],["ক্র","kr","ক্রম, বিক্রি"],["দ্র","dr","দ্রুত, ভদ্র"],["ব্র","br","ব্রত"],["শ্র","shr","শ্রম, শ্রেষ্ঠ"],["স্ব","sw","স্বাস্থ্য, স্বপ্ন"],["স্থ","sth","সুস্থ, অবস্থা"],["ব্য","by","ব্যাংক, ব্যস্ত"],["র্য","ry","কার্য, সূর্য"],["র্ক","rk","তর্ক, বিতর্ক"],["র্ম","rm","কর্ম, ধর্ম"],["র্থ","rth","অর্থ, প্রার্থনা"],["ন্দ","nd","আনন্দ, বন্ধু"],["ম্প","mp","সম্পদ, কোম্পানি"],["ল্প","lp","গল্প, অল্প"],["শ্চ","shch","নিশ্চয়, পশ্চিম"],["চ্ছ","chch","ইচ্ছা, স্বচ্ছ"],["ট্ট","TT","চট্টগ্রাম"],["ড্ড","DD","আড্ডা"],["ব্ব","bb","আব্বা"],["ম্ম","mm","সম্মান, আম্মা"],["ল্ল","ll","উল্লেখ, পল্লী"],["ন্ন","nn","অন্ন, ভিন্ন"],["ত্ত","tt","উত্তর, সত্তা"],["প্ত","pt","সপ্তাহ, প্রাপ্ত"],["ক্ত","zukt","যুক্ত, ভক্ত"],["গ্ধ","gdh","মুগ্ধ, দগ্ধ"],["ব্ধ","bdh","লব্ধ"],["জ্ঞ","gg","জ্ঞান, বিজ্ঞান"],["হ্ম","hm","ব্রাহ্মণ"],["দ্ব","dw","দ্বার, বিদ্বান"],["ষ্ণ","ShN","কৃষ্ণ, বিষ্ণু"],["ঞ্চ","nch","অঞ্চল, পঞ্চ"],["ন্ত","nt","শান্ত, অনন্ত"],["ম্ভ","mbh","সম্ভব, আরম্ভ"],["স্ক","sk","স্কুল, পুরস্কার"],["স্প","sp","স্পষ্ট, হাসপাতাল"],["স্ত","st","ব্যস্ত, রাস্তা"],["ক্ষ্ম","kkhm","লক্ষ্মী"],["ত্রি","tri","ত্রিশ"],["স্ত্রী","strI","স্ত্রী"],["ক্ষি","kkhi","শিক্ষিত"],["বিশ্ব","bishwo","বিশ্ববিদ্যালয়"]];
