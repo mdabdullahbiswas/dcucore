@@ -54,7 +54,7 @@ body.light .btn.ghost{color:#8a6414}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
 .stat b{display:block;font-size:clamp(18px,4.8vw,28px);line-height:1.2;color:var(--gold)}
 .stat span{font-size:12px;color:var(--mut)}
-#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:250px;overflow:hidden;position:relative;word-break:break-word;box-shadow:var(--shadow);letter-spacing:.2px}
+#passage{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:26px 24px;font-size:clamp(21px,5.2vw,30px);line-height:2;cursor:text;max-height:calc(2em*3 + 52px);overflow:hidden;position:relative;word-break:break-word;box-shadow:var(--shadow);letter-spacing:.2px}
 #passage:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px #e8c46c2e,var(--shadow)}
 #passage .c{color:var(--mut);opacity:.5;transition:color .08s}
 #passage .c.ok{color:var(--ok);opacity:1}
@@ -98,7 +98,7 @@ details.guide summary::-webkit-details-marker{display:none}
 .seqKey{display:inline-block;background:var(--card2);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 7px;margin:1px;font-weight:800;font-size:13.5px;white-space:nowrap}
 .guideScroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:4px 10px;margin-top:10px}
 .ruleBox{background:#3ddc9714;border:1px solid #3ddc9766;border-radius:14px;padding:12px 16px;margin-top:12px}
-@media(max-width:520px){#passage{padding:18px 14px}.panel{padding:14px}.key{font-size:13.5px;padding:5px 0 3px}.key small{font-size:10px}.stats{gap:5px}}
+@media(max-width:520px){#passage{padding:18px 14px;max-height:calc(2em*3 + 36px)}.panel{padding:14px}.key{font-size:13.5px;padding:5px 0 3px}.key small{font-size:10px}.stats{gap:5px}}
 </style>
 </head>
 <body>
@@ -121,7 +121,7 @@ details.guide summary::-webkit-details-marker{display:none}
 </div>
 <div id="customBox" class="hidden" style="margin-top:12px">
 <textarea id="customText" rows="3" placeholder="নিজের লেখা এখানে বসান (কপি করে আনুন)…"></textarea>
-<button class="btn" id="customGo" style="margin-top:8px">এই লেখায় অনুশীলন শুরু</button>
+<button class="btn" id="customGo" style="margin-top:8px">এই লেখায় অনুশীলন শুরু</button><p class="mut" id="customMsg" style="margin:6px 0 0"></p>
 </div>
 <p class="mut" id="stdNote" style="margin:10px 0 0"></p>
 </section>
@@ -166,7 +166,7 @@ details.guide summary::-webkit-details-marker{display:none}
 <summary>🔤 যুক্তবর্ণ গাইড — কোন কী চাপলে কোন যুক্তবর্ণ (চাপ দিয়ে খুলুন/বন্ধ করুন)</summary>
 <div class="ruleBox"><b>মূল নিয়ম (বিজয়):</b> যুক্তবর্ণ = প্রথম ব্যঞ্জন → <span class="seqKey">G</span> (হসন্ত ্) → দ্বিতীয় ব্যঞ্জন। যেমন <b>ক্ষ = J (ক) → G (্) → Shift+N (ষ)</b>।
 <br><b>ি/ে/ৈ-কার</b> পুরো যুক্তবর্ণের <b>আগে</b> চাপুন: <b>ক্ষি = D (ি) → J (ক) → G (্) → Shift+N (ষ)</b>। কার নিজে থেকেই যুক্তবর্ণের শেষে বসবে।
-<br><b>র-ফলা</b> <span class="seqKey">Z</span> (্র), <b>য-ফলা</b> <span class="seqKey">Shift+Z</span> (্য), <b>রেফ</b> ব্যঞ্জনের পরে <span class="seqKey">Shift+A</span>, <b>ং</b> <span class="seqKey">Shift+Q</span>, <b>ঃ</b> <span class="seqKey">Shift+\</span>, <b>ঁ</b> <span class="seqKey">&amp;</span>।
+<br><b>ী-কার</b> ব্যঞ্জনের <b>পরে</b>: <b>রী = V (র) → Shift+D (ী)</b>। <b>রেফ</b> ব্যঞ্জনের পরে: <b>কর্ম = J (ক) → M (ম) → Shift+A</b>।<br><b>র-ফলা</b> <span class="seqKey">Z</span> (্র), <b>য-ফলা</b> <span class="seqKey">Shift+Z</span> (্য), <b>রেফ</b> ব্যঞ্জনের পরে <span class="seqKey">Shift+A</span>, <b>ং</b> <span class="seqKey">Shift+Q</span>, <b>ঃ</b> <span class="seqKey">Shift+\</span>, <b>ঁ</b> <span class="seqKey">&amp;</span>।
 <br><b>অভ্রতে</b> যেমন শোনা যায় তেমন লিখুন: ক্ষ = <b>kkh</b>, শিক্ষা = <b>shikkha</b>, পরীক্ষা = <b>porIkkha</b>।</div>
 <input type="text" id="conjSearch" placeholder="যুক্তবর্ণ খুঁজুন… যেমন ক্ষ, ষ্ট, স্ত্র" style="margin-top:12px">
 <div class="guideScroll"><table><thead><tr><th>যুক্তবর্ণ</th><th>বিজয় কী</th><th>অভ্র</th><th>উদাহরণ</th></tr></thead><tbody id="conjBody"></tbody></table></div>
@@ -320,23 +320,26 @@ function newTest(custom){
  if(S.mode==="level"){const L=LEVELS[S.level];S.dur=L.dur}
  if(S.mode==="daily")S.dur=120;
  target=base;
- while(Array.from(target).length<S.dur*3)target+=" "+(S.mode==="drill"?drillText():pickText());
+ if(custom){while(Array.from(target).length<S.dur*3)target+=" "+custom}
+ else while(Array.from(target).length<S.dur*3)target+=" "+(S.mode==="drill"?drillText():pickText());
  target=target.replace(/\s+/g," ").trim();
  renderPassage();updateStats();renderControls();
  $("#stTime").textContent=bn(Math.floor(S.dur/60))+":"+bn(String(S.dur%60).padStart(2,"0"));
- $("#hint").textContent="লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন — প্রথম অক্ষরেই সময় শুরু হবে।";
+ $("#hint").textContent=custom?"আপনার নিজের লেখাতেই অনুশীলন — সময় শেষ না হওয়া পর্যন্ত একই লেখা বারবার আসবে। প্রথম অক্ষরেই সময় শুরু হবে।":"লেখার বাক্সে চাপ দিয়ে টাইপ শুরু করুন — প্রথম অক্ষরেই সময় শুরু হবে।";
+ $("#stWpm").textContent=bn(0);$("#stRaw").textContent=bn(0);$("#stAcc").textContent=bn(100)+"%";$("#stErr").textContent=bn(0);
 }
 function graphemes(str){
  if(window.Intl&&Intl.Segmenter)return[...new Intl.Segmenter("bn",{granularity:"grapheme"}).segment(str)].map(x=>x.segment);
  return Array.from(str);
 }
+function effectiveTyped(){return typed+(pendingKar&&typed&&!/[\s।]$/.test(typed)?pendingKar:"")}
 function renderPassage(){
- const tg=graphemes(target),yg=graphemes(typed);
+ const tg=graphemes(target),yg=graphemes(effectiveTyped());
  const start=Math.max(0,Math.min(yg.length-25,tg.length-160));
  let html="";
  for(let i=start;i<Math.min(tg.length,start+180);i++){
    let cls="c";
-   if(i<yg.length)cls+=yg[i]===tg[i]?" ok":(tg[i].startsWith(yg[i])?" part":" bad");
+   if(i<yg.length){const yb=yg[i].replace(/[িেৈ]$/,"");cls+=yg[i]===tg[i]?" ok":((tg[i].startsWith(yg[i])||tg[i].endsWith(yg[i])||(yb&&tg[i].startsWith(yb)))?" part":" bad")}
    else if(i===yg.length)cls+=" cur";
    html+='<span class="'+cls+'">'+(tg[i]===" "?"&nbsp;":tg[i].replace(/</g,"&lt;"))+"</span>";
  }
@@ -412,7 +415,7 @@ function bijoyKey(key){
    flushKar();
    const y=Array.from(typed);if(!y.length)return;
    let i=y.length-1;while(i>0&&"ািীুূৃেৈোৌ্ংঃঁ".includes(y[i]))i--;
-   y.splice(i,0,"র","্");typed=y.join("");startTimer();renderPassage();updateStats();beep(600,0.05);return;
+   y.splice(i,0,"র","্");typed=y.join("");if(keyErr["র"]>0&&target.startsWith(typed))keyErr["র"]--;startTimer();renderPassage();updateStats();beep(600,0.05);return;
  }
  if(hasantPending){
    hasantPending=false;
@@ -523,38 +526,76 @@ function flashKey(k){
 const REV={};for(const k in BIJOY)if(!(BIJOY[k] in REV))REV[BIJOY[k]]=k;
 function keyName(k){return k===" "?"স্পেস":(k.length===1&&k===k.toUpperCase()&&/[A-Z]/.test(k)?"Shift+"+k:k.toUpperCase())}
 function bijoySeq(g){
- const cps=Array.from(g);let seq=[],kar=null;
+ const cps=Array.from(g);let seq=[],kar=null,tail=null;
  const last=cps[cps.length-1];
  if("িেৈ".includes(last)){kar=last;cps.pop()}
- if(last==="ো"){kar="ে";cps.pop();cps.push("া")}
- if(last==="ৌ"){kar="ে";cps.pop();cps.push("ৗ")}
+ if(last==="ো"){kar="ে";tail="f";cps.pop()}
+ if(last==="ৌ"){kar="ে";tail="X";cps.pop()}
  if(kar)seq.push(REV[kar]);
- for(let i=0;i<cps.length;i++){
-   const c=cps[i];
-   if(c==="্"&&cps[i+1]==="র"){seq.push("z");i++;continue}
-   if(c==="্"&&cps[i+1]==="য"){seq.push("Z");i++;continue}
+ const reph=cps.length>2&&cps[0]==="র"&&cps[1]==="্";
+ const body=reph?cps.slice(2):cps;
+ for(let i=0;i<body.length;i++){
+   const c=body[i],two=c+(body[i+1]||"");
+   if(two==="য়"||two==="ড়"||two==="ঢ়"){seq.push(REV[two]);i++;continue}
+   if(c==="্"&&body[i+1]==="র"){seq.push("z");i++;continue}
+   if(c==="্"&&body[i+1]==="য"){seq.push("Z");i++;continue}
    if(c==="্"){seq.push("g");continue}
-   if(c==="র"&&cps[i+1]==="্"&&i===0){seq.push("A");i++;continue}
    seq.push(REV[c]||c);
  }
+ if(reph)seq.push("A"); // Bijoy: reph AFTER the consonant it sits on (কর্ম = j m Shift+A)
+ if(tail)seq.push(tail);
  return seq.filter(Boolean);
+}
+function remainingSeq(g,suffix){
+ const seq=bijoySeq(g);if(!seq.length)return seq;
+ const cps=Array.from(g),last=cps[cps.length-1];
+ let done=0;
+ const karKey=("িেৈ".includes(last)||last==="ো"||last==="ৌ")?seq[0]:null;
+ if(karKey&&(pendingKar||suffix.includes(last)))done=1;
+ const body=suffix.replace(/[িেৈোৌ]$/,"");
+ // count body keys already produced, in order
+ let bi=done;const suf=Array.from(body);
+ const reph=cps.length>2&&cps[0]==="র"&&cps[1]==="্";
+ if(reph&&suf[0]==="র"&&suf[1]==="্")return[]; // cluster complete
+ let matched=0;
+ for(let i=done;i<seq.length;i++){
+   const k=seq[i];
+   if(k==="A"){if(suf.includes("র")&&suf.includes("্"))matched++;continue}
+   if(k==="g"){if(hasantPending||suf.includes("্"))matched++;continue}
+   if(k==="z"||k==="Z"){if(suf.includes("্"))matched++;continue}
+   if(k==="f"&&last==="ো"){if(suffix.includes("ো"))matched++;continue}
+   if(k==="X"&&last==="ৌ"){if(suffix.includes("ৌ"))matched++;continue}
+   const ch=BIJOY[k];
+   if(ch&&suf.some(c=>c===ch||(ch.length>1&&suf.join("").includes(ch))))matched++;
+ }
+ // keys are consumed in order; remaining = seq minus first (done+matched) body keys, but keep order
+ let rem=[],skip=done+matched;
+ for(let i=0;i<seq.length;i++){if(i<done)continue;if(skip>done&&i>=done){skip--;continue}rem.push(seq[i])}
+ return rem;
 }
 function highlightNext(){
  document.querySelectorAll(".key.next").forEach(e=>e.classList.remove("next"));
  const gk=document.querySelector('.key[data-k="g"]');if(gk&&S.layout==="bijoy")gk.classList.add("hasant");
- const tg=graphemes(target),yg=graphemes(typed),hint=$("#keyHint");
- if(yg.length>=tg.length){hint.innerHTML="";return}
- const g=tg[yg.length];
+ const tg=graphemes(target),yg=graphemes(effectiveTyped()),hint=$("#keyHint");
+ let idx=0;while(idx<tg.length&&idx<yg.length&&yg[idx]===tg[idx])idx++;
+ if(idx>=tg.length){hint.innerHTML="";return}
+ const g=tg[idx];
  let phys=null;
- if(g===" ")phys=" ";
- else if(S.lang==="en")phys=g[0].toLowerCase();
- else if(S.layout==="bijoy"){const seq=bijoySeq(g);phys=seq.length?seq[0].toLowerCase():null;
-   hint.innerHTML="পরের অক্ষর <b>"+g+"</b> — চাপুন: "+seq.map(k=>'<span class="seq">'+keyName(k)+"</span>").join(" → ")+(Array.from(g).includes("্")?" <b>(যুক্তবর্ণ: G = হসন্ত)</b>":"");
+ if(g===" "){phys=" ";hint.innerHTML="পরের অক্ষর <b>␣ স্পেস</b> — চাপুন: "+'<span class="seq">স্পেস</span>'}
+ else if(S.lang==="en"){phys=g[0].toLowerCase();hint.innerHTML="Next: <b>"+g+"</b>"}
+ else if(S.layout==="bijoy"){
+   const offset=tg.slice(0,idx).reduce((a,x)=>a+Array.from(x).length,0);
+   const suffix=Array.from(typed).slice(offset).join("");
+   const seq=bijoySeq(g),rem=remainingSeq(g,suffix);
+   phys=rem.length?rem[0].toLowerCase():null;
+   hint.innerHTML="পরের অক্ষর <b>"+g+"</b> — চাপুন: "+seq.map(k=>{
+     const isNext=rem.length&&k===rem[0]&&seq.indexOf(k)===seq.length-rem.length;
+     return '<span class="seq"'+(isNext?' style="background:#e8c46c;color:#0b1f3a"':"")+">"+keyName(k)+"</span>"}).join(" → ")
+     +(Array.from(g).includes("্")?" <b>(যুক্তবর্ণ: G = হসন্ত, রেফ ব্যঞ্জনের পরে Shift+A)</b>":"");
  }
  else if(S.layout==="avro"){for(const k in AVRO)if(AVRO[k]===g[0]&&k.length===1){phys=k.toLowerCase();break}
    hint.innerHTML="পরের অক্ষর <b>"+g+"</b> — অভ্রতে যেমন শোনা যায় তেমন লিখুন (ক্ষ = kkh)। নিচের গাইড দেখুন।";}
  else hint.innerHTML="পরের অক্ষর <b>"+g+"</b>";
- if(S.lang==="en")hint.innerHTML="Next: <b>"+(g===" "?"␣ space":g)+"</b>";
  if(phys){const el=document.querySelector('.key[data-k="'+phys+'"]');if(el)el.classList.add("next")}
 }
 const CONJ=[["ক্ষ","kkh","শিক্ষা, পরীক্ষা, ক্ষমা"],["ষ্ট","ShT","কষ্ট, স্পষ্ট"],["ষ্ঠ","ShTh","শ্রেষ্ঠ"],["ঙ্গ","ngg","বঙ্গ, সঙ্গ"],["ঙ্ক","ngk","অঙ্ক, শঙ্কা"],["ত্র","tr","পত্র, মিত্র"],["স্ত্র","str","স্ত্রী, শাস্ত্র"],["প্র","pr","প্রথম, প্রযুক্তি"],["গ্র","gr","গ্রাম, গ্রহণ"],["ক্র","kr","ক্রম, বিক্রি"],["দ্র","dr","দ্রুত, ভদ্র"],["ব্র","br","ব্রত"],["শ্র","shr","শ্রম, শ্রেষ্ঠ"],["স্ব","sw","স্বাস্থ্য, স্বপ্ন"],["স্থ","sth","সুস্থ, অবস্থা"],["ব্য","by","ব্যাংক, ব্যস্ত"],["র্য","ry","কার্য, সূর্য"],["র্ক","rk","তর্ক, বিতর্ক"],["র্ম","rm","কর্ম, ধর্ম"],["র্থ","rth","অর্থ, প্রার্থনা"],["ন্দ","nd","আনন্দ, বন্ধু"],["ম্প","mp","সম্পদ, কোম্পানি"],["ল্প","lp","গল্প, অল্প"],["শ্চ","shch","নিশ্চয়, পশ্চিম"],["চ্ছ","chch","ইচ্ছা, স্বচ্ছ"],["ট্ট","TT","চট্টগ্রাম"],["ড্ড","DD","আড্ডা"],["ব্ব","bb","আব্বা"],["ম্ম","mm","সম্মান, আম্মা"],["ল্ল","ll","উল্লেখ, পল্লী"],["ন্ন","nn","অন্ন, ভিন্ন"],["ত্ত","tt","উত্তর, সত্তা"],["প্ত","pt","সপ্তাহ, প্রাপ্ত"],["ক্ত","zukt","যুক্ত, ভক্ত"],["গ্ধ","gdh","মুগ্ধ, দগ্ধ"],["ব্ধ","bdh","লব্ধ"],["জ্ঞ","gg","জ্ঞান, বিজ্ঞান"],["হ্ম","hm","ব্রাহ্মণ"],["দ্ব","dw","দ্বার, বিদ্বান"],["ষ্ণ","ShN","কৃষ্ণ, বিষ্ণু"],["ঞ্চ","nch","অঞ্চল, পঞ্চ"],["ন্ত","nt","শান্ত, অনন্ত"],["ম্ভ","mbh","সম্ভব, আরম্ভ"],["স্ক","sk","স্কুল, পুরস্কার"],["স্প","sp","স্পষ্ট, হাসপাতাল"],["স্ত","st","ব্যস্ত, রাস্তা"],["ক্ষ্ম","kkhm","লক্ষ্মী"],["ত্রি","tri","ত্রিশ"],["স্ত্রী","strI","স্ত্রী"],["ক্ষি","kkhi","শিক্ষিত"],["বিশ্ব","bishwo","বিশ্ববিদ্যালয়"]];
@@ -631,7 +672,7 @@ $("#certPrint").onclick=()=>{
 };
 $("#newBtn").onclick=()=>newTest();
 $("#againBtn").onclick=()=>{newTest();window.scrollTo({top:0,behavior:"smooth"})};
-$("#customGo").onclick=()=>{const v=$("#customText").value.trim();if(v.length>=20)newTest(v);else alert("অন্তত ২০ অক্ষরের লেখা বসান।")};
+$("#customGo").onclick=()=>{const v=$("#customText").value.replace(/\s+/g," ").trim();if(!v){$("#customMsg").textContent="⚠️ আগে লেখা বসান — খালি লেখায় অনুশীলন শুরু হবে না।";$("#customText").focus();return}$("#customMsg").textContent="";S.mode="custom";saveS();newTest(v);$("#passage").focus()};
 $("#soundBtn").onclick=()=>{soundOn=!soundOn;store.set("Sound",soundOn);renderControls();beep(700,0.08)};
 $("#vol").oninput=e=>{vol=+e.target.value;store.set("Vol",vol)};
 $("#themeBtn").onclick=()=>{const l=document.body.classList.toggle("light");store.set("Light",l);$("#themeBtn").textContent=l?"🌙 গাঢ়":"☀️ হালকা"};
