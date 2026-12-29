@@ -89,6 +89,7 @@
     ["/faq", "প্রশ্নোত্তর", "FAQ", "faq help questions answers প্রশ্ন উত্তর সাহায্য জিজ্ঞাসা", ["সাধারণ প্রশ্নের উত্তর", "Answers to common questions"], "faq"],
     ["/feedback", "মতামত দিন", "Give Feedback", "feedback suggestion bug report contact মতামত পরামর্শ সমস্যা অভিযোগ", ["পরামর্শ বা সমস্যা জানান", "Send a suggestion or report a problem"], "chat"],
     ["/support", "সাহায্য করুন", "Support Us", "support donate donation help contribute bkash nagad সাহায্য দান অনুদান বিকাশ নগদ", ["সাইটটি চালু রাখতে পাশে দাঁড়ান", "Help keep the site running"], "heart"],
+    ["/typing", "টাইপিং টেস্ট", "Typing Test", "typing test wpm bijoy avro bangla english speed certificate টাইপিং বিজয় অভ্র গতি সার্টিফিকেট চাকরি", ["বাংলা-ইংরেজি টাইপিং পরীক্ষা, WPM ও সার্টিফিকেট", "Bangla and English typing test with WPM and certificate"], "tool"],
     ["/about", "আমাদের সম্পর্কে", "About", "about developer team contact who আমাদের সম্পর্কে ডেভেলপার যোগাযোগ", ["সাইট ও ডেভেলপারের পরিচিতি", "About the site and its developer"], "info"]
   ];
 
