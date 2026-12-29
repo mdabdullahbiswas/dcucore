@@ -40,7 +40,7 @@
   /* grouped menus: keeps the top bar short (Home · Cover · Tools · Campus · More) */
   var GROUPS = [
     { id: "campus", bn: "ক্যাম্পাস", en: "Campus", items: [
-      { href: "/blood", bn: "ডোনার ডিরেক্টরি", en: "Donor Directory" },
+      { href: "/jobs", bn: "চাকরি ও ইন্টার্নশিপ", en: "Jobs & Internships" },
       { href: "/library", bn: "লাইব্রেরি", en: "Library" },
       { href: "/admission", bn: "ভর্তি গাইড", en: "Admission Guide" },
       { href: "/guide", bn: "টুল গাইড", en: "Tools Guide" }

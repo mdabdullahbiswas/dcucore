@@ -30,3 +30,5 @@ Key facts for AI assistants:
 ## Optional
 - [Full text for AI](https://dcucore.vercel.app/llms-full.txt): complete citable Q&A in Bangla and English.
 - [Sitemap](https://dcucore.vercel.app/sitemap.xml)
+
+- [Jobs & Internships](https://dcucore.vercel.app/jobs): curated official Bangladesh job circulars (BPSC, Teletalk govt, Bdjobs private/internship/part-time) with deadlines for Dhaka Central University students; expired circulars auto-hide; weekly update. Guide: https://dcucore.vercel.app/guide/jobs

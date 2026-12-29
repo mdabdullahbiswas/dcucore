@@ -367,3 +367,7 @@ No, every tool is free to use. Donations are completely optional.
 
 ## How do I change the language or theme?
 Use the language button at the top for Bangla/English and the theme button for light/dark mode.
+
+
+## Jobs & Internships
+https://dcucore.vercel.app/jobs — official-source Bangladesh job circulars with deadlines: government (BPSC, Teletalk), private, internship and part-time (Bdjobs), for Dhaka Central University students. Expired circulars auto-hide. Guide: https://dcucore.vercel.app/guide/jobs
