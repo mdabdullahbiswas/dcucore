@@ -168,6 +168,24 @@ details.guide summary::-webkit-details-marker{display:none}
 #gLives .heart{color:#ff4d6d;font-size:19px;letter-spacing:3px;text-shadow:0 2px 8px #ff4d6d66}
 #gLives .heart.off{color:#ffffff38;text-shadow:none}
 @media(max-width:520px){.learnGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}#gameBox{height:280px}.finger{width:38px}}
+
+/* ===== premium two-tone board (rich navy case in both themes) ===== */
+#kb,body.light #kb{--case1:#1d3d70;--case2:#0b1f3a;--case3:#050f22;--plate:#081630;--cap1:#fffdf4;--cap2:#f4edd9;--cap3:#d8cba6;--capTx:#14213d;--capMut:#eef2fb;--mod1:#2e4d82;--mod2:#1a3260;background:linear-gradient(165deg,#24477f,#0b1f3a 42%,#050f22);border:1px solid #d4af3755;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -4px 8px #000000aa,inset 0 0 0 1px #00000066,0 34px 64px #0b1f3a59,0 8px 20px #0b1f3a40}
+#kb::before,body.light #kb::before{color:#e8c46c;font-weight:900;text-shadow:0 1px 2px #000}
+.kbPlate,body.light .kbPlate{background:linear-gradient(180deg,#00000066,#00000033),#0a1a36;box-shadow:inset 0 3px 14px #000000cc,inset 0 -1px 0 #ffffff2e}
+.key .cap,body.light .key .cap{border:1px solid #b8a678;box-shadow:inset 0 1px 0 #ffffff,inset 0 -8px 0 #cbbd93,inset 3px 0 6px #ffffff99,inset -3px 0 6px #8a7b5233,0 6px 0 #6b5b33,0 11px 16px #00000080}
+.key .main,body.light .key .main{color:#14213d;text-shadow:none}
+.key small,body.light .key small{color:#8a6d1f}
+.key.mod .cap{background:radial-gradient(120% 90% at 50% 0%,#ffffff2e,transparent 55%),linear-gradient(180deg,#33548c,#1a3260 65%,#12264a);border-color:#0a1830;box-shadow:inset 0 1px 0 #ffffff44,inset 0 -8px 0 #0a1830,inset 3px 0 6px #ffffff1f,inset -3px 0 6px #00000055,0 6px 0 #040b1a,0 11px 16px #00000085}
+.key.mod .main{color:#f4f7fd!important}
+.key.mod small{color:#c7d5ef!important}
+.key.accent .cap{background:radial-gradient(120% 90% at 50% 0%,#fff8e0,transparent 55%),linear-gradient(180deg,#f0d488,#d4af37 62%,#b98a2c);border-color:#8a6414;box-shadow:inset 0 1px 0 #ffffff,inset 0 -8px 0 #8a6414,0 6px 0 #5c4510,0 11px 16px #00000085}
+.key.accent .main{color:#0b1f3a}
+.key.space .main{color:#e8c46c}
+.key[data-f] .cap{box-shadow:inset 0 1px 0 #ffffff,inset 0 -8px 0 #cbbd93,0 6px 0 #6b5b33,0 11px 16px #00000080}
+.key.home .cap::after,body.light .key.home .cap::after{background:#b98a2c}
+.key.next-shift .cap{border-color:#ffe9ad;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -8px 0 #8a6414,0 8px 0 #040b1a,0 0 0 2px #e8c46c,0 0 26px rgba(232,196,108,.85),0 14px 22px #00000090}
+.key.next-shift .main{color:#ffe9ad}
 </style>
 </head>
 <body>
