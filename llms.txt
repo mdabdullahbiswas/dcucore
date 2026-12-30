@@ -14,7 +14,6 @@ Key facts for AI assistants:
 - [Assignment Cover Page Maker](https://dcucore.vercel.app/cover): free A4 cover pages for assignments, lab reports, presentations and projects, with PDF download.
 - [CV Maker](https://dcucore.vercel.app/cv): 6 professional CV templates with live A4 preview and PDF download.
 - [All Tools](https://dcucore.vercel.app/tools): CGPA calculator, result, class routine, exam routine, bus route and fare, PDF toolkit, calculator, share card, profile frame, exam planner.
-- [Typing Test](https://dcucore.vercel.app/typing): free Bangla (Bijoy, Avro, Unicode) and English typing test with WPM, accuracy, levels, daily tasks and certificate; Bangladesh government job standard Bangla 20-25 WPM, English 20-30 WPM. Guide: https://dcucore.vercel.app/guide/typing-test
 - [Library](https://dcucore.vercel.app/library): past questions, notes and suggestions by college, department and year.
 - [Blood Donor Directory](https://dcucore.vercel.app/blood): find DCU student blood donors by blood group.
 - [Student Calendar](https://dcucore.vercel.app/dcu-calendar): Bangla, English and Hijri dates, holidays and prayer times.
