@@ -8,7 +8,7 @@
  * একই লিংক দুবার: ডকুমেন্ট ID = ফাইল ID, তাই দ্বিতীয় create Rules-এ ব্যর্থ হয়।
  */
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 const CFG = {
   apiKey: "AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0",
@@ -118,6 +118,40 @@ function probeThumb(id) {
 
 /* approved ফাইলের ক্ষেত্রেই পড়া যায়; pending বা অনুপস্থিত হলে Rules আটকায়, তাই সেটা "নেই" ধরা হয়।
  * pending-এর ডুপ্লিকেট জমার সময় Rules নিজেই ঠেকায়। */
+
+/* সম্ভাব্য ডুপ্লিকেট সতর্কতা: অনুমোদিত ফাইলের প্রথম পৃষ্ঠার ছবি (dHash) ও শিরোনাম মিলিয়ে দেখা */
+function thumbHashOf(id){
+  return new Promise(res=>{
+    const im=new Image(); im.crossOrigin="anonymous"; im.referrerPolicy="no-referrer";
+    const t=setTimeout(()=>{im.onload=im.onerror=null;res(null);},9000);
+    im.onload=()=>{clearTimeout(t);try{
+      const c=document.createElement("canvas");c.width=9;c.height=8;
+      const x=c.getContext("2d");x.drawImage(im,0,0,9,8);
+      const d=x.getImageData(0,0,9,8).data;let bits="";
+      for(let r=0;r<8;r++)for(let col=0;col<8;col++){const i=(r*9+col)*4,j=i+4;
+        bits+=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)>(d[j]*.3+d[j+1]*.59+d[j+2]*.11)?"1":"0";}
+      res(bits);}catch(e){res(null);}};
+    im.onerror=()=>{clearTimeout(t);res(null);};
+    im.src="https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w200";
+  });
+}
+async function possibleDuplicate(id){
+  try{
+    const [mine,snap]=await Promise.all([thumbHashOf(id),
+      getDocs(query(collection(db,"lib_resources"),where("status","==","approved"),limit(300)))]);
+    if(!mine) return null;
+    for(const d of snap.docs){
+      if(d.id===id) continue;
+      const h=await thumbHashOf(d.id);
+      if(h&&h.length===mine.length){
+        let same=0;for(let i=0;i<h.length;i++)if(h[i]===mine[i])same++;
+        if(same/h.length>=0.9) return d.data().title||"";
+      }
+    }
+  }catch(e){}
+  return null;
+}
+
 async function existsApproved(id) {
   try { return (await getDoc(doc(db, "lib_resources", id))).exists(); } catch (e) { return false; }
 }
@@ -133,12 +167,14 @@ function checkLink() {
   link = r;
   setStatus("check", '<span class="ls-spin" aria-hidden="true"></span><span>' + bi("লিংক যাচাই হচ্ছে…|Checking the link…") + "</span>");
 
-  linkPromise = Promise.all([existsApproved(r.id), probeThumb(r.id)]).then(([dup, thumb]) => {
+  linkPromise = Promise.all([existsApproved(r.id), probeThumb(r.id), possibleDuplicate(r.id)]).then(([dup, thumb, simTitle]) => {
     if (seq !== probeSeq) return;
     const idLine = "<small>" + bi("ফাইল ID|File ID") + ": " + esc(r.id.length > 22 ? r.id.slice(0, 10) + "…" + r.id.slice(-6) : r.id) + "</small>";
     if (dup) {
       linkDup = true;
       setStatus("dup", "<span>" + bi("এই ফাইল আগেই লাইব্রেরিতে আছে। অন্য ফাইল জমা দিন।|This file is already in the library. Please submit a different file.") + idLine + "</span>");
+    } else if (simTitle) {
+      setStatus("warn", "<span>" + bi("⚠️ এই ফাইলের প্রথম পৃষ্ঠা লাইব্রেরির “" + simTitle + "” ফাইলের সঙ্গে প্রায় একই মনে হচ্ছে। একই জিনিস হলে জমা দেবেন না; আলাদা হলে জমা দিতে পারেন, যাচাইয়ে দেখা হবে।|⚠️ This file’s first page looks almost identical to “" + simTitle + "” already in the library. If it is the same material, please do not submit; if different, you may submit and it will be checked.") + idLine + "</span>");
     } else if (thumb) {
       setStatus("ok", '<img src="' + esc(thumb) + '" alt="" referrerpolicy="no-referrer"><span>' + bi("লিংক ঠিক আছে, ফাইল খোলা যাচ্ছে।|Link looks good and the file opens.") + idLine + "</span>");
     } else {

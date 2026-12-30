@@ -504,6 +504,7 @@ async function load() {
     if (mt) { META_ERR = ""; META = mt.docs.map(x => ({ id: x.id, data: x.data() })); }
     rebuild();
     renderTab();
+    scanDuplicates();
   } catch (e) {
     $("list").innerHTML = '<div class="card empty">ডেটা লোড হয়নি: ' + esc(e.code || e.message) + '<br><small>Firestore Rules ও অ্যাডমিন অ্যাকাউন্ট দেখুন।</small></div>';
   }
@@ -528,6 +529,72 @@ async function commit(ops) {
 }
 
 const stOf = r => r.status || "pending";
+
+/* ---------- সম্ভাব্য ডুপ্লিকেট শনাক্ত (30 Dec 2026) ----------
+ * একই জিনিস অন্য নামে/অন্য ছবিতে জমা হলে ধরা: শিরোনামের মিল + একই কোর্স/পরীক্ষা/ধরন
+ * + Drive থাম্বনেইলের (প্রথম পৃষ্ঠা) perceptual hash (dHash) মিল। ফলাফল শুধু সতর্কতা:
+ * ব্যাজ দেখায়, একসঙ্গে অনুমোদনে বাদ যায়, আলাদা করে অনুমোদন দেওয়া যায়। */
+const DUP = new Map(); // id -> {of, ofTitle, score, why}
+const normT = t => String(t||"").toLowerCase().replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
+function titleSim(a,b){
+  const A=new Set(normT(a).split(" ").filter(w=>w.length>1)), B=new Set(normT(b).split(" ").filter(w=>w.length>1));
+  if(!A.size||!B.size) return 0;
+  let inter=0; A.forEach(w=>{if(B.has(w))inter++;});
+  return inter/Math.max(A.size,B.size);
+}
+function thumbHash(id){
+  return new Promise(res=>{
+    try{
+      const cache=JSON.parse(localStorage.getItem("dcu-lib-thash")||"{}");
+      if(cache[id]){res(cache[id]);return;}
+    }catch(e){}
+    const im=new Image(); im.crossOrigin="anonymous"; im.referrerPolicy="no-referrer";
+    const t=setTimeout(()=>{im.onload=im.onerror=null;res(null);},9000);
+    im.onload=()=>{clearTimeout(t);try{
+      const c=document.createElement("canvas");c.width=9;c.height=8;
+      const x=c.getContext("2d");x.drawImage(im,0,0,9,8);
+      const d=x.getImageData(0,0,9,8).data;let bits="";
+      for(let r=0;r<8;r++)for(let col=0;col<8;col++){
+        const i=(r*9+col)*4,j=i+4;
+        const g1=d[i]*.3+d[i+1]*.59+d[i+2]*.11,g2=d[j]*.3+d[j+1]*.59+d[j+2]*.11;
+        bits+=g1>g2?"1":"0";
+      }
+      try{const cache=JSON.parse(localStorage.getItem("dcu-lib-thash")||"{}");cache[id]=bits;localStorage.setItem("dcu-lib-thash",JSON.stringify(cache));}catch(e){}
+      res(bits);
+    }catch(e){res(null);}};
+    im.onerror=()=>{clearTimeout(t);res(null);};
+    im.src="https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w200";
+  });
+}
+const hashSim=(a,b)=>{if(!a||!b||a.length!==b.length)return 0;let same=0;for(let i=0;i<a.length;i++)if(a[i]===b[i])same++;return same/a.length;};
+async function scanDuplicates(){
+  DUP.clear();
+  const items=ALL.filter(r=>["pending","approved"].includes(stOf(r)));
+  const hashes={};
+  await Promise.all(items.map(async r=>{hashes[r.id]=await thumbHash(r.fileId||r.id);}));
+  const pend=items.filter(r=>stOf(r)==="pending");
+  for(const p of pend){
+    let best=null;
+    for(const o of items){
+      if(o.id===p.id) continue;
+      /* দুটোই pending হলে শুধু আগেরটার সঙ্গে মেলাও, যাতে দুটোই ফ্ল্যাগ না হয় */
+      if(stOf(o)==="pending" && ms(o.createdAt)>=ms(p.createdAt)) continue;
+      const ts=titleSim(p.title,o.title);
+      const hs=hashSim(hashes[p.id],hashes[o.id]);
+      const sameMeta=(p.courseCode&&p.courseCode!=="ALL"&&p.courseCode===o.courseCode?0.15:0)
+        +(p.examType&&p.examType!=="none"&&p.examType===o.examType?0.1:0)
+        +(p.fileType===o.fileType?0.05:0)+(p.dept===o.dept&&p.year===o.year?0.05:0);
+      let score=0,why=[];
+      if(hs>=0.9){score=Math.max(score,hs);why.push("প্রথম পৃষ্ঠার ছবি প্রায় একই");}
+      if(ts>=0.6){score=Math.max(score,Math.min(0.99,ts+sameMeta));why.push("শিরোনাম মিলেছে");}
+      if(hs>=0.85&&ts>=0.4){score=Math.max(score,0.9);why.push("ছবি ও শিরোনাম দুটোই মিলেছে");}
+      if(score>=0.75&&(!best||score>best.score))best={of:o.id,ofTitle:o.title,score,why:why.join(", ")};
+    }
+    if(best)DUP.set(p.id,best);
+  }
+  if(tab==="review")render();
+}
+
 const count = s => s === "all" ? ALL.length : ALL.filter(r => stOf(r) === s).length;
 
 /* ---------- রিপোর্ট: ফাইল ধরে গোছানো ---------- */
@@ -621,7 +688,9 @@ function render() {
     const pend = stOf(r) === "pending";
     return '<div class="card item' + (selectable ? " has-sel" : "") + '">' +
       (selectable ? '<label class="chk"><input type="checkbox" data-sel="' + esc(r.id) + '"' + (SEL.has(r.id) ? " checked" : "") + ' aria-label="বেছে নিন: ' + esc(r.title) + '"></label>' : "") +
-      '<div><h3>' + esc(r.title) + ' <span class="pill ' + st[1] + '">' + st[0] + "</span></h3>" +
+      '<div><h3>' + esc(r.title) + ' <span class="pill ' + st[1] + '">' + st[0] + "</span>" +
+      (DUP.has(r.id) ? ' <span class="pill" style="background:#fde8e8;color:#9b1c1c">⚠️ সম্ভাব্য ডুপ্লিকেট ' + BN(Math.round(DUP.get(r.id).score*100)) + '%</span>' : "") + "</h3>" +
+      (DUP.has(r.id) ? '<div class="meta" style="color:#9b1c1c">মিল: “' + esc(DUP.get(r.id).ofTitle) + '” — ' + esc(DUP.get(r.id).why) + '। একসঙ্গে অনুমোদনে এটি বাদ যাবে; নিশ্চিত হলে আলাদা করে অনুমোদন দিন।</div>' : "") +
       '<div class="meta">' + courseTxt(r) + "</div>" +
       '<div class="meta">' + esc(D.name(col, "bn") || r.college) + " · " + esc(D.name(dep, "bn") || r.dept) + " · " + esc((D.year(r.year) || {}).bn || r.year + " বর্ষ") +
       " · " + esc((D.fileType(r.fileType) || {}).bn || r.fileType) + " · " + fd(r.createdAt) +
@@ -643,13 +712,14 @@ $("list").addEventListener("change", e => {
   renderSelBar();
 });
 $("sel-all").addEventListener("change", e => {
-  if (e.target.checked) visPending.forEach(id => SEL.add(id)); else visPending.forEach(id => SEL.delete(id));
+  if (e.target.checked) visPending.forEach(id => { if (!DUP.has(id)) SEL.add(id); }); else visPending.forEach(id => SEL.delete(id));
   render();
 });
 $("bulk").addEventListener("click", async () => {
-  const ids = Array.from(SEL).filter(id => { const r = ALL.find(x => x.id === id); return r && stOf(r) === "pending"; });
+  const ids = Array.from(SEL).filter(id => { const r = ALL.find(x => x.id === id); return r && stOf(r) === "pending" && !DUP.has(id); });
+  const skippedDup = Array.from(SEL).filter(id => DUP.has(id)).length;
   if (!ids.length || busy) return;
-  if (!await askConfirm({ tone: "ok", icon: "✓", title: BN(ids.length) + "টি ফাইল একসঙ্গে অনুমোদন দেবেন?", body: "মনে রাখুন: এতে ফাইলের প্রিভিউ বা “Anyone with the link” সেটিং আলাদা করে যাচাই হয় না। ব্যক্তিগত লিংক আটকাতে আগে নমুনা কয়েকটি দেখে নিন।", ok: "অনুমোদন দিন" })) return;
+  if (!await askConfirm({ tone: "ok", icon: "✓", title: BN(ids.length) + "টি ফাইল একসঙ্গে অনুমোদন দেবেন?", body: (skippedDup ? "⚠️ সম্ভাব্য ডুপ্লিকেট " + BN(skippedDup) + "টি বাদ যাবে, সেগুলো অপেক্ষমাণেই থাকবে।\n" : "") + "মনে রাখুন: এতে ফাইলের প্রিভিউ বা “Anyone with the link” সেটিং আলাদা করে যাচাই হয় না। ব্যক্তিগত লিংক আটকাতে আগে নমুনা কয়েকটি দেখে নিন।", ok: "অনুমোদন দিন" })) return;
   busy = true; $("bulk").disabled = true;
   try {
     await commit(ids.map(id => b => b.update(doc(db, "lib_resources", id), { status: "approved", rejectReason: deleteField(), reviewedAt: serverTimestamp() })));
