@@ -74,10 +74,9 @@ button.on,.pri{background:linear-gradient(135deg,var(--pri),#047857);color:#fff;
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1}}
 @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1}}
 @keyframes fl{50%{transform:translateY(-6px) rotate(4deg)}}
-@keyframes sw{50%{transform:translateX(14px)}}
 @keyframes tw{50%{opacity:.2}}
 @keyframes rn{to{transform:translateY(40px);opacity:0}}
-.sw{animation:sw 9s ease-in-out infinite}.tw{animation:tw 2.5s infinite}.rn{animation:rn 1s linear infinite}
+.tw{animation:tw 2.5s infinite}.rn{animation:rn 1s linear infinite}
 @media(max-width:640px){.c{min-height:76px;padding:3px 4px}.c em{display:none}.c b{font-size:1.85rem}.c .s{font-size:.68rem}.c .s span,.c .s u{white-space:nowrap;overflow:hidden}.ban{height:180px}.t i{font-size:1.25rem;padding:6px 2px}.g{gap:2px;padding:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media print{
@@ -254,7 +253,7 @@ body.hp #hv{display:block!important;position:static!important;opacity:1!importan
 .xq{display:flex;justify-content:space-around;gap:8px;margin:8px 0;font-size:.82rem;text-align:center}.xq b{display:block;font-size:1.15rem}
 
 /* ===== Premium Color System ===== */
-:root{--ease:cubic-bezier(.2,.8,.2,1);--bg:#F6F8FC;--surface:#FFFFFF;--surface-2:#F1F5F9;--ink:#0F172A;--ink-2:#475569;--muted:#94A3B8;--border:#E2E8F0;--navy:#0B1F3A;--navy-2:#17386A;--gold:#D4AF37;--gold-light:#E8C46C;--gold-deep:#B98A2C;--brand-grad:linear-gradient(135deg,#E8C46C 0%,#D4AF37 45%,#B98A2C 100%);--success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--error-deep:#B91C1C;--on-accent:#FFFFFF;--on-gold:var(--navy);--shine:color-mix(in srgb,var(--surface) 55%,transparent);--shadow:0 12px 30px rgba(15,23,42,.07);--shadow-hi:0 18px 40px rgba(15,23,42,.14);
+:root{--ease:cubic-bezier(.2,.8,.2,1);--bg:#F6F8FC;--surface:#FFFFFF;--surface-2:#F1F5F9;--ink:#0F172A;--ink-2:#475569;--muted:#94A3B8;--border:#E2E8F0;--navy:#0B1F3A;--navy-2:#17386A;--gold:#D4AF37;--gold-light:#E8C46C;--gold-deep:#B98A2C;--brand-grad:linear-gradient(135deg,#E8C46C 0%,#D4AF37 45%,#B98A2C 100%);--success:#10B981;--warning:#F59E0B;--error:#EF4444;--info:#3B82F6;--error-deep:#B91C1C;--on-accent:#FFFFFF;--on-gold:var(--navy);--shadow:0 12px 30px rgba(15,23,42,.07);--shadow-hi:0 18px 40px rgba(15,23,42,.14);
 --s1:#2563EB;--s1-soft:#DBEAFE;--s1-deep:#1E40AF;--s1-grad:linear-gradient(135deg,#60A5FA,#2563EB);--s2:#059669;--s2-soft:#D1FAE5;--s2-deep:#065F46;--s2-grad:linear-gradient(135deg,#34D399,#059669);--s3:#7C3AED;--s3-soft:#EDE9FE;--s3-deep:#5B21B6;--s3-grad:linear-gradient(135deg,#A78BFA,#7C3AED);--s4:#E11D48;--s4-soft:#FFE4E6;--s4-deep:#9F1239;--s4-grad:linear-gradient(135deg,#FB7185,#E11D48);--s5:#D97706;--s5-soft:#FEF3C7;--s5-deep:#92400E;--s5-grad:linear-gradient(135deg,#FBBF24,#D97706);--s6:#0891B2;--s6-soft:#CFFAFE;--s6-deep:#155E75;--s6-grad:linear-gradient(135deg,#22D3EE,#0891B2);--s7:#C026D3;--s7-soft:#FAE8FF;--s7-deep:#86198F;--s7-grad:linear-gradient(135deg,#E879F9,#C026D3);--s8:#65A30D;--s8-soft:#ECFCCB;--s8-deep:#3F6212;--s8-grad:linear-gradient(135deg,#A3E635,#65A30D);--accent:var(--gold-deep);--accent-soft:color-mix(in srgb,var(--gold) 18%,transparent);--accent-deep:var(--gold-deep);--accent-grad:var(--brand-grad);
 --card:var(--surface);--mut:var(--ink-2);--ln:var(--border);--pri:var(--navy-2);--acc:var(--gold);--red:var(--error-deep);--wk:var(--s5-soft);--hol:var(--s4-soft);--isl:var(--s2-soft)}
 :root[data-th=dark]{--bg:#0A0F1E;--surface:#111827;--surface-2:#1A2236;--ink:#F1F5F9;--ink-2:#A8B3C7;--border:#243049;--pri:var(--gold-light);--red:var(--error);--shadow:0 12px 30px rgba(0,0,0,.45);--shadow-hi:0 18px 44px rgba(0,0,0,.6);--s1-soft:color-mix(in srgb,var(--s1) 15%,transparent);--s1-deep:color-mix(in srgb,var(--s1) 70%,var(--ink));--s2-soft:color-mix(in srgb,var(--s2) 15%,transparent);--s2-deep:color-mix(in srgb,var(--s2) 70%,var(--ink));--s3-soft:color-mix(in srgb,var(--s3) 15%,transparent);--s3-deep:color-mix(in srgb,var(--s3) 70%,var(--ink));--s4-soft:color-mix(in srgb,var(--s4) 15%,transparent);--s4-deep:color-mix(in srgb,var(--s4) 70%,var(--ink));--s5-soft:color-mix(in srgb,var(--s5) 15%,transparent);--s5-deep:color-mix(in srgb,var(--s5) 70%,var(--ink));--s6-soft:color-mix(in srgb,var(--s6) 15%,transparent);--s6-deep:color-mix(in srgb,var(--s6) 70%,var(--ink));--s7-soft:color-mix(in srgb,var(--s7) 15%,transparent);--s7-deep:color-mix(in srgb,var(--s7) 70%,var(--ink));--s8-soft:color-mix(in srgb,var(--s8) 15%,transparent);--s8-deep:color-mix(in srgb,var(--s8) 70%,var(--ink));--accent-soft:color-mix(in srgb,var(--gold) 15%,transparent)}
@@ -279,18 +278,15 @@ header:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;backgr
 .yrseg button:hover{background:var(--accent-soft)!important;transform:none!important}
 .yrseg select{font-weight:700;color:var(--accent-deep)}
 .logo span{background:var(--brand-grad);color:var(--navy);position:relative;overflow:hidden;box-shadow:0 6px 16px color-mix(in srgb,var(--gold) 45%,transparent)}
-.logo span:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,var(--shine) 50%,transparent 65%);transform:translateX(-130%);animation:glint 5s var(--ease) infinite}
 .logo b{background:linear-gradient(135deg,var(--navy-2),var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-th=dark] .logo b{background:var(--brand-grad);-webkit-background-clip:text;background-clip:text}
 button,select{position:relative;overflow:hidden;background:var(--surface);color:var(--ink);border:1px solid var(--border);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
 button:hover{transform:translateY(-2px);box-shadow:var(--shadow-hi);border-color:var(--accent)}button:active{transform:scale(.97)}
 .bar button,.bar select,.tabs button,.dpa button,.xmc .row button,#md button,.smb button{min-height:44px;min-width:44px}
 button.on,.pri,.gold{background:var(--brand-grad);color:var(--on-gold);border-color:transparent;font-weight:600}
-button.on:after,.pri:after,.gold:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,var(--shine) 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
-button.on:hover:after,.pri:hover:after,.gold:hover:after{animation:shim .8s var(--ease)}
 .tabs button{background:var(--accent-soft);color:var(--accent-deep);border-color:transparent}
 .tabs button.on{background:var(--accent-grad);color:var(--on-accent);box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 35%,transparent)}
-.rp{position:absolute;border-radius:50%;background:var(--shine);transform:scale(0);opacity:.9;pointer-events:none;animation:rp .6s var(--ease) forwards}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);opacity:.9;pointer-events:none;animation:rp .6s var(--ease) forwards}
 .cd>div{background:linear-gradient(135deg,var(--navy),var(--navy-2) 70%,var(--gold-deep))!important;animation:none!important;box-shadow:var(--shadow-hi);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
 .t i{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .xnh{background:linear-gradient(135deg,var(--s4-deep),var(--s4))!important;box-shadow:var(--shadow)}
@@ -354,7 +350,6 @@ input:focus,select:focus,button:focus-visible{outline:none;border-color:var(--ac
 @keyframes drop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes xfade{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
-@keyframes shim{to{transform:translateX(130%)}}@keyframes glint{0%,70%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 @keyframes rp{to{transform:scale(1);opacity:0}}@keyframes pls{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 14px 2px color-mix(in srgb,var(--accent) 45%,transparent)}}
 @keyframes orbf{from{transform:translate(0,0)}to{transform:translate(8vw,6vh)}}
 @media print{.orb{display:none}header{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}.rv{opacity:1;transform:none}}
@@ -368,7 +363,6 @@ input:focus,select:focus,button:focus-visible{outline:none;border-color:var(--ac
 .cd>div{padding:18px 20px!important;background:radial-gradient(110% 130% at 100% 0%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 48%) padding-box,radial-gradient(90% 120% at 0% 100%,color-mix(in srgb,var(--info) 30%,transparent),transparent 58%) padding-box,linear-gradient(145deg,var(--night),var(--navy) 52%,var(--navy-2)) padding-box,var(--hair) border-box!important}
 .xnh{padding:16px 20px!important;background:radial-gradient(100% 130% at 100% 0%,color-mix(in srgb,var(--th) 55%,transparent),transparent 52%) padding-box,radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 56%) padding-box,linear-gradient(145deg,color-mix(in srgb,var(--thd) 50%,var(--night)),var(--thd) 60%,color-mix(in srgb,var(--th) 70%,var(--thd))) padding-box,var(--hair) border-box!important}
 .cd>div:after,.xnh:after{content:"";position:absolute;inset:0;background:var(--pat);-webkit-mask-image:linear-gradient(100deg,transparent 18%,black 90%);mask-image:linear-gradient(100deg,transparent 18%,black 90%);opacity:.55;pointer-events:none}
-.cd>div:before,.xnh:before{content:"";position:absolute;inset:-20% 0;background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--gold-light) 16%,transparent) 50%,transparent 58%);transform:translateX(-120%);animation:sweep 9s var(--ease) infinite;pointer-events:none;z-index:1}
 .cd>div>*,.xnh>*{position:relative;z-index:2}
 .cd .ic{opacity:.9;filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--gold) 55%,transparent))}
 .cd>div>small{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-ln);color:var(--gold-light);font-weight:600;letter-spacing:.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -384,9 +378,8 @@ input:focus,select:focus,button:focus-visible{outline:none;border-color:var(--ac
 .xnh h3{font-size:1.22rem;text-shadow:0 2px 14px color-mix(in srgb,var(--night) 55%,transparent)}
 .xnh p.xtip,.xrs div{background:var(--glass);border:1px solid var(--glass-ln);border-left:3px solid var(--gold);border-radius:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .xrs b{color:var(--gold-light)}
-@keyframes sweep{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes tkp{0%,100%{box-shadow:0 1px 0 color-mix(in srgb,var(--on-accent) 35%,transparent) inset,0 10px 22px color-mix(in srgb,var(--night) 35%,transparent)}50%{box-shadow:0 1px 0 color-mix(in srgb,var(--on-accent) 35%,transparent) inset,0 0 20px color-mix(in srgb,var(--gold) 55%,transparent)}}
-@media print{.cd>div:before,.xnh:before{display:none}}
+@media print{}
 @media (prefers-reduced-motion:reduce){*::before,*::after,.t i,.xn{animation:none!important;transition:none!important}}
 
 /* ===== Premium compact mobile header ===== */
@@ -719,7 +712,6 @@ header.scrolled{box-shadow:0 10px 30px -12px color-mix(in srgb,var(--navy,#0b1b2
 .np{position:relative;overflow:hidden;margin:0 0 12px;padding:12px 14px 10px;border-radius:18px;color:#fff;border:1px solid transparent;
  background:radial-gradient(110% 120% at 100% 0%,color-mix(in srgb,var(--gold) 30%,transparent),transparent 48%) padding-box,radial-gradient(90% 110% at 0% 100%,color-mix(in srgb,var(--navy-2) 70%,transparent),transparent 60%) padding-box,linear-gradient(150deg,var(--night),var(--navy) 55%,var(--navy-2)) padding-box,var(--hair) border-box;
  box-shadow:0 22px 44px color-mix(in srgb,var(--night) 38%,transparent),0 2px 0 color-mix(in srgb,var(--gold-light) 28%,transparent) inset;animation:up .8s both}
-.np:before{content:"";position:absolute;inset:-20% 0;background:linear-gradient(105deg,transparent 42%,color-mix(in srgb,var(--gold-light) 14%,transparent) 50%,transparent 58%);transform:translateX(-120%);animation:sweep 9s var(--ease) infinite;pointer-events:none}
 /* প্রিমিয়াম জলছাপ: সূক্ষ্ম ইসলামিক জ্যামিতিক নকশা + ডান-নিচে বড় চাঁদ-তারা মেডেলিয়ন */
 .np:after{content:"";position:absolute;inset:0;pointer-events:none;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23d9b45b' stroke-opacity='.20' stroke-width='1.1'%3E%3Cpath d='M100 8 123 57 173 31 147 81 192 100 147 119 173 169 123 143 100 192 77 143 27 169 53 119 8 100 53 81 27 31 77 57Z'/%3E%3Ccircle cx='100' cy='100' r='63'/%3E%3Ccircle cx='100' cy='100' r='50' stroke-dasharray='2 6'/%3E%3C/g%3E%3Cmask id='m'%3E%3Crect width='200' height='200' fill='white'/%3E%3Ccircle cx='119' cy='87' r='35' fill='black'/%3E%3C/mask%3E%3Ccircle cx='99' cy='101' r='41' fill='%23e8c766' fill-opacity='.13' mask='url(%23m)'/%3E%3Cpath d='M139 58l3.2 8.8L151 70l-8.8 3.2L139 82l-3.2-8.8L127 70l8.8-3.2Z' fill='%23e8c766' fill-opacity='.22'/%3E%3C/svg%3E") right -58px bottom -72px/270px 270px no-repeat,

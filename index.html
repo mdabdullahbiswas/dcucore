@@ -119,17 +119,13 @@ body.dark .sh .mn{background:transparent}
 @keyframes hpPulse{0%{box-shadow:0 0 0 0 rgba(232,196,108,.7)}70%,100%{box-shadow:0 0 0 10px rgba(232,196,108,0)}}
 
 .hp-h1{margin:18px 0 14px;font-size:clamp(30px,4.6vw,54px);line-height:1.22;font-weight:800;color:#fff;letter-spacing:-.2px}
-.hp-h1.t{background:linear-gradient(100deg,#ffffff 0%,var(--gold-light) 38%,#ffffff 55%,var(--gold) 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hpShine 8s linear infinite}
-@keyframes hpShine{to{background-position:220% center}}
+.hp-h1.t{background:linear-gradient(100deg,#ffffff 0%,var(--gold-light) 38%,#ffffff 55%,var(--gold) 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;}
 .hp-lead{margin:0 0 26px;max-width:58ch;color:#CBD5E1;font-size:clamp(15px,1.6vw,17px)}
 .hp-acts{display:flex;flex-wrap:wrap;gap:12px}
 
-/* buttons: lift + shimmer + ripple */
 .hp-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:14px 22px;border-radius:14px;font-weight:700;font-size:15.5px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s;will-change:transform}
 .hp-btn svg{width:18px;height:18px;transition:transform .25s var(--ease)}
 .hp-btn:hover svg{transform:translateX(4px)}
-.hp-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
-.hp-btn:hover::after{transform:translateX(120%);transition:transform .8s var(--ease)}
 .hp-btn.p{background:var(--brand-grad);color:var(--navy);box-shadow:0 14px 28px -12px rgba(212,175,55,.8)}
 .hp-btn.p:hover{transform:translateY(-3px);box-shadow:0 20px 34px -12px rgba(212,175,55,.95)}
 .hp-btn.s{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.26)}
@@ -145,9 +141,7 @@ body.dark .sh .mn{background:transparent}
 
 .hp-mockwrap{justify-self:center;width:min(100%,330px)}
 .hp-mock{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:22px;background:linear-gradient(160deg,#FFFFFF,#FBF3DC);color:var(--navy);padding:22px;box-shadow:0 30px 60px -18px rgba(0,0,0,.6);animation:hpFloat 7s ease-in-out infinite;transform:rotate(-3deg)}
-.hp-mock:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);transform:translateX(-100%);animation:hpSweep 5.5s ease-in-out infinite;pointer-events:none}
 @keyframes hpFloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-10px)}}
-@keyframes hpSweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
 .hp-frame{position:absolute;inset:12px;border:1.5px solid var(--gold-deep);border-radius:14px;pointer-events:none}
 .hp-m-top{font-size:10px;letter-spacing:2px;font-weight:700;color:var(--gold-deep);text-align:center;font-family:'Montserrat',sans-serif}
 .hp-m-title{font-family:'Cinzel',serif;font-weight:800;font-size:24px;text-align:center;margin:10px 0 4px;color:var(--navy);letter-spacing:2px}
@@ -156,8 +150,7 @@ body.dark .sh .mn{background:transparent}
 .hp-ring:before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#E8C46C,#FFF3C9,#8F6A17,#D4AF37,#E8C46C);animation:hpSpin 8s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
 .hp-ring i{position:absolute;inset:6px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-2));display:grid;place-items:center;font:800 34px 'Cinzel',serif;color:var(--gold-light);font-style:normal}
 @keyframes hpSpin{to{transform:rotate(360deg)}}
-.hp-sk{height:9px;border-radius:6px;margin:0 auto 11px;background:linear-gradient(90deg,#E6DCC0 25%,#FFF8E6 50%,#E6DCC0 75%);background-size:200% 100%;animation:hpSk 1.8s linear infinite}
-@keyframes hpSk{to{background-position:-200% 0}}
+.hp-sk{height:9px;border-radius:6px;margin:0 auto 11px;background:linear-gradient(90deg,#E6DCC0 25%,#FFF8E6 50%,#E6DCC0 75%);background-size:200% 100%;}
 .hp-chip{display:table;margin:14px auto 0;padding:5px 12px;border-radius:99px;background:var(--navy);color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:1px}
 
 /* ---------- marquee ---------- */
@@ -279,7 +272,6 @@ body.dark .sh .mn{background:transparent}
 .hp-spot{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
 .hp-panel.is-hover .hp-spot{opacity:1}
 
-/* animated light-sweep hairline around the whole hero */
 .hp-panel::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:2;pointer-events:none;
   background:conic-gradient(from var(--ang),transparent 0 72%,rgba(232,196,108,.9) 84%,#FFF3C9 88%,transparent 96%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
@@ -287,15 +279,10 @@ body.dark .sh .mn{background:transparent}
   animation:hpBorder 7s linear infinite;opacity:.75}
 @keyframes hpBorder{to{--ang:360deg}}
 
-/* headline: blur-in reveal + existing gold shine */
-.hp-h1.t{animation:hpBlurIn 1.1s var(--ease) .16s both,hpShine 8s linear infinite}
+.hp-h1.t{animation:hpBlurIn 1.1s var(--ease) .16s both}
 @keyframes hpBlurIn{from{opacity:0;filter:blur(12px);transform:translate3d(0,22px,0)}to{opacity:1;filter:blur(0);transform:none}}
 
-/* eyebrow pill: periodic light sweep */
 .hp-eyebrow{position:relative;overflow:hidden}
-.hp-eyebrow::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(232,196,108,.38) 50%,transparent 70%);transform:translateX(-120%);animation:hpEyeSweep 3.6s var(--ease) 1.2s infinite;pointer-events:none}
-@keyframes hpEyeSweep{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
-
 /* magnetic primary/secondary buttons (translate property, so hover transform still works) */
 .hp-panel .hp-btn{transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s,border-color .3s,translate .45s var(--ease)}
 
@@ -326,7 +313,7 @@ body.dark .sh .mn{background:transparent}
 @keyframes hpRise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}12%{opacity:.95}70%{opacity:.6}100%{transform:translate3d(var(--dx),-112vh,0) scale(1.1);opacity:0}}
 
 /* cover: skeleton lines draw in, then breathe */
-.hp-mock .hp-sk{transform-origin:left center;animation:hpSkDraw 1.4s var(--ease) both,hpSk 1.8s linear infinite;animation-delay:calc(.5s + var(--i,0) * .18s),calc(.5s + var(--i,0) * .18s)}
+.hp-mock .hp-sk{transform-origin:left center;animation:hpSkDraw 1.4s var(--ease) both;animation-delay:calc(.5s + var(--i,0) * .18s)}
 .hp-mock .hp-sk:nth-of-type(1){--i:0}
 .hp-mock .hp-sk:nth-of-type(2){--i:1}
 .hp-mock .hp-sk:nth-of-type(3){--i:2}
@@ -337,13 +324,7 @@ body.dark .sh .mn{background:transparent}
 .hp-ring i{box-shadow:inset 0 0 0 1px rgba(232,196,108,.35),0 0 26px rgba(232,196,108,.35)}
 @keyframes hpSeal{0%,100%{filter:drop-shadow(0 0 0 rgba(232,196,108,0))}50%{filter:drop-shadow(0 0 14px rgba(232,196,108,.55))}}
 
-/* cover chip: metallic sweep */
 .hp-chip{position:relative;overflow:hidden}
-.hp-chip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,243,201,.7) 50%,transparent 65%);transform:translateX(-120%);animation:hpChipSweep 3.8s var(--ease) 1.4s infinite}
-@keyframes hpChipSweep{0%{transform:translateX(-120%)}40%,100%{transform:translateX(120%)}}
-
-/* glass badges: soft shine on the edge */
-
 /* headline: letters "breathe" glow on the gold part */
 .hp-h1.t{text-shadow:0 0 28px rgba(232,196,108,.18)}
 
@@ -371,10 +352,8 @@ body.dark .sh .mn{background:transparent}
   .hp-tilt{transform:none!important;will-change:auto}
   .hp-tilt:before{animation:none!important;filter:none!important;opacity:.45}
   .hp-h1.t{animation:hpFadeM .7s ease .1s both!important;text-shadow:none;filter:none!important}
-  .hp-eyebrow::after,.hp-chip::after{display:none!important}
-  .hp-eyebrow,.hp-chip,.hp-stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-  .hp-ring,.hp-ring:before,.hp-mock:after{animation:none!important}
-  .hp-mock .hp-sk{animation:none!important;clip-path:none!important}
+  .hp-eyebrow::after,.hp-eyebrow,.hp-chip,.hp-stat{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .hp-ring,.hp-ring:before,.hp-mock .hp-sk{animation:none!important;clip-path:none!important}
   .hp-in{animation:hpFadeM .6s ease both}
   .hp-stat:hover{transform:none}
 }

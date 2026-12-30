@@ -46,7 +46,7 @@ body #hdr {
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--dl-line);
   box-shadow: 0 12px 30px -24px rgba(15, 23, 42, 0.45);
-  animation: none;
+  animation:none;
   overflow: visible;
   /* prevent header from contributing to horizontal scroll */
   max-width: 100vw;
@@ -189,7 +189,7 @@ body #hdr::after {
   border-radius: 50%;
   background: var(--dl-grad);
   box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 0 8px rgba(212, 175, 55, 0.9);
-  animation: dl-dot 2.6s ease-out infinite;
+  animation:dl-dot 2.6s ease-out infinite;
 }
 
 @keyframes dl-dot {
@@ -198,7 +198,6 @@ body #hdr::after {
   }
 }
 
-/* premium hover line: sweeps in from the left, exits to the right */
 .dl-nav > a::after,
 .dl-dd-btn::after {
   content: "";
@@ -236,7 +235,7 @@ body #hdr::after {
 
   .dl-nav > a[aria-current="page"]::before,
   .dl-dd-btn[aria-current="page"]::before {
-    animation: none;
+    animation:none;
   }
 }
 
@@ -448,7 +447,7 @@ body #hdr::after {
     width: 4px;
     height: auto;
     border-radius: 0 4px 4px 0;
-    animation: none;
+    animation:none;
     box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
   }
 
@@ -543,7 +542,7 @@ body #ftr {
   height: 2px;
   background: linear-gradient(90deg, transparent, #B98A2C 20%, #F3D98B 50%, #B98A2C 80%, transparent);
   background-size: 200% 100%;
-  animation: dlFootShine 7s linear infinite;
+  
 }
 
 /* faint grid texture for depth */
@@ -558,10 +557,6 @@ body #ftr {
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
   pointer-events: none;
   z-index: -1;
-}
-
-@keyframes dlFootShine {
-  to { background-position: -200% 0; }
 }
 
 .dl-foot-in {
@@ -810,7 +805,7 @@ body #ftr {
 
 @media (prefers-reduced-motion: reduce) {
   .dl-foot::before {
-    animation: none;
+    animation:none;
   }
 }
 
@@ -1041,7 +1036,6 @@ body #hdr.is-scrolled .dl-brand-txt small { max-height: 0; opacity: 0; }
   }
   .dl-ind.is-hov { background: var(--dl-hover); box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.22); }
 
-  /* the pill replaces per-item backgrounds, underline sweep and the pulsing dot */
   .dl-nav.dl-has-ind > a:hover,
   .dl-nav.dl-has-ind .dl-dd-btn:hover,
   .dl-nav.dl-has-ind .dl-dd.open > .dl-dd-btn,
@@ -1252,10 +1246,6 @@ body[data-page="tools"] .dl-strip-wrap{width:100%;max-width:none;margin:12px 0 1
    One shared loader + livelier switches. Pure CSS, fixed/absolute overlays
    only, so nothing shifts layout (no CLS). Saved states are untouched. */
 
-/* page-load progress bar: bright gold sweep across the very top, above the
-   notice marquee. The delay + backwards fill keep it visible from the first
-   paint (stylesheet applies in <head> before the page is seen), then it
-   sweeps, holds at full width briefly, and fades. */
 html::before{
   content:"";position:fixed;top:0;left:0;right:0;height:4px;z-index:2147483647;
   pointer-events:none;transform-origin:0 50%;
@@ -1292,24 +1282,9 @@ html::before{
 @keyframes dcu-spin{to{transform:rotate(360deg)}}
 @keyframes dcu-pulse{0%,100%{transform:scale(.72);opacity:.65}50%{transform:scale(1);opacity:1}}
 
-/* busy regions (library grid etc.): soft shimmer, no layout change */
 [aria-busy="true"]{position:relative}
-[aria-busy="true"]::after{
-  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--dl-gold,#D4AF37) 13%,transparent) 50%,transparent 70%);
-  background-size:220% 100%;animation:dcu-shimmer 1.35s ease-in-out infinite;
-}
-@keyframes dcu-shimmer{from{background-position:180% 0}to{background-position:-40% 0}}
-
 /* buttons in a loading state get the same gold arc */
-button.loading:not(.btn)::after,button[aria-busy="true"]::after{
-  content:"";display:inline-block;width:14px;height:14px;margin-left:8px;
-  vertical-align:-2px;border-radius:50%;
-  border:2px solid color-mix(in srgb,currentColor 25%,transparent);
-  border-top-color:currentColor;animation:dcu-spin .7s linear infinite;
-}
-
-/* toggle switches (cover .bnd-sw and any .dcu-switch): liquid fill + bouncy knob */
+button.loading:not(.btn)::after,button/* toggle switches (cover .bnd-sw and any .dcu-switch): liquid fill + bouncy knob */
 .bnd-sw i,.dcu-switch i{
   overflow:hidden;
   background-image:linear-gradient(135deg,#F2D98C,#D4AF37 55%,#B98A2C);
@@ -1360,8 +1335,7 @@ body .dl-lang:active .dl-lang-thumb{filter:brightness(1.07)}
   html::before{animation:none;opacity:0}
   .dcu-loader::before,.dcu-loader::after,
   [aria-busy="true"]::after,
-  button.loading:not(.btn)::after,button[aria-busy="true"]::after{animation:none}
-  .bnd-sw i,.bnd-sw i::before,.bnd-sw i::after,
+  button.loading:not(.btn)::after,button.bnd-sw i,.bnd-sw i::before,.bnd-sw i::after,
   .dcu-switch i,.dcu-switch i::before,.dcu-switch i::after,
   .ck input[type="checkbox"],.chk input[type="checkbox"],
   body .dl-theme,body .dl-lang-thumb{transition:none}

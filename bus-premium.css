@@ -111,8 +111,7 @@ body.dark #bus,body.dark .bus-modal,:root[data-theme="dark"] #bus,:root[data-the
 .bus-act.on{background:var(--b-rt2);border-color:var(--b-rt);color:var(--b-rt)}
 .bus-act.gold{background:var(--b-rt);border-color:var(--b-rt);color:var(--b-on)}
 
-/* ---------- map canvas (Google attribution untouched; shimmer shows only while the iframe loads) ---------- */
-.bus-map{position:relative;margin:0 0 12px;overflow:hidden;border-radius:20px;border:1px solid var(--b-ln);box-shadow:var(--b-sh);background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;animation:busShim 1.4s linear 6}
+.bus-map{position:relative;margin:0 0 12px;overflow:hidden;border-radius:20px;border:1px solid var(--b-ln);box-shadow:var(--b-sh);background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;}
 .bus-map iframe{position:relative;display:block;width:100%;height:clamp(240px,52vw,340px);border:0}
 .bus-map a{display:block;min-height:44px;padding:10px 14px;background:var(--b-s);color:var(--b-rt);font-size:13px;font-weight:700;line-height:24px;text-align:right}
 .bus-h{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;font-size:16px;font-weight:800;line-height:1.4}
@@ -163,7 +162,7 @@ body.dark #bus,body.dark .bus-modal,:root[data-theme="dark"] #bus,:root[data-the
 #busOut>.hint:not(:only-child){margin:12px 2px 0;font-size:12.5px;line-height:1.6;color:var(--b-mu)}
 #busOut.is-loading{min-height:360px}
 #busOut.is-loading>*{visibility:hidden}
-#busOut.is-loading::before,#busOut.is-loading::after{content:"";position:absolute;left:0;right:0;border-radius:20px;background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;animation:busShim 1.2s linear infinite}
+#busOut.is-loading::before,#busOut.is-loading::after{content:"";position:absolute;left:0;right:0;border-radius:20px;background:linear-gradient(100deg,var(--b-s2) 30%,var(--b-s) 50%,var(--b-s2) 70%) 0 0/200% 100%;}
 #busOut.is-loading::before{top:0;height:150px}
 #busOut.is-loading::after{top:166px;height:190px}
 
@@ -222,8 +221,6 @@ body.dark #bus,body.dark .bus-modal,:root[data-theme="dark"] #bus,:root[data-the
 @keyframes busSheet{from{opacity:0;transform:translateY(24px)}}
 @keyframes busDrawX{from{transform:scaleX(0)}}
 @keyframes busDrawY{from{transform:scaleY(0)}}
-@keyframes busShim{to{background-position:-200% 0}}
-
 /* ---------- responsive ---------- */
 @media(max-width:640px){
 .bus-mini{grid-template-columns:1fr}

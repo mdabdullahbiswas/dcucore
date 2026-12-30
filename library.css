@@ -90,7 +90,7 @@ body .lib-shelf i {
   background: linear-gradient(90deg, #1f4a8a, #153766 55%, #0e2a52);
   box-shadow: inset 0 0 0 1px rgba(246, 214, 143, 0.14);
   transform-origin: bottom;
-  animation: lib-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation:lib-rise 0.7s cubic-bezier(0.2,0.7,0.2,1) both;
   animation-delay: calc(var(--i, 0) * 45ms + 150ms);
 }
 
@@ -300,7 +300,7 @@ body .lib-dept:active .lib-dept-ico {
 
 /* কলেজ বদলালে কার্ডগুলো ধাপে ধাপে ভেসে ওঠে (ব্যবহারকারীর ক্রিয়ার উত্তরে) */
 body .lib-grid.is-swap .lib-dept {
-  animation: lib-pop 0.4s var(--dl-ease, ease) both;
+  animation:lib-pop 0.4s var(--dl-ease,ease) both;
   animation-delay: calc(var(--i, 0) * 22ms);
 }
 
@@ -380,24 +380,7 @@ body .lib-sk {
   background: var(--ln, #E2E8F0);
 }
 
-body .lib-sk::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-  animation: lib-shimmer 1.4s ease-in-out infinite;
-}
-
-:root[data-theme="dark"] body .lib-sk::after {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-}
-
-@keyframes lib-shimmer {
-  to { transform: translateX(100%); }
-}
-
-body .lib-sk-card,
+:root[data-theme="dark"] body .lib-sk-card,
 body .lib-sk-file {
   display: flex;
   align-items: center;
@@ -470,9 +453,8 @@ body .lib-sk-tag { flex: none; width: 64px; height: 26px; border-radius: 99px; }
 
 /* ---------- অ্যানিমেশন কমানোর সেটিং ---------- */
 @media (prefers-reduced-motion: reduce) {
-  body .lib-shelf i { animation: none; }
-  body .lib-sk::after { animation: none; transform: none; opacity: 0; }
-  body .lib-grid.is-swap .lib-dept { animation: none; }
+  body .lib-shelf i { animation:none; }
+  body .lib-grid.is-swap .lib-dept { animation:none; }
   body .lib-dept,
   body .lib-chip { transition: none; }
   body .lib-dept:hover,
@@ -609,7 +591,7 @@ body .lib-course {
   text-decoration: none;
   transition: transform 0.25s var(--dl-ease, ease), border-color 0.2s ease, box-shadow 0.3s ease;
   -webkit-tap-highlight-color: transparent;
-  animation: lib-pop 0.4s var(--dl-ease, ease) both;
+  animation:lib-pop 0.4s var(--dl-ease,ease) both;
   animation-delay: calc(var(--i, 0) * 30ms);
 }
 body .lib-year > svg,
@@ -806,7 +788,7 @@ body .lib-retry {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body .lib-year, body .lib-course { animation: none; transition: none; }
+  body .lib-year, body .lib-course { animation:none; transition: none; }
   body .lib-file { transition: none; }
   body .lib-year:hover, body .lib-course:hover, body .lib-file:hover,
   body .lib-year:active, body .lib-course:active, body .lib-file:active { transform: none; }
@@ -904,7 +886,7 @@ body .lib-vw-spin {
   border: 3px solid var(--ln, #E2E8F0);
   border-top-color: var(--gold, #D4AF37);
   border-radius: 50%;
-  animation: lib-spin 0.8s linear infinite;
+  animation:lib-spin 0.8s linear infinite;
 }
 @keyframes lib-spin { to { transform: rotate(360deg); } }
 

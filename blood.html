@@ -75,7 +75,7 @@
         .dact .btn { width: 100%; margin: 0; padding: 8px 14px; font-size: 15px; }
         @media (max-width: 560px) { .dact { flex-direction: row; width: 100%; } .dact > * { flex: 1; } }
         .rp-ov { position: fixed; inset: 0; z-index: 10050; background: rgba(10,20,35,.6); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; }
-        .rp-box { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation: popIn .2s ease-out; }
+        .rp-box { background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.35); animation:popIn .2s ease-out; }
         .rp-box h3 { margin: 0 0 4px; color: #b3261e; font-size: 19px; }
         .rp-sub { margin: 0 0 12px; font-size: 13px; color: #666; }
         .rp-box textarea { margin-top: 8px; resize: vertical; }
@@ -90,8 +90,6 @@
         .rp-info .btn { margin: 0; width: auto; padding: 10px 28px; }
 
         #urgentTicker { display: none; position: sticky; top: var(--hh, 62px); z-index: 40; height: 46px; background: linear-gradient(90deg, #5a0e0c, #a71f1b 32%, #b3261e 50%, #a71f1b 68%, #5a0e0c); color: #fff; box-shadow: 0 4px 16px rgba(90,14,12,.45); border-bottom: 1px solid rgba(255,255,255,.22); cursor: pointer; overflow: hidden; align-items: stretch; }
-        #urgentTicker::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.15) 50%, transparent 65%); transform: translateX(-100%); animation: tkSheen 5.5s ease-in-out infinite; pointer-events: none; }
-        @keyframes tkSheen { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
         body.has-ticker { margin-top: 0; }
         /* ডার্ক মোড সাপোর্ট */
 body.dark { --bg: #0f1722; --cd: #182231; --ink: #e6edf5; --ln: #33445a; }
@@ -108,37 +106,37 @@ body.dark .result-close { background: #243349; color: #e6edf5; }
 body.dark .rp-btn { background: #182231; border-color: #5a201d; }
 body.dark .signin-note { background: #10243e; border-color: #1e4575; color: #8ec2ff; }
         #urgentTicker .tk-label { flex: none; display: flex; align-items: center; gap: 8px; padding: 0 28px 0 14px; background: #fff; color: #b3261e; font-weight: 800; font-size: 14.5px; position: relative; z-index: 2; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
-        #urgentTicker .tk-ico { display: inline-block; animation: tkWob 1.1s ease-in-out infinite; transform-origin: 50% 85%; }
+        #urgentTicker .tk-ico { display: inline-block; animation:tkWob 1.1s ease-in-out infinite; transform-origin: 50% 85%; }
         @keyframes tkWob { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
         #urgentTicker .tk-n { background: #b3261e; color: #fff; border-radius: 11px; min-width: 22px; height: 22px; line-height: 22px; text-align: center; font-size: 12.5px; padding: 0 6px; }
         #urgentTicker .tk-view { flex: 1; min-width: 0; position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
-        #urgentTicker .tk-run { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; width: max-content; white-space: nowrap; will-change: transform; transform: translate3d(var(--tk-from, 100vw), 0, 0); animation: tkRun var(--tk-dur, 30s) linear infinite; }
+        #urgentTicker .tk-run { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; width: max-content; white-space: nowrap; will-change: transform; transform: translate3d(var(--tk-from, 100vw), 0, 0); animation:tkRun var(--tk-dur,30s) linear infinite; }
         @media (hover: hover) { #urgentTicker:hover .tk-run { animation-play-state: paused; } }
         @keyframes tkRun { from { transform: translate3d(var(--tk-from, 100vw), 0, 0); } to { transform: translate3d(var(--tk-to, -100%), 0, 0); } }
-        @media (prefers-reduced-motion: reduce) { #urgentTicker .tk-run { animation: none; transform: none; position: static; } #urgentTicker .tk-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
+        @media (prefers-reduced-motion: reduce) { #urgentTicker .tk-run { animation:none; transform: none; position: static; } #urgentTicker .tk-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
         #urgentTicker .tk-item { display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 600; }
         #urgentTicker .tk-grp { background: #fff; color: #b3261e; font-weight: 800; border-radius: 8px; padding: 1px 9px; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
         #urgentTicker .tk-w { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4); border-radius: 10px; padding: 0 10px; font-size: 12.5px; font-weight: 700; }
-        #urgentTicker .tk-w.now { background: #ffd54a; color: #7a1a00; border-color: #ffd54a; animation: tkNow 1.2s ease-in-out infinite; }
+        #urgentTicker .tk-w.now { background: #ffd54a; color: #7a1a00; border-color: #ffd54a; animation:tkNow 1.2s ease-in-out infinite; }
         @keyframes tkNow { 50% { filter: brightness(1.18); } }
         #urgentTicker .tk-sep { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.65); margin: 0 24px; align-self: center; }
         #urgentTicker .tk-more { flex: none; display: flex; align-items: center; gap: 5px; margin: 8px 10px 8px 4px; padding: 0 14px; font-size: 13px; font-weight: 700; border: 1.5px solid rgba(255,255,255,.75); border-radius: 20px; background: rgba(0,0,0,.2); position: relative; z-index: 2; }
         @media (max-width: 560px) { #urgentTicker .tk-txt1, #urgentTicker .tk-more span { display: none; } #urgentTicker .tk-label { padding-right: 24px; } #urgentTicker .tk-more { padding: 0 11px; margin-right: 6px; } }
 
-        #urgentBanner { display: none; margin: 0 0 16px; border-radius: 20px; overflow: hidden; position: relative; background: radial-gradient(circle at 92% 8%, rgba(255,255,255,.16) 0, transparent 38%), radial-gradient(circle at 4% 100%, rgba(255,255,255,.10) 0, transparent 42%), linear-gradient(135deg, #7f1613 0%, #c62d28 55%, #e2514c 100%); color: #fff; animation: ubGlow 2.2s ease-in-out infinite; }
+        #urgentBanner { display: none; margin: 0 0 16px; border-radius: 20px; overflow: hidden; position: relative; background: radial-gradient(circle at 92% 8%, rgba(255,255,255,.16) 0, transparent 38%), radial-gradient(circle at 4% 100%, rgba(255,255,255,.10) 0, transparent 42%), linear-gradient(135deg, #7f1613 0%, #c62d28 55%, #e2514c 100%); color: #fff; animation:ubGlow 2.2s ease-in-out infinite; }
         @keyframes ubGlow { 0%, 100% { box-shadow: 0 8px 22px rgba(185,40,36,.30), 0 0 0 0 rgba(217,83,79,.45); } 50% { box-shadow: 0 10px 30px rgba(185,40,36,.5), 0 0 0 7px rgba(217,83,79,0); } }
         body.tab-urgent #urgentBanner { display: none !important; }
         #urgentBanner .ub-ribbon { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 16px; background: rgba(0,0,0,.18); font-size: 14px; font-weight: 800; letter-spacing: .2px; }
         #urgentBanner .ub-live { display: inline-flex; align-items: center; gap: 8px; }
-        #urgentBanner .ub-dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: ubPulse 1.3s infinite; }
+        #urgentBanner .ub-dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation:ubPulse 1.3s infinite; }
         @keyframes ubPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.75); } 70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
         #urgentBanner .ub-rt { display: flex; align-items: center; gap: 8px; }
         #urgentBanner .ub-x { width: 28px; height: 28px; padding: 0; margin: 0; min-width: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.2); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1; }
         #urgentBanner .ub-x:hover { background: rgba(255,255,255,.35); }
         #urgentBanner .ub-count { background: rgba(255,255,255,.2); padding: 2px 11px; border-radius: 12px; font-size: 12px; }
-        #urgentBanner .ub-main { display: flex; align-items: center; gap: 18px; padding: 18px 18px 10px; animation: ubIn .4s ease; }
+        #urgentBanner .ub-main { display: flex; align-items: center; gap: 18px; padding: 18px 18px 10px; animation:ubIn .4s ease; }
         @keyframes ubIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-        #urgentBanner .ub-drop { flex: none; position: relative; width: 92px; height: 112px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); animation: ubBeat 1.6s ease-in-out infinite; }
+        #urgentBanner .ub-drop { flex: none; position: relative; width: 92px; height: 112px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.3)); animation:ubBeat 1.6s ease-in-out infinite; }
         @keyframes ubBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
         #urgentBanner .ub-drop svg { width: 100%; height: 100%; display: block; }
         #urgentBanner .ub-drop b { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); text-align: center; color: #b3261e; font-size: 30px; font-weight: 800; line-height: 1; }
@@ -157,7 +155,7 @@ body.dark .signin-note { background: #10243e; border-color: #1e4575; color: #8ec
         #urgentBanner .ub-dots { display: flex; gap: 6px; }
         #urgentBanner .ub-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; }
         #urgentBanner .ub-dots i.on { background: #fff; width: 22px; border-radius: 6px; }
-        .rcard.today { animation: rToday 2s ease-in-out infinite; }
+        .rcard.today { animation:rToday 2s ease-in-out infinite; }
         @keyframes rToday { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,83,79,.45); } 50% { box-shadow: 0 0 0 6px rgba(217,83,79,0); } }
         @media (max-width: 560px) { #urgentBanner .ub-main { gap: 12px; padding: 14px 14px 8px; } #urgentBanner .ub-drop { width: 68px; height: 84px; } #urgentBanner .ub-drop b { font-size: 22px; } #urgentBanner .ub-title { font-size: 17.5px; } #urgentBanner .ub-chips span { font-size: 13px; } }
         .vtick { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin-left: 4px; border-radius: 50%; background: #1d9bf0; color: #fff; font-size: 11px; font-weight: 700; vertical-align: middle; }
@@ -201,7 +199,7 @@ body.dark .signin-note { background: #10243e; border-color: #1e4575; color: #8ec
         .st.ok { background: rgba(40,167,69,.15); color: #1b7a33; }
         .st.wait { background: rgba(229,168,59,.2); color: #7a5a10; }
         .btn-del { background: #fff; color: var(--danger); border: 1.5px solid var(--danger); }
-        .result-modal { text-align: center; max-width: 380px; padding: 0; overflow: hidden; animation: popIn .25s ease-out; }
+        .result-modal { text-align: center; max-width: 380px; padding: 0; overflow: hidden; animation:popIn .25s ease-out; }
         @keyframes popIn { from { transform: scale(.9) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
         .result-head { background: linear-gradient(135deg, var(--primary), #1b4a82); padding: 26px 20px 56px; color: #fff; position: relative; }
         .result-head h3 { margin: 0; font-size: 18px; }
@@ -244,12 +242,11 @@ body.dark .signin-note { background: #10243e; border-color: #1e4575; color: #8ec
         .donor-info img { background: #eef1f5; }
         @media (max-width: 768px) {
             .modal-overlay, .rp-ov { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-            #urgentBanner { animation: none !important; }
+            #urgentBanner { animation:none !important; }
         }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
-        .sk{height:78px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,#e6ebf0 25%,#f4f7f9 40%,#e6ebf0 60%);background-size:400% 100%;animation:skm 1.2s ease infinite}
-        @keyframes skm{0%{background-position:100% 0}100%{background-position:0 0}}
-    </style>
+        .sk{height:78px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,#e6ebf0 25%,#f4f7f9 40%,#e6ebf0 60%);background-size:400% 100%;}
+        </style>
 <link rel="stylesheet" href="dcu-layout.css">
 <link rel="stylesheet" href="dcu-lang.css">
 <link rel="stylesheet" href="faq-widget.css">
