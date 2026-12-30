@@ -152,7 +152,8 @@
     var d = dateOf(now, 0), i = lang() === "en" ? 1 : 0;
     var info = DT.holiday(d);
     var kind, title, desc, bc, em, bdg;
-    if (info.t === "h") { kind = "hol"; title = info.r[i]; desc = T("আজ সরকারি/বিশ্ববিদ্যালয় ছুটি।", "Public / university holiday today."); bc = "#dc2626"; em = "🎉"; bdg = T("সরকারি ছুটি", "Public holiday"); }
+    if (info.t === "h") { kind = "hol"; title = info.r[i]; desc = T("আজ সরকারি ছুটি।", "Public holiday today."); bc = "#dc2626"; em = "🎉"; bdg = T("সরকারি ছুটি", "Public holiday"); }
+    else if (info.t === "u") { kind = "uni"; title = info.r[i]; desc = T("আজ বিশ্ববিদ্যালয় ছুটি।", "University holiday today."); bc = "#7c3aed"; em = "🎓"; bdg = T("বিশ্ববিদ্যালয় ছুটি", "University holiday"); }
     else if (info.t === "w") { kind = "wk"; title = T("সাপ্তাহিক ছুটি", "Weekly holiday"); desc = T("শুক্র ও শনিবার বিশ্ববিদ্যালয়ের সাপ্তাহিক ছুটি।", "Friday and Saturday are the weekly holidays."); bc = "#b8860b"; em = "🌴"; bdg = T("সাপ্তাহিক ছুটি", "Weekend"); }
     else if (info.rz) { kind = "rz"; title = T("রমজানের দিন", "A day of Ramadan"); desc = T("সংযম, ইবাদত ও দানের পবিত্র মাস রমজান চলছে।", "The blessed month of fasting, worship and charity."); bc = "#0f766e"; em = "🌙"; bdg = T("রমজান মাস", "Ramadan"); }
     else { kind = "wd"; title = ""; desc = ""; bc = "#475569"; em = "📚"; bdg = T("কর্মদিবস", "Working day"); }

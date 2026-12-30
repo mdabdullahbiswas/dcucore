@@ -4,7 +4,7 @@
  *
  *   DCUTime.bangla(date)        -> {d, m, y}   Bangla calendar (m: 0 = Boishakh)
  *   DCUTime.hijri(date, off)    -> {d, m, y}   Hijri (Umm al-Qura), off = moon-sighting shift in days (default -1)
- *   DCUTime.holiday(date, off)  -> {h, b, r, t, rz}  r = [bn, en] reason or null, t = "h" holiday / "w" weekend,
+ *   DCUTime.holiday(date, off)  -> {h, b, r, t, rz}  r = [bn, en] reason or null, t = "h" সরকারি ছুটি / "u" বিশ্ববিদ্যালয় ছুটি (অবকাশ) / "w" weekend,
  *                                  rz = Ramadan.  Does not know about user events (the calendar adds those).
  *   DCUTime.prayer(date)        -> {fj, sr, dh, as, mg, is}  decimal hours, Dhaka time
  *   DCUTime.fmtTime(hours, lang) -> "বিকাল ৪:৩২" / "4:32 PM"
@@ -80,24 +80,24 @@
     function o(a, tp) { r = a; t = tp; }
     if (d.getFullYear() == 2027) {
       var iso27 = '2027-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      VAC2027.forEach(function (v) { if (iso27 >= v[0] && iso27 <= v[1]) o([v[2], v[3]], 'h'); });
+      VAC2027.forEach(function (v) { if (iso27 >= v[0] && iso27 <= v[1]) o([v[2], v[3]], 'u'); });
       if (HOL2027[key]) o(HOL2027[key], 'h');
       return { h: h, b: bangla(d), r: r, t: t, rz: h.m == 8 };
     }
     /* অবকাশ (সাধারণ লেবেল) — নির্দিষ্ট দিনের নাম পরে এসে এটিকে ছাপিয়ে যাবে */
     var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-    VAC.forEach(function (v) { if (iso >= v[0] && iso <= v[1]) o([v[2], v[3]], 'h'); });
-    if (h.m == 8) o(['রমজান ও ঈদুল ফিতরের ছুটি', 'Ramadan & Eid ul-Fitr vacation'], 'h');
-    if (h.m == 9 && h.d <= 3) o(['রমজান ও ঈদুল ফিতরের ছুটি', 'Ramadan & Eid ul-Fitr vacation'], 'h');
-    if (h.m == 11 && h.d >= 6 && h.d <= 15) o(['ঈদুল আযহার ছুটি', 'Eid ul-Adha vacation'], 'h');
+    VAC.forEach(function (v) { if (iso >= v[0] && iso <= v[1]) o([v[2], v[3]], 'u'); });
+    if (h.m == 8) o(['রমজান ও ঈদুল ফিতরের ছুটি', 'Ramadan & Eid ul-Fitr vacation'], 'u');
+    if (h.m == 9 && h.d <= 3) o(['রমজান ও ঈদুল ফিতরের ছুটি', 'Ramadan & Eid ul-Fitr vacation'], 'u');
+    if (h.m == 11 && h.d >= 6 && h.d <= 15) o(['ঈদুল আযহার ছুটি', 'Eid ul-Adha vacation'], 'u');
     var rlY = RL[d.getFullYear()] || {};
     Object.keys(rlY).forEach(function (k) {
       if (rlY[k][1].indexOf('Bijoya Dashami') < 0) return;
       var p = k.split('-'), dash = new Date(d.getFullYear(), +p[0] - 1, +p[1]);
       var diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - dash) / 864e5);
-      if (diff >= -3 && diff <= 8) o(['দুর্গাপূজার ছুটি', 'Durga Puja vacation'], 'h');
+      if (diff >= -3 && diff <= 8) o(['দুর্গাপূজার ছুটি', 'Durga Puja vacation'], 'u');
     });
-    if (d.getMonth() == 11 && d.getDate() >= 17) o(['শীতকালীন অবকাশ', 'Winter vacation'], 'h');
+    if (d.getMonth() == 11 && d.getDate() >= 17) o(['শীতকালীন অবকাশ', 'Winter vacation'], 'u');
     /* নির্দিষ্ট ছুটির দিন */
     var fx = FX[key], rl = rlY[key];
     if (fx && rl) o([fx[0] + ' ও ' + rl[0], fx[1] + ' & ' + rl[1]], 'h'); else if (fx || rl) o(fx || rl, 'h');

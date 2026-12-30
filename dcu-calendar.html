@@ -982,10 +982,10 @@ function month(y,m){const n=new Date(y,m+1,0).getDate(),st=new Date(y,m,1).getDa
  for(let i=0;i<7;i++)g+=`<div class="dn ${i==5||i==6?'o':''}">${DN[i][L=='bn'?0:1]}</div>`;
  g=g.replace(/<div class="dn o">/g,'<div class="dn o">');
  for(let i=0;i<st;i++)g+='<div class="c e"></div>';
- for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x),h=f.t=='h',cls=(h?'h':f.t=='w'?'w':f.rz?'r':'')+(f.isl?' ri':'')+(td.toDateString()==x.toDateString()?' td':'');
+ for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x),h=f.t=='h'||f.t=='u',cls=(h?'h':f.t=='w'?'w':f.rz?'r':'')+(f.isl?' ri':'')+(td.toDateString()==x.toDateString()?' td':'');
   if(f.isl){isl=true;const q=f.r?f.r[L=='bn'?0:1]:HM[8][L=='bn'?0:1];if(!occ.includes(q))occ.push(q)}
   const bl=f.b.d==1?BM[f.b.m][L=='bn'?0:1]:nb(f.b.d),hl=f.h.d==1?HM[f.h.m][L=='bn'?0:1]:bd(f.h.d);
-  g+=`<div class="c ${cls}" data-dt="${y}-${m}-${d}" tabindex="0" style="animation-delay:${d*18}ms" title="${f.r?f.r[L=='bn'?0:1]:''}"><i class="bg">${f.t=='h'&&f.r?ico(f.r[1]):f.rz?ico('Ramadan'):''}</i><b>${d}</b>${(e=>e.length?`<span class="ed">${e.slice(0,4).map(v=>`<s style="background:${EC[v.c]}"></s>`).join('')}</span>`:'')(evs(x))}${h&&f.r?`<em>${f.r[L=='bn'?0:1]}</em>`:''}<div class="s"><span${f.b.d==1?' class="lb"':''}>${bl}</span><u${f.h.d==1?' class="lb"':''}>${hl}</u></div></div>`;
+  g+=`<div class="c ${cls}" data-dt="${y}-${m}-${d}" tabindex="0" style="animation-delay:${d*18}ms" title="${f.r?f.r[L=='bn'?0:1]:''}"><i class="bg">${(f.t=='h'||f.t=='u')&&f.r?ico(f.r[1]):f.rz?ico('Ramadan'):''}</i><b>${d}</b>${(e=>e.length?`<span class="ed">${e.slice(0,4).map(v=>`<s style="background:${EC[v.c]}"></s>`).join('')}</span>`:'')(evs(x))}${h&&f.r?`<em>${f.r[L=='bn'?0:1]}</em>`:''}<div class="s"><span${f.b.d==1?' class="lb"':''}>${bl}</span><u${f.h.d==1?' class="lb"':''}>${hl}</u></div></div>`;
   if(h)ent.push({d,f})}
  const li=L=='bn'?0:1,grp=[];
  for(const e of ent){const p=grp[grp.length-1];if(p&&e.d==p.b.d+1&&e.f.r[0]==p.a.f.r[0]&&e.f.r[1]==p.a.f.r[1]&&!!e.f.isl==!!p.a.f.isl)p.b=e;else grp.push({a:e,b:e})}
@@ -999,7 +999,7 @@ function render(){const A=$('#all');A.innerHTML=Array.from({length:12},(_,i)=>mo
  $('#tb').innerHTML=GM.map((g,i)=>`<button class="${i==M?'on':''}" data-i="${i}" style="--ac2:${AC[MAPG[bn(new Date(Y,i,16)).m]]}">${g[L=='bn'?0:1]}</button>`).join('');requestAnimationFrame(()=>ctab(0));
  $('#sub').textContent=T('ঢাকা সেন্ট্রাল ইউনিভার্সিটি • স্টুডেন্ট ক্যালেন্ডার','Dhaka Central University • Student Calendar');
  $('#vw').textContent=YV?T('মাসিক','Monthly'):T('পুরো বছর','Full year');$('#pr').textContent='🖨 '+T('প্রিন্ট','Print');$('#dk').textContent=document.documentElement.dataset.th=='dark'?'☀️':'🌙';$('#lg').textContent=L=='bn'?'EN':'বাং';
- $('#lgd').innerHTML=`<span><i style="background:var(--wk)"></i>${T('সাপ্তাহিক ছুটি','Weekend')}</span><span><i style="background:var(--hol)"></i>${T('সরকারি ছুটি','Holiday')}</span><span><i style="background:var(--isl)"></i>${T('রমজান মাস','Ramadan')}</span>`;
+ $('#lgd').innerHTML=`<span><i style="background:var(--wk)"></i>${T('সাপ্তাহিক ছুটি','Weekend')}</span><span><i style="background:var(--hol)"></i>${T('সরকারি ছুটি','Public holiday')}</span><span><i style="background:#7c3aed"></i>${T('বিশ্ববিদ্যালয় ছুটি','University holiday')}</span><span><i style="background:var(--isl)"></i>${T('রমজান মাস','Ramadan')}</span>`;
  $('#tlHj').innerHTML=`<p>${T('ইসলামিক তারিখ চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে।','Islamic dates may shift by a day with moon sighting.')}</p><div class="hj-r"><b>${T('হিজরি সমন্বয়','Hijri adjustment')}</b><button type="button" id="ho" aria-label="${T('হিজরি সমন্বয় বদলান','Change Hijri adjustment')}">${OFF>0?'+':''}${nb(OFF)}</button></div>`;
  $('#ho').onclick=()=>{OFF=OFF>=1?-2:OFF+1;for(const k in cache)delete cache[k];render()};cd()}
 function ctab(sm){const t=document.getElementById('tb'),b=t&&t.querySelector('button.on');if(!t||!b)return;
@@ -1168,10 +1168,11 @@ let DD=null;
 const wdi=d=>(d.getDay()+1)%7,ds2=d=>L=='bn'?nb(d.getDate())+' '+GM[d.getMonth()][0]+' '+nb(d.getFullYear()):d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 function dayData(d){const f=info(d),i=L=='bn'?0:1;let kind,title,desc,bc,em;
  if(f.t=='h'){kind=f.isl?'isl':'hol';title=f.r[i];desc=(DS[f.r[1]]||['',''])[i];bc=f.isl?'#047857':'#dc2626';em=f.isl?'☪':'🎉'}
+ else if(f.t=='u'){kind='uni';title=f.r[i];desc=T('আজ বিশ্ববিদ্যালয় ছুটি।','University holiday today.');bc='#7c3aed';em='🎓'}
  else if(f.t=='w'){kind='wk';title=T('সাপ্তাহিক ছুটি','Weekly holiday');desc=T('শুক্র ও শনিবার বিশ্ববিদ্যালয়ের সাপ্তাহিক ছুটি।','Friday and Saturday are the weekly holidays.');bc='#b8860b';em='🌴'}
  else if(f.rz){kind='rz';title=T('রমজানের দিন','A day of Ramadan');desc=T('সংযম, ইবাদত ও দানের পবিত্র মাস রমজান চলছে। আজ ক্লাস/অফিস স্বাভাবিক।','The blessed month of fasting, worship and charity. Regular working day.');bc='#0f766e';em='🌙'}
  else{kind='wd';title=T('সাধারণ কর্মদিবস','Regular working day');desc=T('এদিনে কোনো সরকারি ছুটি নেই।','No official holiday on this day.');bc='#475569';em='📚'}
- const bdg={hol:T('সরকারি ছুটি','Public holiday'),isl:T('ইসলামিক দিবস • ছুটি','Islamic occasion • Holiday'),wk:T('সাপ্তাহিক ছুটি','Weekend'),rz:T('রমজান মাস','Ramadan'),wd:T('কর্মদিবস','Working day')}[kind];
+ const bdg={hol:T('সরকারি ছুটি','Public holiday'),uni:T('বিশ্ববিদ্যালয় ছুটি','University holiday'),isl:T('ইসলামিক দিবস • ছুটি','Islamic occasion • Holiday'),wk:T('সাপ্তাহিক ছুটি','Weekend'),rz:T('রমজান মাস','Ramadan'),wd:T('কর্মদিবস','Working day')}[kind];
  return{f,kind,title,desc,bc,em,bdg}}
 function rel(d){const t=new Date(),n=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
  if(!n)return T('আজ','Today');if(n==1)return T('আগামীকাল','Tomorrow');if(n==-1)return T('গতকাল','Yesterday');return n>0?T(nb(n)+' দিন পর',`In ${n} days`):T(nb(-n)+' দিন আগে',`${-n} days ago`)}
@@ -1196,7 +1197,7 @@ document.addEventListener('keydown',ev=>{if($('#sm').classList.contains('o')){if
 /* ===== ছুটির তালিকা (এক পেজে পুরো বছর) ===== */
 function holData(y){const out=[];let tot=0,wkd=0,isl=0;
  for(let m=0;m<12;m++){const n=new Date(y,m+1,0).getDate(),rows=[];let cur=null;
-  for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x);if(f.t!='h'){cur=null;continue}
+  for(let d=1;d<=n;d++){const x=new Date(y,m,d),f=info(x);if(f.t!='h'&&f.t!='u'){cur=null;continue}
    const w=x.getDay(),onw=w==5||w==6;tot++;if(!onw)wkd++;if(f.isl)isl++;
    if(cur&&cur.k==f.r[1]&&cur.d2==d-1){cur.d2=d;cur.w2=w;cur.on=cur.on&&onw}
    else{cur={k:f.r[1],name:f.r[L=='bn'?0:1],d1:d,d2:d,w1:w,w2:w,on:onw,b:f.b,isl:f.isl};rows.push(cur)}}
@@ -1346,7 +1347,7 @@ async function outSH(dl){const d=DD,k=dayData(d),c=await dayCanvas(d,k,SO),t=$('
   if(t){t.textContent=T('✓ ছবি সেভ হয়েছে','✓ Image saved');setTimeout(()=>t.textContent='',2600)}},'image/png')}
 /* ===== প্রিমিয়াম: ছুটির রিমাইন্ডার • নামাজ/সেহরি-ইফতার • টানা ছুটি ===== */
 const xd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),
- off=d=>{const t=info(d).t;return t=='w'||t=='h'},
+ off=d=>{const t=info(d).t;return t=='w'||t=='h'||t=='u'},
  tdy=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())},
  dif=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5),
  sdt=d=>nb(d.getDate())+' '+GM[d.getMonth()][L=='bn'?0:1],
@@ -1539,7 +1540,7 @@ document.addEventListener('keydown',ev=>{
 window.addEventListener('dcu:district',()=>{const o=$('#pq');if(o&&o.classList.contains('o'))pqClose()});
 
 /* --- আগামী ছুটি ব্যানার + রমজান স্ট্রিপ --- */
-function xnext(){const t=tdy();for(let i=0;i<500;i++){const d=xd(t,i),f=info(d);if(f.t=='h')return{d,i,f}}}
+function xnext(){const t=tdy();for(let i=0;i<500;i++){const d=xd(t,i),f=info(d);if(f.t=='h'||f.t=='u')return{d,i,f}}}
 function xbanner(){const e=$('#xnb');if(!e)return;const t=tdy(),n=xnext(),i=L=='bn'?0:1;let h='';
  if(info(t).rz){const p=xpt(t);h+=`<div class="xnh" style="background:linear-gradient(135deg,#312e81,#6d28d9 60%,#f59e0b)"><div class="xn"><b>🌙</b></div><div><small>${T('আজকের রমজান • '+dn(),'Ramadan today • '+dn())}</small><div class="xrs"><div>${T('সেহরি শেষ','Sehri ends')}<b>${xf(p.fj)}</b></div><div>${T('ইফতার','Iftar')}<b>${xf(p.mg)}</b></div></div></div></div>`}
  if(n){const r=xrun(n.d),ti=n.i==0?T('আজ ছুটি 🎉','Holiday today 🎉'):n.i==1?T('আগামীকাল ছুটি','Holiday tomorrow'):T('আগামী ছুটি আর '+nb(n.i)+' দিন পর','Next holiday in '+n.i+' days'),
@@ -1590,7 +1591,7 @@ function xnotify(t,o){o=o||{};const fb=()=>{try{new Notification(t,o);return tru
  try{if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistration)return navigator.serviceWorker.getRegistration().then(r=>r&&r.active?r.showNotification(t,o).then(()=>true):fb()).catch(fb)}catch(e){}
  return Promise.resolve(fb())}
 function xchk(){if(!('Notification' in window)||Notification.permission!='granted'||!XS.on)return;const t=tdy();let seen={};try{seen=JSON.parse(localStorage.xsn||'{}')}catch(e){}
- for(let i=0;i<=7;i++){const d=xd(t,i),f=info(d);if(f.t!='h'||info(xd(d,-1)).t=='h')continue;const nm=f.r[L=='bn'?0:1],big=/ঈদ|Eid/.test(f.r[0]+f.r[1]);if(!(i<=1||i==XS.lead||(i==7&&big)))continue;
+ for(let i=0;i<=7;i++){const d=xd(t,i),f=info(d);if((f.t!='h'&&f.t!='u')||['h','u'].includes(info(xd(d,-1)).t))continue;const nm=f.r[L=='bn'?0:1],big=/ঈদ|Eid/.test(f.r[0]+f.r[1]);if(!(i<=1||i==XS.lead||(i==7&&big)))continue;
   const key=dk(d)+'|'+i;if(seen[key])continue;const r=xrun(d),w=i==0?T('আজ','Today'):i==1?T('আগামীকাল','Tomorrow'):T(nb(i)+' দিন পর','In '+i+' days');
   seen[key]=1;xnotify('🔔 '+nm,{body:w+' • '+sdt(d)+(r&&r.n>=3?' • 🏖 '+T('টানা '+nb(r.n)+' দিন ছুটি',r.n+' days off'):''),tag:key}).then(ok=>{if(!ok){try{const q=JSON.parse(localStorage.xsn||'{}');delete q[key];localStorage.xsn=JSON.stringify(q)}catch(e){}}})}
  const ks=Object.keys(seen).slice(-60),o={};ks.forEach(k=>o[k]=1);try{localStorage.xsn=JSON.stringify(o)}catch(e){}}
@@ -1614,7 +1615,7 @@ function xnpanel(){const ok='Notification' in window,pm=ok?Notification.permissi
  <small class="n">${T('ওয়েব নোটিফিকেশন শুধু তখনই আসে যখন সাইটটি ব্রাউজারে খোলা বা ব্যাকগ্রাউন্ডে থাকে। সাইট বন্ধ থাকলেও জানতে .ics ইমপোর্ট করুন — ফোন নিজেই ৩ দিন ও ১ দিন আগে জানাবে।','Web notifications only fire while the site is open (or in the background) in your browser. To be reminded even when it is closed, import the .ics — your phone alerts you 3 days and 1 day before.')}</small>`)}
 function xspanel(){const i=L=='bn'?0:1,t=tdy(),cur=Y==t.getFullYear(),runs=[];
  for(let d=new Date(Y,0,1);d.getFullYear()==Y;d=xd(d,1)){if(!off(d)||off(xd(d,-1)))continue;const r=xrun(d);if(r.n>=3)runs.push(r)}
- const nm=r=>{const s=[];for(let d=r.a;d<=r.b;d=xd(d,1)){const f=info(d);if(f.t=='h'&&!s.includes(f.r[i]))s.push(f.r[i])}return s.join(' + ')},
+ const nm=r=>{const s=[];for(let d=r.a;d<=r.b;d=xd(d,1)){const f=info(d);if((f.t=='h'||f.t=='u')&&!s.includes(f.r[i]))s.push(f.r[i])}return s.join(' + ')},
  bs=xbr(new Date(Y-1,11,15),new Date(Y+1,0,15)).filter(b=>b.s.getFullYear()==Y&&(!cur||b.e>=t));
  xopen(`<h3>🏖 ${T('টানা ছুটি','Long breaks')} ${nb(Y)}<button data-x="c">✕</button></h3><h4>${T('শুক্র-শনির সাথে মিলে টানা ছুটি','Breaks combined with Fri–Sat')}</h4>${runs.map(r=>`<div class="xi${cur&&r.b<t?' xpast':''}"><u>${nb(r.n)}<small>${T('দিন','days')}</small></u><p><b>${nm(r)}</b><small>${wdy(r.a)} ${sdt(r.a)} – ${wdy(r.b)} ${sdt(r.b)}</small></p></div>`).join('')||`<small class="n">${T('এই বছরে ৩+ দিনের টানা ছুটি নেই।','No 3+ day breaks this year.')}</small>`}
  <h4>💡 ${T('ছুটি নিয়ে লম্বা করুন','Stretch it with leave')}</h4>${bs.map(b=>`<div class="xi b"><u>${nb(b.n)}<small>${T('দিন','days')}</small></u><p><b>${T(nb(b.k)+' দিন ছুটি নিলে টানা '+nb(b.n)+' দিন',`Take ${b.k} day(s) off → ${b.n} in a row`)}</b><small>🗓 ${T('ছুটি নিন','Leave on')}: ${wdy(b.s)} ${sdt(b.s)}${b.k>1?' – '+sdt(b.e):''}<br>${T('মোট ছুটি','Total break')}: ${sdt(b.a)} – ${sdt(b.z)}</small></p></div>`).join('')||`<small class="n">${T('কোনো সুবিধাজনক সুযোগ পাওয়া যায়নি।','No handy opportunities found.')}</small>`}
