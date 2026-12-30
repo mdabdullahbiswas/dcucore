@@ -34,14 +34,14 @@ h1{font-size:clamp(26px,6vw,38px);margin:4px 0;line-height:1.3}.gold{color:var(-
 </div>
 <script>
 var JOBS=[
-{cat:"govt",t:"৫২তম বিসিএস (বিশেষ) — প্রশাসন ও পুলিশ, ৭০০ পদ",src:"BPSC (অফিসিয়াল)",start:"2027-01-10",dead:"2027-01-31",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ১০ জানুয়ারি ২০২৭ থেকে"},
-{cat:"govt",t:"BPSC নন-ক্যাডার (৯ম–১২তম গ্রেড, ৯৭৩ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
-{cat:"govt",t:"BPSC নন-ক্যাডার (৫ম–৬ষ্ঠ গ্রেড, ২৯ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
-{cat:"govt",t:"বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ — ৮৭৯ পদ",src:"BWDB (অফিসিয়াল)",dead:"2027-01-04",url:"https://jobs.bwdb.gov.bd",note:"শেষ তারিখ ৪ জানুয়ারি ২০২৭ বিকেল ৪টা"},
-{cat:"govt",t:"সব সরকারি নিয়োগ — টেলিটক পোর্টাল",src:"Teletalk (অফিসিয়াল)",url:"https://alljobs.teletalk.com.bd",note:"দপ্তরভিত্তিক চলমান বিজ্ঞপ্তি"},
-{cat:"private",t:"বেসরকারি চাকরি — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"ফ্রেশার ও অভিজ্ঞ — সব খাত"},
-{cat:"intern",t:"ইন্টার্নশিপ — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"শিক্ষার্থী ও ফ্রেশারদের জন্য"},
-{cat:"part",t:"পার্ট-টাইম কাজ — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"পড়াশোনার পাশাপাশি কাজ"}
+{id:"bcs52",cat:"govt",t:"৫২তম বিসিএস (বিশেষ) — প্রশাসন ও পুলিশ, ৭০০ পদ",src:"BPSC (অফিসিয়াল)",start:"2027-01-10",dead:"2027-01-31",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ১০ জানুয়ারি ২০২৭ থেকে"},
+{id:"bpsc-non9",cat:"govt",t:"BPSC নন-ক্যাডার (৯ম–১২তম গ্রেড, ৯৭৩ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
+{id:"bpsc-non5",cat:"govt",t:"BPSC নন-ক্যাডার (৫ম–৬ষ্ঠ গ্রেড, ২৯ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
+{id:"bwdb",cat:"govt",t:"বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ — ৮৭৯ পদ",src:"BWDB (অফিসিয়াল)",dead:"2027-01-04",url:"https://jobs.bwdb.gov.bd",note:"শেষ তারিখ ৪ জানুয়ারি ২০২৭ বিকেল ৪টা"},
+{id:"teletalk-all",cat:"govt",t:"সব সরকারি নিয়োগ — টেলিটক পোর্টাল",src:"Teletalk (অফিসিয়াল)",url:"https://alljobs.teletalk.com.bd",note:"দপ্তরভিত্তিক চলমান বিজ্ঞপ্তি"},
+{id:"bdjobs-private",cat:"private",t:"বেসরকারি চাকরি — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"ফ্রেশার ও অভিজ্ঞ — সব খাত"},
+{id:"bdjobs-intern",cat:"intern",t:"ইন্টার্নশিপ — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"শিক্ষার্থী ও ফ্রেশারদের জন্য"},
+{id:"bdjobs-part",cat:"part",t:"পার্ট-টাইম কাজ — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"পড়াশোনার পাশাপাশি কাজ"}
 ];
 var BN={govt:"সরকারি",private:"বেসরকারি",intern:"ইন্টার্নশিপ",part:"পার্ট-টাইম"};
 function fmt(s){var m=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];var p=s.split("-");return (+p[2])+" "+m[+p[1]-1]+" "+p[0]}
@@ -51,9 +51,27 @@ if(j.dead&&new Date(j.dead+"T23:59:59")<today)return;
 h+='<article class="card"><span class="badge">'+BN[j.cat]+'</span><h3>'+j.t+'</h3><div class="meta">সূত্র: '+j.src+'</div>';
 if(j.note)h+='<div class="meta">'+j.note+'</div>';
 if(j.dead)h+='<div class="dead">শেষ তারিখ: '+fmt(j.dead)+'</div>';
-h+='<a class="btn" href="'+j.url+'" target="_blank" rel="noopener">অফিসিয়াল লিংক ↗</a></article>'});
+h+='<a class="btn" data-job="'+j.id+'" href="'+j.url+'" target="_blank" rel="noopener">অফিসিয়াল লিংক ↗</a></article>'});
 document.getElementById("grid").innerHTML=h||'<p class="note">এই বিভাগে এখন চলমান বিজ্ঞপ্তি নেই।</p>'}
 document.getElementById("tabs").addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;
 [].forEach.call(this.children,function(b){b.classList.remove("on")});e.target.classList.add("on");render(e.target.dataset.c)});
 render("all");
+/* বেনামি ক্লিক গণনা: প্রমাণিত site_visits ফরম্যাট (dev=feedback, vid=jc:),
+   শুধু বিজ্ঞপ্তির আইডি+সময় — পরিচয় নয়, ভিজিট গণনায় ঢোকে না */
+document.getElementById("grid").addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[data-job]"):null; if(!a)return;
+  try{
+    var S=function(v,n){return{stringValue:String(v==null?"":v).slice(0,n)}};
+    var I=function(v){return{integerValue:String(Math.max(0,Math.round(+v||0)))}};
+    var id="jc"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    var body={writes:[{update:{name:"projects/dcu-blood-bank/databases/(default)/documents/site_visits/"+id,
+      fields:{vid:S("jc:"+id,64),sid:S(id,64),path:S("job:"+a.dataset.job,200),title:S("",150),ref:S("",100),
+      dev:S("feedback",10),br:S("",30),os:S("",20),sw:I(0),sh:I(0),lang:S("bn",12),tz:S("",40),
+      isNew:{booleanValue:false},ts:I(Date.now())}}}]};
+    var key="AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0"; /* placeholder replaced below */
+    fetch("https://firestore.googleapis.com/v1/projects/dcu-blood-bank/databases/(default)/documents:commit?key="+key,
+      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true,mode:"cors",credentials:"omit"}).catch(function(){});
+  }catch(err){}
+});
+
 </script><script src="/track.js" defer></script></body></html>

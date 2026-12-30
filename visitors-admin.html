@@ -492,7 +492,7 @@ onAuthStateChanged(auth, u => {
 
 /* ---------- data ---------- */
 const RANGES = [["today", "আজ"], ["7", "গত ৭ দিন"], ["30", "গত ৩০ দিন"], ["365", "গত ১ বছর"], ["all", "শুরু থেকে এখন পর্যন্ত"], ["custom", "নির্দিষ্ট তারিখ"]];
-let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null, MISS = [];
+let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null, MISS = [], JCLICK = [];
 let TOT = { views: 0, uv: 0 }; /* সারসংক্ষেপসহ সঠিক মোট */
 
 function bounds() {
@@ -520,17 +520,17 @@ async function hashVid(v) {
 const skeleton = () => '<div class="sk"></div>'.repeat(3);
 
 async function fetchRange(a, b) {
-  const raw = [], sum = [], miss = []; let cur = null;
+  const raw = [], sum = [], miss = [], jclick = []; let cur = null;
   for (;;) {
     const q = cur
       ? query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), startAfter(cur), limit(PAGE))
       : query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), limit(PAGE));
     const snap = await getDocs(q);
-    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev === "feedback") { if (String(v.vid||"").startsWith("sm:")) miss.push(v); } else raw.push(v); });
+    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev === "feedback") { if (String(v.vid||"").startsWith("sm:")) miss.push(v); else if (String(v.vid||"").startsWith("jc:")) jclick.push(v); } else raw.push(v); });
     if (snap.size < PAGE) break;
     cur = snap.docs[snap.docs.length - 1];
   }
-  return { raw, sum, miss };
+  return { raw, sum, miss, jclick };
 }
 /* দৈনিক সারসংক্ষেপ site_settings/support ডকুমেন্টের আলাদা ক্ষেত্রে থাকে —
    ঘোষণা (announcementsJson) ও সাপোর্ট সেটিংসের মতো admin এই ডকুমেন্টেই লিখতে পারে।
@@ -624,7 +624,7 @@ async function load() {
   const bd = bounds();
   if (!bd) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; render(true); return; }
   try {
-    const { raw, sum, miss } = await fetchRange(bd[0], bd[1]); MISS = miss || [];
+    const { raw, sum, miss, jclick } = await fetchRange(bd[0], bd[1]); MISS = miss || []; JCLICK = jclick || [];
     const stored = (await readSummaries()).filter(x => x.ts >= bd[0] && x.ts < bd[1]);
     const byDate = new Map();
     sum.filter(x => x.final).forEach(x => byDate.set(x.date, x));
@@ -759,10 +759,38 @@ function render(animate) {
   const mp = new Map();
   V.forEach(v => { const k=v.path||"/"; const o=mp.get(k)||{n:0,m:0}; o.n++; if(v.dev==="mobile")o.m++; mp.set(k,o); });
   const mobPages = [...mp].filter(([,o])=>o.m>0).map(([t,o])=>({t,n:o.m,html:`${esc(t)}<small>মোবাইলে ${nb(o.m)} · মোট ${nb(o.n)} ভিউয়ের ${nb(Math.round(o.m/o.n*100))}% মোবাইল</small>`})).sort((a,b)=>b.n-a.n).slice(0,8);
+
+  /* --- চাকরির বিজ্ঞপ্তি: বেনামি ক্লিক + মেয়াদ সতর্কতা (৩ দিন) + মেয়াদোত্তীর্ণ --- */
+  const JOB_LIST = [
+    {id:"bcs52",t:"৫২তম বিসিএস (বিশেষ) — ৭০০ পদ",dead:"2027-01-31"},
+    {id:"bpsc-non9",t:"BPSC নন-ক্যাডার (৯ম–১২তম গ্রেড, ৯৭৩ পদ)",dead:"2027-01-20"},
+    {id:"bpsc-non5",t:"BPSC নন-ক্যাডার (৫ম–৬ষ্ঠ গ্রেড, ২৯ পদ)",dead:"2027-01-20"},
+    {id:"bwdb",t:"BWDB নিয়োগ — ৮৭৯ পদ",dead:"2027-01-04"},
+    {id:"teletalk-all",t:"সব সরকারি নিয়োগ — টেলিটক পোর্টাল"},
+    {id:"bdjobs-private",t:"বেসরকারি চাকরি — Bdjobs"},
+    {id:"bdjobs-intern",t:"ইন্টার্নশিপ — Bdjobs"},
+    {id:"bdjobs-part",t:"পার্ট-টাইম কাজ — Bdjobs"}
+  ];
+  const jcMap = new Map(); JCLICK.forEach(v=>{const k=String(v.path||"").replace(/^job:/,""); if(k) jcMap.set(k,(jcMap.get(k)||0)+1);});
+  const todayD = new Date(); todayD.setHours(0,0,0,0);
+  const jobRows = JOB_LIST.map(j=>{
+    const n = jcMap.get(j.id)||0;
+    let note = "মেয়াদ নেই (পোর্টাল)";
+    if(j.dead){ const d = Math.round((new Date(j.dead+"T00:00:00")-todayD)/86400000);
+      note = d<0 ? "⚠️ মেয়াদ শেষ "+esc(j.dead) : d<=3 ? "⏰ মেয়াদ শেষ হতে "+nb(d)+" দিন বাকি ("+esc(j.dead)+")" : "শেষ তারিখ "+esc(j.dead); }
+    return {t:j.t,n,html:`${esc(j.t)}<small>${note}</small>`};
+  }).sort((a,b)=>b.n-a.n);
+  const expiring = JOB_LIST.filter(j=>j.dead && Math.round((new Date(j.dead+"T00:00:00")-todayD)/86400000)>=0 && Math.round((new Date(j.dead+"T00:00:00")-todayD)/86400000)<=3);
+  const expired = JOB_LIST.filter(j=>j.dead && new Date(j.dead+"T23:59:59")<todayD);
+  const jobsPanel = `<div class="card panel"><div class="ph"><h3>চাকরির বিজ্ঞপ্তিতে ক্লিক ও মেয়াদ</h3></div>${list(jobRows, jobRows.reduce((a,x)=>a+x.n,0), "এই সময়ে কোনো বিজ্ঞপ্তিতে ক্লিক রেকর্ড হয়নি")}
+    ${expiring.length?`<p class="none" style="text-align:left;color:var(--err,#c0392b)">⏰ ৩ দিনের মধ্যে মেয়াদ শেষ: ${expiring.map(j=>esc(j.t)+" ("+esc(j.dead)+")").join(" · ")}</p>`:""}
+    ${expired.length?`<p class="none" style="text-align:left;color:var(--err,#c0392b)">⚠️ মেয়াদোত্তীর্ণ (পেজে লুকানো, তালিকা থেকে সরান): ${expired.map(j=>esc(j.t)+" ("+esc(j.dead)+")").join(" · ")}</p>`:""}
+    <p class="none" style="text-align:left;padding:10px 0 2px">বেনামি ক্লিক গণনা — শুধু কোন বিজ্ঞপ্তিতে কত ক্লিক, পরিচয় সংরক্ষণ হয় না · সময় বদলালে হিসাব বদলায়</p></div>`;
   const insights = `<div class="grid3">
     <div class="card panel"><div class="ph"><h3>মোবাইল বনাম কম্পিউটার</h3></div>${list(devRows, uv, "এই সময়ে ডিভাইসের ডেটা নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">ইউনিক ভিজিটর অনুযায়ী · সময় বদলালে এই হিসাবও বদলায়</p></div>
     <div class="card panel"><div class="ph"><h3>মোবাইলে বেশি খোলা পেজ</h3></div>${list(mobPages, mobPages.reduce((a,x)=>a+x.n,0), "এই সময়ে মোবাইল ভিজিট নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">আসল লোড-সময় সংরক্ষণ হয় না, তাই কোন পেজ ধীর তা এখানে মাপা যায় না — মোবাইলে সবচেয়ে বেশি খোলা পেজগুলোই আগে হালকা/দ্রুত করা উচিত; আসল গতি সাপ্তাহিক SEO রিপোর্টের PageSpeed-এ দেখা হয়</p></div>
     <div class="card panel"><div class="ph"><h3>সবচেয়ে বেশি খোলা টুল</h3></div>${list(tools, tools.reduce((a,x)=>a+x.n,0), "এই সময়ে টুল পেজে ভিজিট নেই")}</div>
+    ${jobsPanel}
     <div class="card panel"><div class="ph"><h3>খুঁজে পাওয়া যায়নি</h3></div>${list(misses, misses.reduce((a,x)=>a+x.n,0), "এখনো কোনো ব্যর্থ সার্চ রেকর্ড হয়নি — সার্চে ফল না পেলে শব্দটি এখানে আসবে")}</div>
   </div>
   <div class="card panel"><div class="ph"><h3>কোন বারে কোন ঘণ্টায় ভিজিটর বেশি</h3></div>${heatHtml}</div>`;
