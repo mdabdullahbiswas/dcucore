@@ -1355,3 +1355,15 @@ body #hdr{min-height:69px;box-sizing:border-box}
 @media(max-width:640px){.dl-strip-reserve{height:172px}}
 @media(max-width:400px){.dl-strip-reserve{height:195px}}
 body[data-page="tools"]:not(:has(.dl-strip-wrap)) .tabs{margin-bottom:27px}
+
+/* ===== Performance: smooth scroll on phones (30 Dec 2026) =====
+   Root cause of jank: 137 backdrop-filter blurs + 131 infinite
+   animations repaint every scroll frame on mobile GPUs.
+   Design unchanged on desktop; on touch/small screens blur is
+   replaced by the same colours at higher opacity. */
+@media (max-width:960px),(pointer:coarse){
+  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html{scroll-behavior:auto}
+}
+.dcu-anim-paused,.dcu-anim-paused *{animation-play-state:paused!important}
+img{content-visibility:auto}

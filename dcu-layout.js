@@ -950,3 +950,15 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
 (function(){ "use strict"; if(window.__dcuMessengerJs||document.getElementById("dcuMessengerJs"))return;
  var s=document.createElement("script");s.id="dcuMessengerJs";s.src="/messenger-widget.js?v=2";s.async=true;
  (document.head||document.documentElement).appendChild(s);})();
+
+/* Performance: pause animations off-screen + lazy images (30 Dec 2026) */
+(function(){"use strict";
+ function init(){
+  document.querySelectorAll("img:not([loading])").forEach(function(im,i){if(i>2){im.loading="lazy"}im.decoding="async"});
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("dcu-anim-paused",!e.isIntersecting)})},{rootMargin:"120px"});
+  document.querySelectorAll("section,footer,.card,[class*=card]").forEach(function(el){io.observe(el)});
+  document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("dcu-anim-paused",document.hidden)});
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
