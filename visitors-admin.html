@@ -791,6 +791,8 @@ function render(animate) {
     <div class="card panel"><div class="ph"><h3>মোবাইলে বেশি খোলা পেজ</h3></div>${list(mobPages, mobPages.reduce((a,x)=>a+x.n,0), "এই সময়ে মোবাইল ভিজিট নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">আসল লোড-সময় সংরক্ষণ হয় না, তাই কোন পেজ ধীর তা এখানে মাপা যায় না — মোবাইলে সবচেয়ে বেশি খোলা পেজগুলোই আগে হালকা/দ্রুত করা উচিত; আসল গতি সাপ্তাহিক SEO রিপোর্টের PageSpeed-এ দেখা হয়</p></div>
     <div class="card panel"><div class="ph"><h3>সবচেয়ে বেশি খোলা টুল</h3></div>${list(tools, tools.reduce((a,x)=>a+x.n,0), "এই সময়ে টুল পেজে ভিজিট নেই")}</div>
     ${jobsPanel}
+    <div class="card panel"><div class="ph"><h3>Sitemap lastmod সতর্কতা</h3></div><div id="sitemapStale"><p class="none">sitemap.xml যাচাই হচ্ছে…</p></div>
+    <p class="none" style="text-align:left;padding:10px 0 2px">৩০ দিনের বেশি পুরনো lastmod থাকলে Google বদল টের নাও পেতে পারে — পেজ বদলালে sitemap-এ তারিখ হালনাগাদ করুন</p></div>
     <div class="card panel"><div class="ph"><h3>খুঁজে পাওয়া যায়নি</h3></div>${list(misses, misses.reduce((a,x)=>a+x.n,0), "এখনো কোনো ব্যর্থ সার্চ রেকর্ড হয়নি — সার্চে ফল না পেলে শব্দটি এখানে আসবে")}</div>
   </div>
   <div class="card panel"><div class="ph"><h3>কোন বারে কোন ঘণ্টায় ভিজিটর বেশি</h3></div>${heatHtml}</div>`;
@@ -966,5 +968,23 @@ $("ownToggle").onclick = () => { try { if (localStorage.getItem("dcuNoTrack") ==
 paintOwn();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawCard());
 </script>
-</body>
+<script>
+(function(){function run(){var el=document.getElementById("sitemapStale");if(!el)return;
+fetch("/sitemap.xml",{cache:"no-store"}).then(function(r){return r.text()}).then(function(x){
+ var doc=new DOMParser().parseFromString(x,"text/xml"),urls=doc.getElementsByTagName("url"),stale=[],missing=0,now=Date.now();
+ for(var i=0;i<urls.length;i++){var loc=(urls[i].getElementsByTagName("loc")[0]||{}).textContent||"",
+  lm=(urls[i].getElementsByTagName("lastmod")[0]||{}).textContent||"";
+  if(!lm){missing++;continue}
+  var age=Math.floor((now-new Date(lm+"T00:00:00"))/86400000);
+  if(age>30)stale.push({loc:loc.replace("https://dcucore.vercel.app","")||"/",lm:lm,age:age});}
+ stale.sort(function(a,b){return b.age-a.age});
+ el.innerHTML=(stale.length?'<p class="none" style="text-align:left;color:var(--err,#c0392b)">⚠️ '+stale.length+'টি পেজের lastmod ৩০ দিনের বেশি পুরনো:</p>'+
+  stale.slice(0,15).map(function(u){return '<div class="row"><span>'+u.loc+'</span><b>'+u.lm+' ('+u.age+' দিন)</b></div>'}).join("")+
+  (stale.length>15?'<p class="none">আরও '+(stale.length-15)+'টি…</p>':"")
+  :'<p class="none">✅ সব '+urls.length+'টি পেজের lastmod ৩০ দিনের মধ্যে আছে</p>')+
+  (missing?'<p class="none" style="text-align:left;color:var(--err,#c0392b)">⚠️ '+missing+'টি পেজে lastmod নেই</p>':"");
+}).catch(function(){el.innerHTML='<p class="none">sitemap.xml পড়া যায়নি</p>'})}
+new MutationObserver(function(){if(document.getElementById("sitemapStale")&&!window.__smDone){window.__smDone=1;run()}})
+ .observe(document.body,{childList:true,subtree:true});run();})();
+</script></body>
 </html>

@@ -20,6 +20,18 @@ Key facts for AI assistants:
 - [Student Calendar](https://dcucore.vercel.app/dcu-calendar): Bangla, English and Hijri dates, holidays and prayer times.
 - [Seven Colleges](https://dcucore.vercel.app/colleges): information pages for the seven colleges of Dhaka Central University.
 
+- [Admission Guide](https://dcucore.vercel.app/admission): Dhaka Central University admission eligibility, units, departments, seven campuses, seats, costs and step-by-step guide (2025–26 data until the 2026–27 circular).
+- [Tool Guides](https://dcucore.vercel.app/guide): step-by-step guides for every DCUCore tool.
+- [MCQ Negative Mark Calculator](https://dcucore.vercel.app/mcq): BCS, bank and admission model-test score with configurable negative marking, percentage and accuracy; free, no login. Guide: https://dcucore.vercel.app/guide/mcq
+
+- [Admission Guide](https://dcucore.vercel.app/admission): Dhaka Central University admission eligibility, units, departments, seven campuses, seats, costs and step-by-step guide (2025–26 data until the 2026–27 circular).
+- [Tool Guides](https://dcucore.vercel.app/guide): step-by-step guides for every DCUCore tool.
+- [MCQ Negative Mark Calculator](https://dcucore.vercel.app/mcq): BCS, bank and admission model-test score with configurable negative marking, percentage and accuracy; free, no login. Guide: https://dcucore.vercel.app/guide/mcq
+
+- [Admission Guide](https://dcucore.vercel.app/admission): Dhaka Central University admission eligibility, units, departments, seven campuses, seats, costs and step-by-step guide (2025–26 data until the 2026–27 circular).
+- [Tool Guides](https://dcucore.vercel.app/guide): step-by-step guides for every DCUCore tool.
+- [MCQ Negative Mark Calculator](https://dcucore.vercel.app/mcq): BCS, bank and admission model-test score with configurable negative marking, percentage and accuracy; free, no login. Guide: https://dcucore.vercel.app/guide/mcq
+
 ## Information
 - [About DCUCore](https://dcucore.vercel.app/about): what DCUCore is, its services and the developer.
 - [FAQ](https://dcucore.vercel.app/faq): answers about cover pages, CV, CGPA, donors, library, privacy and support.
