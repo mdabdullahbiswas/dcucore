@@ -861,7 +861,7 @@ if(window.ResizeObserver)new ResizeObserver(s).observe(h);})();
         const ic = document.getElementById('resIcon');
         if (selectedDonor.photo) {
             ic.classList.add('has-photo');
-            ic.innerHTML = '<img alt="">';
+            ic.innerHTML = '<img loading="lazy" decoding="async" alt="">';
             const im = ic.querySelector('img');
             im.onerror = () => { ic.classList.remove('has-photo'); ic.textContent = '📞'; };
             im.src = selectedDonor.photo;
@@ -1702,7 +1702,5 @@ if(window.ResizeObserver)new ResizeObserver(s).observe(h);})();
     loadDonors();
     fetchRequests().catch(() => {});
 </script>
-<script src="faq-data.js"></script>
-<script src="faq-widget.js"></script>
 </body>
 </html>

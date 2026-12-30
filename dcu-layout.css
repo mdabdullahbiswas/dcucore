@@ -1367,3 +1367,7 @@ body[data-page="tools"]:not(:has(.dl-strip-wrap)) .tabs{margin-bottom:27px}
 }
 .dcu-anim-paused,.dcu-anim-paused *{animation-play-state:paused!important}
 img{content-visibility:auto}
+
+/* Progressive rendering: below-fold sections render only near viewport */
+main>section:not(:first-of-type),body>section:not(:first-of-type){content-visibility:auto;contain-intrinsic-size:auto 600px}
+[aria-busy="true"]{opacity:.75}

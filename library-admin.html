@@ -1236,7 +1236,7 @@ function openReview(id, from) {
   probeThumb(r.fileId).then(url => {
     const p = document.getElementById("probe"); if (!p || current !== r) return;
     probeOk = !!url;
-    if (url) { p.className = "probe ok"; p.innerHTML = '<img src="' + esc(url) + '" alt=""><span>থাম্বনেইল লোড হয়েছে: ফাইলটি খোলা মনে হচ্ছে (আনুমানিক)।</span>'; }
+    if (url) { p.className = "probe ok"; p.innerHTML = '<img loading="lazy" decoding="async" src="' + esc(url) + '" alt=""><span>থাম্বনেইল লোড হয়েছে: ফাইলটি খোলা মনে হচ্ছে (আনুমানিক)।</span>'; }
     else { p.className = "probe warn"; p.innerHTML = "<span>থাম্বনেইল লোড হয়নি। লিংকটি ব্যক্তিগত হতে পারে, অথবা এই ধরনের ফাইলের থাম্বনেইল নেই। প্রিভিউ দেখে নিশ্চিত হোন।</span>"; }
   });
 }

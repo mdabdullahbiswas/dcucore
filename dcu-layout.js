@@ -907,6 +907,11 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   }
 })();
 
+/* Progressive loading helper: non-critical widgets load in idle time, after first paint */
+window.__dcuIdle=function(fn,timeout){var run=function(){try{fn()}catch(e){}};
+ if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:timeout||2500});
+ else if(document.readyState==="complete")setTimeout(run,timeout||1200);
+ else addEventListener("load",function(){setTimeout(run,timeout||1200)})};
 /* ---------- visitor tracker ----------
  * dcu-layout.js প্রতিটি পাবলিক পেজে লোড হয়, তাই ভিজিট ট্র্যাকার এখান থেকেই চালু হয়।
  * (এডমিন পেজ, বট ও এডমিনের নিজের ভিজিট track.js নিজেই বাদ দেয়।) */
@@ -917,7 +922,7 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   s.id = "dcuTrackJs";
   s.src = "/track.js";
   s.async = true;
-  (document.head || document.documentElement).appendChild(s);
+  window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},3000);
 })();
 
 /* ---------- premium feedback + rating widget (all public pages) ---------- */
@@ -928,28 +933,28 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   s.id = "dcuFeedbackJs";
   s.src = "/feedback-widget.js";
   s.async = true;
-  (document.head || document.documentElement).appendChild(s);
+  window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},2500);
 })();
 
 /* ---------- premium announcement centre (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuAnnounce||document.getElementById("dcuAnnounceJs"))return;
  var s=document.createElement("script");s.id="dcuAnnounceJs";s.src="/announcement.js";s.async=true;
- (document.head||document.documentElement).appendChild(s);})();
+ requestAnimationFrame(function(){setTimeout(function(){(document.head||document.documentElement).appendChild(s)},60)});})();
 
 /* ---------- premium first-visit welcome (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuWelcome||document.getElementById("dcuWelcomeJs"))return;
  var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=14";s.async=true;
- (document.head||document.documentElement).appendChild(s);})();
+ window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},3500);})();
 
 /* ---------- download button progress animation (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuDlProgress||document.getElementById("dcuDlJs"))return;
  var s=document.createElement("script");s.id="dcuDlJs";s.src="/download-progress.js?v=1";s.async=true;
- (document.head||document.documentElement).appendChild(s);})();
+ window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},2000);})();
 
 /* ---------- premium Messenger chat button (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuMessengerJs||document.getElementById("dcuMessengerJs"))return;
  var s=document.createElement("script");s.id="dcuMessengerJs";s.src="/messenger-widget.js?v=2";s.async=true;
- (document.head||document.documentElement).appendChild(s);})();
+ window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},2500);})();
 
 /* Performance: pause animations off-screen + lazy images (30 Dec 2026) */
 (function(){"use strict";
@@ -960,5 +965,18 @@ var COVER_TYPES = [{"v": "assignment", "en": "Assignment", "bn": "অ্যা�
   document.querySelectorAll("section,footer,.card,[class*=card]").forEach(function(el){io.observe(el)});
   document.addEventListener("visibilitychange",function(){document.documentElement.classList.toggle("dcu-anim-paused",document.hidden)});
  }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+
+/* FAQ lazy-load: data+widget only when FAQ section nears viewport */
+(function(){"use strict";
+ function init(){var box=document.getElementById("faqBox")||document.getElementById("faq");
+  if(!box||window.DCU_FAQ)return;
+  var home=!!document.getElementById("faq")&&!document.getElementById("faqBox");
+  function load(){var a=document.createElement("script");a.src="/faq-data.js";
+   a.onload=function(){var b=document.createElement("script");b.src=home?"/home-faq.js":"/faq-widget.js";document.body.appendChild(b)};
+   document.body.appendChild(a)}
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();load()}})},{rootMargin:"800px 0px"});io.observe(box)}
+  else window.__dcuIdle(load,3000)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

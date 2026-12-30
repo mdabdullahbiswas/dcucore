@@ -360,7 +360,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <div><label class="t">বিভাগ / বর্ষ|Department / Year</label><input id="rhd" maxlength="70" data-p="যেমন: অর্থনীতি বিভাগ · অনার্স ৩য় বর্ষ|e.g. Economics · Honours 3rd Year"></div>
 <div><label class="t">রুটিনের শিরোনাম|Routine title</label><input id="rht" maxlength="50" data-p="যেমন: ক্লাস রুটিন: অনার্স ৩য় বর্ষ|e.g. Class Routine: Honours 3rd Year"></div></div>
 <div class="g3"><div><label class="t">প্রস্তুতকারী|Prepared by</label><input id="rhb" maxlength="50" data-p="আপনার নাম|Your name"></div></div>
-<div class="rt-logo"><img id="rlpv" alt="" src="logo.webp"><label class="bs t" for="rlogo">লোগো আপলোড|Upload logo</label><input type="file" id="rlogo" accept="image/*" hidden><button type="button" class="bs t" id="rlrm">লোগো সরান|Remove logo</button><span id="rlmsg" class="hint" aria-live="polite"></span></div>
+<div class="rt-logo"><img fetchpriority="high" id="rlpv" alt="" src="logo.webp"><label class="bs t" for="rlogo">লোগো আপলোড|Upload logo</label><input type="file" id="rlogo" accept="image/*" hidden><button type="button" class="bs t" id="rlrm">লোগো সরান|Remove logo</button><span id="rlmsg" class="hint" aria-live="polite"></span></div>
 <button type="button" class="rt-tgrow t" id="rqN" aria-pressed="true"><span class="rt-tgic">❝</span><span class="rt-tglb">নিচের উক্তি দেখান|Show footer quote</span><span class="rt-sw" aria-hidden="true"><i></i></span></button>
 <div id="rhqWrap"><label class="t">নিচের উক্তি|Footer quote</label><input id="rhq" maxlength="120" data-p="নিজের পছন্দের একটি লাইন|A line you like"></div>
 <button type="button" class="rt-tgrow t" id="rsN" aria-pressed="true"><span class="rt-tgic">📝</span><span class="rt-tglb">নিচের নোট দেখান|Show footer note</span><span class="rt-sw" aria-hidden="true"><i></i></span></button>
@@ -539,12 +539,7 @@ body.dark #routine .bx{--accent-soft:color-mix(in srgb,var(--accent) 15%,transpa
 <section id="faqBox" data-faq-page="tools"></section>
 <div id="ftr"></div>
 <script src="site.js"></script>
-<script src="lib-data.js"></script>
 <meta name="dcu-fb-key" content="AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0">
-<script src="bus.js"></script>
-<script src="exam-routine.js"></script>
-<script src="bus-live.js"></script>
-<script src="metro.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=$L;
 const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -1064,7 +1059,6 @@ $('#fsh').onclick=()=>shareImg($('#fcv'),fBl,'dcu-profile-frame.png','','fmsg');
 
 
 </script>
-<script src="calculator.js"></script>
 <script>
 /* ফোনে ক্যালকুলেটরের ডিসপ্লে (sticky) যেন হেডারের নিচে আটকে থাকে */
 (function(){
@@ -1102,9 +1096,25 @@ $('#rcp').onclick=async()=>{try{await navigator.clipboard.writeText($RESULT)}cat
 window.onLang=()=>{$$('textarea[data-p]').forEach(e=>e.placeholder=L(e.dataset.p));card();frame();rtR();cgR();exR();fl('img');fl('mrg');tstop();khR();resR();rend()};
 window.onLang();tdraw();
 </script>
-<script src="premium.js"></script>
-
-<script src="faq-data.js"></script>
-<script src="faq-widget.js"></script>
+<script src="premium.js" defer></script>
+<script>
+/* Progressive loading: heavy tool modules load only when their section nears viewport (or deep-link) */
+(function(){"use strict";
+ var jobs=[
+  {sec:"cgpa",src:["lib-data.js"],done:function(){if(window.cgR)cgR()}},
+  {sec:"bus",src:["bus.js","bus-live.js","metro.js"]},
+  {sec:"examroutine",src:["exam-routine.js"]},
+  {sec:"calc",src:["calculator.js"]}
+ ];
+ function load(j){if(j.started)return;j.started=1;var el=document.getElementById(j.sec);if(el)el.setAttribute("aria-busy","true");
+  (function next(i){if(i>=j.src.length){if(el)el.removeAttribute("aria-busy");if(j.done)j.done();return}
+   var sc=document.createElement("script");sc.src=j.src[i];sc.onload=function(){next(i+1)};sc.onerror=function(){next(i+1)};document.body.appendChild(sc)})(0)}
+ var want=(location.pathname.split("/").pop()||"")+" "+location.hash;
+ jobs.forEach(function(j){var el=document.getElementById(j.sec);if(!el)return;
+  if(want.indexOf(j.sec)>-1||(j.sec==="bus"&&/bus|metro/.test(want))){load(j);return}
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();load(j)}})},{rootMargin:"700px 0px"});io.observe(el)}
+  else load(j)});
+})();
+</script>
 </body>
 </html>
