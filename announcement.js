@@ -15,10 +15,10 @@ function saveRead(a){try{localStorage.setItem("dcuAnnounceRead",JSON.stringify(a
 function unread(){var r=readIds();return items.filter(function(x){return r.indexOf(x.id)<0}).length}
 function ago(ts){var d=Math.max(0,Date.now()-(+ts||Date.now())),m=Math.floor(d/6e4),h=Math.floor(m/60),dd=Math.floor(h/24);if(dd)return t(dd+" দিন আগে",dd+"d ago");if(h)return t(h+" ঘণ্টা আগে",h+"h ago");if(m)return t(m+" মিনিট আগে",m+"m ago");return t("এইমাত্র","Just now")}
 var css=[
-".dca-bar{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;gap:0;min-height:34px;color:#fff3cf;background:radial-gradient(circle at 12% 50%,rgba(232,196,108,.35),transparent 32%),linear-gradient(90deg,#04101f,#0a2240 45%,#12325e 75%,#04101f);border-top:1px solid rgba(232,196,108,.45);border-bottom:1px solid #d4af37;box-shadow:0 8px 18px -14px rgba(4,16,31,.75);font-family:'Noto Serif Bengali','Inter',sans-serif;overflow:hidden;animation:dcaBarIn .55s cubic-bezier(.2,.9,.25,1.1) both}",
+".dca-bar{position:sticky;top:0;z-index:60;display:flex;align-items:stretch;gap:0;min-height:34px;color:#fff3cf;background:#0a2240;border-bottom:1px solid #d4af37;font-family:'Noto Serif Bengali','Inter',sans-serif;overflow:hidden;animation:dcaBarIn .55s cubic-bezier(.2,.9,.25,1.1) both}",
 "html.dca-on body #hdr{top:34px}",
 "@keyframes dcaBarIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}",
-".dca-live{position:relative;z-index:2;overflow:hidden;flex:none;align-self:stretch;display:inline-flex;align-items:center;gap:9px;margin:0;padding:0 30px 0 16px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);background:linear-gradient(115deg,#8f0f16,#c8101d 42%,#e6212c 72%,#a8121b);color:#fff;font:900 13px/1 Inter,'Noto Serif Bengali',sans-serif;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 18px rgba(0,0,0,.18);transition:filter .25s}",
+".dca-live{position:relative;z-index:2;overflow:hidden;flex:none;align-self:stretch;display:inline-flex;align-items:center;gap:9px;margin:0;padding:0 30px 0 16px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);background:#c8101d;color:#fff;font:900 13px/1 Inter,'Noto Serif Bengali',sans-serif;letter-spacing:1.6px;text-transform:uppercase;cursor:pointer;transition:filter .25s}",
 ".dca-live:hover{filter:brightness(1.12)}",
 "",
 "",
@@ -33,7 +33,7 @@ var css=[
 ".dca-item{display:inline-flex;align-items:center;gap:7px;padding:0 20px;font-size:.92rem;color:#eaf1fb}",
 ".dca-item b{color:#f6dfa8;font-weight:900}",
 ".dca-item .dca-sep{color:#d4af37;font-size:11px}",
-".dca-all{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;padding:3px 12px;border:1px solid rgba(232,196,108,.8);border-radius:999px;background:linear-gradient(135deg,#f6dfa8,#c9971f);color:#10233f;font:900 12px/1 'Noto Serif Bengali','Inter',sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(201,151,31,.35);transition:transform .25s}",
+".dca-all{position:relative;z-index:2;flex:none;display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0;padding:3px 12px;border:1px solid rgba(232,196,108,.8);border-radius:999px;background:#d4af37;color:#10233f;font:900 12px/1 'Noto Serif Bengali','Inter',sans-serif;cursor:pointer;transition:transform .25s}",
 ".dca-all:hover{transform:translateY(-1px) scale(1.03)}",
 ".dca-badge{min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#d81f26;color:#fff;font:800 10px/17px Inter,sans-serif;text-align:center}",
 "@media(max-width:640px){html.dca-on body #hdr{top:32px}.dca-bar{min-height:32px}.dca-live{padding:0 20px 0 10px;font-size:10.5px;letter-spacing:1px;gap:7px}.dca-viewport{margin:0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent)}.dca-all{flex:none;margin:4px 6px 4px 2px;padding:3px 8px;font-size:11px}.dca-all .dca-all-label{display:none}.dca-item{font-size:.82rem;padding:0 10px;gap:5px}.dca-live{padding:0 16px 0 8px}.dca-all{margin:5px 5px 5px 0;padding:2px 7px}}",
