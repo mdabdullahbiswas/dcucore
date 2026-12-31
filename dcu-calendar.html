@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<link rel="preload" as="image" href="poush.webp" fetchpriority="high">
 <meta charset="utf-8">
 <!-- favicon: logo.webp -->
 <link rel="icon" type="image/webp" href="/logo.webp">
@@ -1118,7 +1119,7 @@ $('#go').onclick=()=>$('#cv').toBlob(async b=>{const f=new File([b],'dcu-wishes.
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dcu-wishes.png';a.click();try{navigator.clipboard.writeText(tx).catch(()=>{})}catch(e){}});
 document.documentElement.dataset.th=(localStorage.getItem('site-theme')||localStorage.th)||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 $('#dk').onclick=()=>{const d=document.documentElement;d.dataset.th=d.dataset.th=='dark'?'light':'dark';localStorage.th=d.dataset.th;$('#dk').textContent=d.dataset.th=='dark'?'☀️':'🌙'};
-const IMG={"boishakh": "boishakh.jpg", "joishtho": "joishtho.jpg", "asharh": "asharh.jpg", "srabon": "srabon.jpg", "bhadro": "bhadro.jpg", "ashwin": "ashwin.jpg", "kartik": "kartik.jpg", "agrahayan": "agrahayan.jpg", "poush": "poush.jpg", "magh": "magh.jpg", "falgun": "falgun.jpg", "choitro": "choitro.jpg"};
+const IMG={"boishakh": "boishakh.webp", "joishtho": "joishtho.webp", "asharh": "asharh.webp", "srabon": "srabon.webp", "bhadro": "bhadro.webp", "ashwin": "ashwin.webp", "kartik": "kartik.webp", "agrahayan": "agrahayan.webp", "poush": "poush.webp", "magh": "magh.webp", "falgun": "falgun.webp", "choitro": "choitro.webp"};
 /* ===== ডে-পপআপ ===== */
 const DS={
 'Language Martyrs’ Day':['১৯৫২ সালের ভাষা আন্দোলনে প্রাণ বিসর্জনকারী শহিদদের স্মরণে এবং ইউনেস্কো ঘোষিত আন্তর্জাতিক মাতৃভাষা দিবস।','Remembering those who gave their lives in the 1952 Language Movement; also UNESCO’s International Mother Language Day.'],
