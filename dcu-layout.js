@@ -943,7 +943,7 @@ window.__dcuIdle=function(fn,timeout){var run=function(){try{fn()}catch(e){}};
 
 /* ---------- premium first-visit welcome (all public pages) ---------- */
 (function(){ "use strict"; if(window.__dcuWelcome||document.getElementById("dcuWelcomeJs"))return;
- var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=14";s.async=true;
+ var s=document.createElement("script");s.id="dcuWelcomeJs";s.src="/welcome.js?v=15";s.async=true;
  window.__dcuIdle(function(){(document.head||document.documentElement).appendChild(s)},3500);})();
 
 /* ---------- download button progress animation (all public pages) ---------- */
