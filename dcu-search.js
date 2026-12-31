@@ -90,8 +90,6 @@
     ["/feedback", "মতামত দিন", "Give Feedback", "feedback suggestion bug report contact মতামত পরামর্শ সমস্যা অভিযোগ", ["পরামর্শ বা সমস্যা জানান", "Send a suggestion or report a problem"], "chat"],
     ["/support", "সাহায্য করুন", "Support Us", "support donate donation help contribute bkash nagad সাহায্য দান অনুদান বিকাশ নগদ", ["সাইটটি চালু রাখতে পাশে দাঁড়ান", "Help keep the site running"], "heart"],
     ["/mcq", "MCQ নেগেটিভ মার্ক হিসাব", "MCQ Negative Mark Calculator", "mcq negative mark bcs model test score নেগেটিভ মার্ক মডেল টেস্ট বিসিএস স্কোর", ["সঠিক-ভুলে কাটা নম্বরসহ মোট স্কোর", "Total score with negative marking"], "tool"],
-    ["/mcq", "MCQ নেগেটিভ মার্ক হিসাব", "MCQ Negative Mark Calculator", "mcq negative mark bcs model test score নেগেটিভ মার্ক মডেল টেস্ট বিসিএস স্কোর", ["সঠিক-ভুলে কাটা নম্বরসহ মোট স্কোর", "Total score with negative marking"], "tool"],
-    ["/mcq", "MCQ নেগেটিভ মার্ক হিসাব", "MCQ Negative Mark Calculator", "mcq negative mark bcs model test score নেগেটিভ মার্ক মডেল টেস্ট বিসিএস স্কোর", ["সঠিক-ভুলে কাটা নম্বরসহ মোট স্কোর", "Total score with negative marking"], "tool"],
     ["/jobs", "চাকরি ও ইন্টার্নশিপ", "Jobs & Internships", "job jobs circular bpsc govt internship part time চাকরি বিজ্ঞপ্তি সরকারি ইন্টার্নশিপ পার্ট-টাইম", ["সরকারি ও বেসরকারি বিজ্ঞপ্তি শেষ তারিখসহ", "Govt & private circulars with deadlines"], "tool"],
     ["/about", "আমাদের সম্পর্কে", "About", "about developer team contact who আমাদের সম্পর্কে ডেভেলপার যোগাযোগ", ["সাইট ও ডেভেলপারের পরিচিতি", "About the site and its developer"], "info"]
   ];
