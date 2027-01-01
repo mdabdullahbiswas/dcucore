@@ -70,6 +70,7 @@ function calc(){
  $("cut").textContent=fmt(cut);
  $("acc").textContent=(r+w)?fmt(r/(r+w)*100)+"%":"—";
  $("advice").textContent=(r+w)?(w&&cut>=r*per*0.2?"ভুলে অনেক নম্বর কাটছে — নিশ্চিত না হলে ছেড়ে দেওয়ার অভ্যাস করুন।":"ভালো ভারসাম্য — এই গতিতে মডেল টেস্ট চালিয়ে যান।"):"সঠিক ও ভুলের সংখ্যা বসান, হিসাব নিজে হবে।";
+ [].forEach.call($("presets").children,function(b){b.classList.toggle("on",+b.dataset.total===total&&+b.dataset.neg===neg)});
  try{localStorage.setItem("dcucore-mcq",JSON.stringify({total:total,per:per,r:r,w:w,neg:neg}))}catch(e){}
 }
 ["total","per","right","wrong","neg"].forEach(function(id){$(id).addEventListener("input",calc)});
