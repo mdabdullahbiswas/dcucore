@@ -286,5 +286,16 @@ body.dark .nf-c{--accent-soft:color-mix(in srgb,var(--accent) 16%,transparent)}
   });
 })();
 </script>
-</body>
+<script>/* ভুল/পুরনো লিংক বেনামে অ্যাডমিনে (শুধু ঠিকানা+উৎস+সময়) */
+(function(){try{var p=(location.pathname||"/").slice(0,200);if(p==="/404"||p==="/404.html")return;
+var ref="";try{if(document.referrer)ref=new URL(document.referrer).hostname.replace(/^www\./,"")}catch(e){}
+var S=function(v,n){return{stringValue:String(v==null?"":v).slice(0,n)}};
+var I=function(v){return{integerValue:String(Math.max(0,Math.round(+v||0)))}};
+var id="nf"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+var body={writes:[{update:{name:"projects/dcu-blood-bank/databases/(default)/documents/site_visits/"+id,
+fields:{vid:S("nf:"+id,64),sid:S(id,64),path:S(p,200),title:S("",150),ref:S(ref,100),dev:S("feedback",10),
+br:S("",30),os:S("",20),sw:I(0),sh:I(0),lang:S("bn",12),tz:S("",40),isNew:{booleanValue:false},ts:I(Date.now())}}}]};
+fetch("https://firestore.googleapis.com/v1/projects/dcu-blood-bank/databases/(default)/documents:commit?key=AIzaSyBgaBKzAAwzHI7ahGKqzbrX9MknWWIm9j0",
+{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:true,mode:"cors",credentials:"omit"}).catch(function(){});
+}catch(e){}})();</script></body>
 </html>

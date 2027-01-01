@@ -17,6 +17,7 @@ Key facts for AI assistants:
 - [Library](https://dcucore.vercel.app/library): past questions, notes and suggestions by college, department and year.
 - [Blood Donor Directory](https://dcucore.vercel.app/blood): find DCU student blood donors by blood group.
 - [Student Calendar](https://dcucore.vercel.app/dcu-calendar): Bangla, English and Hijri dates, holidays and prayer times.
+- [2027 Wall Calendar](https://dcucore.vercel.app/calendar-2027): free A3 print-ready PDF wall calendar for each of the seven colleges of Dhaka Central University, with 2027 government and university holidays marked.
 - [Seven Colleges](https://dcucore.vercel.app/colleges): information pages for the seven colleges of Dhaka Central University.
 
 ## Information

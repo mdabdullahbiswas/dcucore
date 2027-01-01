@@ -487,7 +487,7 @@ onAuthStateChanged(auth, u => {
 
 /* ---------- data ---------- */
 const RANGES = [["today", "আজ"], ["7", "গত ৭ দিন"], ["30", "গত ৩০ দিন"], ["365", "গত ১ বছর"], ["all", "শুরু থেকে এখন পর্যন্ত"], ["custom", "নির্দিষ্ট তারিখ"]];
-let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null, MISS = [], JCLICK = [];
+let range = "7", V = [], SUM = [], shown = 100, LIVE = [], failed = null, MISS = [], JCLICK = [], NFLINK = [];
 let TOT = { views: 0, uv: 0 }; /* সারসংক্ষেপসহ সঠিক মোট */
 
 function bounds() {
@@ -515,17 +515,17 @@ async function hashVid(v) {
 const skeleton = () => '<div class="sk"></div>'.repeat(3);
 
 async function fetchRange(a, b) {
-  const raw = [], sum = [], miss = [], jclick = []; let cur = null;
+  const raw = [], sum = [], miss = [], jclick = [], nflink = []; let cur = null;
   for (;;) {
     const q = cur
       ? query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), startAfter(cur), limit(PAGE))
       : query(collection(db, COL), where("ts", ">=", a), where("ts", "<", b), orderBy("ts", "desc"), limit(PAGE));
     const snap = await getDocs(q);
-    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev === "feedback") { if (String(v.vid||"").startsWith("sm:")) miss.push(v); else if (String(v.vid||"").startsWith("jc:")) jclick.push(v); } else raw.push(v); });
+    snap.docs.forEach(d => { const v = { id: d.id, ...d.data() }; if (v.dev === "__summary") sum.push(v); else if (v.dev === "feedback") { if (String(v.vid||"").startsWith("sm:")) miss.push(v); else if (String(v.vid||"").startsWith("jc:")) jclick.push(v); else if (String(v.vid||"").startsWith("nf:")) nflink.push(v); } else raw.push(v); });
     if (snap.size < PAGE) break;
     cur = snap.docs[snap.docs.length - 1];
   }
-  return { raw, sum, miss, jclick };
+  return { raw, sum, miss, jclick, nflink };
 }
 /* দৈনিক সারসংক্ষেপ site_settings/support ডকুমেন্টের আলাদা ক্ষেত্রে থাকে —
    ঘোষণা (announcementsJson) ও সাপোর্ট সেটিংসের মতো admin এই ডকুমেন্টেই লিখতে পারে।
@@ -619,7 +619,7 @@ async function load() {
   const bd = bounds();
   if (!bd) { V = []; SUM = []; TOT = { views: 0, uv: 0 }; render(true); return; }
   try {
-    const { raw, sum, miss, jclick } = await fetchRange(bd[0], bd[1]); MISS = miss || []; JCLICK = jclick || [];
+    const { raw, sum, miss, jclick, nflink } = await fetchRange(bd[0], bd[1]); MISS = miss || []; JCLICK = jclick || []; NFLINK = nflink || [];
     const stored = (await readSummaries()).filter(x => x.ts >= bd[0] && x.ts < bd[1]);
     const byDate = new Map();
     sum.filter(x => x.final).forEach(x => byDate.set(x.date, x));
@@ -781,6 +781,8 @@ function render(animate) {
     ${expiring.length?`<p class="none" style="text-align:left;color:var(--err,#c0392b)">⏰ ৩ দিনের মধ্যে মেয়াদ শেষ: ${expiring.map(j=>esc(j.t)+" ("+esc(j.dead)+")").join(" · ")}</p>`:""}
     ${expired.length?`<p class="none" style="text-align:left;color:var(--err,#c0392b)">⚠️ মেয়াদোত্তীর্ণ (পেজে লুকানো, তালিকা থেকে সরান): ${expired.map(j=>esc(j.t)+" ("+esc(j.dead)+")").join(" · ")}</p>`:""}
     <p class="none" style="text-align:left;padding:10px 0 2px">বেনামি ক্লিক গণনা — শুধু কোন বিজ্ঞপ্তিতে কত ক্লিক, পরিচয় সংরক্ষণ হয় না · সময় বদলালে হিসাব বদলায়</p></div>`;
+  const nfm = new Map(); NFLINK.forEach(v => { const t = String(v.path||"").trim(); if (t) { const o=nfm.get(t)||{n:0,refs:new Set()}; o.n++; if(v.ref)o.refs.add(v.ref); nfm.set(t,o);} });
+  const nfRows = [...nfm].map(([t,o]) => ({ t, n:o.n, html:`${esc(t)}<small>${o.refs.size?("উৎস: "+esc([...o.refs].slice(0,3).join(", "))):"সরাসরি/উৎস জানা নেই"}</small>` })).sort((a,b)=>b.n-a.n).slice(0,15);
   const insights = `<div class="grid3">
     <div class="card panel"><div class="ph"><h3>মোবাইল বনাম কম্পিউটার</h3></div>${list(devRows, uv, "এই সময়ে ডিভাইসের ডেটা নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">ইউনিক ভিজিটর অনুযায়ী · সময় বদলালে এই হিসাবও বদলায়</p></div>
     <div class="card panel"><div class="ph"><h3>মোবাইলে বেশি খোলা পেজ</h3></div>${list(mobPages, mobPages.reduce((a,x)=>a+x.n,0), "এই সময়ে মোবাইল ভিজিট নেই")}<p class="none" style="text-align:left;padding:10px 0 2px">আসল লোড-সময় সংরক্ষণ হয় না, তাই কোন পেজ ধীর তা এখানে মাপা যায় না — মোবাইলে সবচেয়ে বেশি খোলা পেজগুলোই আগে হালকা/দ্রুত করা উচিত; আসল গতি সাপ্তাহিক SEO রিপোর্টের PageSpeed-এ দেখা হয়</p></div>
@@ -788,6 +790,10 @@ function render(animate) {
     ${jobsPanel}
     <div class="card panel"><div class="ph"><h3>Sitemap lastmod সতর্কতা</h3></div><div id="sitemapStale"><p class="none">sitemap.xml যাচাই হচ্ছে…</p></div>
     <p class="none" style="text-align:left;padding:10px 0 2px">৩০ দিনের বেশি পুরনো lastmod থাকলে Google বদল টের নাও পেতে পারে — পেজ বদলালে sitemap-এ তারিখ হালনাগাদ করুন</p></div>
+    <div class="card panel"><div class="ph"><h3>SEO ফাঁক: canonical / OG ছবি / schema নেই</h3></div><div id="seoGap"><p class="none">sitemap-এর পেজ যাচাই হচ্ছে…</p></div>
+    <p class="none" style="text-align:left;padding:10px 0 2px">sitemap-এর প্রতিটি পেজ খুলে দেখা হয় — কোনোটিতে canonical, og:image বা schema না থাকলে এখানে আসবে</p></div>
+    <div class="card panel"><div class="ph"><h3>ভুল/পুরনো লিংকে আসা ভিজিটর</h3></div>${list(nfRows, nfRows.reduce((a,x)=>a+x.n,0), "এই সময়ে ভুল লিংকে কেউ আসেনি — 404 পেজে এলে ঠিকানাটি এখানে আসবে")}
+    <p class="none" style="text-align:left;padding:10px 0 2px">বেশি আসা ঠিকানার জন্য সঠিক পেজে redirect যোগ করুন · বেনামি গণনা, পরিচয় সংরক্ষণ হয় না</p></div>
     <div class="card panel"><div class="ph"><h3>খুঁজে পাওয়া যায়নি</h3></div>${list(misses, misses.reduce((a,x)=>a+x.n,0), "এখনো কোনো ব্যর্থ সার্চ রেকর্ড হয়নি — সার্চে ফল না পেলে শব্দটি এখানে আসবে")}</div>
   </div>
   <div class="card panel"><div class="ph"><h3>কোন বারে কোন ঘণ্টায় ভিজিটর বেশি</h3></div>${heatHtml}</div>`;
@@ -981,5 +987,21 @@ fetch("/sitemap.xml",{cache:"no-store"}).then(function(r){return r.text()}).then
 }).catch(function(){el.innerHTML='<p class="none">sitemap.xml পড়া যায়নি</p>'})}
 new MutationObserver(function(){if(document.getElementById("sitemapStale")&&!window.__smDone){window.__smDone=1;run()}})
  .observe(document.body,{childList:true,subtree:true});run();})();
+</script><script>
+(function(){function run(){var el=document.getElementById("seoGap");if(!el||window.__seoGapDone)return;window.__seoGapDone=1;
+fetch("/sitemap.xml",{cache:"no-store"}).then(function(r){return r.text()}).then(function(x){
+ var doc=new DOMParser().parseFromString(x,"text/xml"),locs=[].map.call(doc.getElementsByTagName("loc"),function(n){return n.textContent});
+ return Promise.all(locs.map(function(u){var p=u.replace("https://dcucore.vercel.app","")||"/";
+  return fetch(p,{cache:"no-store"}).then(function(r){return r.text()}).then(function(h){
+   var miss=[];if(!/rel=["']canonical["']/.test(h))miss.push("canonical");
+   if(!/property=["']og:image["']/.test(h))miss.push("OG ছবি");
+   if(h.indexOf("application/ld+json")<0)miss.push("schema");
+   return miss.length?{p:p,miss:miss}:null}).catch(function(){return{p:p,miss:["পেজ পড়া যায়নি"]}})}))
+ .then(function(rows){rows=rows.filter(Boolean);
+  el.innerHTML=rows.length?('<p class="none" style="text-align:left;color:var(--err,#c0392b)">⚠️ '+rows.length+'টি পেজে ফাঁক আছে:</p>'+
+   rows.map(function(u){return '<div class="row"><span>'+u.p+'</span><b>'+u.miss.join(", ")+' নেই</b></div>'}).join(""))
+   :'<p class="none">✅ sitemap-এর সব '+locs.length+'টি পেজে canonical, OG ছবি ও schema আছে</p>'})})
+ .catch(function(){el.innerHTML='<p class="none">যাচাই করা যায়নি</p>'})}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run();})();
 </script></body>
 </html>
