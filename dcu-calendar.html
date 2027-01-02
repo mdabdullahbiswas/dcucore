@@ -1537,7 +1537,7 @@ function xnext(){const t=tdy();for(let i=0;i<500;i++){const d=xd(t,i),f=info(d);
 function xbanner(){const e=$('#xnb');if(!e)return;const t=tdy(),n=xnext(),i=L=='bn'?0:1;let h='';
  if(info(t).rz){const p=xpt(t);h+=`<div class="xnh" style="background:linear-gradient(135deg,#312e81,#6d28d9 60%,#f59e0b)"><div class="xn"><b>🌙</b></div><div><small>${T('আজকের রমজান • '+dn(),'Ramadan today • '+dn())}</small><div class="xrs"><div>${T('সেহরি শেষ','Sehri ends')}<b>${xf(p.fj)}</b></div><div>${T('ইফতার','Iftar')}<b>${xf(p.mg)}</b></div></div></div></div>`}
  if(n){const r=xrun(n.d),ti=n.i==0?T('আজ ছুটি 🎉','Holiday today 🎉'):n.i==1?T('আগামীকাল ছুটি','Holiday tomorrow'):T('আগামী ছুটি আর '+nb(n.i)+' দিন পর','Next holiday in '+n.i+' days'),
-  b=xbr(xd(t,-10),xd(t,150)).find(x=>x.s>=t);
+  b0=xbr(xd(t,-10),xd(t,150)).find(x=>x.s>=t),b=b0&&b0.a<t?Object.assign({},b0,{a:t,n:dif(t,b0.z)+1}):b0;
   h+=`<div class="xnh"><div class="xn">${n.i?`<b>${nb(n.i)}</b><small>${T('দিন পর','days')}</small>`:'<b>🎉</b>'}</div><div><button type=\"button\" class=\"xrb\" data-x=\"rm\" aria-haspopup=\"dialog\">🔔 ${T('ছুটির রিমাইন্ডার','Holiday reminder')}${(XS.on&&('Notification' in window)&&Notification.permission=='granted')?' • '+T('চালু','On'):''}<i aria-hidden=\"true\">›</i></button><h3>${ti}</h3><p>${n.f.r[i]} • ${wdy(n.d)}, ${sdt(n.d)}${r&&r.n>=3?`<br>🏖 ${T('টানা '+nb(r.n)+' দিন ছুটি','Long break: '+r.n+' days')} (${sdt(r.a)} – ${sdt(r.b)})`:''}</p>${b?`<p class="xtip">💡 ${sdt(b.s)}${b.k>1?' – '+sdt(b.e):''} ${T(nb(b.k)+' দিন ছুটি নিলে টানা '+nb(b.n)+' দিন ছুটি',`take ${b.k} day(s) off → ${b.n} days in a row`)}</p>`:''}</div></div>`}
  e.innerHTML=h}
 

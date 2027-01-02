@@ -26,7 +26,7 @@ h1{font-size:clamp(26px,6vw,38px);margin:4px 0;line-height:1.3}.gold{color:var(-
 .note{color:var(--ink-2);font-size:14px;margin-top:18px}details{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:9px 0}summary{cursor:pointer;font-weight:700}
 @media(max-width:480px){.grid{grid-template-columns:1fr}}</style></head><body><div class="wrap">
 <header class="hero"><h1>চাকরি <span class="gold">ও ইন্টার্নশিপ</span></h1>
-<p>পড়াশোনা শেষে কাজে লাগবে এমন অফিসিয়াল বিজ্ঞপ্তি — শেষ তারিখসহ। প্রতিদিন হালনাগাদ: ১ জানুয়ারি ২০২৭।</p></header>
+<p>পড়াশোনা শেষে কাজে লাগবে এমন অফিসিয়াল বিজ্ঞপ্তি — শেষ তারিখসহ। প্রতিদিন হালনাগাদ: ২ জানুয়ারি ২০২৭।</p></header>
 <nav class="tabs" id="tabs">
 <button data-c="all" class="on">সব</button><button data-c="govt">সরকারি</button><button data-c="private">বেসরকারি</button><button data-c="intern">ইন্টার্নশিপ</button><button data-c="part">পার্ট-টাইম</button></nav>
 <div class="grid" id="grid"></div>
@@ -35,15 +35,15 @@ h1{font-size:clamp(26px,6vw,38px);margin:4px 0;line-height:1.3}.gold{color:var(-
 <script>
 var JOBS=[
 {id:"bcs52",cat:"govt",t:"৫২তম বিসিএস (বিশেষ) — প্রশাসন ও পুলিশ, ৭০০ পদ",src:"BPSC (অফিসিয়াল)",start:"2027-01-10",dead:"2027-01-31",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ১০ জানুয়ারি ২০২৭ থেকে"},
-{id:"bpsc-non9",cat:"govt",t:"BPSC নন-ক্যাডার (৯ম–১২তম গ্রেড, ৯৭৩ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
+{id:"bpsc-non9",cat:"govt",t:"BPSC নন-ক্যাডার (৯ম–১২তম গ্রেড, ৯৮৮ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
 {id:"bpsc-non5",cat:"govt",t:"BPSC নন-ক্যাডার (৫ম–৬ষ্ঠ গ্রেড, ২৯ পদ)",src:"BPSC (অফিসিয়াল)",start:"2026-12-30",dead:"2027-01-20",url:"https://bpsc.teletalk.com.bd",note:"আবেদন ৩০ ডিসেম্বর দুপুর ১২টা থেকে"},
-{id:"bwdb",cat:"govt",t:"বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ — ৮৭৯ পদ",src:"BWDB (অফিসিয়াল)",dead:"2027-01-04",url:"https://jobs.bwdb.gov.bd",note:"শেষ তারিখ ৪ জানুয়ারি ২০২৭ বিকেল ৪টা"},
+{id:"bwdb",cat:"govt",t:"বাংলাদেশ পানি উন্নয়ন বোর্ড (BWDB) নিয়োগ — ৮৭৯ পদ",src:"BWDB (অফিসিয়াল)",dead:"2027-01-11",url:"https://jobs.bwdb.gov.bd",note:"সময় বাড়ানো হয়েছে, শেষ তারিখ ১১ জানুয়ারি ২০২৭ বিকেল ৪টা"},
 {id:"sbc",cat:"govt",t:"সাধারণ বীমা কর্পোরেশন — ১৯৯ পদ (অফিস সহকারী ১২২)",src:"SBC টেলিটক (অফিসিয়াল)",dead:"2027-01-05",url:"https://sbc.teletalk.com.bd",note:"শেষ তারিখ ৫ জানুয়ারি ২০২৭ বিকেল ৫টা"},
 {id:"dscc",cat:"govt",t:"ঢাকা দক্ষিণ সিটি কর্পোরেশন — রাজস্বখাতে ১৭২ পদ",src:"DSCC টেলিটক (অফিসিয়াল)",dead:"2027-01-20",url:"https://dscc.teletalk.com.bd",note:"অনলাইনে আবেদন, শেষ ২০ জানুয়ারি বিকেল ৫টা"},
 {id:"dga",cat:"govt",t:"সরকারি আবাসন পরিদপ্তর — ৬৬ পদ (অফিস সহকারী ৩৩)",src:"DGA টেলিটক (অফিসিয়াল)",dead:"2027-01-31",url:"https://dga.teletalk.com.bd",note:"শেষ তারিখ ৩১ জানুয়ারি ২০২৭ বিকেল ৫টা"},
 {id:"brri",cat:"govt",t:"বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (BRRI) — ৫৪ পদ",src:"BRRI টেলিটক (অফিসিয়াল)",dead:"2027-01-11",url:"http://brri.teletalk.com.bd",note:"শেষ তারিখ ১১ জানুয়ারি ২০২৭ বিকেল ৫টা"},
 {id:"minlandir",cat:"govt",t:"ভূমি মন্ত্রণালয় — সার্ভেয়ার ৩০২ পদ",src:"ভূমি মন্ত্রণালয় টেলিটক (অফিসিয়াল)",dead:"2027-01-12",url:"https://minlandir.teletalk.com.bd",note:"সার্ভে ডিপ্লোমা, শেষ ১২ জানুয়ারি বিকেল ৫টা"},
-{id:"lged",cat:"govt",t:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED) — ২৬৩ পদ",src:"LGED টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"http://lged.teletalk.com.bd",note:"সার্ভেয়ার ২২৩, শেষ ১৪ জানুয়ারি বিকেল ৫টা"},
+{id:"lged",cat:"govt",t:"স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED) — ২৪৩ পদ",src:"LGED টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"http://lged.teletalk.com.bd",note:"সার্ভেয়ার ২২৩, হিসাবরক্ষক ২০; উচ্চমান সহকারী পদ স্থগিত, শেষ ১৪ জানুয়ারি বিকেল ৫টা"},
 {id:"ccffd",cat:"govt",t:"বন অধিদপ্তর — ৩৪৫ পদ (অফিস সহকারী ৯৪, অফিস সহায়ক ২২০)",src:"বন অধিদপ্তর টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"https://ccffd.teletalk.com.bd",note:"শেষ তারিখ ১৪ জানুয়ারি ২০২৭ বিকেল ৫টা"},
 {id:"ciid",cat:"govt",t:"কাস্টমস গোয়েন্দা ও তদন্ত অধিদপ্তর — ১০৮ পদ (সিপাই ৭০)",src:"CIID টেলিটক (অফিসিয়াল)",dead:"2027-01-19",url:"https://ciid.teletalk.com.bd",note:"শেষ তারিখ ১৯ জানুয়ারি ২০২৭ বিকেল ৫টা"},
 {id:"biwta",cat:"govt",t:"বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্তৃপক্ষ (BIWTA) — ১৩৮ পদ",src:"BIWTA টেলিটক (অফিসিয়াল)",dead:"2027-01-20",url:"https://biwta.teletalk.com.bd",note:"শেষ তারিখ ২০ জানুয়ারি ২০২৭ বিকেল ৫টা"},
@@ -72,6 +72,17 @@ var JOBS=[
 {id:"zpjph",cat:"govt",t:"জেলা পরিষদ, জয়পুরহাট — ৩ পদ",src:"ZPJPH টেলিটক (অফিসিয়াল)",start:"2027-01-04",dead:"2027-01-31",url:"http://zpjph.teletalk.com.bd",note:"আবেদন ৪ জানুয়ারি থেকে, শেষ ৩১ জানুয়ারি বিকেল ৫টা"},
 {id:"dcsherpur",cat:"govt",t:"জেলা প্রশাসকের কার্যালয়, শেরপুর — ১১ পদ",src:"DC শেরপুর টেলিটক (অফিসিয়াল)",dead:"2027-01-31",url:"http://dcsherpur.teletalk.com.bd",note:"শুধু শেরপুর জেলার স্থায়ী বাসিন্দা, শেষ ৩১ জানুয়ারি বিকেল ৫টা"},
 {id:"ndp",cat:"private",t:"ন্যাশনাল ডেভেলপমেন্ট প্রোগ্রাম (NDP) — ক্ষুদ্রঋণে ৫৬০ পদ",src:"NDP (অফিসিয়াল)",dead:"2027-01-31",url:"https://ndpbd.org",note:"বেসরকারি, ডাকযোগে/শাখায় সরাসরি, শেষ ৩১ জানুয়ারি"},
+{id:"ccb",cat:"govt",t:"বাংলাদেশ প্রতিযোগিতা কমিশন — সহকারী পরিচালক ৩ পদ",src:"CCB টেলিটক (অফিসিয়াল)",dead:"2027-01-05",url:"https://ccb.teletalk.com.bd",note:"অর্থনীতি/আইন/বাণিজ্যে স্নাতকোত্তর, শেষ ৫ জানুয়ারি বিকেল ৫টা"},
+{id:"gsb",cat:"govt",t:"বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তর (GSB) — ৩৫ পদ",src:"GSB টেলিটক (অফিসিয়াল)",dead:"2027-01-06",url:"https://gsb.teletalk.com.bd",note:"অফিস সহকারী ৪, অফিস সহায়ক ৭সহ, শেষ ৬ জানুয়ারি বিকেল ৫টা"},
+{id:"dncc-daily",cat:"govt",t:"ঢাকা উত্তর সিটি কর্পোরেশন — দৈনিক মজুরিতে পরিচ্ছন্নতাকর্মী ১,৪০৪ পদ",src:"DNCC (অফিসিয়াল)",dead:"2027-01-07",url:"https://www.dncc.gov.bd",note:"সম্পূর্ণ অস্থায়ী, ফরম ডাউনলোড করে ডাকযোগে/বাক্সে, শেষ ৭ জানুয়ারি বিকেল ৫টা"},
+{id:"mora",cat:"govt",t:"ধর্ম বিষয়ক মন্ত্রণালয় — ১০ পদ (অফিস সহকারী ৪, অফিস সহায়ক ৬)",src:"MORA টেলিটক (অফিসিয়াল)",dead:"2027-01-10",url:"https://mora.teletalk.com.bd",note:"শেষ তারিখ ১০ জানুয়ারি ২০২৭ বিকেল ৫টা"},
+{id:"sunamganj-poura",cat:"govt",t:"সুনামগঞ্জ পৌরসভা — ৮ পদ",src:"সুনামগঞ্জ পৌরসভা (অফিসিয়াল)",dead:"2027-01-10",url:"https://www.sunamganjpourashava.gov.bd",note:"নির্ধারিত ফরমে ডাকযোগে/সরাসরি, শেষ ১০ জানুয়ারি বিকেল ৫টা"},
+{id:"dphe",cat:"govt",t:"জনস্বাস্থ্য প্রকৌশল অধিদপ্তর (DPHE) — উচ্চমান সহকারী ২১ পদ",src:"DPHE টেলিটক (অফিসিয়াল)",dead:"2027-01-12",url:"https://dphe.teletalk.com.bd",note:"স্নাতক, শেষ ১২ জানুয়ারি বিকেল ৪টা"},
+{id:"acc-constable",cat:"govt",t:"দুর্নীতি দমন কমিশন (দুদক) — কনস্টেবল ৩০ ও অফিস সহায়ক ১০ পদ",src:"ACC টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"https://acc.teletalk.com.bd",note:"শেষ তারিখ ১৪ জানুয়ারি ২০২৭ বিকেল ৫টা"},
+{id:"bitac",cat:"govt",t:"বাংলাদেশ শিল্প কারিগরি সহায়তা কেন্দ্র (BITAC) — ৬৯ পদ",src:"BITAC টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"https://bitac.teletalk.com.bd",note:"জুনিয়র টেকনিশিয়ান ৪৪সহ, শেষ ১৪ জানুয়ারি বিকেল ৫টা"},
+{id:"erl",cat:"govt",t:"ইস্টার্ন রিফাইনারি পিএলসি — কর্মকর্তা ২২ পদ",src:"ERL টেলিটক (অফিসিয়াল)",dead:"2027-01-14",url:"https://erlb.teletalk.com.bd",note:"অভিজ্ঞতা প্রয়োজন, শেষ ১৪ জানুয়ারি বিকেল ৫টা"},
+{id:"dscc-daily",cat:"govt",t:"ঢাকা দক্ষিণ সিটি কর্পোরেশন — দৈনিক মজুরিতে শ্রমিক ১,৮১০ পদ",src:"DSCC (অফিসিয়াল)",dead:"2027-01-17",url:"https://www.dscc.gov.bd",note:"সম্পূর্ণ অস্থায়ী, ফরম ডাউনলোড করে ডাকযোগে/বাক্সে, শেষ ১৭ জানুয়ারি বিকেল ৫টা"},
+{id:"dcdhaka",cat:"govt",t:"জেলা প্রশাসকের কার্যালয়, ঢাকা (ইউনিয়ন পরিষদ) — ৮ পদ",src:"DC ঢাকা টেলিটক (অফিসিয়াল)",start:"2027-01-05",dead:"2027-01-20",url:"https://dcdhaka.teletalk.com.bd",note:"শুধু ঢাকা জেলার স্থায়ী বাসিন্দা, আবেদন ৫ জানুয়ারি থেকে, শেষ ২০ জানুয়ারি বিকেল ৫টা"},
 {id:"teletalk-all",cat:"govt",t:"সব সরকারি নিয়োগ — টেলিটক পোর্টাল",src:"Teletalk (অফিসিয়াল)",url:"https://alljobs.teletalk.com.bd",note:"দপ্তরভিত্তিক চলমান বিজ্ঞপ্তি"},
 {id:"bdjobs-private",cat:"private",t:"বেসরকারি চাকরি — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"ফ্রেশার ও অভিজ্ঞ — সব খাত"},
 {id:"bdjobs-intern",cat:"intern",t:"ইন্টার্নশিপ — Bdjobs",src:"Bdjobs",url:"https://www.bdjobs.com",note:"শিক্ষার্থী ও ফ্রেশারদের জন্য"},

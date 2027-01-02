@@ -207,7 +207,7 @@ a.inline{color:#e8c46c}
 <div id="ftr"></div>
 <script>
 function admLang(){try{return localStorage.getItem('dcu-lang')==='en'?'en':'bn';}catch(e){return 'bn';}}
-function admPh(){var l=admLang();document.querySelectorAll('[data-ph-bn]').forEach(function(i){i.placeholder=l==='en'?i.getAttribute('data-ph-en'):i.getAttribute('data-ph-bn');});var o=document.getElementById('chkOut');if(o&&o.textContent)o.textContent='';}
+function admPh(){var l=admLang();document.querySelectorAll('[data-ph-bn]').forEach(function(i){i.placeholder=l==='en'?i.getAttribute('data-ph-en'):i.getAttribute('data-ph-bn');});var o=document.getElementById('chkOut');if(o){o.textContent='';o.className='';}}
 window.onLang=admPh;admPh();
 document.getElementById('chkBtn').addEventListener('click',function(){
   var s=parseFloat(document.getElementById('ssc').value),h=parseFloat(document.getElementById('hsc').value);
